@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 3-Bài 10 · Khảo sát mạch điều tần</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Câu 3-Bài 10 · Vấn đáp</div><h1>Khảo sát mạch điều tần</h1><ul class="de-cau"><li><b>a)</b> Phần thực hành: Khảo sát mạch điều tần trong sơ đồ A10-4</li><li><b>b)</b> Giải thích nguyên lý hoạt động của sơ đồ, vai trò của từng linh kiện trong sơ đồ.</li><li><b>c)</b> Câu hỏi tùy chọn của cán bộ hỏi thi.</li></ul><p class="mach-cau">Mạch trên bo: <a target="_top" href="../../index.html#b10/A10-4/ly_thuyet">A10-4 · Bộ điều tần FM dùng transistor</a>. Lý thuyết của mạch xem ở chế độ Lý thuyết.</p></section><article>
+<blockquote>
+<p>Mạch <code>A10-4</code> · <a href="A10-4_ly_thuyet.html" class="wiki" data-id="bai/10/A10-4_ly_thuyet">Lý thuyết A10-4</a> · <a href="A10-4_lab.html" class="wiki" data-id="bai/10/A10-4_lab">Lab A10-4</a></p>
+</blockquote>
+<h2>1. Ý chính</h2>
+<ul>
+<li><code>A10-4</code> thực hiện <a href="../../Khai%20niem/Dieu_tan_FM.html" class="wiki" data-id="Khai niem/Dieu_tan_FM">điều tần FM</a> trực tiếp bằng hai transistor cao tần VHF <code>2SC535</code>: tầng <code>T2</code> khuếch đại tín hiệu điều chế vào <code>IN A</code> (vuông, tam giác, sin), ghép qua $C_{8}$ vào nhánh emitter của tầng <a href="../../Khai%20niem/Dao_dong_LC.html" class="wiki" data-id="Khai niem/Dao_dong_LC">dao động LC</a> Colpitts <code>T1</code> (<code>OUT C</code>).</li>
+<li>Phải cấp đúng nguồn <strong><code>+5V</code></strong> vì mọi giá trị chế độ tĩnh ($I_{C2} \approx 1{,}825\text{ mA}$, $I_{E1} \approx 0{,}450\text{ mA}$) và tần số trung tâm $f_{c}$ ($155{,}7\text{ kHz}$ chuẩn; $147{,}5\text{ kHz}$ với que <code>10X</code>) đều tính cho $+5\text{ V}$; nguồn khác làm sai chế độ tĩnh và dịch $f_{c}$.</li>
+<li>Đính chính nhãn trang 168: trên bo <code>A10-4</code>, trở $R_{6} = 1\text{ k}\Omega$ đo dòng collector <strong><code>T2</code></strong> ($V_{R6} \approx 1{,}840\text{ V}$), còn $(R_{9} + R_{10}) = 1{,}97\text{ k}\Omega$ đo dòng emitter <strong><code>T1</code></strong> ($V_{R9+R10} \approx 0{,}887\text{ V}$), ngược với chữ tài liệu.</li>
+<li>Giữ biên độ điều chế vào ở $0{,}1\text{–}0{,}4\text{ V}_{pp}$ ($1\text{–}3\text{ kHz}$, trigger theo <code>CH1</code>) để thu độ di tần $\Delta f = (f_{\max} - f_{\min})/2$ rõ nét mà biên độ sóng <code>OUT C</code> giữ ổn định nhất.</li>
+</ul>
+<h2>2. a) Phần thực hành</h2>
+<p>Làm và nói theo thứ tự:</p>
+<ol>
+<li>Cấp đúng nguồn <strong><code>+5V</code></strong> – <code>GND</code> vào <code>A10-4</code> (không cấp <code>+12V</code>); nối chung <code>GND</code> nguồn, máy phát và dao động ký; đặt que đo <code>CH2</code> ở nấc <strong><code>1:10</code></strong> (<code>10X</code>).</li>
+<li><strong>Đo chế độ tĩnh (DMM thang <code>20 V</code> DC):</strong> đo $V_{R6}$ trên $R_{6} = 1\text{ k}\Omega$ suy ra $I_{C2} \approx V_{R6}/R_{6}$ (dự đoán $1{,}840\text{ V}$; $1{,}825\text{ mA}$) và đo $V_{R9+R10}$ trên $1{,}97\text{ k}\Omega$ suy ra $I_{E1} = V_{R9+R10}/1{,}97\text{ k}\Omega$ (dự đoán $0{,}887\text{ V}$; $0{,}450\text{ mA}$), nêu rõ đính chính tên <code>T2</code>, <code>T1</code> so với trang 168.</li>
+<li><strong>Đo tần số trung tâm $f_{c}$:</strong> để hở <code>IN A</code>, nối <code>OUT C</code> vào <code>CH2</code> (<code>AC</code>, <code>10X</code>), đo chu kỳ $T_{c}$ (ước lượng $6{,}42\ \mu\text{s}$ chuẩn hay $6{,}78\ \mu\text{s}$ với <code>10X</code>) và tính $f_{c} = 1/T_{c}$.</li>
+<li><strong>Khảo sát điều tần với sóng vuông:</strong> tắt nguồn nối máy phát sóng vuông ($1\text{–}3\text{ kHz}$, $0{,}10\text{–}0{,}40\text{ V}_{pp}$) vào <code>IN A</code> và <code>CH1</code>, bật nguồn và đặt <strong>trigger theo <code>CH1</code></strong>; chỉnh biên độ vào sao cho hai nửa chu kỳ nhảy bậc rõ $T_{\min}, T_{\max}$ mà biên độ <code>OUT C</code> ít đổi nhất, tính $\Delta f = (f_{\max} - f_{\min})/2$.</li>
+<li><strong>Thử sóng tam giác và sóng sin:</strong> chuyển dạng sóng máy phát, giữ biên độ vào trong vùng ít đổi biên độ ra nhất, đọc chu kỳ co nhất tại đỉnh ($T_{\min}$) và giãn nhất tại đáy ($T_{\max}$) để chỉ $\Delta f$ cho cán bộ.</li>
+</ol>
+<p>Thao tác chi tiết: <a href="A10-4_lab.html" class="wiki" data-id="bai/10/A10-4_lab">Lab A10-4</a> mục 6.</p>
+<h2>3. b) Trả lời mẫu</h2>
+<h3>3.1 Nguyên lý</h3>
+<p>Tầng <code>T1</code> (<code>2SC535</code>) dao động cao tần theo sơ đồ <a href="../../Khai%20niem/Dao_dong_LC.html" class="wiki" data-id="Khai niem/Dao_dong_LC">dao động LC</a> Colpitts gồm $L_{1} = 10\text{ mH}$, $C_{2} = 22\text{ pF}$ và cầu chia dung $C_{3} = 100\text{ pF}$, $C_{4} = 470\text{ pF}$ (base thoát cao tần qua $C_{1} = 100\text{ pF}$). Tín hiệu điều chế vào <code>IN A</code> qua tầng khuếch đại <code>T2</code> và tụ $C_{8} = 10\ \mu\text{F}$ ghép vào nút $R_{9}$–$R_{10}$ ở nhánh emitter <code>T1</code> (có $C_{5} = 1\text{ nF}$ thoát cao tần). Điện áp nút này làm dòng tĩnh $I_{E1}$ thay đổi theo $v_{m}(t)$, kéo điện dung tiếp giáp nội <code>2SC535</code> biến thiên và dịch tần số <code>OUT C</code> quanh $f_{c}$ trong khi biên độ giữ gần không đổi.</p>
+<h3>3.2 Vai trò linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Vai trò</th>
+<th>Bỏ đi hoặc thay đổi thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T2</code> (<code>2SC535</code>, trái)</td>
+<td>Khuếch đại tín hiệu điều chế âm tần từ <code>IN A</code></td>
+<td>Đứt <code>T2</code> (hoặc $C_{7}$): <code>OUT C</code> giữ nguyên $f_{c}$, mất điều tần</td>
+</tr>
+<tr>
+<td>$C_{7}, R_{8}, R_{7}, R_{6}, R_{5}, C_{6}$ (<code>T2</code>)</td>
+<td>Ghép vào ($1\ \mu\text{F}, 22\text{ k}\Omega$), hồi tiếp C–B ($100\text{ k}\Omega$), tải ($1\text{ k}\Omega$), ổn nhiệt ($510\ \Omega \parallel 0{,}1\ \mu\text{F}$)</td>
+<td>Đứt $R_{6}$ hay $R_{7}$: sai điểm tĩnh <code>T2</code>, mất hoặc méo tín hiệu điều chế</td>
+</tr>
+<tr>
+<td>$C_{8}$ = 10 µF</td>
+<td>Ghép tín hiệu điều chế từ collector <code>T2</code> sang nút $R_{9}$–$R_{10}$, cách ly DC</td>
+<td>Đứt $C_{8}$: mất đường điều chế sang <code>T1</code>, tần số cố định tại $f_{c}$</td>
+</tr>
+<tr>
+<td><code>T1</code> (<code>2SC535</code>, phải)</td>
+<td>Phần tử tích cực bộ dao động Colpitts và biến thiên điện dung nội theo $I_{E1}$</td>
+<td>Đứt <code>T1</code>: mất hoàn toàn dao động tại <code>OUT C</code></td>
+</tr>
+<tr>
+<td>$R_{1}, R_{2}, C_{1}$ (<code>T1</code>)</td>
+<td>Phân áp đặt $V_{B1} \approx 1{,}59\text{ V}$ ($10\text{ k}\Omega, 4{,}7\text{ k}\Omega$) và thoát cao tần base ($100\text{ pF}$)</td>
+<td>Đứt $R_{1}$: <code>T1</code> khóa ngưng; hở $C_{1}$: lệch $f_{c}$ và suy giảm hồi tiếp</td>
+</tr>
+<tr>
+<td>$L_{1}, C_{2}, C_{3}, C_{4}$ (<code>T1</code>)</td>
+<td>Khung cộng hưởng ($10\text{ mH} \parallel 22\text{ pF}$) và cầu chia dung Colpitts ($100\text{ pF}, 470\text{ pF}$)</td>
+<td>Đứt $L_{1}, C_{3}$ hoặc $C_{4}$: phá điều kiện dao động, <code>OUT C</code> phẳng lì</td>
+</tr>
+<tr>
+<td>$R_{9}, R_{10}, C_{5}$ (<code>T1</code>)</td>
+<td>Định dòng tĩnh $I_{E1} \approx 0{,}450\text{ mA}$ ($470\ \Omega + 1{,}5\text{ k}\Omega$); $C_{5} = 1\text{ nF}$ thoát cao tần</td>
+<td>Chập $C_{5}$: mất điều tần ($\Delta f \to 0$); đứt $C_{5}$: cao tần lọt về <code>T2</code> gây bất ổn</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tín hiệu thu được</h3>
+<p>Để hở <code>IN A</code>, <code>OUT C</code> là sóng sin cao tần ổn định tại $f_{c}$. Khi cấp điều chế $0{,}10\text{–}0{,}40\text{ V}_{pp}$, biên độ giữ gần hằng còn tần số nhảy bậc (vuông), đổi tuyến tính (tam giác) hoặc nén–giãn điều hòa (sin); quá $0{,}40\text{ V}_{pp}$ gây điều biên ký sinh.</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Chế độ (<code>+5V</code>)</th>
+<th>Đại lượng chính</th>
+<th>Giá trị dự đoán</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tĩnh <code>T2</code> (trái)</td>
+<td>$V_{R6}$ và $I_{C2}$ ($\beta = 120$)</td>
+<td>$1{,}840\text{ V}$; $1{,}825\text{ mA}$</td>
+</tr>
+<tr>
+<td>Tĩnh <code>T1</code> (phải)</td>
+<td>$V_{R9+R10}$ và $I_{E1}$ ($\beta = 120$)</td>
+<td>$0{,}887\text{ V}$; $0{,}450\text{ mA}$</td>
+</tr>
+<tr>
+<td>Hở <code>IN A</code></td>
+<td>Tần số trung tâm $f_{c}$</td>
+<td>$155{,}7\text{ kHz}$ (que <code>10X</code>: $147{,}5\text{ kHz}$)</td>
+</tr>
+<tr>
+<td>Vuông ($2{,}00\text{ kHz}$)</td>
+<td>Minh họa nhảy bậc băng rộng</td>
+<td>$f_{\max} = 160{,}0\text{ kHz}$, $f_{\min} = 140{,}0\text{ kHz}$, $\Delta f = 10{,}0\text{ kHz}$</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Dạng sóng điều tần vuông, sin, tần số tức thời và phổ Bessel của A10-4" src="hinh/A10-4_dang_song.svg" /></p>
+<h3>3.4 Công thức viết lên giấy</h3>
+<ul>
+<li>$f_{c} = \dfrac{1}{2\pi\sqrt{L_{1}C_{\text{tổng}}}},\quad C_{\text{tổng}} = C_{2} + \dfrac{C_{3}C_{4}}{C_{3} + C_{4}}$ ($f_{c}$: tần số sóng mang trung tâm của khung Colpitts <code>T1</code>).</li>
+<li>$\Delta f = \dfrac{f_{\max} - f_{\min}}{2} = \dfrac{1}{2}\left(\dfrac{1}{T_{\min}} - \dfrac{1}{T_{\max}}\right)$ ($\Delta f$: độ di tần cực đại; $T_{\min}, T_{\max}$: chu kỳ nhỏ, lớn nhất ở <code>OUT C</code>).</li>
+<li>$\beta_{\text{FM}} = \dfrac{\Delta f}{f_{m}},\quad BW_{\text{FM}} \approx 2(\Delta f + f_{m})$ ($\beta_{\text{FM}}$: chỉ số điều tần; $BW_{\text{FM}}$: băng thông Carson).</li>
+</ul>
+<h2>4. c) Câu hỏi thêm của cán bộ</h2><p class="goi-y">Tự trả lời trước, rồi bấm vào câu hỏi để xem đáp án.</p>
+<details class="hoi"><summary>Tại sao mạch <code>A10-4</code> phải cấp đúng nguồn <code>+5V</code> mà không dùng nguồn <code>+12V</code>?</summary><div class="dap">
+<p>Mọi thông số chế độ tĩnh ($I_{C2} \approx 1{,}825\text{ mA}$, $I_{E1} \approx 0{,}450\text{ mA}$) và tần số trung tâm $f_{c}$ của bo <code>A10-4</code> đều thiết kế và tính toán cho nguồn $+5\text{ V}$. Cấp nguồn khác sẽ làm dịch điểm làm việc tĩnh, sai độ nhạy điều tần và kéo lệch tần số dao động $f_{c}$, trong khi transistor <code>2SC535</code> có dòng và công suất danh định thấp ($I_{C,\max} = 20\text{ mA}$, $P_{C,\max} = 100\text{ mW}$).</p>
+<p><strong>Từ khóa:</strong> thiết kế cho <code>+5V</code>, sai chế độ tĩnh và $f_{c}$, giới hạn <code>2SC535</code>.</p>
+</div></details><details class="hoi"><summary>Vì sao trên <code>A10-4</code> phải dùng transistor <code>2SC535</code> thay cho <code>2SC1815</code>?</summary><div class="dap">
+<p><code>2SC535</code> là transistor cao tần VHF có tần số chuyển tiếp $f_{T} \approx 940\text{ MHz}$ và điện dung ra cực nhỏ $C_{ob} \approx 0{,}9\text{ pF}$. Điện dung ký sinh nhỏ giúp không làm trôi tụ khung $C_{2} = 22\text{ pF}$ và giữ đáp ứng pha chuẩn ở tần số sóng mang mà <code>2SC1815</code> khó đảm bảo sạch bằng.</p>
+<p><strong>Từ khóa:</strong> $f_{T} \approx 940\text{ MHz}$, $C_{ob} \approx 0{,}9\text{ pF}$, không kéo lệch $22\text{ pF}$.</p>
+</div></details><details class="hoi"><summary>Vì sao tụ $C_{8} = 10\ \mu\text{F}$ ghép vào nút $R_{9}$–$R_{10}$ (cùng $C_{5} = 1\text{ nF}$) mà không nối thẳng vào cực emitter của <code>T1</code>?</summary><div class="dap">
+<p>Cực emitter <code>T1</code> nằm trực tiếp trong vòng phản hồi cao tần Colpitts ($C_{3}$–$C_{4}$). Nếu nối thẳng tụ lớn $C_{8} = 10\ \mu\text{F}$ vào cực <code>E</code>, tụ lớn sẽ nối tắt tín hiệu cao tần trên $C_{4}$ qua trở ra <code>T2</code> làm tắt dao động; chèn $R_{9} = 470\ \Omega$ cách ly cao tần cực <code>E</code> và dùng $C_{5} = 1\text{ nF}$ rẽ cao tần xuống đất giúp vừa giữ dao động vừa điều tần được.</p>
+<p><strong>Từ khóa:</strong> tránh dập phản hồi Colpitts, $R_{9} = 470\ \Omega$ cách ly cao tần, $C_{5} = 1\text{ nF}$.</p>
+</div></details><details class="hoi"><summary>Vì sao quy trình đo <code>A10-4</code> chọn sóng điều chế hình vuông trước khi đo sóng tam giác và sin?</summary><div class="dap">
+<p>Sóng vuông ép tần số tức thời nhảy bậc dứt khoát giữa đúng hai giá trị hằng $f_{\max}$ và $f_{\min}$ trong từng nửa chu kỳ, cho phép đo ổn định và chính xác $T_{\min}, T_{\max}$ trên dao động ký. Ngược lại, ở sóng tam giác và sin, tần số biến thiên liên tục từng microgiây nên khó đọc chính xác chu kỳ cực trị hơn.</p>
+<p><strong>Từ khóa:</strong> nhảy bậc hai mức $f_{\max}, f_{\min}$, đọc $T_{\min}, T_{\max}$ chính xác.</p>
+</div></details><details class="hoi"><summary>Nếu giữ nguyên biên độ vào $V_{m}$ nhưng tăng tần số điều chế $f_{m}$ từ $1\text{ kHz}$ lên $3\text{ kHz}$, $\Delta f$ và $\beta_{\text{FM}}$ đổi thế nào?</summary><div class="dap">
+<p>Theo $\Delta f = k_{f}V_{m}$, độ di tần $\Delta f$ <strong>hầu như không đổi</strong> vì chỉ phụ thuộc biên độ $V_{m}$ (miễn $f_{m}$ còn nằm trong dải thông của tầng <code>T2</code>–$C_{8}$). Tuy nhiên chỉ số điều tần $\beta_{\text{FM}} = \Delta f / f_{m}$ sẽ <strong>giảm đi $3$ lần</strong> do $f_{m}$ nằm ở mẫu số.</p>
+<p><strong>Từ khóa:</strong> $\Delta f$ độc lập với $f_{m}$, $\beta_{\text{FM}} = \Delta f / f_{m}$ giảm $3$ lần.</p>
+</div></details><details class="hoi"><summary>Tính nhanh điện dung khung tổng $C_{\text{tổng}}$ và tần số trung tâm $f_{c}$ ước lượng từ $L_{1} = 10\text{ mH}, C_{2} = 22\text{ pF}, C_{3} = 100\text{ pF}, C_{4} = 470\text{ pF}$?</summary><div class="dap">
+<p>Hai tụ chia dung mắc nối tiếp cho $C_{34} = \frac{100 \times 470}{100 + 470} \approx 82{,}46\text{ pF}$, cộng song song với $C_{2} = 22\text{ pF}$ được $C_{\text{tổng}} = 104{,}46\text{ pF}$. Thay vào công thức cộng hưởng với $L_{1} = 10\text{ mH}$ thu được $f_{c} \approx 155{,}7\text{ kHz}$, ứng với chu kỳ $T_{c} \approx 6{,}42\ \mu\text{s}$.</p>
+<p><strong>Từ khóa:</strong> $C_{34} = 82{,}46\text{ pF}$, $C_{\text{tổng}} = 104{,}46\text{ pF}$, $f_{c} = 155{,}7\text{ kHz}$.</p>
+</div></details><details class="hoi"><summary>Với sóng vuông $f_{m} = 2{,}00\text{ kHz}$ giả sử đọc trên <code>OUT C</code> được $T_{\min} = 6{,}25\ \mu\text{s}$ và $T_{\max} = 7{,}14\ \mu\text{s}$, tính nhanh $\Delta f$, $\beta_{\text{FM}}$ và $BW_{\text{FM}}$?</summary><div class="dap">
+<p>Đảo chu kỳ cho $f_{\max} = 160{,}0\text{ kHz}$ và $f_{\min} = 140{,}0\text{ kHz}$, nên $\Delta f = (160{,}0 - 140{,}0)/2 = 10{,}0\text{ kHz}$. Từ đó $\beta_{\text{FM}} = 10{,}0 / 2{,}00 = 5{,}00$ và băng thông Carson $BW_{\text{FM}} = 2(10{,}0 + 2{,}00) = 24{,}0\text{ kHz}$.</p>
+<p><strong>Từ khóa:</strong> $\Delta f = 10{,}0\text{ kHz}$, $\beta_{\text{FM}} = 5{,}00$, $BW_{\text{FM}} = 24{,}0\text{ kHz}$.</p>
+</div></details><details class="hoi"><summary>Trên <code>A10-4</code>, nếu đứt tụ ghép $C_{8} = 10\ \mu\text{F}$ hoặc nối tắt tụ $C_{5} = 1\text{ nF}$ thì <code>OUT C</code> còn sóng không và hiện tượng gì xảy ra?</summary><div class="dap">
+<p>Ở cả hai lỗi, tầng <code>T1</code> vẫn tạo sóng sin cao tần tại đúng $f_{c}$ nhưng <strong>mất hoàn toàn điều tần</strong> ($\Delta f \to 0$). Đứt $C_{8}$ cắt đường tín hiệu âm tần từ collector <code>T2</code>, còn nối tắt $C_{5}$ (hoặc thay bằng tụ $10\ \mu\text{F}$) sẽ dẫn tắt âm tần xuống đất ngay tại nút $R_{9}$–$R_{10}$.</p>
+<p><strong>Từ khóa:</strong> còn sóng mang $f_{c}$, mất điều tần, cắt đường âm tần.</p>
+</div></details><details class="hoi"><summary>Nếu đứt một trong các tụ hồi tiếp $C_{3}, C_{4}$ hoặc đứt tụ thoát $C_{5} = 1\text{ nF}$ thì mạch biến đổi thế nào?</summary><div class="dap">
+<p>Đứt $C_{3} = 100\text{ pF}$ hoặc $C_{4} = 470\text{ pF}$ (hoặc $L_{1}$) sẽ phá vỡ cầu chia dung Colpitts nên mất điều kiện dao động Barkhausen, <code>OUT C</code> phẳng lì. Đứt $C_{5} = 1\text{ nF}$ vẫn giữ dao động nhưng cao tần $156\text{ kHz}$ không còn rẽ đất tại nút $R_{9}$–$R_{10}$ ($|X_{C5}| \approx 1{,}02\text{ k}\Omega$), lọt ngược qua $C_{8}$ về <code>T2</code> gây méo và mất ổn định.</p>
+<p><strong>Từ khóa:</strong> phá vòng Colpitts, mất dao động, cao tần lọt ngược về <code>T2</code>.</p>
+</div></details><details class="hoi"><summary>Tại sao phải đo <code>OUT C</code> bằng que <code>10X</code>, trigger theo <code>CH1</code> và dùng thang thời gian nào để đọc $T_{\min}, T_{\max}$?</summary><div class="dap">
+<p>Que <code>1X</code> ($\sim 100\text{ pF}$) mắc song song vào $C_{2} = 22\text{ pF}$ kéo tụt $f_{c}$ gần $30\%$ xuống $111{,}4\text{ kHz}$ (trong khi <code>10X</code> $+12\text{ pF}$ chỉ kéo về $147{,}5\text{ kHz}$). Phải trigger theo <code>CH1</code> (<code>IN A</code>) vì tần số <code>OUT C</code> đổi liên tục; quan sát toàn chùm ở <code>0,1 ms/div</code> rồi phóng sang <code>1 µs/div</code> để đọc $T_{\min}, T_{\max}$.</p>
+<p><strong>Từ khóa:</strong> que <code>10X</code> tránh tụt $30\%$, trigger <code>CH1</code>, phóng thang <code>1 µs/div</code>.</p>
+</div></details><details class="hoi"><summary>Đo chế độ tĩnh trên bo <code>A10-4</code> bằng đồng hồ DMM ở những điện trở nào, và cần đính chính lỗi in trang 168 ra sao?</summary><div class="dap">
+<p>Đặt DMM thang <code>20 V</code> DC đo sụt áp $V_{R6} \approx 1{,}840\text{ V}$ trên $R_{6} = 1\text{ k}\Omega$ để tính dòng collector <strong><code>T2</code></strong> ($I_{C2} \approx 1{,}825\text{ mA}$), và đo $V_{R9+R10} \approx 0{,}887\text{ V}$ trên $(R_{9} + R_{10}) = 1{,}97\text{ k}\Omega$ để tính dòng emitter <strong><code>T1</code></strong> ($I_{E1} \approx 0{,}450\text{ mA}$). Văn bản trang 168 in ngược tên hai transistor này so với ký hiệu in trên mặt bo.</p>
+<p><strong>Từ khóa:</strong> $R_{6}$ đo <code>T2</code>, $R_{9}+R_{10}$ đo <code>T1</code>, đính chính trang 168.</p>
+</div></details><details class="hoi"><summary>Khi đẩy biên độ vào <code>IN A</code> vượt quá $0{,}40\text{ V}_{pp}$ thì trên <code>OUT C</code> thấy hiện tượng gì và cách khắc phục?</summary><div class="dap">
+<p>Sóng FM không chỉ đổi tần mà còn bị nhấp nhô biên độ mạnh (hiện tượng <strong>điều biên ký sinh</strong>), thậm chí tắt dao động từng đoạn. Nguyên nhân do tín hiệu âm tần lớn kéo dòng tĩnh $I_{E1}$ của <code>T1</code> ra sát vùng cắt ngưng hoặc bão hòa; khắc phục bằng cách hạ biên độ <code>IN A</code> về dải $0{,}10\text{–}0{,}40\text{ V}_{pp}$.</p>
+<p><strong>Từ khóa:</strong> điều biên ký sinh, kéo lệch $I_{E1}$, hạ biên độ $\le 0{,}40\text{ V}_{pp}$.</p>
+</div></details><details class="hoi"><summary>Nếu màn hình <code>CH2</code> bị nhòe chồng lấn hỗn loạn hoặc chỉ hiện vạch phẳng không dao động, kiểm tra theo thứ tự nào?</summary><div class="dap">
+<p>Nếu sóng nhòe chồng lấn không tách được $f_{\max}$ và $f_{\min}$ là do đang đặt trigger theo <code>CH2</code> → chuyển ngay sang trigger theo <code>CH1</code> (<code>IN A</code>). Nếu <code>OUT C</code> phẳng lì là do chưa cấp đúng <code>+5V</code> / <code>GND</code>, dây đất hở, hoặc que đo đang gạt nấc <code>1:1</code> tải nặng làm tắt dao động Colpitts.</p>
+<p><strong>Từ khóa:</strong> trigger sai kênh, kiểm nguồn <code>+5V</code>, chuyển que <code>1:10</code>.</p>
+</div></details><details class="hoi"><summary>Hạn chế lớn nhất của điều tần trực tiếp <code>A10-4</code> so với điều tần gián tiếp dùng thạch anh, và <code>A10-4</code> khác gì <code>A10-5</code>?</summary><div class="dap">
+<p><code>A10-4</code> dùng khung LC nên độ ổn định tần số trung tâm $f_{c}$ thấp theo nhiệt độ và điện dung ký sinh (không thay thẳng bằng thạch anh vì dải kéo hẹp) và dễ sinh điều biên ký sinh khi $\Delta f$ lớn. Khác với <code>A10-5</code> dùng <code>LM555</code> phát xung vuông có biên độ bất biến, <code>A10-4</code> tạo trực tiếp sóng sin cao tần FM.</p>
+<p><strong>Từ khóa:</strong> ổn định $f_{c}$ thấp, trôi khung LC, sin cao tần so với xung vuông <code>A10-5</code>.</p>
+</div></details><details class="hoi"><summary>Xác định thứ tự chân của <code>2SC535</code> (in <code>C535</code> trên bo <code>A10-4</code>) và các thông số giới hạn tuyệt đối theo datasheet?</summary><div class="dap">
+<p>Nhìn thẳng vào mặt phẳng in chữ <code>C535</code> của vỏ nhựa TO-92, ba chân hướng xuống, thứ tự từ trái sang phải là <strong><code>E – C – B</code></strong> (Collector ở giữa, khác <code>E – B – C</code> của <code>2N3904</code>). Theo datasheet Hitachi/Renesas <code>2SC535</code>, giới hạn tuyệt đối là $V_{CEO} = 20\text{ V}$, $V_{CBO} = 30\text{ V}$, $V_{EBO} = 4\text{ V}$, $I_{C,\max} = 20\text{ mA}$ và $P_{C,\max} = 100\text{ mW}$.</p>
+<p><strong>Từ khóa:</strong> <code>E – C – B</code> (Collector giữa), $I_{C,\max} = 20\text{ mA}$, $P_{C,\max} = 100\text{ mW}$.</p>
+</div></details><details class="hoi"><summary>Trên tầng khuếch đại âm tần <code>T2</code> của <code>A10-4</code>, tại sao chỉ chọn tụ thoát $C_{6} = 0{,}1\ \mu\text{F}$ chứ không dùng $100\ \mu\text{F}$, và chuyện gì xảy ra nếu thay bằng $100\ \mu\text{F}$?</summary><div class="dap">
+<p>Ở $1\text{–}3\text{ kHz}$, dung kháng $\lvert X_{C6}\rvert \approx 530\text{–}1590\ \Omega$ lớn hơn hoặc xấp xỉ $R_{5} = 510\ \Omega$, giữ lại một phần hồi tiếp âm dòng trên $R_{5}$ để <code>T2</code> có độ lợi nhỏ sạch, tránh kích quá mạnh vào <code>T1</code>. Nếu thay bằng tụ $100\ \mu\text{F}$, dung kháng tụ giảm xuống chỉ còn vài ohm khiến độ lợi <code>T2</code> tăng vọt, đẩy <code>T1</code> vào điều biên ký sinh hoặc tắt dao động từng đoạn ngay ở biên độ <code>IN A</code> nhỏ.</p>
+<p><strong>Từ khóa:</strong> $\lvert X_{C6}\rvert \approx 530\text{–}1590\ \Omega \gtrsim R_{5}$, hồi tiếp âm dòng, tránh điều biên ký sinh.</p>
+</div></details><details class="hoi"><summary>Vì sao mô hình chuẩn cho $f_{c} \approx 155{,}7\text{ kHz}$ nhưng thực tế trên bo <code>A10-4</code>, $f_{c}$ có thể dịch rộng trong vùng $144{,}1\text{–}194{,}2\text{ kHz}$?</summary><div class="dap">
+<p>Mốc $155{,}7\text{ kHz}$ giả thiết $C_{1} = 100\text{ pF}$ nối đất cao tần lý tưởng tại base <code>T1</code> để $C_{3}$ nối tiếp $C_{4}$. Thực tế ở $156\text{ kHz}$, $C_{1} = 100\text{ pF}$ vẫn có dung kháng đáng kể khiến $C_{1}$ mắc nối tiếp với $C_{4}$ và $C_{3}$ (kéo $f_{c}$ lên $194{,}2\text{ kHz}$), hoặc nếu $R_{9}$ kéo nhánh emitter gần đất qua $C_{5} = 1\text{ nF}$ thì điện dung khung tiến về $C_{2} + C_{3} = 122\text{ pF}$ ($144{,}1\text{ kHz}$), cộng thêm dung sai cuộn <code>L1</code>.</p>
+<p><strong>Từ khóa:</strong> giả thiết $C_{1}$ nối đất lý tưởng, nối tiếp $C_{1}$–$C_{4}$–$C_{3}$, dải $144{,}1\text{–}194{,}2\text{ kHz}$.</p>
+</div></details><details class="hoi"><summary>Tại chốt <code>OUT C</code> của <code>A10-4</code> tồn tại điện áp một chiều bằng bao nhiêu và vì sao khi đo <code>CH2</code> bắt buộc để chế độ ghép <code>AC</code>?</summary><div class="dap">
+<p>Chốt <code>OUT C</code> nối thẳng vào collector <code>T1</code>, phía trên chỉ qua cuộn dây $L_{1} = 10\text{ mH}$ có sụt áp DC xấp xỉ $0\text{ V}$ lên thanh nguồn <code>+5V</code>, nên điểm tĩnh $V_{C1} \approx +5{,}00\text{ V}$. Nếu để <code>CH2</code> ở chế độ ghép <code>DC</code> khi phóng thang dọc nhạy để xem sóng cao tần, thành phần $+5{,}00\text{ V}$ sẽ đẩy vệt sóng vọt khỏi màn hình; đặt ghép <code>AC</code> chặn mức một chiều để giữ sóng FM đối xứng quanh trục giữa.</p>
+<p><strong>Từ khóa:</strong> $V_{C1} \approx +5{,}00\text{ V}$, sụt DC trên $L_{1} \approx 0$, ghép <code>AC</code> chặn offset.</p>
+</div></details><h2>5. Lỗi hay gặp khi trả lời</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nói sai</th>
+<th>Nói đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Cấp nguồn $+12\text{ V}$ cho <code>A10-4</code> giống các bo trước"</td>
+<td>Phải cấp đúng <strong><code>+5V</code></strong> vì mọi giá trị tĩnh và $f_{c}$ tính cho $+5\text{ V}$; nguồn khác làm sai chế độ và tần số</td>
+</tr>
+<tr>
+<td>"Trang 168 ghi $R_{6}$ đo <code>T1</code>, $R_{9}+R_{10}$ đo <code>T2</code> là đúng theo bo"</td>
+<td>Trên bo <code>A10-4</code>, $R_{6} = 1\text{ k}\Omega$ thuộc collector <strong><code>T2</code></strong>, còn $R_{9}+R_{10}$ thuộc emitter <strong><code>T1</code></strong></td>
+</tr>
+<tr>
+<td>"Độ di tần $\Delta f = f_{\max} - f_{\min}$"</td>
+<td>Độ di tần là độ lệch một phía quanh $f_{c}$: $\Delta f = (f_{\max} - f_{\min})/2$</td>
+</tr>
+<tr>
+<td>"Tín hiệu điều chế <code>C8</code> đưa vào chân base <code>T1</code>"</td>
+<td>Trên ảnh bo <code>A10-4</code>, $C_{8} = 10\ \mu\text{F}$ ghép vào nút $R_{9}$–$R_{10}$ ($C_{5} = 1\text{ nF}$) ở nhánh emitter <code>T1</code></td>
+</tr>
+<tr>
+<td>"Đồng bộ dao động ký theo <code>CH2</code> (<code>OUT C</code>) để xem sóng FM"</td>
+<td>Phải đồng bộ (trigger) theo <code>CH1</code> (<code>IN A</code>) để tách rõ hai nửa chu kỳ $f_{\max}$ và $f_{\min}$</td>
+</tr>
+</tbody>
+</table></div></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

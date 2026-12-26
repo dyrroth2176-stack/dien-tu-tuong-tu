@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 1-Bài 5 · Khảo sát đo đáp ứng biên độ của bộ khuếch đại thuật toán</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Câu 1-Bài 5 · Vấn đáp</div><h1>Khảo sát đo đáp ứng biên độ của bộ khuếch đại thuật toán</h1><ul class="de-cau"><li><b>a)</b> Phần thực hành: Khảo sát đo đáp ứng biên độ của bộ khuếch đại thuật toán.</li><li><b>b)</b> Giải thích nguyên lý hoạt động của mạch đo. Dựa trên đặc tuyến đo được, hãy giải thích các vùng hoạt động của khuếch đại thuật toán; giá trị offset vào, ra và cách xác định.</li><li><b>c)</b> Câu hỏi tùy chọn của cán bộ hỏi thi.</li></ul><p class="mach-cau">Mạch trên bo: <a target="_top" href="../../index.html#b5/A5-1/ly_thuyet">A5-1 · Đặc trưng cơ bản và bộ lặp lại điện thế dùng KĐTT</a>. Lý thuyết của mạch xem ở chế độ Lý thuyết.</p></section><article>
+<blockquote>
+<p>Mạch <code>A5-1</code> · <a href="A5-1_ly_thuyet.html" class="wiki" data-id="bai/5/A5-1_ly_thuyet">Lý thuyết A5-1</a> · <a href="A5-1_lab.html" class="wiki" data-id="bai/5/A5-1_lab">Lab A5-1</a></p>
+</blockquote>
+<h2>1. Ý chính</h2>
+<ul>
+<li>Mạch khảo sát đặc tuyến truyền đạt biên độ vòng hở $U_{\text{ra}}(C) = f\bigl(U_{\text{vào}}(H)\bigr)$ và điện áp lệch tĩnh của <a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a> với nguồn nuôi $\pm 12\text{ V}$.</li>
+<li>Không có <a href="../../Khai%20niem/Hoi_tiep_am.html" class="wiki" data-id="Khai niem/Hoi_tiep_am">hồi tiếp âm</a>, IC làm việc như <a href="../../Khai%20niem/Bo_so_sanh.html" class="wiki" data-id="Khai niem/Bo_so_sanh">bộ so sánh</a> độ lợi vòng hở $A_{0} \approx 2 \times 10^{5}$, lật gắt giữa hai vùng bão hòa $\pm 10{,}8\text{ V}$ ($90{,}0\%$ điện áp nguồn).</li>
+<li>Hai trở $R_{1} = R_{2} = 22\text{ k}\Omega$ kẹp hai đầu biến trở tinh chỉnh $P_{1} = 500\ \Omega$ nén dải chỉnh tại chốt <code>H</code> xuống $\pm 134{,}8\text{ mV}$, đủ mịn để bắt vùng tuyến tính chỉ rộng $108\ \mu\text{V}$.</li>
+<li>Điện áp lệch ra $V_{OO}$ ($V_{\text{offset(ra)}}$) đo tại <code>OUT/C</code> khi nối đất cả hai ngõ vào (<code>I+</code>–<code>L</code>, <code>I-</code>–<code>K</code>); vì $A_{0}$ quá lớn nên đầu ra thường bão hòa ngay tại $\pm 10{,}8\text{ V}$.</li>
+<li>Giá trị đúng của điện áp lệch vào $V_{OS}$ ($V_{\text{offset(vào)}}$, điển hình $1\text{–}2\text{ mV}$) đọc trực tiếp tại $U_{\text{vào}}(H)$ ở điểm đặc tuyến cắt trục $U_{\text{ra}}(C) = 0\text{ V}$.</li>
+</ul>
+<h2>2. a) Phần thực hành</h2>
+<p>Làm và nói theo thứ tự:</p>
+<ol>
+<li>Kiểm tra nguồn DC $\pm 12\text{ V}$, nối chung <code>GND</code> tại <code>K</code> hoặc <code>L</code>, mở jumper <code>J1</code>, không nối máy phát vào mạch.</li>
+<li><strong>Đo offset vòng hở (1.1):</strong> Nối <code>I+</code>–<code>L</code> và <code>I-</code>–<code>K</code>, bật nguồn; dùng đồng hồ số thang DC $20\text{ V}$ đọc $V_{OO}$ ($V_{\text{offset(ra)}}$) tại <code>OUT/C</code>, thường bão hòa quanh $+10{,}8\text{ V}$ hoặc $-10{,}8\text{ V}$.</li>
+<li><strong>Đo đáp ứng biên độ (1.2):</strong> Tắt nguồn, tháo <code>I+</code>–<code>L</code>, nối <code>I+</code>–<code>H</code> (từ <code>P1</code>), giữ <code>I-</code>–<code>K</code>, bật nguồn.</li>
+<li>Dùng đồng hồ số đo cặp $U_{\text{vào}}(H)$ (thang mV) và $U_{\text{ra}}(C)$ (thang $20\text{ V}$); xoay chậm <code>P1</code> quanh $0\text{ V}$, chỉ cho cán bộ đầu ra lật gắt giữa $-10{,}8\text{ V}$ và $+10{,}8\text{ V}$.</li>
+<li>Ghi các cặp điểm vào <code>Bảng A5-B1</code> và đọc $V_{OS} = U_{\text{vào}}(H)$ ngay tại điểm $U_{\text{ra}}(C) = 0\text{ V}$.</li>
+</ol>
+<p>Thao tác chi tiết: <a href="A5-1_lab.html" class="wiki" data-id="bai/5/A5-1_lab">Lab A5-1</a> mục 6.</p>
+<h2>3. b) Trả lời mẫu</h2>
+<h3>3.1 Nguyên lý</h3>
+<p>Ở chế độ vòng hở, <code>IC1</code> không có hồi tiếp âm nên hoạt động như <a href="../../Khai%20niem/Bo_so_sanh.html" class="wiki" data-id="Khai niem/Bo_so_sanh">bộ so sánh</a> độ lợi $A_{0} \approx 2 \times 10^{5}$ (theo <a href="../../Khai%20niem/KDTT_ly_tuong.html" class="wiki" data-id="Khai niem/KDTT_ly_tuong">KĐTT lý tưởng</a> và <a href="../../Khai%20niem/Sai_so_DC_KDTT.html" class="wiki" data-id="Khai niem/Sai_so_DC_KDTT">sai số DC của KĐTT</a>). Chân đảo <code>I-</code> nối đất (<code>K</code>), còn chân không đảo <code>I+</code> nhận áp từ cầu chia $R_{1}$–$P_{1}$–$R_{2}$ tại <code>H</code>. Đặc tuyến gồm ba vùng: bão hòa âm ($-10{,}8\text{ V}$), vùng tuyến tính hẹp ($108\ \mu\text{V}$) tăng dốc với hệ số $A_{0}$ quanh $V_{OS}$, và bão hòa dương ($+10{,}8\text{ V}$). Vì nối đất hai ngõ vào ở mục 1.1 khiến $V_{OS}$ đẩy đầu ra bão hòa ngay, phải vặn <code>P1</code> ở mục 1.2 tìm điểm $U_{\text{ra}} = 0\text{ V}$ để đọc đúng $V_{OS}$.</p>
+<h3>3.2 Vai trò linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Vai trò</th>
+<th>Bỏ đi hoặc thay đổi thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IC1</code> (<code>LM741</code>)</td>
+<td>Khuếch đại hiệu điện áp hai ngõ vào ở vòng hở ($A_{0} \approx 2 \times 10^{5}$)</td>
+<td>Mất một nhánh nguồn $\pm 12\text{ V}$: mất vùng bão hòa phía tương ứng</td>
+</tr>
+<tr>
+<td><code>P1</code> ($500\ \Omega$)</td>
+<td>Tạo điện áp tinh chỉnh đối xứng quanh $0\text{ V}$ tại chốt <code>H</code></td>
+<td>Hỏng tiếp xúc con chạy: áp <code>H</code> trôi lệch hoặc nhảy thẳng sang bão hòa</td>
+</tr>
+<tr>
+<td>$R_{1}, R_{2}$ ($22\text{ k}\Omega$)</td>
+<td>Hạn dòng chuỗi ($0{,}539\text{ mA}$) và thu hẹp dải <code>H</code> còn $\pm 134{,}8\text{ mV}$</td>
+<td>Nối tắt $R_{1}, R_{2}$: công suất <code>P1</code> vọt lên $1{,}15\text{ W}$, không dò nổi vùng lật</td>
+</tr>
+<tr>
+<td><code>K</code>, <code>L</code> (<code>GND</code>)</td>
+<td>Chuẩn $0\text{ V}$ chung và điểm nối đất cho hai ngõ vào</td>
+<td>Hở dây <code>I-</code>–<code>K</code>: chân đảo lơ lửng thu nhiễu và trôi kịch thanh nguồn</td>
+</tr>
+<tr>
+<td><code>J1</code> (mở)</td>
+<td>Ngắt tải $R_{4} = 560\ \Omega$ khỏi <code>OUT/C</code> khi đo vòng hở</td>
+<td>Đóng <code>J1</code>: tải hút dòng làm biên độ bão hòa $\pm V_{\text{sat}}$ giảm nhẹ</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tín hiệu thu được</h3>
+<p>Đặc tuyến truyền đạt có dạng bậc thang dốc đứng lật quanh $V_{OS}$ (minh họa $V_{OS} = +2{,}00\text{ mV}$):</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$U_{\text{vào}}(H)$ (mV)</th>
+<th>$U_{\text{ra}}(C)$ (V)</th>
+<th>Vùng hoạt động</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$-50{,}0$ đến $0{,}00$</td>
+<td>$-10{,}8$</td>
+<td>Bão hòa âm ($90{,}0\%$ nguồn)</td>
+</tr>
+<tr>
+<td>$+1{,}973$ / $+2{,}027$</td>
+<td>$-5{,}40$ / $+5{,}40$</td>
+<td>Tuyến tính (độ dốc $A_{0}$)</td>
+</tr>
+<tr>
+<td>$+2{,}000$</td>
+<td>$0{,}00$</td>
+<td>Điểm không ($U_{H} = V_{OS}$)</td>
+</tr>
+<tr>
+<td>$+5{,}00$ đến $+50{,}0$</td>
+<td>$+10{,}8$</td>
+<td>Bão hòa dương ($90{,}0\%$ nguồn)</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Đặc tuyến đáp ứng biên độ vòng hở A5-1" src="hinh/A5-1_dac_tuyen.svg" /></p>
+<p><em>(Hình (a): đặc tuyến đáp ứng biên độ vòng hở trên mảng <code>A5-1</code>.)</em></p>
+<h3>3.4 Công thức viết lên giấy</h3>
+<ul>
+<li>$U_{\text{ra}} = \text{clip}\bigl(A_{0}(U_{H} - V_{OS}),\; V_{\text{sat}}^{-},\; V_{\text{sat}}^{+}\bigr)$ — đặc tuyến truyền đạt vòng hở ($A_{0}$: độ lợi vòng hở; $V_{\text{sat}}^{\pm}$: mức bão hòa).</li>
+<li>$V_{OS} = \dfrac{V_{OO}}{A_{0}}$ (khi $|V_{OO}| &lt; |V_{\text{sat}}^{\pm}|$) và $V_{OS} = U_{H}\big|_{U_{\text{ra}} = 0\text{ V}}$ — công thức và cách xác định offset vào từ offset ra.</li>
+<li>$\Delta U_{\text{vào}} = \dfrac{V_{\text{sat}}^{+} - V_{\text{sat}}^{-}}{A_{0}}$ — bề rộng vùng chuyển tiếp tuyến tính (độ nhạy chuyển vùng).</li>
+</ul>
+<h2>4. c) Câu hỏi thêm của cán bộ</h2><p class="goi-y">Tự trả lời trước, rồi bấm vào câu hỏi để xem đáp án.</p>
+<details class="hoi"><summary>Đo mục 1.1 thấy $V_{OO} = +10{,}8\text{ V}$, lấy chia cho $A_{0} = 2 \times 10^{5}$ ra $54\text{ }\mu\text{V}$ — kết luận $V_{OS} = 54\text{ }\mu\text{V}$ có đúng không?</summary><div class="dap">
+<p>Không. Khi <code>OUT/C</code> bão hòa cứng tại $\pm 10{,}8\text{ V}$, giá trị $54{,}0\ \mu\text{V}$ chỉ là ngưỡng bão hòa vòng hở $|V_{OS}|_{\text{ngưỡng}}$, dù $V_{OS}$ thật là $1\text{ mV}$ hay $5\text{ mV}$ thì $V_{OO}$ vẫn kẹt ở $10{,}8\text{ V}$. Phải chuyển sang mục 1.2 vặn <code>P1</code> tìm điểm $U_{\text{ra}}(C) = 0\text{ V}$ rồi đọc $U_{\text{vào}}(H)$ mới ra đúng $V_{OS}$.</p>
+<p><strong>Từ khóa:</strong> bão hòa cứng, giới hạn dưới $54{,}0\ \mu\text{V}$, đọc tại $U_{\text{ra}} = 0\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Vì sao khi nối cả <code>I+</code> và <code>I-</code> xuống đất, $U_{\text{ra}}(C)$ vẫn khác $0\text{ V}$ dù nguồn $\pm 12\text{ V}$ đối xứng?</summary><div class="dap">
+<p>Do sai lệch quang khắc nhỏ giữa hai transistor và hai tải collector ở tầng vi sai đầu vào của <code>LM741</code>, hai cực base cần chênh nhau một điện áp lệch tĩnh $V_{OS}$ (điển hình $1\text{–}2\text{ mV}$) mới cân bằng dòng. Ở vòng hở, hiệu điện áp này bị nhân lên $A_{0} \approx 2 \times 10^{5}$ lần nên lập tức đẩy đầu ra kịch thanh bão hòa.</p>
+<p><strong>Từ khóa:</strong> bất đối xứng cặp vi sai, nhân $A_{0}$, bão hòa tĩnh.</p>
+</div></details><details class="hoi"><summary>Vì sao mức bão hòa của <code>LM741</code> trên nguồn $\pm 12\text{ V}$ chỉ đạt khoảng $\pm 10{,}8\text{ V}$ ($90{,}0\%$ nguồn) chứ không tới $\pm 12\text{ V}$?</summary><div class="dap">
+<p>Tầng ra đẩy kéo BJT bên trong <code>LM741</code> cùng các điện trở hạn dòng bảo vệ đòi hỏi sụt áp khoảng $1{,}2\text{ V}$ ($V_{BE} + V_{CE,\text{sat}}$) từ mỗi thanh nguồn. Vì vậy điện áp ra cực đại và cực tiểu chỉ đạt khoảng $\pm 10{,}8\text{ V}$ (chiếm $90{,}0\%$ của $\pm 12{,}0\text{ V}$).</p>
+<p><strong>Từ khóa:</strong> sụt áp tầng đẩy kéo, $90{,}0\%$ điện áp nguồn.</p>
+</div></details><details class="hoi"><summary>Vì sao phải mắc thêm hai trở $R_{1} = R_{2} = 22\text{ k}\Omega$ hai bên $P_{1} = 500\ \Omega$ thay vì nối thẳng <code>P1</code> vào $\pm 12\text{ V}$?</summary><div class="dap">
+<p>Nếu nối thẳng <code>P1</code> vào $\pm 12\text{ V}$, công suất tiêu tán trên biến trở lên tới $24^{2}/500 = 1{,}15\text{ W}$ dễ gây cháy, và xoay $1^{\circ}$ đã làm điện áp nhảy gần $90\text{ mV}$ nên không thể bắt nổi vùng lật $108\ \mu\text{V}$. Cặp $22\text{ k}\Omega$ hạ dòng xuống $0{,}539\text{ mA}$ và thu hẹp thang xoay về $\pm 134{,}8\text{ mV}$ để chỉnh tay đủ mịn.</p>
+<p><strong>Từ khóa:</strong> thu hẹp thang $\pm 134{,}8\text{ mV}$, vùng lật $108\ \mu\text{V}$, hạn dòng $0{,}539\text{ mA}$.</p>
+</div></details><details class="hoi"><summary>Tính nhẩm bề rộng vùng chuyển tiếp tuyến tính $\Delta U_{\text{vào}}$ trên đặc tuyến của <code>LM741</code>?</summary><div class="dap">
+<p>Với $V_{\text{sat}}^{\pm} = \pm 10{,}8\text{ V}$ và $A_{0} = 2 \times 10^{5}$, khoảng chênh áp vi sai đưa đầu ra từ $-10{,}8\text{ V}$ lên $+10{,}8\text{ V}$ là $\Delta U_{\text{vào}} = 21{,}6 / (2 \times 10^{5}) = 108\ \mu\text{V}$ ($0{,}108\text{ mV}$). Vùng chuyển tiếp chỉ rộng chừng đó nên trên thực nghiệm đầu ra gần như lật thẳng giữa hai mức bão hòa.</p>
+<p><strong>Từ khóa:</strong> $\Delta U_{\text{vào}} = 21{,}6 / A_{0}$, $108\ \mu\text{V}$.</p>
+</div></details><details class="hoi"><summary>Tính nhẩm dải điện áp cực đại tại chốt <code>H</code> khi vặn hết hai đầu biến trở $P_{1} = 500\ \Omega$?</summary><div class="dap">
+<p>Tổng trở chuỗi là $22 + 0{,}5 + 22 = 44{,}5\text{ k}\Omega$, nửa biến trở tính từ tâm $0\text{ V}$ là $250\ \Omega$. Điện áp cực đại tại <code>H</code> đạt $\pm 12{,}0 \times 250 / 22\,250 \approx \pm 134{,}8\text{ mV}$, dư sức phủ trọn dải $V_{IO}$ cực đại $6\text{ mV}$ của <code>LM741C</code>.</p>
+<p><strong>Từ khóa:</strong> cầu phân áp đối xứng, $\pm 134{,}8\text{ mV}$.</p>
+</div></details><details class="hoi"><summary>Dùng đồng hồ vạn năng số đo $U_{\text{vào}}(H)$ và $U_{\text{ra}}(C)$ ở mục 1.2 cần đặt thang nào và đấu dây thế nào?</summary><div class="dap">
+<p>Chốt <code>H</code> đặt thang đo áp DC milivôn (vì $V_{OS}$ cỡ vài milivôn và toàn thang chỉ $\pm 134{,}8\text{ mV}$), còn chốt <code>OUT/C</code> đặt thang DC $20\text{ V}$ (để đọc $\pm 10{,}8\text{ V}$). Đầu đen (<code>COM</code>) của đồng hồ giữ cố định tại <code>K</code> hoặc <code>L</code> (<code>GND</code>) và đọc đúng dấu cộng/trừ quanh điểm $0\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> thang mV cho <code>H</code>, thang DC $20\text{ V}$ cho <code>OUT/C</code>, chung <code>GND</code>.</p>
+</div></details><details class="hoi"><summary>Xoay <code>P1</code> hết hai chiều nhưng $U_{\text{ra}}(C)$ không xuống được mức âm mà kẹt quanh $+1{,}5\text{–}2\text{ V}$ (hoặc không đổi cực), cần kiểm tra gì?</summary><div class="dap">
+<p>Kiểm tra ngay nhánh nguồn âm <code>-12V</code> (dây tuột hoặc chưa bật nhánh âm). Khi mất <code>-12V</code>, tầng ra <code>LM741</code> không kéo được áp ra xuống $0\text{ V}$ hay mức âm mà kẹt cao ở mức $\approx +1{,}5\text{–}2\text{ V}$ do mất khoảng đệm nguồn và mất dải đồng pha gần $0\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> mất nhánh <code>-12V</code>, kẹt áp $+1{,}5\text{–}2\text{ V}$, mất dải đồng pha.</p>
+</div></details><details class="hoi"><summary>Vì sao trong mục 1.1 tài liệu có dòng đặt máy phát sóng vuông $1\text{ kHz}$, $4\text{ V}$ nhưng bước đo offset lại không nối máy phát?</summary><div class="dap">
+<p>Đó là bước chuẩn bị chung bị ghi sớm trong tài liệu gốc; các bước 1.1 và 1.2 chỉ đo tĩnh một chiều nên tuyệt đối không nối máy phát vào mạch. Thiết lập sóng vuông $1\text{ kHz}$ chỉ dùng từ các phép đo xoay chiều phía sau (từ mục 1.3).</p>
+<p><strong>Từ khóa:</strong> không nối máy phát, phép đo tĩnh DC.</p>
+</div></details><details class="hoi"><summary>Nếu quên nối dây <code>I-</code>–<code>K</code> (để hở chốt <code>I-</code>) khi thực hiện mục 1.2 thì mạch bị gì?</summary><div class="dap">
+<p>Chân 2 (<code>I-</code>) là cực base của một transistor NPN trong tầng vi sai đầu vào, cần dòng phân cực $I_{B-} \approx 80\text{ nA}$ để mở tầng đầu. Nếu để hở <code>I-</code>, dòng phân cực bị ngắt đồng thời chân IC bắt nhiễu $50\text{ Hz}$, khiến đầu ra kẹt một phía hoặc nhảy loạn xạ không chỉnh được bằng <code>P1</code>.</p>
+<p><strong>Từ khóa:</strong> hở đường dòng phân cực $I_{B-}$, mất cân bằng tầng vi sai.</p>
+</div></details><details class="hoi"><summary>Nếu nối ngược hai ngõ vào (<code>I-</code> nối <code>H</code>, <code>I+</code> nối <code>K</code>) ở mục 1.2 thì đồ thị thu được đổi thế nào?</summary><div class="dap">
+<p>Đặc tuyến vẫn có hai vùng bão hòa $\pm 10{,}8\text{ V}$ nhưng lật ngược độ dốc thành $-A_{0}$ (so sánh đảo). Khi tăng $U_{\text{vào}}(H)$ vượt qua ngưỡng $-V_{OS}$, đầu ra lật từ $+10{,}8\text{ V}$ xuống $-10{,}8\text{ V}$ thay vì đi lên.</p>
+<p><strong>Từ khóa:</strong> độ dốc âm $-A_{0}$, lật ngược chiều chuyển trạng thái.</p>
+</div></details><details class="hoi"><summary>So sánh cách đo $V_{OS}$ vòng hở trên <code>A5-1</code> với cách đo trên cặp vi sai rời rạc <code>A3-2</code> (Bài 3) hoặc trong mạch khuếch đại vòng kín?</summary><div class="dap">
+<p>Cả <code>A5-1</code> và <code>A3-2</code> đều dùng biến trở tinh chỉnh đưa điện áp ra về $0\text{ V}$ để đọc thẳng $V_{OS}$ tại ngõ vào. Khác là khi mắc <code>LM741</code> thành mạch vòng kín độ lợi xác định (ví dụ khuếch đại không đảo $101$ lần khi nối đất ngõ vào), đầu ra không bão hòa nên có thể đo $V_{\text{out,DC}}$ rồi chia cho độ lợi nhiễu để suy ra $V_{OS}$ mà không cần vặn về $0\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> bù bằng biến trở tại <code>0 V</code>, đo vòng kín chia độ lợi nhiễu.</p>
+</div></details><details class="hoi"><summary>Làm thế nào triệt $V_{OS}$ trực tiếp trên thân <code>LM741</code> mà không cần cộng áp ngoài vào <code>I+</code>? Nối nhầm con chạy biến trở lên <code>+12V</code> thì sao?</summary><div class="dap">
+<p>Nối hai đầu cố định của một biến trở $10\text{ k}\Omega$ vào chân 1 (<code>OFFSET NULL</code>) và chân 5 (<code>OFFSET NULL</code>), nối con chạy về nguồn âm <code>-12V</code> (chân 4), nối đất ngõ vào rồi chỉnh tới khi đầu ra bằng $0{,}000\text{ V}$. Nếu nối nhầm con chạy lên <code>+12V</code>, cặp gương dòng NPN tầng đầu bị khóa làm KĐTT mất tác dụng.</p>
+<p><strong>Từ khóa:</strong> chân 1 và chân 5, biến trở $10\text{ k}\Omega$, con chạy về <code>-12V</code> (chân 4).</p>
+</div></details><details class="hoi"><summary>Nhận diện thứ tự chân <code>LM741</code> (vỏ PDIP-8) dùng trên <code>A5-1</code> và nêu giới hạn điện áp vào vi sai tối đa?</summary><div class="dap">
+<p>Nhìn từ mặt trên IC đặt rãnh khuyết hướng lên, đếm ngược chiều kim đồng hồ: chân 2 là <code>IN−</code> (<code>I-</code>), chân 3 là <code>IN+</code> (<code>I+</code>), chân 4 là <code>-12V</code>, chân 6 là <code>OUT</code> (<code>OUT/C</code>), chân 7 là <code>+12V</code>; chân 1 và 5 chỉnh offset, chân 8 không nối. Giới hạn tuyệt đối điện áp vào vi sai của <code>LM741</code> là $\pm 30\text{ V}$ và nguồn nuôi tối đa $\pm 18\text{ V}$ (<code>LM741C</code>), an toàn ở mức $\pm 12\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> chân 2 <code>IN−</code>, chân 3 <code>IN+</code>, chân 6 <code>OUT</code>, $V_{ID,\max} = \pm 30\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Ở mục 1.1 khi nối đất cả <code>I+</code> và <code>I-</code>, nếu thấy $U_{\text{ra}}(C) = -10{,}8\text{ V}$ thì $V_{OS}$ cần đặt ở <code>I+</code> có dấu dương hay âm? Nếu đọc được $V_{OO} = +4{,}0\text{ V}$ chưa bão hòa thì $V_{OS}$ bằng bao nhiêu?</summary><div class="dap">
+<p>Theo $U_{\text{ra}} = \text{clip}\bigl(A_{0}(U_{H} - V_{OS})\bigr)$, khi $U_{H} = 0\text{ V}$ mà $U_{\text{ra}} = -10{,}8\text{ V}$ thì $V_{OS} &gt; 0$ (cần nâng <code>H</code> sang mức dương để kéo đầu ra về $0\text{ V}$). Nếu lối ra chưa bão hòa ở $V_{OO} = +4{,}0\text{ V}$, có thể chia trực tiếp cho $A_{0} = 2 \times 10^{5}$ suy ra $|V_{OS}| = 20\ \mu\text{V}$ (nằm trong vùng tuyến tính $108\ \mu\text{V}$).</p>
+<p><strong>Từ khóa:</strong> $U_{\text{ra}}(0) = -10{,}8\text{ V} \implies V_{OS} &gt; 0$, chia $A_{0}$ khi chưa bão hòa.</p>
+</div></details><details class="hoi"><summary>Vì sao dù $P_{1} = 500\ \Omega$ đã nén dải <code>H</code> xuống $\pm 134{,}8\text{ mV}$, khi đo <code>Bảng A5-B1</code> vẫn rất khó lấy nhiều điểm nằm trên đoạn dốc tuyến tính để tính $A_{0} = 2 \times 10^{5}$?</summary><div class="dap">
+<p>Toàn bộ vùng tuyến tính từ $-10{,}8\text{ V}$ lên $+10{,}8\text{ V}$ chỉ rộng $108\ \mu\text{V}$, chiếm chưa tới $1/2\,500$ toàn hành trình xoay của <code>P1</code> ($\pm 134{,}8\text{ mV}$). Độ rơ cơ khí khi vặn tay kết hợp nhiễu nhiệt và nhiễu $50\text{ Hz}$ làm đầu ra dễ lật thẳng giữa hai mức bão hòa trước khi kịp đọc điểm giữa.</p>
+<p><strong>Từ khóa:</strong> vùng tuyến tính $108\ \mu\text{V}$, độ rơ <code>P1</code>, nhiễu làm lật gắt.</p>
+</div></details><details class="hoi"><summary>Mục 1.2 yêu cầu xác định "độ nhạy của IC, bằng giá trị chênh lệch thế cực tiểu giữa hai lối vào làm thay đổi thế lối ra" — đại lượng này khác gì với $V_{OS}$?</summary><div class="dap">
+<p>Độ nhạy chuyển vùng là bề rộng dải vi sai $\Delta U_{\text{vào}} = 2V_{\text{sat}}/A_{0} = 108\ \mu\text{V}$ ($0{,}108\text{ mV}$) cần để quét đầu ra đi hết từ $-10{,}8\text{ V}$ lên $+10{,}8\text{ V}$. Ngược lại, $V_{OS}$ (điển hình $1\text{–}2\text{ mV}$) là vị trí tâm của bước nhảy đó bị lệch khỏi $0\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> độ nhạy $108\ \mu\text{V}$ ($\Delta U_{\text{vào}}$), $V_{OS}$ là điểm lệch tâm.</p>
+</div></details><details class="hoi"><summary>Khi đo $U_{\text{vào}}(H)$ ở mục 1.2, vì sao phải dùng đồng hồ vạn năng số trở kháng cao ($10\text{ M}\Omega$) mà không dùng đồng hồ kim thang mV?</summary><div class="dap">
+<p>Nhìn từ chốt <code>H</code> về cầu chia $R_{1}$–<code>P1</code>–$R_{2}$, nội trở Thevenin ở vị trí giữa lên tới khoảng $11\text{ k}\Omega$ (hai nhánh song song gồm $R_{1}, R_{2} = 22\text{ k}\Omega$ nối tiếp nửa <code>P1</code> $= 250\ \Omega$). Đồng hồ số $10\text{ M}\Omega$ chỉ gây sai số tải dưới $0{,}2\%$, trong khi đồng hồ kim thang thấp có trở vào chỉ vài kilôôm sẽ chia áp làm tụt mạnh giá trị đọc của $V_{OS}$.</p>
+<p><strong>Từ khóa:</strong> nội trở Thevenin tại <code>H</code> $\approx 11\text{ k}\Omega$, đồng hồ số $10\text{ M}\Omega$ tránh tải.</p>
+</div></details><h2>5. Lỗi hay gặp khi trả lời</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nói sai</th>
+<th>Nói đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Lấy $V_{OO} = 10{,}8\text{ V}$ chia $2 \times 10^{5}$ suy ra $V_{OS} = 54\text{ }\mu\text{V}$"</td>
+<td>Khi đầu ra đã bão hòa $\pm 10{,}8\text{ V}$, công thức chia không còn đúng; phải đọc $U_{\text{vào}}(H)$ tại $U_{\text{ra}}(C) = 0\text{ V}$ ở mục 1.2</td>
+</tr>
+<tr>
+<td>"Nối đất hai ngõ vào thì đầu ra KĐTT bằng $0\text{ V}$"</td>
+<td>Điện áp lệch $V_{OS}$ ($1\text{–}2\text{ mV}$) nhân $A_{0}$ làm đầu ra vòng hở bão hòa ở $\pm 10{,}8\text{ V}$</td>
+</tr>
+<tr>
+<td>"Đầu ra KĐTT bão hòa đúng bằng nguồn $\pm 12\text{ V}$"</td>
+<td>Bão hòa chỉ đạt khoảng $\pm 10{,}8\text{ V}$ ($90{,}0\%$ nguồn) do sụt áp tầng đẩy kéo</td>
+</tr>
+<tr>
+<td>"Cặp $R_{1}, R_{2} = 22\text{ k}\Omega$ chỉ để chia áp $1{:}1$"</td>
+<td>Chúng hạn dòng bảo vệ <code>P1</code> và nén toàn dải chỉnh xuống $\pm 134{,}8\text{ mV}$ quanh $0\text{ V}$</td>
+</tr>
+</tbody>
+</table></div></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

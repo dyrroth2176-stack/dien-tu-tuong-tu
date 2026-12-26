@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datasheet linh kiện — Bài 6: Các sơ đồ ứng dụng bộ khuếch đại thuật toán (Phần 2)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>Datasheet linh kiện — Bài 6: Các sơ đồ ứng dụng bộ khuếch đại thuật toán (Phần 2)</h1>
+<blockquote>
+<p>Tổng hợp linh kiện bán dẫn và vi mạch trên bo thực hành <code>AE-106</code>.</p>
+</blockquote>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu trên bo</th>
+<th>Mảng mạch</th>
+<th>Mã linh kiện</th>
+<th>Loại &amp; vai trò</th>
+<th>Thẻ thông số</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IC1</code></td>
+<td><code>A6-1</code>, <code>A6-2</code>, <code>A6-3</code>, <code>A6-4</code></td>
+<td><code>LM741</code></td>
+<td>Vi mạch khuếch đại thuật toán đa dụng — mạch tích phân/vi phân (<code>A6-1</code>), lôgarit/hàm mũ (<code>A6-2</code>), so sánh đối chứng (<code>A6-3</code>) và Trigger Schmitt (<code>A6-4</code>)</td>
+<td><a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a></td>
+</tr>
+<tr>
+<td><code>D1</code>, <code>D2</code></td>
+<td><code>A6-2</code></td>
+<td><code>1N4148</code></td>
+<td>Diode chuyển mạch nhanh Silic — phần tử phi tuyến tạo đặc tính hàm mũ (<code>D1</code>) và lôgarit (<code>D2</code>)</td>
+<td><a href="../../Linh%20kien/1N4148.html" class="wiki" data-id="Linh kien/1N4148">1N4148</a></td>
+</tr>
+<tr>
+<td><code>IC2</code></td>
+<td><code>A6-3</code></td>
+<td><code>LM311</code> <em>(mặt bo <code>A6-3</code> in nhầm nhãn <code>LM331N</code>)</em></td>
+<td>Vi mạch so sánh chuyên dụng ngõ ra cực thu hở (<code>pull-up</code> $R_{3} = 2{,}2\text{ k}\Omega$) — đối chứng tốc độ chuyển mạch ($\sim 200\text{ ns}$) với <code>LM741</code></td>
+<td><a href="../../Linh%20kien/LM311.html" class="wiki" data-id="Linh kien/LM311">LM311</a></td>
+</tr>
+<tr>
+<td><code>D1</code></td>
+<td><code>A6-4</code></td>
+<td><code>1N4148</code></td>
+<td>Diode chuyển mạch nhanh Silic — tách nhánh điện áp chỉnh từ <code>P1</code> để tạo hai ngưỡng trễ bất đối xứng cho Trigger Schmitt</td>
+<td><a href="../../Linh%20kien/1N4148.html" class="wiki" data-id="Linh kien/1N4148">1N4148</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Lưu ý nhận diện chân và giới hạn an toàn</h2>
+<ul>
+<li><strong>KHÔNG cắm lẫn chân <code>LM741</code> và <code>LM311</code> trên <code>A6-3</code>:</strong> Cả hai cùng đóng vỏ PDIP-8 nhưng sơ đồ chân khác nhau hoàn toàn:<ul>
+<li><strong><code>LM741</code> (<code>IC1</code>):</strong> chân <code>2 = IN−</code>, chân <code>3 = IN+</code>, chân <code>4 = V−</code> ($-12\text{ V}$), chân <code>6 = OUT</code>, chân <code>7 = V+</code> ($+12\text{ V}$).</li>
+<li><strong><code>LM311</code> (<code>IC2</code>, mặt bo in nhầm <code>LM331N</code>):</strong> chân <code>1 = EMITTER</code> (nối <code>GND</code>), chân <code>2 = IN+</code>, chân <code>3 = IN−</code>, chân <code>4 = VCC−</code> ($-12\text{ V}$), chân <code>7 = COL OUT</code> (lối ra cực thu hở nối trở kéo lên $R_{3} = 2{,}2\text{ k}\Omega$), chân <code>8 = VCC+</code> ($+12\text{ V}$).</li>
+</ul>
+</li>
+<li><strong>Chiều diode <code>1N4148</code> trên <code>A6-2</code> và <code>A6-4</code>:</strong> Diode vỏ thủy tinh DO-35 có vòng đen ở đầu Cathode. Trên <code>A6-2</code>, <code>D1</code> và <code>D2</code> đều dẫn thuận khi tín hiệu đầu vào hoặc hồi tiếp đúng cực tính quy định ($I_{F(AV),\max} = 150\text{ mA}$); đồng thời tránh chạm tay trực tiếp lên thân thủy tinh <code>D1, D2</code> vì hệ số nhiệt độ ($\approx -2\text{ mV}/^{\circ}\text{C}$) làm trôi điện áp ra mạch lôgarit/hàm mũ.</li>
+<li><strong>Nguồn nuôi và giới hạn biên độ:</strong> Cả $4$ mảng <code>A6-1</code>–<code>A6-4</code> đều dùng nguồn đối xứng $\pm 12\text{ V}$; không cấp tín hiệu ngoài khi chưa cấp nguồn và lưu ý lối ra cực thu hở của <code>LM311</code> (<code>OUT C1</code>) chỉ chuyển giữa $\approx 0{,}2\text{ V}$ và $+12\text{ V}$ (không xuống $-12\text{ V}$ như <code>OUT C2</code> của <code>LM741</code>).</li>
+</ul></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

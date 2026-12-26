@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A6-3 · Bộ so sánh điện áp dùng KĐTT và vi mạch LM311</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A6-3 · Bộ so sánh điện áp dùng KĐTT và vi mạch LM311</h1>
+<blockquote>
+<p>Bo AE-106 · mảng <code>A6-3</code> · Không có câu đề cương riêng (bài thực hành nền tảng trực tiếp cho <code>Câu 1-Bài 6</code> trên <code>A6-4</code>)</p>
+<p>Mảng mạch <code>A6-3</code> cho chạy song song hai <a href="../../Khai%20niem/Bo_so_sanh.html" class="wiki" data-id="Khai niem/Bo_so_sanh">bộ so sánh</a> vòng hở không đảo nhận cùng tín hiệu tương tự <code>IN A</code> và cùng một điện áp ngưỡng chuẩn <code>E</code> điều chỉnh bởi biến trở <code>P1</code>: một kênh dùng KĐTT đa dụng <code>LM741</code> (<code>OUT C2</code>) và một kênh dùng vi mạch so sánh chuyên dụng cực thu hở <code>LM311</code> (<code>OUT C1</code>). Ngoài thực tế, bộ so sánh làm cầu nối chuyển đổi tín hiệu tương tự sang mức logic số trong bộ điều chế độ rộng xung (PWM), mạch phát hiện qua điểm không (zero-crossing detector) và các bộ chuyển đổi tương tự–số (ADC).</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A6-3_bo.png" target="_blank"><img src="hinh/A6-3_bo.png" alt="Mảng mạch A6-3 trên bo thực nghiệm"></a><figcaption>Mảng mạch A6-3 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 6).</figcaption></figure>
+<p>Mảng <code>A6-3</code> (<code>COMPARATOR</code>) gồm ba khối chức năng rõ rệt: mạng tạo thế ngưỡng chuẩn (<code>R1, P1, R2</code> ra chốt <code>E</code>), kênh so sánh dùng <code>IC1 = LM741</code> (tầng ra đẩy–kéo $\pm 10{,}8\text{ V}$ tại <code>OUT C2</code>) và kênh so sánh dùng <code>IC2 = LM311</code> (tầng ra cực thu hở kéo lên <code>+12V</code> qua <code>R3 = 2,2 kΩ</code> tại <code>OUT C1</code>).</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A6-3" src="hinh/A6-3_so_do.svg" /></p>
+<p><em>Sơ đồ nguyên lý mảng <code>A6-3</code> dựng lại theo đúng các nút nối đọc từ ảnh bo (lưu ý nhãn in trên bo cạnh <code>IC2</code> viết nhầm <code>LM331N</code> thay cho <code>LM311</code>).</em></p>
+<h3>1.2 Sơ đồ khối</h3>
+<p><img alt="Sơ đồ khối A6-3" src="hinh/A6-3_khoi.svg" /></p>
+<p><em>Sơ đồ khối chức năng mảng <code>A6-3</code> đối chứng trực tiếp hai bộ so sánh nhận chung tín hiệu vào <code>IN A</code> và ngưỡng <code>V_E</code>.</em></p>
+<h3>1.3 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt / jumper</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+12V</code>, <code>-12V</code>, <code>GND</code></td>
+<td>Ba chốt nguồn và đất</td>
+<td>Thanh <code>+12V</code> nối đầu trên $R_{1}$, chân $7$ <code>IC1</code>, chân $8$ <code>IC2</code> và đầu trên $R_{3}$; thanh <code>-12V</code> nối đầu dưới $R_{2}$, chân $4$ <code>IC1</code> và chân $4$ <code>IC2</code>; <code>GND</code> nối thanh đất chung với chân $1$ của <code>IC2</code></td>
+</tr>
+<tr>
+<td>$R_{1}$, <code>P1</code>, $R_{2}$</td>
+<td>$R_{1}=1\text{ k}\Omega$, <code>P1</code> $=10\text{ k}\Omega$, $R_{2}=1\text{ k}\Omega$</td>
+<td>Mắc nối tiếp thành cầu chia áp giữa <code>+12V</code> (<code>R1</code>) và <code>-12V</code> (<code>R2</code>); con chạy của <code>P1</code> nối thẳng ra chốt <code>E</code></td>
+</tr>
+<tr>
+<td><code>E</code></td>
+<td>Chốt đo và phân phối thế ngưỡng</td>
+<td>Nhận con chạy <code>P1</code>, đồng thời chia dây nối tới <strong>chân $3$ (<code>-</code>) của <code>IC2</code></strong> và <strong>chân $2$ (<code>-</code>) của <code>IC1</code></strong></td>
+</tr>
+<tr>
+<td><code>IN A</code></td>
+<td>Chốt vào tín hiệu</td>
+<td>Đường dây nhảy qua nhánh <code>P1</code>–$R_{2}$ (không nối nhau), nối tới <strong>chân $3$ (<code>+</code>) của <code>IC1</code></strong> và <strong>chân $2$ (<code>+</code>) của <code>IC2</code></strong></td>
+</tr>
+<tr>
+<td><code>IC1</code></td>
+<td><code>LM741</code> (DIP-8)</td>
+<td>Chân $3$ (<code>+</code>) $\to$ <code>IN A</code>; chân $2$ (<code>-</code>) $\to$ <code>E</code>; chân $7 \to$ <code>+12V</code> (nhảy qua hai dây vào <code>IC2</code>); chân $4 \to$ <code>-12V</code>; chân $6 \to$ chốt <code>OUT C2</code></td>
+</tr>
+<tr>
+<td><code>IC2</code></td>
+<td><code>LM311</code> (DIP-8, mặt bo in nhầm <code>LM331N</code>)</td>
+<td>Chân $2$ (<code>+</code>) $\to$ <code>IN A</code>; chân $3$ (<code>-</code>) $\to$ <code>E</code>; chân $8 \to$ <code>+12V</code>; chân $4 \to$ <code>-12V</code> (nhảy qua dây <code>OUT C2</code>); chân $1$ (<code>EMITTER</code>) $\to$ <code>GND</code>; chân $7$ (<code>COL OUT</code>) $\to$ chốt <code>OUT C1</code> và đầu dưới $R_{3}$; chân $5, 6$ bỏ trống không nối</td>
+</tr>
+<tr>
+<td>$R_{3}$</td>
+<td>$2{,}2\text{ k}\Omega$ (<code>2K2</code>)</td>
+<td>Điện trở kéo lên (pull-up) nối giữa thanh <code>+12V</code> và dây chân $7$ <code>IC2</code> – <code>OUT C1</code></td>
+</tr>
+<tr>
+<td><code>OUT C1</code>, <code>OUT C2</code></td>
+<td>Hai chốt ngõ ra</td>
+<td><code>OUT C1</code> nhận chân $7$ của <code>IC2</code> (<code>LM311</code>); <code>OUT C2</code> nhận chân $6$ của <code>IC1</code> (<code>LM741</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Trên hình in bo <code>A6-3</code>, tên vi mạch <code>IC2</code> bị in nhầm một chữ số thành <code>LM331N</code> (vốn là vi mạch biến đổi điện áp–tần số), nhưng sơ đồ chân trên bo (<code>2 = IN+</code>, <code>3 = IN−</code>, <code>8 = VCC+</code>, <code>4 = VCC−</code>, <code>1 = GND</code>, <code>7 = COL OUT</code>) và văn bản bài thực hành xác nhận chính xác linh kiện là vi mạch so sánh <strong><code>LM311</code></strong>. Thứ tự hai chân vào của <code>LM311</code> (<code>2+</code>, <code>3−</code>) <strong>ngược</strong> với <code>LM741</code> (<code>2−</code>, <code>3+</code>).</p>
+</blockquote>
+<h3>1.4 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IC1</code></td>
+<td><a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a> (DIP-8)</td>
+<td>KĐTT đa dụng chạy vòng hở làm bộ so sánh đối chứng (<code>OUT C2</code>)</td>
+<td>Có tụ bù tần số nội $30\text{ pF}$ khóa tốc độ biến thiên ở $SR = 0{,}50\text{ V}/\mu\text{s}$, làm bộc lộ rõ sườn nghiêng chậm và độ trễ hồi phục bão hòa so với IC chuyên dụng</td>
+</tr>
+<tr>
+<td><code>IC2</code></td>
+<td><a href="../../Linh%20kien/LM311.html" class="wiki" data-id="Linh kien/LM311">LM311</a> (DIP-8)</td>
+<td>Vi mạch so sánh điện áp tốc độ cao tầng ra cực thu hở (<code>OUT C1</code>)</td>
+<td>Không có tụ bù tần số nội và có mạch chống bão hòa sâu, thời gian đáp ứng chuyển mạch chỉ $\approx 200\text{ ns}$ (nhanh hơn <code>LM741</code> hàng trăm lần)</td>
+</tr>
+<tr>
+<td>$R_{1}, R_{2}$</td>
+<td>$1{,}0\text{ k}\Omega$</td>
+<td>Hai điện trở gác hai đầu biến trở <code>P1</code> lên <code>+12V</code> và xuống <code>-12V</code></td>
+<td>Thu gọn dải quét của <code>P1</code> từ $\pm 12\text{ V}$ xuống $\pm 10{,}0\text{ V}$, giữ điện áp ngưỡng <code>E</code> nằm gọn trong dải đồng pha cho phép của cả <code>LM741</code> và <code>LM311</code></td>
+</tr>
+<tr>
+<td><code>P1</code></td>
+<td>Biến trở $10\text{ k}\Omega$</td>
+<td>Bộ chia áp chỉnh liên tục ngưỡng chuẩn $V_{E}$ từ $-10{,}0\text{ V}$ tới $+10{,}0\text{ V}$</td>
+<td>Dòng tĩnh qua chuỗi $12\text{ k}\Omega$ chỉ $2{,}00\text{ mA}$ (công suất nhỏ $48\text{ mW}$), lớn gấp hơn $10^{4}$ lần dòng phân cực đầu vào ($\sim 140\text{ nA}$ của hai IC gộp lại) nên thế <code>E</code> không bị tải</td>
+</tr>
+<tr>
+<td>$R_{3}$</td>
+<td>$2{,}2\text{ k}\Omega$</td>
+<td>Điện trở kéo lên nguồn <code>+12V</code> cho cực thu hở chân $7$ của <code>IC2</code></td>
+<td>Khống chế dòng thu khi <code>IC2</code> dẫn bão hòa ở $I_{\text{sink}} \approx 5{,}39\text{ mA} \ll 50\text{ mA}$ (an toàn và ít nóng), đồng thời đủ nhỏ để hằng số thời gian kéo lên với tụ ký sinh que đo ($\sim 25\text{ pF}$) chỉ là $55\text{ ns}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<h3>2.1 Mục 5.1 — Khảo sát đặc tính chuyển mạch theo ngưỡng $V_{E}$</h3>
+<ol>
+<li><strong>Cấp nguồn và nối chung đất:</strong> Cấp nguồn $\pm 12\text{ V}$ đúng cực tính vào <code>+12V</code>, <code>-12V</code> và nối chung <code>GND</code> với máy phát hàm, dao động ký và vôn kế DC. <em>Lý do:</em> Giữ cùng chuẩn $0\text{ V}$ cho sóng sin vào, thế ngưỡng <code>E</code> và cả hai ngõ ra.</li>
+<li><strong>Thiết lập máy phát và dao động ký:</strong> Đặt máy phát phát <strong>sóng sin</strong>, tần số $f = 1{,}00\text{ kHz}$ ($T = 1{,}00\text{ ms}$), biên độ <strong>$5{,}00\text{ V}$ đỉnh-đỉnh</strong> ($\pm 2{,}50\text{ V}$ quanh $0\text{ V}$, <code>DC Offset = 0 V</code>), nối vào <code>IN A</code> và <code>CH1</code> (đặt chế độ <code>DC</code>). Dùng <code>CH2</code> (chế độ <code>DC</code>, ưu tiên que đo $1{:}10$ để điện dung ký sinh thấp) quan sát lần lượt thế ngưỡng tại chốt <code>E</code>, lối ra <code>OUT C1</code> (<code>LM311</code>) và <code>OUT C2</code> (<code>LM741</code>) — có thể dùng vôn kế DC đọc song song $V_{E}$ tại chốt <code>E</code>. <em>Lý do:</em> Ghép <code>DC</code> bảo đảm đọc đúng mức $0{,}15\text{ V} \leftrightarrow +12\text{ V}$ của <code>OUT C1</code> và $\pm 10{,}8\text{ V}$ của <code>OUT C2</code>, đồng thời que $1{:}10$ tránh làm tròn sườn nhanh của <code>LM311</code>.</li>
+<li><strong>Thay đổi biến trở <code>P1</code>:</strong> Xoay chậm <code>P1</code> qua các mức $V_{E} \in \{-2{,}5;\; -1{,}25;\; 0;\; +1{,}25;\; +2{,}5\}\text{ V}$, ghi dạng sóng, cực tính và hệ số đầy xung ở <code>OUT C1</code> và <code>OUT C2</code>. <em>Lý do:</em> Quan sát cách vị trí ngưỡng cắt sóng sin điều khiển độ rộng xung đầu ra.</li>
+</ol>
+<h3>2.2 Mục 5.2 — Độ nhạy ngưỡng và đo mặt tăng <code>IC1</code> vs <code>IC2</code></h3>
+<ol>
+<li><strong>Xác định vùng xuất hiện/mất xung:</strong> Giữ cố định sóng sin $5{,}00\text{ V}_{\text{pp}}$ ($V_{m} = 2{,}50\text{ V}$), vặn chậm <code>P1</code> tiến sát biên $\pm 2{,}50\text{ V}$ để tìm vị trí ngưỡng khi <code>OUT C2</code> (<code>LM741</code>) và <code>OUT C1</code> (<code>LM311</code>) bắt đầu xuất xung hoặc mất hẳn xung. <em>Lý do:</em> So sánh khả năng bắt đỉnh xung hẹp ở độ lệch ngưỡng nhỏ giữa hai IC.</li>
+<li><strong>Đo mặt tăng $10\% \to 90\%$:</strong> Đưa <code>P1</code> về $V_{E} = 0\text{ V}$, đặt <code>Trigger</code> theo sườn lên của tín hiệu ra, phóng giãn trục thời gian về $10\text{ }\mu\text{s/div}$ để đo mặt tăng <code>OUT C2</code> (<code>LM741</code>), rồi thu nhỏ tiếp về $50\text{–}100\text{ ns/div}$ (que <code>1:10</code>) để đo mặt tăng <code>OUT C1</code> (<code>LM311</code>). <em>Lý do:</em> Thời gian lật của hai vi mạch chênh nhau hơn hai trăm lần nên không thể đọc chính xác trên cùng một thang thời gian.</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Nguyên lý vòng hở, vùng chuyển tiếp hữu hạn $\Delta v_{\text{in,min}}$, cơ chế tầng ra cực thu hở của <code>LM311</code> và so sánh cấu trúc bên trong với <code>LM741</code> đã được trình bày chi tiết trong <a href="../../Khai%20niem/Bo_so_sanh.html" class="wiki" data-id="Khai niem/Bo_so_sanh">bộ so sánh</a>. Trên mảng <code>A6-3</code>, cả hai vi mạch cùng mắc kiểu <strong>so sánh không đảo</strong> (tín hiệu <code>IN A</code> vào cửa <code>+</code>, ngưỡng <code>E</code> vào cửa <code>-</code>, tuyệt đối không có hồi tiếp âm nên $v_{+} \neq v_{-}$):</p>
+<ul>
+<li><strong>Thế ngưỡng tại chốt <code>E</code>:</strong> Với dòng vào tổng của chân $2$ <code>LM741</code> ($\approx 80\text{ nA}$) và chân $3$ <code>LM311</code> ($\approx 60\text{ nA}$) rất nhỏ so với dòng $2{,}00\text{ mA}$ chạy qua chuỗi $R_{1}$–<code>P1</code>–$R_{2}$, theo <a href="../../Khai%20niem/Bo_chia_ap.html" class="wiki" data-id="Khai niem/Bo_chia_ap">bộ chia áp</a> giữa $+12\text{ V}$ và $-12\text{ V}$, con chạy <code>P1</code> quét tuyến tính từ $V_{E,\min} = -10{,}0\text{ V}$ tới $V_{E,\max} = +10{,}0\text{ V}$.</li>
+<li><strong>Đường đi dòng điện tại hai ngõ ra:</strong><ul>
+<li><strong>Kênh <code>IC1</code> (<code>LM741</code> → <code>OUT C2</code>):</strong> Khi $v_{\text{in}} &gt; V_{E}$, tầng ra đẩy dòng từ <code>+12V</code> qua chân $6$ ra <code>OUT C2</code> giữ mức $+V_{\text{sat}} \approx +10{,}8\text{ V}$; khi $v_{\text{in}} &lt; V_{E}$, tầng ra hút dòng từ <code>OUT C2</code> vào chân $6$ xả xuống <code>-12V</code> giữ mức $-V_{\text{sat}} \approx -10{,}8\text{ V}$. Tụ bù nội $30\text{ pF}$ khiến sườn lật phải bò với <a href="../../Khai%20niem/Toc_do_bien_thien.html" class="wiki" data-id="Khai niem/Toc_do_bien_thien">tốc độ biến thiên</a> tối đa $0{,}50\text{ V}/\mu\text{s}$.</li>
+<li><strong>Kênh <code>IC2</code> (<code>LM311</code> → <code>OUT C1</code>):</strong> Khi $v_{\text{in}} &gt; V_{E}$, transistor NPN cực thu hở đầu ra khóa ngắt, dòng qua $R_{3} = 2{,}2\text{ k}\Omega$ bằng $0$ (chỉ rò cỡ $\mu\text{A}$ vào que đo) nên kéo chân $7$ lên sát $V_{\text{OH}} = +12{,}0\text{ V}$. Khi $v_{\text{in}} &lt; V_{E}$, transistor đầu ra đóng bão hòa như <a href="../../Khai%20niem/BJT_lam_khoa.html" class="wiki" data-id="Khai niem/BJT_lam_khoa">BJT làm khóa</a>: dòng $I_{\text{sink}} = \frac{12{,}0 - V_{CE,\text{sat}}}{2{,}2\text{ k}\Omega} \approx 5{,}39\text{ mA}$ chảy từ <code>+12V</code> qua $R_{3}$ vào chân $7$, thoát thẳng ra chân $1$ xuống <strong><code>GND</code> ($0\text{ V}$)</strong> (không chảy xuống <code>-12V</code>), ghim <code>OUT C1</code> ở $V_{\text{OL}} \approx 0{,}15\text{–}0{,}23\text{ V}$.</li>
+</ul>
+</li>
+</ul>
+<p><img alt="Dạng sóng tính toán cho mảng A6-3" src="hinh/A6-3_dang_song.svg" /></p>
+<p><em>Hình 1. Phân tích đáp ứng trên mảng <code>A6-3</code> (sóng sin $1\text{ kHz}$, $5{,}00\text{ V}_{\text{pp}} \iff V_{m} = 2{,}50\text{ V}$): (a) So sánh <code>OUT C1</code> ($+0{,}15 \dots +12\text{ V}$) và <code>OUT C2</code> ($\pm 10{,}8\text{ V}$) tại $V_{E} = 0\text{ V}$; (b) Thay đổi độ rộng xung <code>OUT C1</code> khi dịch $V_{E}$ tới $+1{,}25\text{ V}$ ($D = 33{,}3\%$) và $-1{,}25\text{ V}$ ($D = 66{,}7\%$); (c) Phóng đại mặt tăng cho thấy <code>LM311</code> nhanh gấp hàng trăm lần <code>LM741</code>; (d) Hệ số đầy xung $D$ trên toàn dải quét $[-10,\; +10]\text{ V}$ của biến trở <code>P1</code>.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> Nguồn $\pm 12{,}0\text{ V}$; <code>IN A</code> là sóng sin đối xứng $v_{\text{in}}(t) = 2{,}50\sin(2\pi\cdot 1000\,t)\text{ V}$ ($5{,}00\text{ V}_{\text{pp}}$, chu kỳ $T = 1{,}000\text{ ms}$); <code>LM741</code> có $A_{0} = 2{,}0 \times 10^{5}$, $V_{\text{sat}} = \pm 10{,}8\text{ V}$, $SR = 0{,}50\text{ V}/\mu\text{s}$; <code>LM311</code> có $A_{0} = 2{,}0 \times 10^{5}$, $V_{CE,\text{sat}} = 0{,}15\text{ V}$ tại $I_{\text{sink}} = 5{,}39\text{ mA}$, $R_{3} = 2{,}2\text{ k}\Omega$ lên $+12{,}0\text{ V}$, tổng điện dung ký sinh nút <code>OUT C1</code> và que đo $1{:}10$ lấy $C_{\text{nút}} = 25\text{ pF}$.</p>
+<h3>4.1 Điều biến độ rộng xung theo $V_{E}$ (Mục 5.1)</h3>
+<p>Với $|V_{E}| &lt; V_{m} = 2{,}50\text{ V}$, khoảng thời gian $v_{\text{in}}(t) &gt; V_{E}$ trong một chu kỳ cho hệ số đầy xung $D = \frac{1}{\pi}\arccos\!\left(\frac{V_{E}}{V_{m}}\right) \times 100\%$ và độ rộng mức cao $t_{H} = D\cdot T$:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Vị trí chỉnh <code>P1</code> ($V_{E}$)</th>
+<th style="text-align: right;">Góc mở pha $\Delta\theta$</th>
+<th style="text-align: right;">Hệ số đầy xung $D$</th>
+<th style="text-align: right;">Thời gian mức Cao $t_{H}$ (ms)</th>
+<th>Trạng thái <code>OUT C1</code> (<code>LM311</code>)</th>
+<th>Trạng thái <code>OUT C2</code> (<code>LM741</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$-10{,}0\text{ V}$ (<code>MIN</code>) đến $-2{,}50\text{ V}$</td>
+<td style="text-align: right;">$360^{\circ}$</td>
+<td style="text-align: right;">$100\%$</td>
+<td style="text-align: right;">$1{,}000$</td>
+<td>Phẳng mức Cao $+12{,}0\text{ V}$</td>
+<td>Phẳng mức Cao $+10{,}8\text{ V}$</td>
+</tr>
+<tr>
+<td>$-1{,}25\text{ V}$</td>
+<td style="text-align: right;">$240^{\circ}$</td>
+<td style="text-align: right;">$66{,}7\%$</td>
+<td style="text-align: right;">$0{,}667$</td>
+<td>Vuông $+0{,}15 \leftrightarrow +12{,}0\text{ V}$</td>
+<td>Hình thang nhẹ $\pm 10{,}8\text{ V}$</td>
+</tr>
+<tr>
+<td>$0{,}00\text{ V}$ (giữa <code>P1</code>)</td>
+<td style="text-align: right;">$180^{\circ}$</td>
+<td style="text-align: right;">$50{,}0\%$</td>
+<td style="text-align: right;">$0{,}500$</td>
+<td>Vuông $+0{,}15 \leftrightarrow +12{,}0\text{ V}$</td>
+<td>Hình thang nhẹ $\pm 10{,}8\text{ V}$</td>
+</tr>
+<tr>
+<td>$+1{,}25\text{ V}$</td>
+<td style="text-align: right;">$120^{\circ}$</td>
+<td style="text-align: right;">$33{,}3\%$</td>
+<td style="text-align: right;">$0{,}333$</td>
+<td>Vuông $+0{,}15 \leftrightarrow +12{,}0\text{ V}$</td>
+<td>Hình thang nhẹ $\pm 10{,}8\text{ V}$</td>
+</tr>
+<tr>
+<td>$+2{,}00\text{ V}$</td>
+<td style="text-align: right;">$73{,}7^{\circ}$</td>
+<td style="text-align: right;">$20{,}5\%$</td>
+<td style="text-align: right;">$0{,}205$</td>
+<td>Vuông $+0{,}15 \leftrightarrow +12{,}0\text{ V}$</td>
+<td>Hình thang nhẹ $\pm 10{,}8\text{ V}$</td>
+</tr>
+<tr>
+<td>$+2{,}50\text{ V}$ đến $+10{,}0\text{ V}$ (<code>MAX</code>)</td>
+<td style="text-align: right;">$0^{\circ}$</td>
+<td style="text-align: right;">$0\%$</td>
+<td style="text-align: right;">$0{,}000$</td>
+<td>Phẳng mức Thấp $+0{,}15\text{ V}$</td>
+<td>Phẳng mức Thấp $-10{,}8\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Nếu nối trực tiếp que đo $1{:}1$ ($R_{\text{osc}} = 1\text{ M}\Omega$) vào <code>OUT C1</code>, sụt áp trên $R_{3} = 2{,}2\text{ k}\Omega$ chỉ làm $V_{\text{OH}}$ giảm không đáng kể xuống $12{,}0 \times \frac{1000}{1002{,}2} = 11{,}97\text{ V}$.</li>
+</ul>
+<h3>4.2 Đối chiếu độ nhạy và mặt tăng (Mục 5.2)</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Thông số đo</th>
+<th><code>IC1 = LM741</code> (<code>OUT C2</code>)</th>
+<th><code>IC2 = LM311</code> (<code>OUT C1</code>)</th>
+<th>Công thức &amp; ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dải quét ngưỡng $V_{E}$ từ <code>P1</code></td>
+<td>$-10{,}0\text{ V} \dots +10{,}0\text{ V}$</td>
+<td>$-10{,}0\text{ V} \dots +10{,}0\text{ V}$</td>
+<td>$V_{E,\min/\max} = -12 + 24\cdot\frac{1\text{ hoặc }11}{12}$</td>
+</tr>
+<tr>
+<td>Mức ra Cao / Thấp</td>
+<td>$+10{,}8\text{ V}$ / $-10{,}8\text{ V}$</td>
+<td>$+12{,}0\text{ V}$ / $+0{,}15\text{ V}$</td>
+<td><code>LM741</code> đẩy–kéo; <code>LM311</code> cực thu hở kéo lên <code>+12V</code></td>
+</tr>
+<tr>
+<td>Độ nhạy tĩnh $\Delta v_{\text{in,min}}$</td>
+<td>$0{,}108\text{ mV}$</td>
+<td>$0{,}059\text{ mV}$</td>
+<td>$\Delta v_{\text{in,min}} = (V_{\text{OH}} - V_{\text{OL}})/A_{0}$</td>
+</tr>
+<tr>
+<td>Độ lệch động sát đỉnh $1\text{ kHz}$ để lật đủ biên</td>
+<td>$\Delta v \approx 23{,}1\text{ mV}$</td>
+<td>$\Delta v \lesssim 0{,}2\text{ mV}$</td>
+<td><code>LM741</code> cần chỏm sin rộng tối thiểu $43{,}2\text{ }\mu\text{s}$ để kịp leo hết $21{,}6\text{ V}$</td>
+</tr>
+<tr>
+<td>Mặt tăng $10\% \to 90\%$ ($t_{r}$)</td>
+<td>$34{,}6\text{ }\mu\text{s}$ <em>(toàn phần $43{,}2\text{ }\mu\text{s}$)</em></td>
+<td>$\approx 0{,}2\text{–}0{,}3\text{ }\mu\text{s}$ <em>(phần RC kéo lên $121\text{ ns}$)</em></td>
+<td>$t_{r,741} = \frac{0{,}8\times 21{,}6}{0{,}50}$; $t_{r,\text{RC}} = (\ln 9)R_{3}C_{\text{nút}}$ ($\tau = 55\text{ ns}$)</td>
+</tr>
+<tr>
+<td>Tỉ số tốc độ mặt tăng</td>
+<td>Chậm hơn $\approx 286$ lần <em>(xét sườn RC)</em></td>
+<td>Nhanh hơn $\sim 100\text{–}286$ lần</td>
+<td><code>LM311</code> không có tụ bù nội; <code>LM741</code> bị khóa ở $SR = 0{,}50\text{ V}/\mu\text{s}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên dao động ký (<code>CH2</code>)</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đứt hở hoặc tháo bỏ điện trở kéo lên $R_{3} = 2{,}2\text{ k}\Omega$</td>
+<td><code>OUT C1</code> (<code>LM311</code>) nằm bẹp ở $0\text{ V}$ (hoặc chỉ nhấp nháy nhiễu yếu) suốt cả chu kỳ dù <code>IN A</code> cắt qua $V_{E}$</td>
+<td>Tầng ra <code>LM311</code> là cực thu hở không tự cấp dòng lên dương; thiếu $R_{3}$ thì khi transistor khóa, chân $7$ bị hở mạch hoàn toàn</td>
+</tr>
+<tr>
+<td>Quên nối chân $1$ của <code>IC2</code> (<code>LM311</code>) xuống <code>GND</code> (đứt đường đất chân $1$)</td>
+<td><code>OUT C1</code> luôn treo gần $+12\text{ V}$ suốt cả chu kỳ, không kéo xuống $0\text{ V}$ được</td>
+<td>Chân $1$ là cực emitter của transistor đầu ra; hở đất thì không có đường thoát dòng $I_{\text{sink}}$ khi transistor mở</td>
+</tr>
+<tr>
+<td>Thay nhầm <code>IC2</code> (<code>LM311</code>) bằng một con <code>LM741</code> cắm trực tiếp vào đế <code>IC2</code></td>
+<td>Mất tín hiệu ra hoặc nóng IC bất thường, không hoạt động đúng</td>
+<td>Thứ tự chân <code>LM311</code> (<code>2+</code>, <code>3−</code>, <code>8=+V</code>, <code>7=OUT</code>, <code>1=GND</code>) khác hoàn toàn <code>LM741</code> (<code>2−</code>, <code>3+</code>, <code>7=+V</code>, <code>6=OUT</code>, <code>1=Offset</code>)</td>
+</tr>
+<tr>
+<td>Nối tắt (short) điện trở $R_{1}$ hoặc $R_{2}$ ($1\text{ k}\Omega$)</td>
+<td>Vặn <code>P1</code> tới hai đầu mút có thể làm mất tín hiệu ra hoặc sai lệch đột ngột</td>
+<td>Đưa $V_{E}$ chạm sát $+12\text{ V}$ hoặc $-12\text{ V}$ vượt dải điện áp đồng pha lối vào $V_{ICR}$ của <code>LM741</code> (đảo pha đầu ra khi sát thanh nguồn âm)</td>
+</tr>
+<tr>
+<td>Tăng nhiễu hoặc giảm biên độ sóng sin xuống rất nhỏ ($V_{\text{pp}} = 50\text{ mV}$) quanh $V_{E}$</td>
+<td>Cả <code>OUT C1</code> và <code>OUT C2</code> xuất hiện chùm xung rung mảnh lộn xộn ngay tại giao điểm ngưỡng (đặc biệt dày đặc ở <code>OUT C1</code>)</td>
+<td>Mạch chỉ có một ngưỡng duy nhất với dải chuyển tiếp hẹp $\sim 0{,}1\text{ mV}$; nhiễu cắt qua $V_{E}$ nhiều lần khiến bộ so sánh lật đi lật lại liên tiếp</td>
+</tr>
+<tr>
+<td>Tăng tần số sóng sin lên $50\text{ kHz}$ ($T = 20\text{ }\mu\text{s}$) tại $V_{E} = 0\text{ V}$</td>
+<td><code>OUT C1</code> (<code>LM311</code>) vẫn ra xung vuông đẹp ($0{,}15 \leftrightarrow +12\text{ V}$), còn <code>OUT C2</code> (<code>LM741</code>) sụt thành sóng tam giác biên độ nhỏ quanh $\pm 5\text{ V}$</td>
+<td>Nửa chu kỳ $10\text{ }\mu\text{s}$ ngắn hơn hẳn thời gian leo $43{,}2\text{ }\mu\text{s}$ của <code>LM741</code> ($0{,}5\text{ V}/\mu\text{s} \times 10\text{ }\mu\text{s} = 5\text{ V}$), khiến <code>OUT C2</code> không bao giờ chạm kịp $\pm 10{,}8\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 5.1:</strong> <em>"Vẽ dạng tín hiệu ra ở $C_{1}$ – $C_{2}$ tương ứng với tín hiệu vào."</em><ul>
+<li><strong>Trả lời:</strong> Khi sóng sin $v_{\text{in}}(t) &gt; V_{E}$, cả hai ngõ ra đều ở mức Cao (<code>OUT C1</code> $= +12{,}0\text{ V}$, <code>OUT C2</code> $= +10{,}8\text{ V}$); khi $v_{\text{in}}(t) &lt; V_{E}$, cả hai ngõ ra đều ở mức Thấp (<code>OUT C1</code> $\approx +0{,}15\text{ V}$, <code>OUT C2</code> $= -10{,}8\text{ V}$). Khi tăng dần $V_{E}$ từ $-2{,}5\text{ V}$ lên $+2{,}5\text{ V}$, độ rộng xung mức Cao thu hẹp dần từ $100\%$ qua $50\%$ (tại $V_{E} = 0\text{ V}$) xuống $0\%$. Khi $|V_{E}| \ge 2{,}5\text{ V}$, cả hai ngõ ra đều giữ phẳng một mức không đổi.</li>
+</ul>
+</li>
+<li><strong>Mục 5.2:</strong> <em>"So sánh các xung quan sát đo được giữa các bộ so sánh dùng khuếch đại thuật toán <code>IC1</code> và dùng vi mạch so sánh chuyên dụng <code>IC2</code>."</em><ul>
+<li><strong>Trả lời:</strong> Có $3$ khác biệt rõ rệt: (1) <strong>Tốc độ mặt tăng/giảm:</strong> <code>OUT C1</code> (<code>LM311</code>) chuyển trạng thái gần như dựng đứng ($\sim 0{,}2\text{–}0{,}3\text{ }\mu\text{s}$), nhanh hơn mặt tăng của <code>OUT C2</code> (<code>LM741</code>, $\approx 34{,}6\text{ }\mu\text{s}$) hơn một trăm lần; (2) <strong>Mức điện áp lối ra:</strong> <code>OUT C2</code> lưỡng cực đối xứng $\pm 10{,}8\text{ V}$, trong khi <code>OUT C1</code> đơn cực $0{,}15 \leftrightarrow +12{,}0\text{ V}$ (phụ thuộc nguồn kéo lên trên $R_{3}$); (3) <strong>Độ nhạy động khi ngưỡng sát đỉnh sóng sin:</strong> <code>LM311</code> vẫn lật đủ biên độ $+12\text{ V}$ ngay cả khi đỉnh sin chỉ vượt ngưỡng dưới $1\text{ mV}$, còn <code>LM741</code> bị mất hoặc suy giảm biên độ sớm khi đỉnh vượt ngưỡng nhỏ hơn $\sim 23\text{ mV}$ do độ rộng chỏm đỉnh nhỏ hơn thời gian leo $43{,}2\text{ }\mu\text{s}$.</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<p>Không có câu đề cương riêng; mảng <code>A6-3</code> là bài thực hành đối chứng trực tiếp làm nền tảng cho <code>Câu 1-Bài 6</code> trên <a href="A6-4_ly_thuyet.html#câu-1-bài-6" class="wiki" data-id="bai/6/A6-4_ly_thuyet">mảng Trigger Schmitt A6-4</a> (lý thuyết chi tiết xem thêm ở <a href="../../Khai%20niem/Bo_so_sanh.html" class="wiki" data-id="Khai niem/Bo_so_sanh">bộ so sánh</a>).</p>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao trên bo <code>A6-3</code>, <code>LM311</code> vừa nối cả <code>+12V</code>, <code>-12V</code> lẫn <code>GND</code>, trong khi ngõ ra <code>OUT C1</code> lại không xuống tới $-10{,}8\text{ V}$ như <code>LM741</code>?</strong><ul>
+<li>Nguồn $\pm 12\text{ V}$ (chân $8$ và $4$) nuôi tầng khuếch đại vi sai đầu vào của <code>LM311</code> để so sánh được tín hiệu sin âm–dương tới $\pm 10\text{ V}$, còn chân $1$ (emitter của transistor đầu ra) được nhà thiết kế nối cố định xuống <code>GND</code> ($0\text{ V}$). Vì vậy khi transistor dẫn bão hòa, nó chỉ kéo <code>OUT C1</code> về sát $0{,}15\text{ V}$ chứ không về $-12\text{ V}$, rất tiện ghép trực tiếp vào cổng logic số nếu đổi nguồn kéo lên của $R_{3}$ sang $+5\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> tầng vào lưỡng cực $\pm 12\text{ V}$, cực thu hở chân $7$, chân $1$ <code>EMITTER</code> nối <code>GND</code>.</li>
+</ul>
+</li>
+<li><strong>Tại sao không được lắp tụ bù như <code>LM741</code> vào trong <code>LM311</code>, và ngược lại tại sao không dùng <code>LM311</code> thay <code>LM741</code> cho mạch khuếch đại đảo ở Bài 5?</strong><ul>
+<li><code>LM741</code> cần tụ bù $30\text{ pF}$ để giữ ổn định (dự trữ pha $&gt; 45^{\circ}$) khi mắc hồi tiếp âm, nhưng chính tụ bù này khóa cứng dòng nạp làm sườn xung bị giới hạn ở $0{,}5\text{ V}/\mu\text{s}$. Trái lại, <code>LM311</code> bỏ tụ bù để đạt tốc độ lật hàng trăm nano-giây cho chế độ vòng hở, nên nếu mắc hồi tiếp âm tuyến tính sẽ lập tức tự kích dao động cao tần.</li>
+<li><em>Từ khóa cần nói:</em> tụ bù nội $30\text{ pF}$, Slew Rate vs ổn định vòng kín, tự kích khi hồi tiếp âm.</li>
+</ul>
+</li>
+<li><strong>Khi xoay <code>P1</code> sao cho $V_{E}$ tiến sát $+2{,}50\text{ V}$ (bằng đỉnh sin $5\text{ V}_{\text{pp}}$), vì sao <code>OUT C2</code> (<code>LM741</code>) tắt tín hiệu sớm hơn <code>OUT C1</code> (<code>LM311</code>)?</strong><ul>
+<li>Khi $V_{E} = 2{,}48\text{ V}$ (chỉ kém đỉnh sin $20\text{ mV}$), khoảng thời gian mà sóng sin $1\text{ kHz}$ nằm phía trên ngưỡng chỉ còn khoảng $40\text{ }\mu\text{s}$. Vì <code>LM741</code> mất $43{,}2\text{ }\mu\text{s}$ mới leo hết từ $-10{,}8\text{ V}$ lên $+10{,}8\text{ V}$ (cộng thêm trễ thoát bão hòa), xung ra <code>OUT C2</code> bị teo thấp dần rồi mất hẳn, trong khi <code>LM311</code> chỉ cần dưới $0{,}3\text{ }\mu\text{s}$ nên vẫn vọt đủ lên $+12\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> thời gian đỉnh sin vượt ngưỡng, Slew Rate $0{,}5\text{ V}/\mu\text{s}$, suy giảm xung hẹp.</li>
+</ul>
+</li>
+<li><strong>Trên bo <code>A6-3</code>, giả sử chọn điện trở kéo lên $R_{3}$ quá lớn (ví dụ $470\text{ k}\Omega$) hoặc quá nhỏ (ví dụ $100\text{ }\Omega$) thì xảy ra hiện tượng gì?</strong><ul>
+<li>Nếu $R_{3} = 470\text{ k}\Omega$, kết hợp với điện dung ký sinh nút mạch + que đo $25\text{ pF}$ sẽ tạo hằng số thời gian $\tau = 11{,}75\text{ }\mu\text{s}$ (mặt tăng $t_{r} \approx 25{,}8\text{ }\mu\text{s}$), đánh mất hoàn toàn ưu thế tốc độ của <code>LM311</code>. Ngược lại, nếu $R_{3} = 100\text{ }\Omega$, khi ở mức Thấp chân $7$ phải gánh dòng $I_{\text{sink}} \approx 118\text{ mA}$ vượt mức giới hạn $50\text{ mA}$ của <code>LM311</code>, gây tăng $V_{OL}$ và quá nhiệt hỏng IC.</li>
+<li><em>Từ khóa cần nói:</em> hằng số thời gian $R_{3}C_{\text{nút}}$, sườn lên chậm, quá dòng $I_{\text{sink}} &gt; 50\text{ mA}$.</li>
+</ul>
+</li>
+<li><strong>Nếu tín hiệu sin ở <code>IN A</code> có lẫn nhiễu biên độ $20\text{ mV}$ chồng lên khi đi qua ngưỡng $V_{E} = 0\text{ V}$, ngõ ra nào bị rung gai nhiều hơn (<code>LM741</code> hay <code>LM311</code>) và khắc phục thế nào?</strong><ul>
+<li>Kênh <strong><code>LM311</code> (<code>OUT C1</code>) bị rung gai dữ dội hơn</strong> chính vì nó quá nhanh nên kịp phản ứng với từng lần nhiễu cắt qua ngưỡng $0\text{ V}$ trong vài micro-giây giao điểm, còn <code>LM741</code> chậm hơn nên lọc bớt một phần nhiễu siêu nhanh nhưng vẫn méo cạnh. Cách khắc phục triệt để là chuyển sang mạch <a href="../../Khai%20niem/Trigger_Schmitt.html" class="wiki" data-id="Khai niem/Trigger_Schmitt">Trigger Schmitt</a> có hồi tiếp dương như mảng <code>A6-4</code> để tách thành hai ngưỡng lệch nhau.</li>
+<li><em>Từ khóa cần nói:</em> rung nhiễu tại ngưỡng đơn, đáp ứng nhanh của <code>LM311</code>, hồi tiếp dương tạo trễ.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Lỗi in nhãn <code>IC2</code> trên bo <code>A6-3</code>:</strong> Mặt lụa bo <code>A6-3</code> in nhầm chữ <strong><code>LM331N</code></strong> (IC biến đổi áp–tần số) tại vị trí <code>IC2</code>; thực tế mạch dùng đúng <strong><code>LM311</code></strong> (<code>LM311N</code>) theo đúng sơ đồ chân $8$ chân (<code>2+, 3-, 8+V, 4-V, 1GND, 7OUT</code>) và nội dung mục <code>5.2</code>.</li>
+<li><strong>Tên mục <code>5.1</code> trong tài liệu hướng dẫn:</strong> Tiêu đề mục <code>5.1</code> chỉ ghi <em>"Khảo sát bộ so sánh lắp trên KĐTT LM-741"</em>, nhưng các bước thực hiện ngay bên dưới yêu cầu quan sát đồng thời cả <strong><code>OUT/C1</code> (<code>LM311</code>) và <code>OUT/C2</code> (<code>LM741</code>)</strong> — do đó phần mục 4 giải đầy đủ cho cả hai ngõ ra.</li>
+<li><strong>Sóng vào <em>"5V đỉnh - đỉnh"</em>:</strong> Mục <code>5.1</code> ghi rõ <em>"biên độ ra 5V đỉnh - đỉnh"</em>, tức biên độ đỉnh $V_{m} = 2{,}50\text{ V}$ (từ $-2{,}50\text{ V}$ tới $+2{,}50\text{ V}$). Mọi phép tính góc mở pha và độ rộng xung trong mục 4 đều bám theo giá trị $V_{m} = 2{,}50\text{ V}$ này (cần kiểm tra lại <code>IN A</code> trên <code>CH1</code> vì màn hình máy phát mặc định tải $50\text{ }\Omega$ có thể xuất gấp đôi điện áp khi nối vào tổng trở vào lớn của <code>A6-3</code>).</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 6</h2><ul><li><a href="A6-1.html" class="wiki" data-id="bai/6/A6-1_ly_thuyet">A6-1 · Mạch tích phân và vi phân dùng KĐTT</a></li><li><a href="A6-2.html" class="wiki" data-id="bai/6/A6-2_ly_thuyet">A6-2 · Mạch biến đổi lôgarit và hàm mũ dùng KĐTT</a></li><li><strong class="hien-mach">A6-3 · Bộ so sánh điện áp dùng KĐTT và vi mạch LM311</strong></li><li><a href="A6-4.html" class="wiki" data-id="bai/6/A6-4_ly_thuyet">A6-4 · Mạch Trigger Schmitt dùng KĐTT</a></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

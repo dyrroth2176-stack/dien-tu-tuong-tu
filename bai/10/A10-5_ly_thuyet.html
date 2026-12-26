@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A10-5 · Bộ điều tần xung dùng vi mạch IC LM555</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A10-5 · Bộ điều tần xung dùng vi mạch IC LM555</h1>
+<blockquote>
+<p>Bo AE-110 · mảng <code>A10-5</code> · Câu đề cương: Câu 4-10 (<code>Câu 4-Bài 10</code>)</p>
+<p>Mảng mạch <code>A10-5</code> thực hiện <a href="../../Khai%20niem/Dieu_tan_FM.html" class="wiki" data-id="Khai niem/Dieu_tan_FM">điều tần FM</a> trên chuỗi xung vuông bằng vi mạch định thời <a href="../../Khai%20niem/IC_555.html" class="wiki" data-id="Khai niem/IC_555">IC 555</a> (<a href="../../Linh%20kien/LM555.html" class="wiki" data-id="Linh kien/LM555">LM555</a>) mắc ở chế độ đa hài tự dao động chạy nguồn $+5\text{ V}$. Tín hiệu điều chế đưa vào chốt <code>IN</code> tác động trực tiếp lên <strong>chân 5 (<code>CONT</code>)</strong> để dịch chuyển đồng thời hai ngưỡng so sánh nội bộ, làm thời gian nạp tụ $C_{1}$ biến thiên theo điện áp tức thời của tín hiệu vào trong khi biên độ xung ra ở chân 3 (<code>OUT</code>) luôn giữ cố định. Cấu trúc điều tần xung VCO này dùng rộng rãi trong mạch biến đổi điện áp–tần số (V/F), bộ tạo xung điều biến tần số (PFM) và truyền tín hiệu qua đường cách ly quang học.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A10-5_bo.png" target="_blank"><img src="hinh/A10-5_bo.png" alt="Mảng mạch A10-5 trên bo thực nghiệm"></a><figcaption>Mảng mạch A10-5 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 10).</figcaption></figure>
+<p>Mảng <code>A10-5</code> gồm ba khối phối hợp: mạng nạp/xả định thời ($R_{1}, R_{2}, C_{1}$), ngõ vào điều khiển ngưỡng tại chân 5 (<code>IN</code> $\to$ <code>CONT</code>), và lõi vi mạch <code>LM555</code> gồm thang chia áp nội, hai bộ so sánh, chốt RS flip-flop, transistor xả và tầng đệm ra tại chân 3 (<code>OUT</code>).</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A10-5" src="hinh/A10-5_so_do.svg" /></p>
+<h3>1.2 Sơ đồ khối</h3>
+<p><img alt="Sơ đồ khối A10-5" src="hinh/A10-5_khoi.svg" /></p>
+<h3>1.3 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt / jumper</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chốt <code>+5V</code></td>
+<td>Nguồn nuôi dương</td>
+<td>Thanh nguồn trên cùng nối tới đầu trên $R_{1}$ ($3{,}9\text{ k}\Omega$), chân 4 (<code>RESET</code>) và chân 8 (<code>VCC</code>) của <code>IC1</code></td>
+</tr>
+<tr>
+<td>Chốt <code>GND</code> (hai chốt trái, phải)</td>
+<td>Đất chung</td>
+<td>Thanh đất đáy mạch nối đầu dưới $C_{1}$ ($10\text{ nF}$) và chân 1 (<code>GND</code>) của <code>IC1</code></td>
+</tr>
+<tr>
+<td>$C_{2}$ ($100\ \mu\text{F}$)</td>
+<td>Tụ hóa lọc nguồn</td>
+<td>In rời ở góc trên-trái trên ảnh bo <code>A10-5</code> (không vẽ đường mạch trên hình silkscreen), dùng lọc nguồn $+5\text{ V}$ xuống <code>GND</code></td>
+</tr>
+<tr>
+<td>$R_{1}$ ($3{,}9\text{ k}\Omega$)</td>
+<td>Trên / dưới</td>
+<td>Đầu trên nối thanh <code>+5V</code>; đầu dưới nối chân 7 (<code>DISCH</code>) của <code>IC1</code> và đầu trên $R_{2}$</td>
+</tr>
+<tr>
+<td>$R_{2}$ ($3\text{ k}\Omega$)</td>
+<td>Trên / dưới</td>
+<td>Đầu trên nối chân 7 (<code>DISCH</code>) và đầu dưới $R_{1}$; đầu dưới nối chung chân 6 (<code>THRES</code>), chân 2 (<code>TRIG</code>) của <code>IC1</code> và đầu trên tụ $C_{1}$</td>
+</tr>
+<tr>
+<td>$C_{1}$ ($10\text{ nF}$)</td>
+<td>Trên / dưới</td>
+<td>Đầu trên nối chung chân 6, chân 2 của <code>IC1</code> và đầu dưới $R_{2}$; đầu dưới nối chốt <code>GND</code> (trái) và thanh đất chung</td>
+</tr>
+<tr>
+<td>Chốt <code>IN</code></td>
+<td>Ngõ vào điều khiển tần số</td>
+<td>Nối thẳng (nhảy qua đường dây nối từ $R_{2}$ xuống chân 6/2/$C_{1}$) trực tiếp tới <strong>chân 5 (<code>CONT</code>)</strong> của <code>IC1</code></td>
+</tr>
+<tr>
+<td><code>IC1</code> (<code>LM555</code>, PDIP-8)</td>
+<td>Chân 1..8</td>
+<td><code>1</code> (<code>GND</code>) $\to$ <code>GND</code>; <code>2</code> (<code>TRIG</code>) &amp; <code>6</code> (<code>THRES</code>) $\to$ nút $R_{2}$–$C_{1}$; <code>3</code> (<code>OUT</code>) $\to$ chốt <code>OUT</code>; <code>4</code> (<code>RESET</code>) &amp; <code>8</code> (<code>VCC</code>) $\to$ <code>+5V</code>; <code>5</code> (<code>CONT</code>) $\to$ chốt <code>IN</code>; <code>7</code> (<code>DISCH</code>) $\to$ nút $R_{1}$–$R_{2}$</td>
+</tr>
+<tr>
+<td>Chốt <code>OUT</code></td>
+<td>Ngõ ra xung FM</td>
+<td>Nối trực tiếp từ chân 3 (<code>OUT</code>) của <code>IC1</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Trên bo <code>A10-5</code>, chốt <code>IN</code> nối <strong>trực tiếp</strong> tới chân 5 (<code>CONT</code>) của <code>LM555</code> không qua tụ ghép chặn DC hay điện trở chia áp ngoài, vì vậy điện áp một chiều (DC offset) của máy phát tín hiệu sẽ áp đặt trực tiếp lên nút ngưỡng $\frac{2}{3}V_{CC}$ của thang chia áp nội $5\text{ k}\Omega\text{–}5\text{ k}\Omega\text{–}5\text{ k}\Omega$.</p>
+</blockquote>
+<h3>1.4 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IC1</code></td>
+<td><a href="../../Linh%20kien/LM555.html" class="wiki" data-id="Linh kien/LM555">LM555</a> (PDIP-8)</td>
+<td>Lõi mạch định thời đa hài tự dao động và điều chế độ rộng/tần số xung theo chân 5</td>
+<td>Thang chia áp nội $5\text{ k}\Omega\text{–}5\text{ k}\Omega\text{–}5\text{ k}\Omega$ cho phép điều chỉnh ngưỡng trên $V_{C5}$ và ngưỡng dưới $\frac{1}{2}V_{C5}$ từ bên ngoài qua chân 5; chạy ổn định ở $+5\text{ V}$ (trong dải $4{,}5\text{–}16\text{ V}$ của datasheet TI <code>SNAS548D</code>)</td>
+</tr>
+<tr>
+<td>$R_{1}$</td>
+<td>$3{,}9\text{ k}\Omega$</td>
+<td>Điện trở nạp nối từ <code>+5V</code> tới chân 7 (<code>DISCH</code>) và $R_{2}$</td>
+<td>Đủ lớn để giới hạn dòng rò từ $+5\text{ V}$ qua transistor xả chân 7 trong pha thấp chỉ còn $5\text{ V}/3{,}9\text{ k}\Omega \approx 1{,}28\text{ mA}$</td>
+</tr>
+<tr>
+<td>$R_{2}$</td>
+<td>$3{,}0\text{ k}\Omega$</td>
+<td>Điện trở tham gia cả pha nạp ($R_{1} + R_{2}$) và pha xả (chỉ qua $R_{2}$) cho tụ $C_{1}$</td>
+<td>Giá trị xấp xỉ $R_{1}$ giúp thời gian mức cao và mức thấp cân đối ($t_{H} \approx 47{,}8\ \mu\text{s}$, $t_{L} \approx 20{,}8\ \mu\text{s}$, duty $69{,}7\%$)</td>
+</tr>
+<tr>
+<td>$C_{1}$</td>
+<td>$10\text{ nF}$</td>
+<td>Tụ định thời nạp/xả giữa hai ngưỡng $\frac{1}{2}V_{C5}$ và $V_{C5}$</td>
+<td>Kết hợp $R_{1}, R_{2}$ đặt tần số sóng mang xung nghỉ $f_{0} \approx 14{,}6\text{ kHz}$ — lớn gấp hơn $14\text{–}70$ lần dải tần số điều chế $200\text{ Hz}\text{–}1\text{ kHz}$ để mỗi chu kỳ âm tần chứa hàng chục xung ra</td>
+</tr>
+<tr>
+<td>$C_{2}$</td>
+<td>$100\ \mu\text{F}$</td>
+<td>Tụ hóa lọc nguồn $+5\text{ V}$</td>
+<td>Hấp thụ xung dòng chuyển mạch của tầng ra <code>LM555</code>, giữ điện áp nguồn $+5\text{ V}$ ổn định không sụt nhấp nhô</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<ol>
+<li><strong>Cấp nguồn <code>+5V</code>:</strong> Nối nguồn một chiều <code>+5V</code> và <code>GND</code> vào mảng <code>A10-5</code>. <em>Lý do:</em> Mạch thiết kế chuẩn mức TTL $+5\text{ V}$ (nếu muốn kiểm tra tần số tự dao động $f_{0}$, có thể đo thử <code>OUT</code> lúc chưa nối máy phát vào <code>IN</code>).</li>
+<li><strong>Thiết lập máy phát tín hiệu:</strong> Đặt máy phát ở chế độ sóng sin, tần số từ $200\text{ Hz}$ đến $1\text{ kHz}$, biên độ $5\text{ V}_{pp}$ ($V_{m} = 2{,}5\text{ V}$), nối vào chốt <code>IN</code> – <code>GND</code> và đồng thời nối tới <code>CH1</code> của dao động ký (đặt trigger theo <code>CH1</code>). <em>Lý do:</em> Đồng bộ theo tín hiệu điều chế <code>CH1</code> để quan sát rõ sự co giãn của xung ra theo từng pha của sóng sin vào.</li>
+<li><strong>Quan sát đồng thời <code>CH1</code> và <code>CH2</code> ở chế độ <code>DC</code>:</strong> Nối <code>CH2</code> tới chốt <code>OUT</code> – <code>GND</code>, đặt cả hai kênh ở chế độ <strong><code>DC</code></strong>. <em>Lý do:</em> Giữ nguyên chế độ <code>DC</code> giúp nhận biết ngay biên độ xung vuông cố định của <code>LM555</code> và kiểm tra xem máy phát có đang đặt DC offset dương hay không (nếu dùng sóng sin $5\text{ V}_{pp}$ không offset, nửa chu kỳ âm sẽ làm mạch tắt dao động; khi cộng offset dương $\approx +3{,}3\text{ V}$ hoặc giảm biên độ vào sẽ thấy FM liên tục).</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Cấu trúc nội bộ, công thức thời gian nạp $t_{H}$, xả $t_{L}$ của chế độ đa hài tự dao động và cơ chế điều khiển qua chân 5 được thiết lập chi tiết trong <a href="../../Khai%20niem/IC_555.html" class="wiki" data-id="Khai niem/IC_555">Vi mạch định thời IC 555</a> và thẻ <a href="../../Linh%20kien/LM555.html" class="wiki" data-id="Linh kien/LM555">LM555</a>. Tóm tắt áp dụng trực tiếp cho mảng <code>A10-5</code>:</p>
+<ul>
+<li><strong>Chế độ nghỉ (chân 5 để hở, $V_{C5} = \frac{2}{3}V_{CC} \approx 3{,}33\text{ V}$):</strong><ul>
+<li><em>Pha nạp ($t_{H}$):</em> Dòng đi từ $+5\text{ V}$ qua $R_{1} = 3{,}9\text{ k}\Omega$ nối tiếp $R_{2} = 3{,}0\text{ k}\Omega$ nạp tụ $C_{1} = 10\text{ nF}$ theo quy luật <a href="../../Khai%20niem/Qua_do_RC.html" class="wiki" data-id="Khai niem/Qua_do_RC">quá độ RC</a> từ $\frac{1}{3}V_{CC}$ lên $\frac{2}{3}V_{CC}$; chân 3 (<code>OUT</code>) ở mức cao.</li>
+<li><em>Pha xả ($t_{L}$):</em> Khi $v_{C1}$ chạm $\frac{2}{3}V_{CC}$, bộ so sánh trên (<code>CMP1</code>) lật chốt RS, chân 3 xuống mức thấp và transistor xả chân 7 dẫn bão hòa rút dòng xả từ $C_{1}$ qua $R_{2}$ xuống <code>GND</code> (đồng thời có dòng phụ từ $+5\text{ V}$ qua $R_{1}$ vào chân 7) cho tới khi $v_{C1}$ tụt về $\frac{1}{3}V_{CC}$ thì chu kỳ lặp lại.</li>
+</ul>
+</li>
+<li><strong>Điều tần khi đưa tín hiệu vào chân 5 (<code>IN</code> $\to$ <code>CONT</code>):</strong> Điện trở tương đương Thévenin nhìn vào chân 5 là $R_{\text{Th5}} = 5\text{ k}\Omega \parallel 10\text{ k}\Omega \approx 3{,}33\text{ k}\Omega$, lớn gấp $66{,}7$ lần nội trở $R_{\text{ng}} = 50\ \Omega$ của máy phát tín hiệu. Do đó máy phát áp đặt gần như trọn vẹn điện thế tức thời lên chân 5:
+  <div class="math-khoi">$$V_{C5}(t) = \frac{\frac{2}{3}V_{CC}\,R_{\text{ng}} + v_{\text{mf}}(t)\,R_{\text{Th5}}}{R_{\text{Th5}} + R_{\text{ng}}} \approx 0{,}049\text{ V} + 0{,}985\,v_{\text{mf}}(t).$$</div>
+  Ngưỡng lật trên trở thành $V_{H} = V_{C5}(t)$ và ngưỡng lật dưới trở thành $V_{L} = \frac{1}{2}V_{C5}(t)$:<ul>
+<li>Thời gian mức thấp $t_{L} = R_{2}C_{1}\ln 2 \approx 20{,}8\ \mu\text{s}$ <strong>không đổi</strong> (vì tỷ số $V_{H}/V_{L} = 2$).</li>
+<li>Thời gian mức cao $t_{H}(V_{C5}) = (R_{1} + R_{2})C_{1}\ln\!\left(\frac{V_{CC} - \frac{1}{2}V_{C5}}{V_{CC} - V_{C5}}\right)$ <strong>biến thiên mạnh theo $V_{C5}$</strong>: $V_{C5}$ tăng $\implies t_{H}$ dài ra $\implies$ tần số xung ra <strong>giảm</strong>; $V_{C5}$ giảm $\implies t_{H}$ ngắn lại $\implies$ tần số xung ra <strong>tăng</strong>, còn biên độ xung ra chân 3 giữ nguyên.</li>
+</ul>
+</li>
+<li><strong>Dự đoán khi cấp sóng sin $5\text{ V}_{pp}$ không offset theo quy trình trang 169:</strong> Với $v_{\text{mf}}(t) \in [-2{,}5\text{ V},\, +2{,}5\text{ V}]$ không có thành phần DC dương, trong suốt bán kỳ âm ($v_{\text{mf}} \le -0{,}05\text{ V} \Rightarrow V_{C5} \le 0\text{ V}$), cả hai ngưỡng so sánh bị kéo xuống $\le 0\text{ V}$ nên mạch <strong>tắt dao động</strong> (ngõ ra <code>OUT</code> giữ mức thấp). Chỉ ở bán kỳ dương ($0 &lt; V_{C5} \le +2{,}51\text{ V}$), mạch phát ra một <strong>chùm xung (burst)</strong> có tần số cao nhất gần điểm qua $0$ ($40{,}2\text{ kHz}$ tại $v_{\text{mf}} = +0{,}5\text{ V}$) và thưa dần xuống $20{,}4\text{ kHz}$ tại đỉnh $+2{,}5\text{ V}$. Muốn thu xung FM liên tục cả hai bán kỳ, cần cộng thêm DC offset khoảng $+3{,}33\text{ V}$ và thu hẹp biên độ vào xuống $\le 2\text{ V}_{pp}$.</li>
+</ul>
+<p><img alt="Đặc tuyến điều tần f(V_C5) và dạng sóng xung chùm vs FM liên tục của A10-5" src="hinh/A10-5_dang_song.svg" /></p>
+<p><em>Hình 1. Phân tích định lượng mảng <code>A10-5</code> ($V_{CC} = 5\text{ V}$, $R_{1} = 3{,}9\text{ k}\Omega$, $R_{2} = 3{,}0\text{ k}\Omega$, $C_{1} = 10\text{ nF}$): (a) Đặc tuyến tần số $f(V_{C5})$ giảm đơn điệu phi tuyến khi $V_{C5}$ tăng; (b) Độ rộng xung cao $t_{H}(V_{C5})$ kéo dài mạnh khi $V_{C5}$ tiến gần $+5\text{ V}$ trong khi $t_{L} = 20{,}8\ \mu\text{s}$ giữ hằng; (c) Mô phỏng dự đoán với sin $5\text{ V}_{pp}$ không offset ($f_{m} = 1\text{ kHz}$, $R_{\text{ng}} = 50\ \Omega$) tạo chùm xung $20{,}4\text{–}40{,}2\text{ kHz}$ ở bán kỳ dương và tắt dao động ở bán kỳ âm; (d) Khi thêm DC offset $+3{,}33\text{ V}$ và biên độ $2\text{ V}_{pp}$ ($V_{C5} \in [2{,}33;\, 4{,}33]\text{ V}$), mạch phát FM liên tục trong dải $8{,}50\text{–}22{,}1\text{ kHz}$ ở biên độ xung cố định.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> Nguồn nuôi $+5{,}00\text{ V}$; linh kiện đúng danh định $R_{1} = 3{,}9\text{ k}\Omega$, $R_{2} = 3{,}0\text{ k}\Omega$, $C_{1} = 10\text{ nF}$; thang chia áp nội lý tưởng $5\text{ k}\Omega\text{–}5\text{ k}\Omega\text{–}5\text{ k}\Omega$ ($R_{\text{Th5}} = 3{,}33\text{ k}\Omega$); máy phát tín hiệu có nội trở $R_{\text{ng}} = 50\ \Omega$; theo datasheet <code>LM555</code> (TI <code>SNAS548D</code>) ở $V_{CC} = 5\text{ V}$, mức thấp xung ra $V_{OL} \approx 0{,}25\text{ V}$ (tối đa $0{,}35\text{ V}$) và mức cao không tải nhẹ (qua que đo $1\text{ M}\Omega$) khoảng $V_{OH} \approx 3{,}6\text{–}4{,}0\text{ V}$ (điển hình $3{,}3\text{ V}$ ở tải $100\text{ mA}$).</p>
+<h3>4.1 Chế độ tự dao động nghỉ và bảng giá trị theo điện áp điều khiển $V_{C5}$</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Điện áp chân 5 $V_{C5}$ (V)</th>
+<th>Ngưỡng dưới $\frac{1}{2}V_{C5}$ (V)</th>
+<th>Thời gian cao $t_{H}$ ($\mu\text{s}$)</th>
+<th>Thời gian thấp $t_{L}$ ($\mu\text{s}$)</th>
+<th>Chu kỳ $T$ ($\mu\text{s}$)</th>
+<th>Tần số $f$ ($\text{kHz}$)</th>
+<th>Hệ số lấp đầy $D$ (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$2{,}00$</td>
+<td>$1{,}00$</td>
+<td>$19{,}85$</td>
+<td>$20{,}79$</td>
+<td>$40{,}64$</td>
+<td>$24{,}61$</td>
+<td>$48{,}8$</td>
+</tr>
+<tr>
+<td>$2{,}30$</td>
+<td>$1{,}15$</td>
+<td>$24{,}47$</td>
+<td>$20{,}79$</td>
+<td>$45{,}26$</td>
+<td>$22{,}09$</td>
+<td>$54{,}1$</td>
+</tr>
+<tr>
+<td><strong>$3{,}33$ (nghỉ, $\frac{2}{3}V_{CC}$)</strong></td>
+<td><strong>$1{,}67$</strong></td>
+<td><strong>$47{,}83$</strong></td>
+<td><strong>$20{,}79$</strong></td>
+<td><strong>$68{,}62$</strong></td>
+<td><strong>$14{,}57$</strong></td>
+<td><strong>$69{,}7$</strong></td>
+</tr>
+<tr>
+<td>$4{,}00$</td>
+<td>$2{,}00$</td>
+<td>$75{,}80$</td>
+<td>$20{,}79$</td>
+<td>$96{,}60$</td>
+<td>$10{,}35$</td>
+<td>$78{,}5$</td>
+</tr>
+<tr>
+<td>$4{,}30$</td>
+<td>$2{,}15$</td>
+<td>$96{,}81$</td>
+<td>$20{,}79$</td>
+<td>$117{,}6$</td>
+<td>$8{,}50$</td>
+<td>$82{,}3$</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Độ di tần khi điều khiển liên tục quanh điểm nghỉ ($V_{C5} \in [2{,}30;\, 4{,}30]\text{ V}$):</strong> $\Delta f = \frac{22{,}09 - 8{,}50}{2} \approx 6{,}80\text{ kHz}$ (do hàm $f(V_{C5})$ cong phi tuyến nên phần tăng tần số lớn hơn phần giảm tần số).</li>
+</ul>
+<h3>4.2 Dự đoán giá trị ở chế độ cấp sin $5\text{ V}_{pp}$ không offset trực tiếp vào chân 5 ($R_{\text{ng}} = 50\ \Omega$)</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Điện áp máy phát $v_{\text{mf}}$ (V)</th>
+<th>Điện áp thực tại chân 5 $V_{C5}$ (V)</th>
+<th>Trạng thái dự đoán &amp; tần số <code>OUT</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$-2{,}50$ đến $-0{,}05$ (bán kỳ âm)</td>
+<td>$\le 0{,}00\text{ V}$</td>
+<td><strong>Ngừng dao động</strong>, <code>OUT</code> giữ mức thấp ($\approx V_{OL}$)</td>
+</tr>
+<tr>
+<td>$+0{,}50$</td>
+<td>$0{,}542$</td>
+<td>Đỉnh chùm xung dày: $f \approx 40{,}2\text{ kHz}$</td>
+</tr>
+<tr>
+<td>$+1{,}50$</td>
+<td>$1{,}527$</td>
+<td>Chùm xung giữa sườn: $f \approx 29{,}0\text{ kHz}$</td>
+</tr>
+<tr>
+<td>$+2{,}50$ (đỉnh dương)</td>
+<td>$2{,}512$</td>
+<td>Chùm xung thưa nhất ở đỉnh: $f \approx 20{,}4\text{ kHz}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên dao động ký (<code>OUT</code>)</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dùng sóng sin $5\text{ V}_{pp}$ không DC offset trực tiếp theo bài đo chuẩn</td>
+<td>Xung chỉ xuất hiện thành từng chùm ở nửa chu kỳ dương của <code>CH1</code> và tắt hẳn thành đường ngang thấp ở nửa chu kỳ âm</td>
+<td>Vì $R_{\text{Th5}} = 3{,}33\text{ k}\Omega \gg 50\ \Omega$, nửa chu kỳ âm kéo chân 5 xuống $\le 0\text{ V}$ làm khóa cứng bộ so sánh <code>LM555</code></td>
+</tr>
+<tr>
+<td>Đặt biên độ điều chế dương quá lớn làm $V_{C5} \ge +5{,}0\text{ V}$</td>
+<td>Mạch ngừng dao động ở chỏm dương cao, <code>OUT</code> kẹt ở mức cao</td>
+<td>Tụ $C_{1}$ nạp tới đỉnh $+5\text{ V}$ cũng không chạm nổi ngưỡng $V_{C5} \ge 5\text{ V}$ để kích <code>CMP1</code> lật chốt xả tụ</td>
+</tr>
+<tr>
+<td>Để hở chân 4 (<code>RESET</code>) hoặc chân 4 bị nối đất</td>
+<td>Với chân 4 nối đất: <code>OUT</code> kẹt cứng ở $0\text{ V}$. Với chân 4 hở: dễ tự reset ngẫu nhiên do nhiễu</td>
+<td>Chân 4 là reset mức thấp tích cực ($\le 0{,}4\text{ V}$ là khóa ngay flip-flop nội bộ)</td>
+</tr>
+<tr>
+<td>Đứt tụ định thời $C_{1} = 10\text{ nF}$</td>
+<td>Mạch không dao động ở $14{,}6\text{ kHz}$ (treo mức cố định hoặc dao động ký sinh rất cao)</td>
+<td>Mất phần tử tích trữ điện áp tạo độ trễ nạp/xả $t_{H}, t_{L}$ tại chân 2–6</td>
+</tr>
+<tr>
+<td>Hở $R_{1}$ hoặc $R_{2}$</td>
+<td>Tụ $C_{1}$ không được nạp từ <code>+5V</code> nên $v_{C1}$ rơi về $0\text{ V}$ và <code>OUT</code> kẹt ở mức cao</td>
+<td>Đứt mạch dòng nạp tụ từ thanh nguồn <code>+5V</code></td>
+</tr>
+<tr>
+<td>Thay nhầm <code>IC1</code> bằng bản CMOS (<code>LMC555</code> / <code>TLC555</code>)</td>
+<td>Tần số và độ nhạy điều khiển chân 5 vẫn tương tự ở $R_{\text{ng}} = 50\ \Omega$, nhưng biên độ xung ra chạm sát $5{,}0\text{ V}$ khi không tải và sụt nhanh nếu tải nặng</td>
+<td>Bản CMOS dùng tầng ra rail-to-rail nhưng dòng ra yếu hơn (<code>~10–50 mA</code> so với <code>200 mA</code> của <code>LM555</code>) và thang chia nội lên tới hàng trăm $\text{k}\Omega$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Câu hỏi Mục 5 (trang 169):</strong> <em>"Nhận xét sự phụ thuộc của biên độ và tần số xung ra theo xung điều chế lối vào. Giải thích nguyên tắc hoạt động của sơ đồ."</em><ul>
+<li><strong>Trả lời:</strong></li>
+<li><em>Về biên độ xung ra:</em> Biên độ đỉnh–đỉnh của xung vuông tại chân 3 (<code>OUT</code>) <strong>giữ nguyên không đổi</strong> (luôn lật giữa mức thấp $V_{OL} \approx 0{,}25\text{ V}$ và mức cao $V_{OH} \approx 3{,}6\text{–}4{,}0\text{ V}$ với nguồn $+5\text{ V}$), không phụ thuộc vào độ lớn điện áp điều chế ở chân 5 — chứng tỏ đây là điều tần thuần túy trên xung vuông.</li>
+<li><em>Về tần số xung ra:</em> Khi điện áp tức thời đặt vào chân 5 tăng lên, tần số xung ra <strong>giảm</strong> (xung thưa ra do thời gian nạp $t_{H}$ kéo dài); khi điện áp chân 5 giảm xuống (trong vùng $0 &lt; V_{C5} &lt; 5\text{ V}$), tần số xung ra <strong>tăng</strong> (xung dày lại). Lưu ý nếu đưa sóng sin $5\text{ V}_{pp}$ không offset trực tiếp vào chân 5, nửa chu kỳ âm đẩy $V_{C5} \le 0\text{ V}$ sẽ ngắt dao động và tạo thành các chùm xung ở nửa chu kỳ dương.</li>
+<li><em>Nguyên tắc hoạt động:</em> <code>LM555</code> mắc đa hài tự dao động nạp tụ $C_{1}$ qua $R_{1} + R_{2}$ và xả tụ qua $R_{2}$ vào chân 7; đưa tín hiệu vào chân 5 làm thay đổi trực tiếp ngưỡng lật trên ($V_{C5}$) và ngưỡng dưới ($\frac{1}{2}V_{C5}$) của hai bộ so sánh nội bộ, biến thiên thời gian nạp $t_{H}$ theo điện áp vào.</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3><p class="sang-van-dap">Mạch này dùng cho <a target="_top" href="../../index.html#b10/c4/van_dap">Câu 4-Bài 10</a>. Đề và phần trả lời xem ở chế độ Vấn đáp.</p><h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Khi cấp sóng sin $5\text{ V}_{pp}$ không offset trực tiếp vào chốt <code>IN</code> của <code>A10-5</code>, tại sao lại dự đoán thấy xung chùm ở bán kỳ dương và tắt dao động ở bán kỳ âm?</strong><ul>
+<li>Vì chốt <code>IN</code> nối trực tiếp vào chân 5 có trở Thévenin $R_{\text{Th5}} = 5\text{ k}\Omega \parallel 10\text{ k}\Omega = 3{,}33\text{ k}\Omega$, lớn gấp $66{,}7$ lần nội trở $50\ \Omega$ của máy phát. Sóng sin $\pm 2{,}5\text{ V}$ thắng áp phân chia nội $3{,}33\text{ V}$, đẩy chân 5 tụt xuống $\le 0\text{ V}$ suốt bán kỳ âm làm <code>CMP1</code> giữ <code>OUT</code> ở mức thấp và chỉ phát chùm xung biến tần trong bán kỳ dương.</li>
+<li><em>Từ khóa cần nói:</em> nối trực tiếp không tụ ghép, $R_{\text{Th5}} = 3{,}33\text{ k}\Omega \gg 50\ \Omega$, ngưỡng tụt $\le 0\text{ V}$ ở bán kỳ âm, giải pháp cộng DC offset $+3{,}33\text{ V}$.</li>
+</ul>
+</li>
+<li><strong>Tại sao điện áp điều chế ở chân 5 đổi dấu làm $t_{H}$ thay đổi mạnh nhưng thời gian mức thấp $t_{L}$ lại hoàn toàn không đổi?</strong><ul>
+<li>Trong pha xả, tụ $C_{1}$ phóng điện từ ngưỡng trên $V_{C5}$ xuống ngưỡng dưới $\frac{1}{2}V_{C5}$ hướng về $0\text{ V}$ chỉ qua $R_{2}$. Tỷ số điện áp đầu/cuối luôn là $\frac{V_{C5} - 0}{\frac{1}{2}V_{C5} - 0} = 2$ nên $t_{L} = R_{2}C_{1}\ln 2 \approx 20{,}8\ \mu\text{s}$ hoàn toàn triệt tiêu $V_{C5}$. Vì vậy thực chất đây là phép điều tần kết hợp biến đổi hệ số lấp đầy (từ $48{,}8\%$ ở $2{,}0\text{ V}$ lên $82{,}3\%$ ở $4{,}3\text{ V}$).</li>
+<li><em>Từ khóa cần nói:</em> tỷ số ngưỡng $V_{H}/V_{L} = 2$, $t_{L} = R_{2}C_{1}\ln 2$ bất biến, biến thiên cả $f$ lẫn duty cycle $D$.</li>
+</ul>
+</li>
+<li><strong>Nếu thay đổi nguồn nuôi từ $+5\text{ V}$ lên $+12\text{ V}$ thì tần số nghỉ (khi chân 5 hở) có đổi không? Còn khi đang nối chân 5 với nguồn ngoài cố định $V_{C5} = 3{,}33\text{ V}$ thì sao?</strong><ul>
+<li>Khi chân 5 để hở, hai ngưỡng $\frac{1}{3}V_{CC}$ và $\frac{2}{3}V_{CC}$ co giãn tỷ lệ thuận với $V_{CC}$, nên $V_{CC}$ tự triệt tiêu và tần số nghỉ <strong>$14{,}6\text{ kHz}$ gần như không đổi</strong>. Ngược lại, nếu chân 5 bị giữ cứng ở $V_{C5} = 3{,}33\text{ V}$ mà nâng $V_{CC}$ lên $+12\text{ V}$, đích nạp tăng vọt nên tụ nạp nhanh hơn nhiều và tần số xung tăng mạnh!</li>
+<li><em>Từ khóa cần nói:</em> chân 5 hở tự bù $V_{CC}$, chân 5 cố định làm tăng tốc độ nạp khi $V_{CC}$ tăng.</li>
+</ul>
+</li>
+<li><strong>Tại sao mạch <code>A10-5</code> không dùng được điện trở $R_{1}$ quá nhỏ (ví dụ $R_{1} = 10\ \Omega$)?</strong><ul>
+<li>Trong suốt pha xả $t_{L}$, transistor xả chân 7 kéo chân 7 xuống đất, làm $R_{1}$ mắc thẳng từ <code>+5V</code> xuống đất. Nếu $R_{1}$ quá nhỏ, dòng đổ thẳng vào chân 7 sẽ vượt dòng chịu đựng tối đa của transistor xả nội (hoặc kéo sụt nguồn $+5\text{ V}$ và nóng IC); trên <code>A10-5</code> chọn $R_{1} = 3{,}9\text{ k}\Omega$ cho dòng qua chân 7 chỉ $\approx 1{,}28\text{ mA}$.</li>
+<li><em>Từ khóa cần nói:</em> pha xả nối $R_{1}$ xuống đất qua chân 7, giới hạn dòng transistor xả, tránh sụt nguồn.</li>
+</ul>
+</li>
+<li><strong>Làm thế nào thu được tín hiệu tin tức âm tần trở lại từ chuỗi xung FM tại chân 3 của <code>A10-5</code>?</strong><ul>
+<li>Có hai cách phổ biến: dùng một bộ lọc thông thấp RC có $f_{c,\text{lọc}} \ll f_{0}$ để lấy điện áp trung bình $V_{\text{tb}} = V_{OH}D(t)$ (do cả tần số lẫn hệ số lấp đầy $D$ đều biến thiên theo $V_{C5}$), hoặc kích một mạch đa hài đợi tạo xung có độ rộng cố định rồi lọc thông thấp (tách sóng đếm xung).</li>
+<li><em>Từ khóa cần nói:</em> lọc thông thấp lấy giá trị trung bình theo duty cycle $D(t)$, hoặc bộ đếm xung + lọc thông thấp.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Ảnh hưởng của DC offset máy phát lên kết quả đo thực tế:</strong> Tài liệu trang 169 chỉ yêu cầu đặt sin $5\text{ V}_{pp}$, $200\text{ Hz}\text{–}1\text{ kHz}$ nối vào <code>IN</code> mà không nhắc đến việc đặt DC offset hay tụ ghép ngoài. Do chân 5 nối trực tiếp với chốt <code>IN</code>, nếu máy phát ở chế độ không offset ($0\text{ V}$ DC), kết quả lý thuyết là <strong>xung chùm ở bán kỳ dương và tắt dao động ở bán kỳ âm</strong> như mục 4.2; nếu máy phát đang đặt sẵn offset dương (hoặc có điện trở nối tiếp lớn), mạch mới chạy FM liên tục cả hai bán kỳ.</li>
+<li><strong>Sai lệch tần số nghỉ thực tế:</strong> Theo datasheet <code>LM555</code> (<code>SNAS548D</code>), điện áp hở mạch chân 5 ở $V_{CC} = 5\text{ V}$ có dải phân tán $2{,}6\text{–}4{,}0\text{ V}$ (điển hình $3{,}33\text{ V}$), cộng với dung sai $5\text{–}10\%$ của $R_{1}, R_{2}, C_{1}$, nên tần số tự dao động thực đo có thể lệch quanh $14{,}6\text{ kHz}$ một vài phần trăm.</li>
+<li><strong>Vị trí $C_{2} = 100\ \mu\text{F}$ trên ảnh bo:</strong> Tụ hóa $C_{2}$ được in tách rời ở góc trên-trái trong hình vẽ mặt bo <code>A10-5</code> mà không vẽ dây nối in lụa; trên bo mạch vật lý nó đóng vai trò tụ lọc nguồn <code>+5V</code> – <code>GND</code>.</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 10</h2><ul><li><a href="A10-1.html" class="wiki" data-id="bai/10/A10-1_ly_thuyet">A10-1 · Bộ điều biên AM dùng diode có mạch cộng hưởng lối ra</a></li><li><a href="A10-2.html" class="wiki" data-id="bai/10/A10-2_ly_thuyet">A10-2 · Bộ điều biên AM dùng transistor</a></li><li><a href="A10-3.html" class="wiki" data-id="bai/10/A10-3_ly_thuyet">A10-3 · Mạch giải điều chế biên độ (tách sóng đường bao toàn sóng)</a></li><li><a href="A10-4.html" class="wiki" data-id="bai/10/A10-4_ly_thuyet">A10-4 · Bộ điều tần FM dùng transistor</a></li><li><strong class="hien-mach">A10-5 · Bộ điều tần xung dùng vi mạch IC LM555</strong></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

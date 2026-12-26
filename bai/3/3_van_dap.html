@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 3-Bài 3 · Khảo sát mạch khuếch đại thuật toán lắp trên các transistor rời rạc</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Câu 3-Bài 3 · Vấn đáp</div><h1>Khảo sát mạch khuếch đại thuật toán lắp trên các transistor rời rạc</h1><ul class="de-cau"><li><b>a)</b> Phần thực hành: khảo sát mạch khuếch đại thuật toán lắp trên các transistor rời rạc trong sơ đồ A3-2</li><li><b>b)</b> Xác định và trình bầy vai trò của từng tầng khuếch đại của bộ khuếch đại thuật toán trong sơ đồ A3-2. Phân tích ảnh hưởng của tín hiệu phản hồi khi nối J4/J5 tới tín hiệu ra của mạch khuếch đại.</li><li><b>c)</b> Câu hỏi tùy chọn của cán bộ hỏi thi.</li></ul><p class="mach-cau">Mạch trên bo: <a target="_top" href="../../index.html#b3/A3-2b/ly_thuyet">A3-2b · Bộ khuếch đại thuật toán lắp trên transistor rời rạc</a>. Lý thuyết của mạch xem ở chế độ Lý thuyết.</p></section><article>
+<blockquote>
+<p>Mạch <code>A3-2b</code> · <a href="A3-2b_ly_thuyet.html" class="wiki" data-id="bai/3/A3-2b_ly_thuyet">Lý thuyết A3-2b</a> · <a href="A3-2b_lab.html" class="wiki" data-id="bai/3/A3-2b_lab">Lab A3-2b</a></p>
+</blockquote>
+<h2>1. Ý chính</h2>
+<ul>
+<li>Nối <code>C1–B4</code> và đóng <code>J2</code> trên mảng <code>A3-2</code> tạo thành bộ KĐTT $3$ tầng bằng $7$ BJT rời rạc (<code>T1..T7</code>, tối giản so với Hình 3.7 có $8$ BJT), có độ lợi vòng hở $A_{0} \approx 1\,500$ và $GBW \approx 697\text{ kHz}$.</li>
+<li>Ba tầng gồm: tầng 1 vi sai <code>T1–T3</code> (cửa không đảo <code>IN1</code>, cửa đảo <code>A2</code>); tầng 2 CE PNP <code>T4</code> tải tích cực <code>T5</code> kèm tụ bù Miller $C_{3} = 3{,}3\text{ nF}$ và <code>D1–D2</code> phân cực lớp AB; tầng 3 đẩy–kéo bổ phụ <code>T6–T7</code> hạ trở ra.</li>
+<li>Phản hồi âm áp–nối tiếp qua <code>J3–J4</code> ($R_{11} = 5{,}1\text{ k}\Omega$) có hệ số phản hồi lớn ($\beta_{\text{ht}} \approx 0{,}164$), cho độ lợi thấp ($A_{f4} \approx 6{,}08$) nhưng dải thông rộng ($f_{H4} \approx 115\text{ kHz}$).</li>
+<li>Phản hồi âm qua <code>J3–J5</code> ($R_{12} = 100\text{ k}\Omega$) có $\beta_{\text{ht}} \approx 0{,}00990$ nhỏ, cho độ lợi lớn ($A_{f5} \approx 94{,}6$) nhưng dải thông hẹp hơn $15{,}6$ lần ($f_{H5} \approx 7{,}37\text{ kHz}$).</li>
+<li><code>Bảng A3-B3</code> in nhầm $10\text{ k}\Omega$ cho <code>J4</code> (giá trị đúng là $R_{11} = 5{,}1\text{ k}\Omega$); khi đo vòng kín phải <strong>để hở <code>IN2</code></strong> để $C_{2} = 22\ \mu\text{F}$ không nối tắt hồi tiếp AC.</li>
+</ul>
+<h2>2. a) Phần thực hành</h2>
+<p>Làm và nói theo thứ tự:</p>
+<ol>
+<li>Cấp nguồn $\pm 12\text{ V}$ và <code>GND</code> cho <code>A3-2</code>; mở <code>J1</code>, đóng <code>J2</code>, cắm dây <strong><code>C1–B4</code></strong>, tháo hết dây <code>V1, V2</code> và <strong>để hở hoàn toàn chốt <code>IN2</code></strong>.</li>
+<li>Máy phát sóng sin $1\text{ kHz}$, $20{,}0\text{ mV}_{pp}$ nối vào <code>IN1</code> và <code>CH1</code>; nối <code>CH2</code> vào <code>OUT C</code>, đặt cả hai kênh ghép <strong><code>AC</code></strong> (hở <code>J4, J5</code> sẽ thấy <code>OUT C</code> xén vuông bão hòa $\pm 10\text{–}11\text{ V}$).</li>
+<li><strong>Đóng hồi tiếp <code>J4</code> (<code>J3–J4</code>, $R_{11} = 5{,}1\text{ k}\Omega$):</strong> phải thấy sóng sin sạch tại <code>OUT C</code> cùng pha ($0^{\circ}$) với <code>IN1</code>, biên độ khoảng $122\text{ mV}_{pp}$ ($A_{f4} \approx 6{,}08$); đưa <code>CH2</code> sang <code>C1, C2</code> thấy tín hiệu nhỏ hơn nhiều so với lúc hở vòng và bất đối xứng do <code>C1</code> gánh tải <code>B4</code>.</li>
+<li>Trả <code>CH2</code> về <code>OUT C</code>, quét $10$ mốc tần số $0{,}05$ đến $1\,000\text{ kHz}$ (tại mỗi mốc chỉnh lại máy phát giữ đúng <code>CH1</code> = $20{,}0\text{ mV}_{pp}$) ghi vào <code>Bảng A3-B3</code>: thấy sóng giữ phẳng quanh $120\text{–}122\text{ mV}_{pp}$ tới $10\text{ kHz}$, giảm còn $91{,}6\text{ mV}_{pp}$ ở $100\text{ kHz}$ và $13{,}9\text{ mV}_{pp}$ ở $1\,000\text{ kHz}$.</li>
+<li>Tắt nguồn, đổi <code>J3–J4</code> sang <strong><code>J3–J5</code></strong> ($R_{12} = 100\text{ k}\Omega$): tại $1\text{ kHz}$ thấy sóng ra vọt lên $1\,875\text{ mV}_{pp}$ ($A_{f5} \approx 93{,}8$); quét lại $10$ mốc thấy giảm sớm ngay từ $10\text{ kHz}$ ($1\,123\text{ mV}_{pp}$) xuống $139\text{ mV}_{pp}$ ở $100\text{ kHz}$ và trùng về $13{,}9\text{ mV}_{pp}$ ở $1\,000\text{ kHz}$.</li>
+</ol>
+<p>Thao tác chi tiết: <a href="A3-2b_lab.html" class="wiki" data-id="bai/3/A3-2b_lab">Lab A3-2b</a> mục 6.</p>
+<h2>3. b) Trả lời mẫu</h2>
+<h3>3.1 Nguyên lý</h3>
+<p>Nối <code>C1–B4</code>, tín hiệu <code>IN1</code> qua tầng <a href="../../Khai%20niem/Khuech_dai_vi_sai.html" class="wiki" data-id="Khai niem/Khuech_dai_vi_sai">vi sai</a> <code>T1–T3</code> đảo pha lần 1 xuống <code>C1</code>, vào tầng CE PNP <code>T4</code> (tải tích cực <code>T5</code>) đảo pha lần 2 thành cùng pha <code>IN1</code> và dịch DC về $0\text{ V}$. Tụ bù $C_{3} = 3{,}3\text{ nF}$ ổn định pha; <code>D1–D2</code> mở mớm $1{,}30\text{ V}$ cho cặp đẩy–kéo <code>T6–T7</code> hạ trở ra <code>OUT C</code>. Nhánh <a href="../../Khai%20niem/Hoi_tiep_am.html" class="wiki" data-id="Khai niem/Hoi_tiep_am">hồi tiếp âm</a> về <code>A2</code> ($R_{8} = 1\text{ k}\Omega$) giữ $A_{f} = A_{0}/(1 + \beta_{\text{ht}}A_{0})$: <code>J4</code> ($5{,}1\text{ k}\Omega$, $\beta_{\text{ht}} \approx 0{,}164$) cho độ lợi thấp, dải thông rộng; <code>J5</code> ($100\text{ k}\Omega$, $\beta_{\text{ht}} \approx 0{,}00990$) cho độ lợi cao, dải thông hẹp theo <a href="../../Khai%20niem/Tich_he_so_dai_thong.html" class="wiki" data-id="Khai niem/Tich_he_so_dai_thong">tích độ lợi – dải thông</a>.</p>
+<h3>3.2 Vai trò linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tầng / Linh kiện</th>
+<th>Vai trò</th>
+<th>Bỏ đi hoặc thay đổi thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tầng 1: <code>T1, T2, T3</code> (<code>2SC1815</code>)</td>
+<td>Tầng vào vi sai (<code>IN1</code> không đảo, <code>A2</code> đảo) và nguồn dòng đuôi <code>T3</code></td>
+<td>Mở <code>J2</code> hay thiếu <code>-12 V</code> làm mất dòng đuôi và mất hoàn toàn khuếch đại</td>
+</tr>
+<tr>
+<td>Tầng 2: <code>T4</code> (<a href="../../Linh%20kien/2SA1015.html" class="wiki" data-id="Linh kien/2SA1015">2SA1015</a>), <code>T5</code> (<code>2SC1815</code>, $R_{15} = 1{,}5\text{ k}\Omega$)</td>
+<td><code>T4</code> khuếch đại áp chủ lực và dịch mức DC; <code>T5</code> làm tải tích cực trở động lớn ($964\text{ k}\Omega$)</td>
+<td>Hở <code>C1–B4</code> tách tầng 1 khỏi tầng 2 làm <code>OUT C</code> mất sạch tín hiệu</td>
+</tr>
+<tr>
+<td>$C_{3}$ ($3{,}3\text{ nF}$)</td>
+<td>Tụ bù Miller giữa collector và base <code>T4</code> ấn định $GBW \approx 697\text{ kHz}$</td>
+<td>Tháo $C_{3}$ làm mất cực trội và dễ gây dao động tự kích khi đóng <code>J4</code></td>
+</tr>
+<tr>
+<td><code>D1, D2</code> (<a href="../../Linh%20kien/1N4148.html" class="wiki" data-id="Linh kien/1N4148">1N4148</a> ×2)</td>
+<td>Tạo chênh áp thuận $1{,}30\text{ V}$ mở mớm cặp đẩy–kéo ở chế độ AB</td>
+<td>Nối tắt <code>D1–D2</code> gây méo xuyên tâm vùng $\pm 0{,}7\text{ V}$; đứt một diode làm <code>OUT C</code> lệch về $+11\text{ V}$</td>
+</tr>
+<tr>
+<td>Tầng 3: <code>T6</code> (<code>2SC1815</code>), <code>T7</code> (<code>2SA1015</code>), $R_{13}, R_{14}$ ($10\ \Omega$)</td>
+<td>Tầng ra đẩy–kéo bổ phụ CC hạ trở ra; $R_{13}, R_{14}$ chống trôi nhiệt và hạn dòng</td>
+<td>Hỏng một BJT làm mất nửa chu kỳ dương hoặc âm; chập <code>OUT C</code> dễ quá dòng</td>
+</tr>
+<tr>
+<td><code>J4</code> ($R_{11} = 5{,}1\text{ k}\Omega$), <code>J5</code> ($R_{12} = 100\text{ k}\Omega$), $R_{8}$ ($1\text{ k}\Omega$)</td>
+<td>Cầu chia áp hồi tiếp âm xác định $\beta_{\text{ht}}$ và độ lợi vòng kín</td>
+<td>Mở cả <code>J4, J5</code> làm mạch chạy hở vòng xén vuông $\pm 10\text{–}11\text{ V}$</td>
+</tr>
+<tr>
+<td>$R_{6}$ ($5\text{ k}\Omega$), $R_{7}$ ($2{,}7\text{ k}\Omega$), $C_{1}, C_{2}$ ($22\ \mu\text{F}$)</td>
+<td>Phân áp chung cho <code>T3, T5</code> ($V_{B} = -4{,}28\text{ V}$) và tụ ghép AC vào</td>
+<td>Nối <code>IN2–GND</code> nối tắt $R_{8}$ qua $C_{2}$, làm độ lợi <code>J4</code> vọt lên hàng trăm lần</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tín hiệu thu được</h3>
+<p>Sóng sin tại <code>OUT C</code> cùng pha $0^{\circ}$ với <code>IN1</code>. Tại $1\text{ kHz}$, <code>J5</code> khuếch đại gấp hơn $15$ lần <code>J4</code>, nhưng sụt sớm từ $10\text{ kHz}$ rồi hai đường nhập dốc $-20\text{ dB/decade}$ từ $500\text{ kHz}$ ($V_{\text{in}1} = 20{,}0\text{ mV}_{pp}$):</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Thông số</th>
+<th>Đóng <code>J4</code> ($5{,}1\text{ k}\Omega$)</th>
+<th>Đóng <code>J5</code> ($100\text{ k}\Omega$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\beta_{\text{ht}}$ / $A_{f}$ / $f_{H,f}$</td>
+<td>$0{,}164$ / $6{,}08$ / $115\text{ kHz}$</td>
+<td>$0{,}00990$ / $94{,}6$ / $7{,}37\text{ kHz}$</td>
+</tr>
+<tr>
+<td>$V_{\text{out}}$ ở $1\text{ kHz}$ / $10\text{ kHz}$</td>
+<td>$122\text{ mV}_{pp}$ / $121\text{ mV}_{pp}$</td>
+<td>$1\,875\text{ mV}_{pp}$ / $1\,123\text{ mV}_{pp}$</td>
+</tr>
+<tr>
+<td>$V_{\text{out}}$ ở $100\text{ kHz}$ / $1\,000\text{ kHz}$</td>
+<td>$91{,}6\text{ mV}_{pp}$ / $13{,}9\text{ mV}_{pp}$</td>
+<td>$139\text{ mV}_{pp}$ / $13{,}9\text{ mV}_{pp}$</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Đáp ứng tần số Bode và biên độ sóng ra Bảng A3-B3 của A3-2b" src="hinh/A3-2b_dac_tuyen.svg" /></p>
+<h3>3.4 Công thức viết lên giấy</h3>
+<ul>
+<li>Hệ số hồi tiếp và độ lợi vòng kín: $\beta_{\text{ht}} = \dfrac{R_{8}}{R_{8} + R_{f}}$, $A_{f} = \dfrac{A_{0}}{1 + \beta_{\text{ht}}A_{0}} \approx 1 + \dfrac{R_{f}}{R_{8}}$ ($R_{f} = R_{11}$ hoặc $R_{12}$).</li>
+<li>Tích độ lợi – dải thông: $GBW = \dfrac{g_{m,\text{vi sai}}}{2\pi C_{3}} = A_{0}f_{H0}$, $f_{H,f} = f_{H0}(1 + \beta_{\text{ht}}A_{0}) = \dfrac{GBW}{A_{f}}$.</li>
+<li>Đáp ứng hai cực <code>Bảng A3-B3</code>: $|A_{f}(f)| = \dfrac{A_{f}}{\sqrt{1 + (f_{L,\text{in}}/f)^{2}}\sqrt{1 + (f/f_{H,f})^{2}}}$ với $f_{L,\text{in}} = \dfrac{1}{2\pi R_{1}C_{1}}$.</li>
+</ul>
+<h2>4. c) Câu hỏi thêm của cán bộ</h2><p class="goi-y">Tự trả lời trước, rồi bấm vào câu hỏi để xem đáp án.</p>
+<details class="hoi"><summary>Tại sao phải nối C1 với B4 chứ không nối C2 với B4?</summary><div class="dap">
+<p>Với dây <code>C1–B4</code>, tín hiệu từ cửa đảo <code>A2</code> sang <code>C1</code> là đồng pha ($0^{\circ}$), qua tầng CE <code>T4</code> đảo $180^{\circ}$ và qua đệm <code>T6–T7</code> giữ $0^{\circ}$, nên tổng vòng từ <code>A2</code> ra <code>OUT C</code> ngược pha $180^{\circ}$ tạo đúng hồi tiếp âm. Nếu nối nhầm <code>C2–B4</code>, tín hiệu từ <code>A2</code> sang <code>C2</code> đảo sẵn $180^{\circ}$, qua <code>T4</code> đảo tiếp thành $360^{\circ}$, biến <code>J4</code>/<code>J5</code> thành hồi tiếp dương làm lối ra chốt cứng vào bão hòa $\pm 10\text{–}11\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> tổng dịch pha vòng lặp, <code>C1–B4</code> tạo hồi tiếp âm, <code>C2–B4</code> chốt bão hòa.</p>
+</div></details><details class="hoi"><summary>Vì sao điện trở $R_{11} = 5{,}1\text{ k}\Omega$ nhỏ hơn $R_{12} = 100\text{ k}\Omega$ nhưng lại gọi là "hệ số phản hồi lớn hơn"?</summary><div class="dap">
+<p>Vì mạng hồi tiếp về cực đảo <code>A2</code> là bộ chia áp $R_{f}$ và $R_{8} = 1\text{ k}\Omega$ xuống đất, nên $\beta_{\text{ht}} = \frac{R_{8}}{R_{8} + R_{f}}$ nghịch biến với $R_{f}$. Điện trở $R_{11}$ càng nhỏ thì tỷ lệ điện áp ra trích ngược về <code>A2</code> càng lớn ($0{,}164$ tức $16{,}4\%$, gấp $16{,}6$ lần mức $0{,}99\%$ của $R_{12}$), tức hồi tiếp âm càng sâu.</p>
+<p><strong>Từ khóa:</strong> bộ chia áp $R_{8}/(R_{8}+R_{f})$, nghịch biến với $R_{f}$, $\beta_{\text{ht}} = 16{,}4\%$ vs $0{,}99\%$.</p>
+</div></details><details class="hoi"><summary>Ở tầng 2, vì sao phải dùng T4 loại PNP (2SA1015) mà không dùng tiếp NPN (2SC1815) như tầng 1?</summary><div class="dap">
+<p>Collector <code>C1</code> của tầng vi sai NPN đứng ở thế tĩnh dương cao (khoảng $10{,}5\text{–}11{,}3\text{ V}$). Dùng PNP <code>T4</code> treo emitter lên $+12\text{ V}$ giúp đón khít điện thế tĩnh $+11{,}3\text{ V}$ ở <code>C1</code> mà không cần tụ ghép, đồng thời kéo mức một chiều tại đầu ra xuống vùng $0\text{ V}$ cho tầng đẩy–kéo.</p>
+<p><strong>Từ khóa:</strong> ghép transistor bù NPN–PNP, emitter <code>T4</code> nối $+12\text{ V}$, dịch mức DC về $0\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Sơ đồ thực tế A3-2 có 7 transistor, ít hơn 1 transistor so với Hình 3.7 (8 transistor); bớt con nào và có nhược điểm gì?</summary><div class="dap">
+<p>Bo <code>A3-2</code> lược bỏ transistor mắc kiểu diode của mạch gương dòng trong Hình 3.7, thay bằng bộ chia áp cố định $R_{7} = 2{,}7\text{ k}\Omega$ và biến trở $R_{6} = 5\text{ k}\Omega$ cấp áp base chung cho <code>T3</code> và <code>T5</code>. Đánh đổi là mất cơ chế tự bù nhiệt tiếp giáp B–E, nên dòng tĩnh trôi theo nhiệt độ nhiều hơn gương dòng IC dù đã được hãm bớt bởi $R_{5} = 4{,}7\text{ k}\Omega$ và $R_{15} = 1{,}5\text{ k}\Omega$.</p>
+<p><strong>Từ khóa:</strong> bỏ BJT mắc diode gương dòng, phân áp $R_{6}$–$R_{7}$, mất tự bù nhiệt.</p>
+</div></details><details class="hoi"><summary>Nếu tăng tụ bù $C_{3}$ từ $3{,}3\text{ nF}$ lên $33\text{ nF}$ (gấp 10 lần), độ lợi dải giữa $A_{f4}$ và tần số cắt $f_{H4}$ thay đổi thế nào?</summary><div class="dap">
+<p>Độ lợi dải giữa $A_{f4} \approx 6{,}08$ gần như không đổi vì chỉ phụ thuộc tỷ số $R_{11}/R_{8}$ và $A_{0}$ ở tần số thấp. Tuy nhiên tích $GBW = \frac{g_{m,\text{vi sai}}}{2\pi C_{3}}$ giảm $10$ lần từ $697\text{ kHz}$ xuống khoảng $70\text{ kHz}$, kéo tần số cắt $f_{H4}$ thu hẹp $10$ lần từ $115\text{ kHz}$ xuống còn $11{,}5\text{ kHz}$, đổi lại biên dự trữ ổn định pha lớn hơn.</p>
+<p><strong>Từ khóa:</strong> $A_{f}$ giữ nguyên, $GBW \propto 1/C_{3}$, $f_{H4}$ giảm xuống $11{,}5\text{ kHz}$.</p>
+</div></details><details class="hoi"><summary>Vì sao tầng đẩy–kéo T6–T7 phải mắc thêm $R_{13} = R_{14} = 10\ \Omega$ ở hai cực emitter?</summary><div class="dap">
+<p>Hai điện trở này tạo hồi tiếp âm cục bộ ở dòng lớn để ngăn trôi nhiệt dây chuyền (<em>thermal runaway</em>): khi <code>T6</code> hoặc <code>T7</code> nóng lên làm tăng dòng tĩnh, sụt áp trên $10\ \Omega$ tăng theo tự động hãm dòng lại. Ngoài ra chúng còn giúp hạn chế dòng đỉnh khi lỡ chập ngắn mạch chốt <code>OUT C</code> xuống <code>GND</code>.</p>
+<p><strong>Từ khóa:</strong> chống trôi nhiệt dây chuyền, ổn định dòng tĩnh lớp AB, hạn dòng ngắn mạch.</p>
+</div></details><details class="hoi"><summary>Nhẩm nhanh độ lợi lý tưởng của J4, J5 và nếu R11 đúng bằng $10\text{ k}\Omega$ như Bảng A3-B3 in nhầm thì $A_{f}$ bằng bao nhiêu?</summary><div class="dap">
+<p>Với $R_{8} = 1{,}0\text{ k}\Omega$: khi nối <code>J4</code> ($R_{11} = 5{,}1\text{ k}\Omega$), $A_{f4} \approx 1 + 5{,}1/1{,}0 = 6{,}10$ (xét $A_{0} = 1\,500$ còn $6{,}08$); khi nối <code>J5</code> ($R_{12} = 100\text{ k}\Omega$), $A_{f5} \approx 1 + 100/1{,}0 = 101$ (còn $94{,}6$). Nếu thay $R_{11}$ bằng $10\text{ k}\Omega$ thì độ lợi lý tưởng là $11{,}0$ (xét $A_{0}$ còn $10{,}9$), khác với linh kiện <code>5K1</code> hàn trên bo.</p>
+<p><strong>Từ khóa:</strong> $1 + R_{f}/R_{8}$, <code>J4</code>: $6{,}10$, <code>J5</code>: $101$, đính chính <code>Bảng A3-B3</code>.</p>
+</div></details><details class="hoi"><summary>Nếu nối tắt cả hai diode D1, D2 hoặc đứt hở một trong hai diode thì dạng sóng ở OUT C bị gì?</summary><div class="dap">
+<p>Nếu nối tắt <code>D1–D2</code>, mất điện áp mở mớm $1{,}30\text{ V}$ khiến cặp đẩy–kéo rơi về chế độ B thuần, làm sóng sin ra bị gãy bậc phẳng quanh $0\text{ V}$ (méo xuyên tâm trong vùng $\pm 0{,}7\text{ V}$). Nếu đứt hở một diode, dòng tĩnh $4{,}65\text{ mA}$ từ <code>T4</code> xuống <code>T5</code> bị cắt, đẩy collector <code>T4</code> lên sát $+12\text{ V}$ làm <code>OUT C</code> bị ghim lệch gần $+11\text{ V}$ hoặc mất nửa chu kỳ.</p>
+<p><strong>Từ khóa:</strong> méo xuyên tâm, chế độ AB vs B, mất dòng tĩnh <code>T4–T5</code>.</p>
+</div></details><details class="hoi"><summary>Nếu tháo bỏ tụ bù tần số $C_{3} = 3{,}3\text{ nF}$ thì mạch có thể gặp hiện tượng gì khi đóng J4?</summary><div class="dap">
+<p>Khi thiếu $C_{3}$, cực trội vòng hở $f_{H0} = 465\text{ Hz}$ biến mất nên độ lợi vòng hở còn lớn ở vùng cao tần nơi độ trễ pha qua 3 tầng chạm $-180^{\circ}$. Với hệ số phản hồi mạnh <code>J4</code> ($|\beta_{\text{ht}}A| \ge 1$), hồi tiếp âm biến thành hồi tiếp dương gây vọt đỉnh biên độ hoặc tự kích dao động làm nhòe dày vệt sóng trên dao động ký.</p>
+<p><strong>Từ khóa:</strong> mất cực trội Miller, trễ pha $-180^{\circ}$, tự kích dao động cao tần.</p>
+</div></details><details class="hoi"><summary>Tại sao ở mục 3.1 khi đo vòng kín với J4, tín hiệu tại C1 và C2 lại nhỏ và không đối xứng nhau?</summary><div class="dap">
+<p>Nhờ vòng hồi tiếp âm giữ chặt <a href="../../Khai%20niem/Dat_ao.html" class="wiki" data-id="Khai niem/Dat_ao">đất ảo</a> bám theo cửa <code>+</code> ($v_{2} = 19{,}9\text{ mV}_{pp} \approx v_{1} = 20{,}0\text{ mV}_{pp}$), hiệu vào vi sai $v_{id} = v_{\text{out}}/A_{0}$ chỉ còn khoảng $0{,}081\text{ mV}_{pp}$ nên tín hiệu tại <code>C1, C2</code> nhỏ hơn nhiều lúc hở vòng. Hai kênh không đối xứng vì <code>C1</code> chịu tải trực tiếp từ base <code>T4</code> ($r_{\pi 4} \approx 834\ \Omega$, thế tĩnh ghim $+11{,}3\text{ V}$) còn <code>C2</code> để hở tải.</p>
+<p><strong>Từ khóa:</strong> $v_{id} \approx 0{,}081\text{ mV}_{pp}$, đất ảo bám cửa <code>+</code>, <code>C1</code> gánh tải <code>B4</code>.</p>
+</div></details><details class="hoi"><summary>Khi đo Bảng A3-B3 từ $50\text{ Hz}$ đến $1\text{ MHz}$ cần đặt ghép kênh, thang biên độ và thao tác máy phát thế nào?</summary><div class="dap">
+<p>Đặt cả <code>CH1</code> và <code>CH2</code> ghép <code>AC</code> để chặn thành phần offset DC đầu ra và thế tĩnh cao ở <code>C1, C2</code>. Đặt <code>CH1</code> thang $5\text{ mV/div}$ và tại từng mốc tần số phải chỉnh lại máy phát giữ đúng $20{,}0\text{ mV}_{pp}$ ($4{,}00$ ô), đồng thời đổi dần thang <code>CH2</code> từ $0{,}5\text{ V/div}$ (<code>J5</code> $1\text{ kHz}$: $1{,}88\text{ V}_{pp}$) hoặc $20\text{ mV/div}$ (<code>J4</code>: $122\text{ mV}_{pp}$) xuống $5\text{ mV/div}$ tại $1\,000\text{ kHz}$ ($13{,}9\text{ mV}_{pp}$).</p>
+<p><strong>Từ khóa:</strong> ghép <code>AC</code>, giữ chuẩn <code>CH1</code> = $20{,}0\text{ mV}_{pp}$ từng tần số, đổi thang <code>CH2</code>.</p>
+</div></details><details class="hoi"><summary>Nếu đóng J4 mà độ lợi vọt lên hàng trăm lần (xén đỉnh), hoặc sóng ra vuông kịch $\pm 10\text{–}11\text{ V}$ thì lỗi cắm dây ở đâu?</summary><div class="dap">
+<p>Độ lợi <code>J4</code> vọt lên hàng trăm lần là do cắm dây nối <code>IN2–GND</code>, khiến tụ $C_{2} = 22\ \mu\text{F}$ nối tắt $R_{8} = 1\text{ k}\Omega$ từ trên $f_{L,\text{in}} = 7{,}23\text{ Hz}$ ($\beta_{\text{AC}} = 0{,}00142$, kéo $1/\beta_{\text{AC}} \approx 705$); chỉ cần rút dây ở <code>IN2</code>. Sóng ra vuông $\pm 10\text{–}11\text{ V}$ là do đang hở vòng (chưa nối <code>J3–J4</code>/<code>J3–J5</code>, cắm nhầm <code>J3–GND</code>, hoặc nối nhầm <code>C2–B4</code>).</p>
+<p><strong>Từ khóa:</strong> lỗi cắm <code>IN2–GND</code>, $C_{2}$ nối tắt hồi tiếp AC, lỗi <code>J3–GND</code> hoặc <code>C2–B4</code>.</p>
+</div></details><details class="hoi"><summary>So sánh KĐTT rời rạc A3-2b với vi mạch LM741 về cấu trúc, thông số và dải tần làm việc?</summary><div class="dap">
+<p>Cả hai đều có chung kiến trúc 3 tầng: tầng vào vi sai, tầng KĐ áp có tải tích cực kèm tụ bù Miller và tầng ra đẩy–kéo lớp AB dùng hai diode. Tuy nhiên <code>A3-2b</code> dùng BJT rời nên độ lợi vòng hở thấp hơn nhiều ($A_{0} \approx 1\,500$, $GBW \approx 697\text{ kHz}$) và bị cắt thấp ở $f_{L,\text{in}} = 7{,}23\text{ Hz}$ do tụ $C_{1} = 22\ \mu\text{F}$, còn <a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a> ghép trực tiếp từ $0\text{ Hz}$ (DC) và khớp cặp trên đế silic nên ổn nhiệt hơn.</p>
+<p><strong>Từ khóa:</strong> kiến trúc 3 tầng giống <code>LM741</code>, ghép tụ $f_{L,\text{in}} = 7{,}23\text{ Hz}$ vs DC, $A_{0} \approx 1\,500$.</p>
+</div></details><details class="hoi"><summary>Phân biệt chân và giới hạn an toàn của cặp T6 (2SC1815), T7 (2SA1015) và cặp diode D1, D2 (1N4148)?</summary><div class="dap">
+<p>Hai BJT <code>2SC1815</code> (NPN, <code>T6</code> nối $+12\text{ V}$) và <code>2SA1015</code> (PNP, <code>T7</code> nối $-12\text{ V}$) cùng đóng vỏ TO-92, nhìn mặt chữ chân hướng xuống có thứ tự <strong><code>E – C – B</code></strong> từ trái sang phải, giới hạn $|V_{CEO}| = 50\text{ V}$, $|I_{C,\max}| = 150\text{ mA}$ và $P_{C} = 400\text{ mW}$. Hai diode <code>1N4148</code> vỏ thủy tinh DO-35 có vòng đen ở đầu Cathode hướng xuống collector <code>T5</code>, chịu $V_{RRM} = 100\text{ V}$, $I_{F(AV)} = 150\text{ mA}$ và $t_{rr} \le 4\text{ ns}$.</p>
+<p><strong>Từ khóa:</strong> <code>E – C – B</code> cho <code>C1815</code>/<code>A1015</code>, $I_{C,\max} = 150\text{ mA}$, vòng đen Cathode <code>1N4148</code>.</p>
+</div></details><details class="hoi"><summary>Nếu mở hở cả J4 và J5 khi cấp sin $20{,}0\text{ mV}_{pp}$ vào IN1 thì thấy gì, và vì sao không được chập thẳng OUT C xuống GND?</summary><div class="dap">
+<p>Khi mở cả <code>J4</code> và <code>J5</code>, mạch hoạt động hở vòng với độ lợi $A_{0} \approx 1\,500$: tín hiệu $20{,}0\text{ mV}_{pp}$ đòi hỏi đầu ra $30\text{ V}_{pp}$ vượt nguồn $\pm 12\text{ V}$ nên sóng ra bị xén thành xung vuông bão hòa $\pm 10\text{–}11\text{ V}$. Không được chập <code>OUT C</code> xuống <code>GND</code> vì nhánh đẩy–kéo <code>T6–T7</code> chỉ có trở hạn dòng $R_{13} = R_{14} = 10\ \Omega$, dễ vượt giới hạn $I_{C,\max} = 150\text{ mA}$ của transistor.</p>
+<p><strong>Từ khóa:</strong> hở vòng bão hòa $\pm 10\text{–}11\text{ V}$, $R_{13}, R_{14} = 10\ \Omega$, giới hạn $I_{C,\max} = 150\text{ mA}$.</p>
+</div></details><details class="hoi"><summary>Tại sao trên <code>Bảng A3-B3</code>, ở $1\text{ kHz}$ cấu hình <code>J5</code> khuếch đại lớn gấp hơn $15$ lần <code>J4</code>, nhưng tới $1\,000\text{ kHz}$ biên độ ra của cả hai lại tụt về bằng nhau ở mức $13{,}9\text{ mV}_{pp}$?</summary><div class="dap">
+<p>Tại $1\,000\text{ kHz}$, tần số đo đã vượt xa cả hai tần số cắt trên ($f_{H4} = 115\text{ kHz}$ và $f_{H5} = 7{,}37\text{ kHz}$), nên độ lợi vòng hở suy giảm theo dốc $-20\text{ dB/decade}$ không còn đủ dư để duy trì mức hồi tiếp khác nhau. Hai cấu hình nhập chung vào đường giới hạn vòng hở $|A_{f}| \approx GBW/f = 697\text{ kHz}/1\,000\text{ kHz} \approx 0{,}70$, đều cho ra $13{,}9\text{ mV}_{pp}$ với đầu vào $20{,}0\text{ mV}_{pp}$.</p>
+<p><strong>Từ khóa:</strong> vượt cả $f_{H4}$ và $f_{H5}$, nhập chung dốc vòng hở, giới hạn $GBW/f \approx 0{,}70$.</p>
+</div></details><details class="hoi"><summary>Vì sao dây phản hồi từ <code>J4</code> hoặc <code>J5</code> phải nối về chốt <code>J3</code> (<code>A2</code>) thay vì nối qua tụ $C_{2}$ tại chốt <code>IN2</code>, và vì sao phải mở <code>J1</code> khi đóng <code>J2</code>?</summary><div class="dap">
+<p>Nối về <code>J3</code> (<code>A2</code>) là ghép phản hồi trực tiếp DC giúp vòng hồi tiếp âm giữ ổn định điện áp tĩnh tại <code>OUT C</code> gần $0\text{ V}$; nếu đưa qua tụ $C_{2}$ ở <code>IN2</code> sẽ mất hồi tiếp DC làm trôi offset vòng hở $A_{0}$ đẩy ngay <code>OUT C</code> vào bão hòa $\pm 10\text{–}11\text{ V}$. Đồng thời phải để hở <code>J1</code>, vì đóng thêm <code>J1</code> mắc song song $R_{4} = 4{,}7\text{ k}\Omega$ với <code>T3</code> làm tổng dòng đuôi tăng hơn gấp đôi, kéo lệch cân bằng tầng 1 và đẩy <code>T4</code> vào bão hòa.</p>
+<p><strong>Từ khóa:</strong> hồi tiếp DC ổn định điểm tĩnh, mở <code>J1</code> giữ dòng đuôi <code>T3</code>.</p>
+</div></details><h2>5. Lỗi hay gặp khi trả lời</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nói sai</th>
+<th>Nói đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"<code>J4</code> có điện trở $R_{11} = 10\text{ k}\Omega$ như in trên <code>Bảng A3-B3</code>"</td>
+<td>Tiêu đề <code>Bảng A3-B3</code> in nhầm; trên bo và mục <code>3.3</code> là <code>R11 = 5K1</code> ($5{,}1\text{ k}\Omega$)</td>
+</tr>
+<tr>
+<td>"Trở hồi tiếp $100\text{ k}\Omega$ (<code>J5</code>) lớn hơn nên hệ số phản hồi lớn hơn"</td>
+<td>$\beta_{\text{ht}} = R_{8}/(R_{8}+R_{f})$ nghịch biến với $R_{f}$: <code>J4</code> ($0{,}164$) lớn hơn <code>J5</code> ($0{,}00990$)</td>
+</tr>
+<tr>
+<td>"Đo KĐTT vòng kín vẫn nối <code>IN2–GND</code> như lúc đo tầng vi sai"</td>
+<td>Phải để hở <code>IN2</code>, nếu nối <code>IN2–GND</code> thì $C_{2} = 22\ \mu\text{F}$ nối tắt hồi tiếp AC</td>
+</tr>
+<tr>
+<td>"Sơ đồ bo <code>A3-2</code> có $8$ transistor y hệt Hình 3.7"</td>
+<td>Bo <code>A3-2</code> tối giản còn $7$ BJT (<code>T1..T7</code>), thay BJT gương dòng bằng phân áp $R_{6}$–$R_{7}$</td>
+</tr>
+<tr>
+<td>"Tụ $C_{3} = 3{,}3\text{ nF}$ để nối đất nhiễu nguồn"</td>
+<td>$C_{3}$ là tụ bù Miller từ collector về base <code>T4</code> tạo cực trội ổn định pha</td>
+</tr>
+</tbody>
+</table></div></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

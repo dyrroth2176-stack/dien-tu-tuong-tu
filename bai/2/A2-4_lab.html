@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2-4 · Lab · Khuếch đại Base chung (CB)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="2/A2-4"><h1>A2-4 · Lab · Khuếch đại Base chung (CB)</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#2/A2-4">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-102 · mảng <code>A2-4</code></p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A2-4_ly_thuyet.html" class="wiki" data-id="bai/2/A2-4_ly_thuyet">Lý thuyết A2-4</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A2-4_bo.png" target="_blank"><img src="hinh/A2-4_bo.png" alt="Mảng mạch A2-4 trên bo thực nghiệm"></a><figcaption>Mảng mạch A2-4 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC đối xứng $\pm 12\text{ V}$, $3$ đồng hồ vạn năng hiện số (DMM: $2$ thang $\text{mA}$ DC, $1$ thang $\text{V}$ DC), máy phát tín hiệu, dao động ký hai kênh (que đo <code>10X</code>), dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Để hở jumper <code>J1</code> trước khi bắt đầu đo.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hai biến trở $P_{1}$ (nhánh emitter) và $P_{2}$ (nhánh collector) đặt về giữa thang trước khi bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối đầy đủ cả <strong><code>+12V</code>, <code>GND</code> và <code>-12V</code></strong> cho mảng <code>A2-4</code> (tài liệu ghi thiếu dây <code>-12V</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hai đồng hồ <code>mA</code> đặt thang $\text{mA}$ DC (độ phân giải $0{,}01\text{ mA}$ hoặc tốt hơn); vôn kế <code>V</code> đặt thang $\text{V}$ DC.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code> và <code>CH2</code> đặt ghép <code>AC</code>, hệ số que đo khớp với que đang dùng.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát (ở bước đo AC): sóng vuông, $f = 1\text{ kHz}$, $V_{\text{in}} = 50{,}0\text{ mV}_{pp}$ kiểm trực tiếp trên <code>CH1</code> <strong>sau khi</strong> đã nối vào <code>IN/A</code>.</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Đo hệ số truyền dòng alpha (mục 4 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối $2$ đồng hồ <code>mA</code> (nhánh collector trên, nhánh emitter dưới) và vôn kế <code>V</code> đúng dấu <code>+</code>/<code>-</code> in trên bo <code>A2-4</code>; giữ hở <code>J1</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Bật nguồn; dùng $P_{2}$ giữ $V_{C} &gt; 1\text{ V}$, vặn $P_{1}$ đặt lần lượt $I_{E1} = 1{,}00\text{ mA}$ và $I_{E2} = 1{,}50\text{ mA}$. Ghi $I_{C1}, I_{C2}$ vào Bảng 1, phải thấy $I_{C1} \approx 0{,}995\text{ mA}$ và $I_{C2} \approx 1{,}493\text{ mA}$ ($I_{C}$ xấp xỉ $I_{E}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tính hệ số truyền dòng $\alpha = \frac{I_{C2} - I_{C1}}{I_{E2} - I_{E1}}$ và ghi vào Bảng 2 (lý tưởng $0{,}9950$).</li>
+</ul>
+<h3>2.2 Đo khuếch đại sóng vuông không tải và có tải (mục 4 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Vặn $P_{1}$ đặt $I_{E} \approx 2{,}01\text{ mA}$ (chỉ $2{,}0\text{ mA}$, không đặt $20\text{ mA}$ như chữ in lỗi), chỉnh $P_{2}$ để vôn kế <code>V</code> chỉ $V_{C} = 6{,}0\text{ V}$ và $I_{C} = 2{,}00\text{ mA}$; tính gián tiếp $I_{B} = I_{E} - I_{C}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối máy phát (sóng vuông $1\text{ kHz}$) vào <code>IN/A</code> và <code>CH1</code>, nối <code>OUT/C</code> vào <code>CH2</code> (<code>AC</code>). Kiểm và chỉnh lại trên <code>CH1</code> đúng $50{,}0\text{ mV}_{pp}$ sau khi đã cắm vào mạch.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ hở <code>J1</code> (không tải): phải thấy sóng vuông ra tại <code>OUT/C</code> <strong>đồng pha $0^{\circ}$</strong> với <code>CH1</code>, biên độ $641\text{ mV}_{pp}$ ($A_{v0} = +12{,}82$). Ghi vào Bảng 3.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đóng <code>J1</code> (nối tải $R_{4} = 10\text{ k}\Omega$): phải thấy sóng vuông vẫn đồng pha $0^{\circ}$, biên độ sụt $23{,}1\%$ còn $493\text{ mV}_{pp}$ ($A_{vL} = +9{,}86$, tỉ số có tải / không tải là $0{,}769$). Ghi vào Bảng 3.</li>
+</ul>
+<p><img alt="Dạng sóng đồng pha và đồ thị so sánh sụt áp tải cho mảng A2-4" src="hinh/A2-4_dac_tuyen.svg" /></p>
+<p><em>Sóng vuông đồng pha $0^{\circ}$ khi hở/đóng <code>J1</code> và so sánh sụt áp tải giữa CC, CE, CB trên mảng <code>A2-4</code>.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị lý tưởng lấy từ Lý thuyết mục 4 ($\beta = 200 \implies \alpha = 0{,}9950$, $V_{T} = 25{,}85\text{ mV}$).</p>
+<p><strong>Bảng 1 — Dòng collector theo dòng emitter (<code>Bảng A2-B9</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Lần đo</th>
+<th style="text-align: right;">$I_{E}$ chỉnh $P_{1}$ (mA)</th>
+<th style="text-align: right;">$I_{C}$ lý tưởng (mA)</th>
+<th>Số đo (mA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$1$</td>
+<td style="text-align: right;">$1{,}00$</td>
+<td style="text-align: right;">$0{,}9950$</td>
+<td></td>
+</tr>
+<tr>
+<td>$2$</td>
+<td style="text-align: right;">$1{,}50$</td>
+<td style="text-align: right;">1,4925</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2 — Hệ số truyền dòng $\alpha$</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tham số</th>
+<th style="text-align: right;">Giá trị lý tưởng</th>
+<th>Số đo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\alpha = \frac{I_{C2} - I_{C1}}{I_{E2} - I_{E1}}$</td>
+<td style="text-align: right;">$0{,}9950$</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 3 — Khuếch đại sóng vuông không tải và có tải ($1\text{ kHz}, V_{\text{in}} = 50\text{ mV}_{pp}, I_{C} = 2{,}00\text{ mA}, V_{C} = 6{,}0\text{ V}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Trạng thái <code>J1</code></th>
+<th style="text-align: right;">$V_{\text{out}}$ lý tưởng ($\text{mV}_{pp}$)</th>
+<th>Số đo ($\text{mV}_{pp}$)</th>
+<th style="text-align: right;">$A_{v}$ lý tưởng</th>
+<th>Số đo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hở <code>J1</code> (không tải)</td>
+<td style="text-align: right;">641</td>
+<td></td>
+<td style="text-align: right;">$+12{,}82$</td>
+<td></td>
+</tr>
+<tr>
+<td>Đóng <code>J1</code> ($R_{4} = 10\text{ k}\Omega$)</td>
+<td style="text-align: right;">493</td>
+<td></td>
+<td style="text-align: right;">$+9{,}86$</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Tỉ số biên độ có tải / không tải lý tưởng đạt $0{,}769$ (sụt $23{,}1\%$).</em></p>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$ AC)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng vào</td>
+<td><code>CH1</code>, <code>AC</code></td>
+<td>$20\text{ mV/div}$, $0{,}2\text{ ms/div}$</td>
+<td>$50\text{ mV}_{pp}$ chiếm $2{,}50$ ô dọc; chu kỳ $1\text{ ms}$ chiếm $5{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Sóng ra (hở <code>J1</code>)</td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>$200\text{ mV/div}$, $0{,}2\text{ ms/div}$</td>
+<td>$641\text{ mV}_{pp}$ chiếm $3{,}21$ ô dọc, đồng pha $0^{\circ}$ với <code>CH1</code></td>
+</tr>
+<tr>
+<td>Sóng ra (đóng <code>J1</code>)</td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>$200\text{ mV/div}$, $0{,}2\text{ ms/div}$</td>
+<td>$493\text{ mV}_{pp}$ chiếm $2{,}47$ ô dọc, giảm rõ $23{,}1\%$ so với khi hở <code>J1</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ba DMM đặt $2$ thang $\text{mA}$ DC (đọc $1{,}00\text{–}2{,}01\text{ mA}$) và $1$ thang $\text{V}$ DC (đọc $V_{C} = 6{,}0\text{ V}$).</p>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$I_{E} = 0$, $I_{C} = 0$, $V_{C} = +12\text{ V}$, <code>OUT/C</code> phẳng $0\text{ V}$</td>
+<td>Đã nối đủ dây <code>-12V</code> chưa; đồng hồ <code>mA</code> nhánh dưới có hở mạch/đứt cầu chì không</td>
+</tr>
+<tr>
+<td>$I_{C} = 0$, $V_{C} \approx 0\text{ V}$ dù $I_{E}$ vẫn chỉnh bình thường</td>
+<td>Đồng hồ <code>mA</code> nhánh trên bị hở mạch hoặc đứt cầu chì thang $\text{mA}$</td>
+</tr>
+<tr>
+<td>Đồng hồ <code>mA</code> hoặc <code>V</code> hiện dấu trừ <code>-</code></td>
+<td>Cắm ngược hai đầu <code>+</code>/<code>-</code> của DMM so với ký hiệu in trên bo</td>
+</tr>
+<tr>
+<td>$V_{C}$ tụt sát $0\text{ V}$ và sóng ra bị xén đáy</td>
+<td>Vặn $P_{2}$ quá lớn đẩy <code>T1</code> vào vùng bão hòa → giảm $P_{2}$ đưa $V_{C}$ về $+6{,}0\text{ V}$</td>
+</tr>
+<tr>
+<td>$V_{\text{out}}$ nhỏ hơn dự đoán dù $V_{C} = 6{,}0\text{ V}$</td>
+<td>Máy phát chỉnh $50\text{ mV}_{pp}$ lúc chưa cắm vào <code>IN/A</code> → chỉnh lại <code>CH1</code> đúng $50{,}0\text{ mV}_{pp}$ khi đã nối tải (vì $R_{\text{in}} \approx 233\ \Omega$)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt $C_{2}$, nối tắt $R_{2}$): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p>Mạch không có câu đề cương riêng; thường được hỏi kèm <strong>Câu 4-Bài 2</strong> để đối chiếu đặc trưng của ba sơ đồ CE, CB, CC. Nếu cán bộ yêu cầu kiểm chứng trên bo <code>A2-4</code>: cấp đủ <code>+12V, GND, -12V</code>, đặt $I_{C} = 2{,}00\text{ mA}, V_{C} = 6{,}0\text{ V}$, cấp sóng vuông <code>1 kHz, 50 mVpp</code> vào <code>IN/A</code> (<code>CH1</code>). Chỉ cho cán bộ thấy sóng ra tại <code>OUT/C</code> (<code>CH2</code>) <strong>đồng pha $0^{\circ}$</strong> ($641\text{ mV}_{pp}$ khi hở <code>J1</code>), và khi đóng <code>J1</code> ($R_{4} = 10\text{ k}\Omega$) biên độ <strong>sụt $23{,}1\%$</strong> xuống $493\text{ mV}_{pp}$ (tương tự CE <code>A2-2</code> vì cùng có $R_{\text{out}} \approx 3{,}0\text{ k}\Omega$).</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li><strong>Cảnh báo trị số in lụa <code>R1 = 10K</code>, <code>P1 = 1K</code> trên bo vs bảng đo:</strong> trên hình bo <code>A2-4</code>, nhánh chia áp emitter ghi $P_{1} = 1\text{ k}\Omega$ (nối <code>GND</code>) và $R_{1} = 10\text{ k}\Omega$ (nối <code>-12V</code>). Nếu bo hàn đúng trị số in lụa này thì dòng tối đa chỉ đạt $I_{E,\max} = \frac{1{,}091 - 0{,}65}{909 + 220} \approx 0{,}39\text{ mA}$, nhỏ hơn mức $1{,}0\text{–}2{,}0\text{ mA}$ của Bảng 1 và 3. Bo thật tại bàn đo có thể đã đổi trị số (như $R_{1} = 1\text{ k}\Omega, P_{1} = 10\text{ k}\Omega$); nếu mạch chỉ kéo tới $\sim 0{,}39\text{ mA}$ thì ghi theo đúng số đọc trên hai DMM ở hai mức dòng khả dĩ.</li>
+<li><strong>Sai số khi đọc Bảng 1:</strong> chênh lệch $\Delta I_{B} = 2{,}5\ \mu\text{A} = 0{,}0025\text{ mA}$ nhỏ hơn độ phân giải $0{,}01\text{ mA}$ của DMM thang $\text{mA}$, nên số đọc $I_{C}$ và $I_{E}$ dễ bằng nhau hoặc lệch một chữ số cuối.</li>
+<li><strong>Lỗi chế bản trong tài liệu gốc:</strong> tiêu đề đánh trùng số <code>3.</code> (đúng thứ tự là <code>4.</code>); quên nhắc dây nguồn <code>-12V</code>; in nhầm <code>20 mA</code> cho dòng emitter ở $Q$ (đúng là $2{,}0\text{ mA}$); yêu cầu đo trực tiếp $I_{B}$ dù cực <code>B</code> hàn cứng xuống <code>GND</code> (phải tính $I_{B} = I_{E} - I_{C}$).</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

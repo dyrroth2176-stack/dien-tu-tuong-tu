@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A4-1 · Khuếch đại JFET cực nguồn chung (CS)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A4-1 · Khuếch đại JFET cực nguồn chung (CS)</h1>
+<blockquote>
+<p>Bo AE-104 · mảng <code>A4-1</code> · Câu đề cương: Câu 1-Bài 4</p>
+<p>Mảng mạch <code>A4-1</code> khảo sát đặc tuyến một chiều và khả năng khuếch đại xoay chiều của <a href="../../Khai%20niem/JFET.html" class="wiki" data-id="Khai niem/JFET">JFET</a> kênh N <code>2SK30A</code> mắc theo cấu hình cực nguồn chung (Common Source — CS), tương đương tầng <a href="../../Khai%20niem/Khuech_dai_CE.html" class="wiki" data-id="Khai niem/Khuech_dai_CE">khuếch đại CE</a> của BJT. Tầng CS dùng JFET cho tổng trở vào cỡ mêgaôm và tạp âm tần thấp nhỏ, thường dùng làm tầng đầu cho micro điện dung, đầu dò áp điện và tiền khuếch đại âm tần độ nhạy cao.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A4-1_bo.png" target="_blank"><img src="hinh/A4-1_bo.png" alt="Mảng mạch A4-1 trên bo thực nghiệm"></a><figcaption>Mảng mạch A4-1 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 4).</figcaption></figure>
+<p>Mảng <code>A4-1</code> (<code>COMMON SOURCE JFET AMP</code>) dùng nguồn đối xứng $\pm 12\text{ V}$ để tạo điện áp phân cực ngược âm cho cực cổng <code>G</code> của <code>T1</code> (<code>K30A</code>), đồng thời cấp nguồn dương cho mạch tải cực máng <code>D</code> qua biến trở <code>P2</code> và cặp chốt đo dòng <code>mA</code>, đo áp <code>V</code>.</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A4-1" src="hinh/A4-1_so_do.svg" /></p>
+<p><em>Sơ đồ nguyên lý mảng <code>A4-1</code> vẽ lại theo ký hiệu chuẩn từ bo thực nghiệm.</em></p>
+<h3>1.2 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt / jumper</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chốt <code>+12V</code></td>
+<td>Cực nguồn dương</td>
+<td>Thanh ngang <code>+12V</code> (đầu trên $R_{1}$, con chạy và đầu phải <code>P2</code>)</td>
+</tr>
+<tr>
+<td>Chốt <code>-12V</code></td>
+<td>Cực nguồn âm</td>
+<td>Thanh ngang <code>-12V</code> (đầu dưới $R_{2}$)</td>
+</tr>
+<tr>
+<td>Chốt <code>GND</code></td>
+<td>Đất chung</td>
+<td>Thanh <code>GND</code> phía dưới (chốt dưới <code>J3</code>, cực nguồn <code>S</code> của <code>T1</code>, chốt <code>-</code> đồng hồ <code>V</code>, hai ký hiệu đất trên bo)</td>
+</tr>
+<tr>
+<td>Chốt <code>IN</code></td>
+<td>Lối vào tín hiệu AC</td>
+<td>Bản trái của tụ $C_{1}$ ($0{,}22\ \mu\text{F}$)</td>
+</tr>
+<tr>
+<td>Chốt <code>OUT C</code></td>
+<td>Lối ra tín hiệu</td>
+<td>Cực máng <code>D</code> của <code>T1</code>, chốt <code>-</code> đồng hồ <code>mA</code> và chốt <code>+</code> đồng hồ <code>V</code></td>
+</tr>
+<tr>
+<td>Cặp chốt <code>mA</code></td>
+<td><code>+</code> / <code>-</code> (nối tiếp)</td>
+<td><code>+</code> nối đầu trái $R_{4}$; <code>-</code> nối cực máng <code>D</code> của <code>T1</code> và đường ra <code>OUT C</code></td>
+</tr>
+<tr>
+<td>Cặp chốt <code>V</code></td>
+<td><code>+</code> / <code>-</code> (song song)</td>
+<td><code>+</code> nối đường cực máng <code>D</code> – <code>OUT C</code>; <code>-</code> nối thanh <code>GND</code></td>
+</tr>
+<tr>
+<td>$R_{1}$ (<code>1K</code>)</td>
+<td>Trên / Dưới</td>
+<td>Trên nối thanh <code>+12V</code>; dưới nối chốt trái jumper <code>J1</code></td>
+</tr>
+<tr>
+<td><code>J1</code> (jumper)</td>
+<td>Trái / Phải</td>
+<td>Trái nối $R_{1}$; phải nối đầu trên biến trở <code>P1</code> (<code>10K</code>). Đóng <code>J1, J2</code> (mở <code>J3</code>) để cấp cầu phân áp $\pm 12\text{ V}$ cho <code>P1</code></td>
+</tr>
+<tr>
+<td><code>P1</code> (<code>10K</code>, biến trở)</td>
+<td>Trên / Dưới / Con chạy</td>
+<td>Trên nối chốt phải <code>J1</code>; dưới nối đồng thời chốt phải <code>J2</code> và chốt trên <code>J3</code>; con chạy nối đầu trái $R_{3}$ (<code>1M</code>)</td>
+</tr>
+<tr>
+<td><code>J2</code> (jumper)</td>
+<td>Trái / Phải</td>
+<td>Trái nối đầu trên $R_{2}$; phải nối đầu dưới <code>P1</code> và chốt trên <code>J3</code></td>
+</tr>
+<tr>
+<td>$R_{2}$ (<code>1K</code>)</td>
+<td>Trên / Dưới</td>
+<td>Trên nối chốt trái <code>J2</code>; dưới nối thanh <code>-12V</code></td>
+</tr>
+<tr>
+<td><code>J3</code> (jumper)</td>
+<td>Trên / Dưới</td>
+<td>Trên nối đầu dưới <code>P1</code> và chốt phải <code>J2</code>; dưới nối thanh <code>GND</code>. Đóng <code>J3</code> (mở <code>J1, J2</code>) để nối cổng <code>G</code> qua $R_{3}$ và <code>P1</code> xuống đất ($V_{GS} = 0\text{ V}$)</td>
+</tr>
+<tr>
+<td>$R_{3}$ (<code>1M</code>)</td>
+<td>Trái / Phải</td>
+<td>Trái nối con chạy <code>P1</code>; phải nối chung bản phải $C_{1}$ và cực cổng <code>G</code> của <code>T1</code></td>
+</tr>
+<tr>
+<td>$C_{1}$ (<code>0.22uF</code>)</td>
+<td>Trái / Phải</td>
+<td>Trái nối chốt <code>IN</code>; phải nối nút chung đầu phải $R_{3}$ – cực cổng <code>G</code> của <code>T1</code></td>
+</tr>
+<tr>
+<td><code>T1</code> (<code>K30A</code>, N-JFET)</td>
+<td><code>G</code> / <code>D</code> / <code>S</code></td>
+<td><code>G</code> nối nút $R_{3}$–$C_{1}$; <code>D</code> nối chốt <code>-</code> của <code>mA</code>, chốt <code>+</code> của <code>V</code> và <code>OUT C</code>; <code>S</code> nối thẳng thanh <code>GND</code></td>
+</tr>
+<tr>
+<td>$R_{4}$ (<code>100</code>)</td>
+<td>Trái / Phải</td>
+<td>Trái nối chốt <code>+</code> đồng hồ <code>mA</code>; phải nối đầu trái biến trở <code>P2</code> (<code>10K</code>)</td>
+</tr>
+<tr>
+<td><code>P2</code> (<code>10K</code>, biến trở)</td>
+<td>Trái / Con chạy / Phải</td>
+<td>Trái nối đầu phải $R_{4}$; con chạy và đầu phải nối chung lên thanh <code>+12V</code> (mắc kiểu điện trở biến đổi 2 cực)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Hai hình núm xoay có vạch <code>MIN</code>–<code>MAX</code> ở nửa trên mặt bo <code>A4-1</code> biểu diễn vị trí núm vặn cơ khí cho hai biến trở <code>P1</code> (trái) và <code>P2</code> (phải, nhãn <code>P2</code> dưới núm vặn bị chân hàn giữa che một phần nhưng ký hiệu <code>P2 10K</code> cạnh $R_{4}$ in rõ).</p>
+</blockquote>
+<h3>1.3 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code></td>
+<td><a href="../../Linh%20kien/2SK30A.html" class="wiki" data-id="Linh kien/2SK30A">2SK30A</a> (<code>K30A</code>, N-JFET)</td>
+<td>Phần tử khuếch đại điều khiển bằng điện áp $V_{GS} \le 0$</td>
+<td>JFET âm tần tạp âm thấp của Toshiba: $V_{GDS} = -50\text{ V}$, $I_{DSS} = 0{,}3\text{–}6{,}5\text{ mA}$, $V_{P} = -0{,}4\text{–}-5{,}0\text{ V}$, $|I_{GSS}| \le 1\text{ nA}$</td>
+</tr>
+<tr>
+<td>$R_{1}, R_{2}$</td>
+<td>$1\text{ k}\Omega$</td>
+<td>Hai điện trở chặn ở đầu trên và đầu dưới biến trở phân cực cổng <code>P1</code></td>
+<td>Tạo dòng phân áp $I_{P1} = \frac{24}{12\text{ k}\Omega} = 2{,}00\text{ mA}$, giới hạn dải điện áp con chạy <code>P1</code> trong $[-10{,}0;\; +10{,}0]\text{ V}$ và bảo vệ nguồn $\pm 12\text{ V}$</td>
+</tr>
+<tr>
+<td><code>P1</code></td>
+<td>$10\text{ k}\Omega$</td>
+<td>Biến trở điều chỉnh điện áp phân cực cổng $U_{V} = V_{GS}$</td>
+<td>Trở kháng Thévenin tối đa tại điểm giữa cầu <code>R1–P1–R2</code> là $6\text{ k}\Omega \parallel 6\text{ k}\Omega = 3{,}0\text{ k}\Omega \ll R_{3} = 1\text{ M}\Omega$, giữ thế $U_{V}$ cứng khi chỉnh điểm làm việc $Q$</td>
+</tr>
+<tr>
+<td><code>J1</code>, <code>J2</code>, <code>J3</code></td>
+<td>Jumper chọn chế độ cổng</td>
+<td>Đóng <code>J3</code> (ngắt <code>J1, J2</code>) nối cổng qua <code>R3, P1</code> xuống đất ($V_{GS} = 0$); ngắt <code>J3</code>, đóng <code>J1, J2</code> nối cầu phân áp $\pm 12\text{ V}$</td>
+<td>Cho phép chuyển nhanh giữa phép đo trạng thái $V_{GS} = 0$ (xác định $I_{DSS}$ / vùng ohmic) và quét $V_{GS}$ phân cực ngược</td>
+</tr>
+<tr>
+<td>$R_{3}$</td>
+<td>$1\text{ M}\Omega$</td>
+<td>Điện trở cấp áp phân cực từ con chạy <code>P1</code> vào cổng <code>G</code>, đồng thời ấn định tổng trở vào AC</td>
+<td>Do $|I_{GSS}| \le 1\text{ nA}$, sụt áp DC trên $R_{3}$ dưới $1{,}0\text{ mV}$ ($V_{GS} \approx U_{V}$), trong khi $R_{\text{in}} \approx 1\text{ M}\Omega$ giữ suy hao nguồn $50\text{ }\Omega$ chỉ $0{,}005\%$</td>
+</tr>
+<tr>
+<td>$C_{1}$</td>
+<td>$0{,}22\text{ }\mu\text{F}$</td>
+<td>Tụ ghép lối vào từ chốt <code>IN</code> tới cực cổng <code>G</code>, chặn DC và dẫn AC</td>
+<td>Cùng $R_{3} = 1\text{ M}\Omega$ cho tần số cắt dưới $f_{L} = \frac{1}{2\pi R_{3}C_{1}} \approx 0{,}72\text{ Hz} \ll 1\text{ kHz}$, không làm méo sóng vuông $1\text{ kHz}$</td>
+</tr>
+<tr>
+<td><code>P2</code>, $R_{4}$</td>
+<td><code>P2</code> = $10\text{ k}\Omega$, $R_{4} = 100\text{ }\Omega$</td>
+<td>Nhánh tải cực máng $R_{D} = R_{4} + R_{P2} \in [0{,}1;\; 10{,}1]\text{ k}\Omega$</td>
+<td><code>P2</code> quét độ dốc đường tải và chỉnh $V_{DSQ}$; $R_{4} = 100\text{ }\Omega$ hạn dòng tối đa $\le 120\text{ mA}$ khi vặn <code>P2</code> về $0$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<h3>2.1 Khảo sát đặc tuyến một chiều DC (mục 1.1)</h3>
+<ol>
+<li><strong>Cấp nguồn và mắc đồng hồ đo:</strong> Nối <code>+12V</code>, <code>-12V</code> và <code>GND</code> cho mảng <code>A4-1</code>. Nối đồng hồ đo dòng hiện số (thang <code>mA</code>) vào cặp chốt <code>mA</code> (đúng cực <code>+</code>/<code>-</code>), nối đồng hồ đo áp hiện số (thang <code>V</code>) vào cặp chốt <code>V</code> (đo trực tiếp $V_{DS}$ vì cực nguồn <code>S</code> nối <code>GND</code>). <em>Lý do:</em> Cặp chốt <code>mA</code> mắc nối tiếp trực tiếp trên nhánh máng; bỏ trống sẽ làm hở mạch hoàn toàn ($I_{D} = 0$).</li>
+<li><strong>Trạng thái $V_{GS} = 0\text{ V}$:</strong> Đóng <code>J3</code>, ngắt <code>J1</code> và <code>J2</code>. Bật nguồn, ghi $I_{D}, V_{DS}$, sau đó chỉnh <code>P2</code> về phía điện trở lớn để đưa $I_{D}$ về khoảng $1\text{ mA}$. <em>Lý do:</em> Kiểm chứng JFET là linh kiện thường dẫn ($I_{D} &gt; 0$ ngay cả khi $V_{GS} = 0\text{ V}$).</li>
+<li><strong>Quét điện áp cổng $U_{V}$ (Bảng <code>A4-B2</code>):</strong> Ngắt <code>J3</code>, đóng <code>J1</code> và <code>J2</code>. Dùng đồng hồ vạn năng (DMM) đo $U_{V}$ tại con chạy <code>P1</code> (trước $R_{3}$) và chỉnh <code>P1</code> trong miền <strong>âm</strong> từ ngưỡng khóa $V_{P}$ lên $0\text{ V}$, ghi cặp $(I_{D}, V_{DS})$ vào Bảng <code>A4-B2</code>. <em>Lý do:</em> Chỉ miền $U_{V} \le 0$ mới phân cực ngược tiếp giáp cổng–nguồn; đo trước $R_{3}$ tránh sai số chia áp $9{,}1\%$ của DMM $10\text{ M}\Omega$ với $R_{3} = 1\text{ M}\Omega$.</li>
+<li><strong>Đo họ đặc tuyến lối ra $I_{D} = f(V_{DS})$ (Câu 1-Bài 4):</strong> Giữ cố định từng mức $U_{V} = V_{GS}$ ($0\text{ V};\; -0{,}5\text{ V};\; -1{,}0\text{ V};\; -1{,}5\text{ V}$) rồi vặn <code>P2</code> từ cực đại về cực tiểu để quét $V_{DS}$ từ vùng ohmic sang vùng bão hòa, ghi $(V_{DS}, I_{D})$ cho từng đường.</li>
+</ol>
+<h3>2.2 Khảo sát khuếch đại xoay chiều AC (mục 1.2)</h3>
+<ol>
+<li><strong>Đặt điểm làm việc tĩnh $Q$:</strong> Giữ <code>J1, J2</code> đóng, <code>J3</code> ngắt. Rút dây DMM khỏi cực cổng sau khi chỉnh <code>P1</code> ($V_{GS} &lt; 0$) và <code>P2</code> sao cho $I_{DQ} \approx 1\text{–}2\text{ mA}$ và $V_{DSQ} \approx 6\text{ V}$. <em>Lý do:</em> Điểm $Q$ ở giữa đường tải cho biên độ ra không méo lớn nhất; rút DMM tránh thu nhiễu $50\text{ Hz}$ qua $R_{3} = 1\text{ M}\Omega$.</li>
+<li><strong>Nối máy phát và dao động ký (Bảng <code>A4-B3</code>):</strong> Đặt máy phát sóng vuông $f = 1\text{ kHz}$, biên độ từ $10\text{ mV}$ đến $500\text{ mV}$, nối tới <code>IN</code> và <code>CH1</code>. Nối <code>OUT C</code> tới <code>CH2</code>, đặt <strong>cả hai kênh ở chế độ ghép <code>AC</code></strong>. <em>Lý do:</em> Chốt <code>OUT C</code> nối thẳng cực máng (không có tụ ghép ra) nên mang thành phần DC $V_{DSQ} \approx 6\text{ V}$; ghép <code>AC</code> giúp đọc chính xác biên độ xoay chiều nhỏ.</li>
+<li><strong>Đo đáp ứng tần số và độ sụt biên độ vào (Bảng <code>A4-B4</code>):</strong> Giữ $V_{\text{in}} = 100\text{ mV}$, chuyển sang sóng sin, quét tần số từ thấp đến cao và ghi $V_{\text{out}}, A$. Cuối cùng đo $V_{\text{in}}$ khi cắm dây vào <code>IN</code> rồi tháo dây đo biên độ hở mạch của máy phát để tính độ suy hao do $R_{\text{in}}$.</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Cơ sở phương trình kênh dẫn và mô hình tín hiệu nhỏ được trình bày trong <a href="../../Khai%20niem/JFET.html" class="wiki" data-id="Khai niem/JFET">JFET</a>, <a href="../../Khai%20niem/Khuech_dai_FET.html" class="wiki" data-id="Khai niem/Khuech_dai_FET">Khuếch đại FET</a>, <a href="../../Khai%20niem/Diem_lam_viec_duong_tai.html" class="wiki" data-id="Khai niem/Diem_lam_viec_duong_tai">Điểm làm việc và đường tải</a> và <a href="../../Khai%20niem/Dap_ung_tan_so.html" class="wiki" data-id="Khai niem/Dap_ung_tan_so">Đáp ứng tần số</a>. Trên mảng <code>A4-1</code>, nguyên lý và đường đi dòng điện diễn ra như sau:</p>
+<ul>
+<li><strong>Chế độ một chiều DC:</strong><ul>
+<li><em>Mạch lực máng–nguồn:</em> Dòng $I_{D}$ đi từ <code>+12V</code> $\to P_{2} \to R_{4}\,(100\text{ }\Omega) \to$ đồng hồ <code>mA</code> $\to$ cực máng <code>D</code> $\to$ kênh bán dẫn <code>n</code> của <code>2SK30A</code> $\to$ cực nguồn <code>S</code> $\to$ <code>GND</code>. Phương trình đường tải DC theo <a href="../../Khai%20niem/Dinh_luat_Kirchhoff.html" class="wiki" data-id="Khai niem/Dinh_luat_Kirchhoff">định luật Kirchhoff</a> là $V_{DS} = 12 - I_{D}(R_{4} + R_{P2})$.</li>
+<li><em>Mạch phân cực cổng:</em> Khi đóng <code>J1, J2</code> (ngắt <code>J3</code>), dòng phân áp $2{,}00\text{ mA}$ chảy độc lập từ <code>+12V</code> $\to R_{1} \to \text{J1} \to P_{1} \to \text{J2} \to R_{2} \to$ <code>-12V</code>. Cực cổng <code>G</code> chỉ lấy điện thế âm $U_{V} = V_{GS}$ qua $R_{3} = 1\text{ M}\Omega$ với dòng $I_{G} \approx 0$ vì <a href="../../Khai%20niem/Tiep_giap_pn.html" class="wiki" data-id="Khai niem/Tiep_giap_pn">tiếp giáp p-n</a> cổng–kênh phân cực ngược.</li>
+</ul>
+</li>
+<li><strong>Chế độ xoay chiều AC:</strong> Tín hiệu $v_{\text{in}}$ qua tụ $C_{1} = 0{,}22\text{ }\mu\text{F}$ đặt trực tiếp lên cực cổng ($v_{gs} = v_{\text{in}}$). Khi $v_{\text{in}}$ tăng dương, $|V_{GS}|$ giảm làm vùng nghèo co lại, kênh mở rộng kéo tăng dòng máng $i_{d} = g_{m}v_{\text{in}}$. Sụt áp $i_{d}R_{D}$ tăng lên khiến điện thế nút <code>OUT C</code> giảm đi — tạo tín hiệu ra <strong>ngược pha $180^{\circ}$</strong> với hệ số khuếch đại $A_{v} = -g_{m}(R_{D} \parallel r_{d}) \approx -g_{m}R_{D}$.</li>
+</ul>
+<p><img alt="Họ đặc tuyến ra và đáp ứng tần số A4-1" src="hinh/A4-1_dac_tuyen.svg" /></p>
+<p><em>Hình 1. Tính toán cho mảng <code>A4-1</code> với <code>2SK30A</code> giả định ($I_{DSS} = 4{,}0\text{ mA},\; V_{P} = -2{,}5\text{ V}$): (a) Họ đặc tuyến ra $I_{D}(V_{DS})$, đường biên thắt kênh (cam), đường tải điểm $Q$ ứng với $R_{D} = 3{,}0\text{ k}\Omega$ (đỏ, $Q$ tại $6{,}12\text{ V};\; 1{,}96\text{ mA}$) và đường tải $R_{D,\max} = 10{,}1\text{ k}\Omega$ khi nối <code>J3</code> (tím, giao $V_{GS} = 0$ trong vùng ohmic tại $0{,}39\text{ V};\; 1{,}15\text{ mA}$); (b) Đáp ứng tần số $|A_{v}(f)|$ với $f_{L} \approx 0{,}72\text{ Hz}$ và $f_{H} \approx 531\text{ kHz}$.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> Mẫu <code>2SK30A</code> (nhóm GR) có $I_{DSS} = 4{,}00\text{ mA}$, $V_{P} = -2{,}50\text{ V}$, $\lambda = 0$ ($r_{d} \gg R_{D}$); từ đó $g_{m0} = -\frac{2I_{DSS}}{V_{P}} = 3{,}20\text{ mS}$ và $r_{DS0} = \frac{|V_{P}|}{2I_{DSS}} = 312{,}5\text{ }\Omega$. Nguồn $\pm 12{,}0\text{ V}$; nội trở máy phát $R_{s} = 50\text{ }\Omega$; điện dung tải tổng tại nút ra <code>OUT C</code> (dây đo $1{:}1$ và điện dung ký sinh) $C_{\text{tải}} = 100\text{ pF}$.</p>
+<h3>4.1 Chế độ DC — Bước nối <code>J3</code> và Bảng <code>A4-B2</code></h3>
+<ul>
+<li><strong>Bước đóng <code>J3</code> ($V_{GS} = 0\text{ V}$):</strong> Để hạ dòng từ $I_{DSS} = 4{,}00\text{ mA}$ xuống $1{,}00\text{ mA}$, điểm làm việc phải kéo sâu vào vùng ohmic ($V_{DS} = 0{,}335\text{ V}$, cần $R_{D} = 11{,}66\text{ k}\Omega$). Khi vặn kịch <code>P2</code> ($R_{D,\max} = 10{,}1\text{ k}\Omega$), giá trị dự đoán là $I_{D} = 1{,}15\text{ mA}$ và $V_{DS} = 0{,}390\text{ V}$.</li>
+<li><strong>Bảng <code>A4-B2</code> (giữ cố định $R_{D} = 3{,}00\text{ k}\Omega$, quét $U_{V}$ bằng <code>P1</code>):</strong> Công thức vùng bão hòa $I_{D} = I_{DSS}(1 - U_{V}/V_{P})^{2}$ và $V_{DS} = 12 - I_{D}R_{D}$ (tại $U_{V} = 0\text{ V}$, điểm giao nằm trong vùng ohmic $V_{DS} &lt; 2{,}50\text{ V}$ nên giải phương trình bậc hai vùng tuyến tính):</li>
+</ul>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$U_{V} = V_{GS}$ (V)</th>
+<th style="text-align: right;">$-2{,}50$</th>
+<th style="text-align: right;">$-2{,}00$</th>
+<th style="text-align: right;">$-1{,}50$</th>
+<th style="text-align: right;">$-1{,}00$</th>
+<th style="text-align: right;">$-0{,}50$</th>
+<th style="text-align: right;">$0{,}00$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$I_{D}$ (mA)</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$0{,}160$</td>
+<td style="text-align: right;">$0{,}640$</td>
+<td style="text-align: right;">$1{,}44$</td>
+<td style="text-align: right;">$2{,}56$</td>
+<td style="text-align: right;">$3{,}47$</td>
+</tr>
+<tr>
+<td>$V_{DS}$ (V)</td>
+<td style="text-align: right;">$12{,}00$</td>
+<td style="text-align: right;">$11{,}52$</td>
+<td style="text-align: right;">$10{,}08$</td>
+<td style="text-align: right;">$7{,}68$</td>
+<td style="text-align: right;">$4{,}32$</td>
+<td style="text-align: right;">$1{,}59$</td>
+</tr>
+<tr>
+<td>Chế độ kênh</td>
+<td style="text-align: right;">Ngắt</td>
+<td style="text-align: right;">Bão hòa</td>
+<td style="text-align: right;">Bão hòa</td>
+<td style="text-align: right;">Bão hòa</td>
+<td style="text-align: right;">Bão hòa</td>
+<td style="text-align: right;">Ohmic</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Với phép đo họ đặc tuyến ra $I_{D} = f(V_{DS})$ khi giữ cố định $V_{GS}$ và quét <code>P2</code>: các đường đặc tuyến chuyển từ vùng ohmic sang bão hòa tại ranh giới $V_{DS,\text{sat}} = V_{GS} - V_{P}$, lần lượt bằng $2{,}50\text{ V};\; 2{,}00\text{ V};\; 1{,}50\text{ V};\; 1{,}00\text{ V}$ ứng với $V_{GS} = 0;\; -0{,}50;\; -1{,}00;\; -1{,}50\text{ V}$, với mức dòng nằm ngang $4{,}00;\; 2{,}56;\; 1{,}44;\; 0{,}64\text{ mA}$.)</em></p>
+<h3>4.2 Khảo sát biên độ xoay chiều — Bảng <code>A4-B3</code></h3>
+<p>Đặt điểm tĩnh $Q$ tại $V_{GSQ} = -0{,}75\text{ V} \implies I_{DQ} = 1{,}96\text{ mA}$ (nằm trong dải $1\text{–}2\text{ mA}$ của bài thực hành), $R_{D} = 3{,}00\text{ k}\Omega$ ($R_{P2} = 2{,}90\text{ k}\Omega$), $V_{DSQ} = 6{,}12\text{ V} &gt; V_{DS,\text{sat}} = 1{,}75\text{ V}$. Độ hỗ dẫn $g_{m} = 3{,}20(1 - 0{,}75/2{,}50) = 2{,}24\text{ mS}$, độ lợi tín hiệu nhỏ $A_{v} = -g_{m}R_{D} = -6{,}72\text{ lần}$. Với sóng vuông $1\text{ kHz}$ biên độ $\pm V_{\text{in}}$, cả hai nửa chu kỳ đều nằm trong vùng bão hòa tới $V_{\text{in}} = 500\text{ mV}$ ($V_{DS,\min} = 2{,}28\text{ V} &gt; 2{,}25\text{ V}$):</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{\text{in}}$ (<code>IN</code>)</th>
+<th style="text-align: right;">$10\text{ mV}$</th>
+<th style="text-align: right;">$100\text{ mV}$</th>
+<th style="text-align: right;">$200\text{ mV}$</th>
+<th style="text-align: right;">$300\text{ mV}$</th>
+<th style="text-align: right;">$400\text{ mV}$</th>
+<th style="text-align: right;">$500\text{ mV}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$V_{DS,\min}$ / $V_{DS,\max}$ (V)</td>
+<td style="text-align: right;">$6{,}05$ / $6{,}19$</td>
+<td style="text-align: right;">$5{,}43$ / $6{,}77$</td>
+<td style="text-align: right;">$4{,}70$ / $7{,}39$</td>
+<td style="text-align: right;">$3{,}93$ / $7{,}96$</td>
+<td style="text-align: right;">$3{,}13$ / $8{,}50$</td>
+<td style="text-align: right;">$2{,}28$ / $9{,}00$</td>
+</tr>
+<tr>
+<td>Biên độ $V_{\text{out}} = \frac{V_{DS,\max}-V_{DS,\min}}{2}$</td>
+<td style="text-align: right;">$67{,}2\text{ mV}$</td>
+<td style="text-align: right;">$672\text{ mV}$</td>
+<td style="text-align: right;">$1{,}34\text{ V}$</td>
+<td style="text-align: right;">$2{,}02\text{ V}$</td>
+<td style="text-align: right;">$2{,}69\text{ V}$</td>
+<td style="text-align: right;">$3{,}36\text{ V}$</td>
+</tr>
+<tr>
+<td>$A = V_{\text{out}}/V_{\text{in}}$ (lần)</td>
+<td style="text-align: right;">$6{,}72$</td>
+<td style="text-align: right;">$6{,}72$</td>
+<td style="text-align: right;">$6{,}72$</td>
+<td style="text-align: right;">$6{,}72$</td>
+<td style="text-align: right;">$6{,}72$</td>
+<td style="text-align: right;">$6{,}72$</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Lưu ý quy luật bình phương: dù tổng biên độ $V_{\text{out}}$ giữ tỉ lệ $6{,}72$, nửa sóng dưới dịch lớn hơn nửa sóng trên — ở $500\text{ mV}$, biên dưới $-3{,}84\text{ V}$ còn biên trên $+2{,}88\text{ V}$, thể hiện méo hài bậc hai.)</em></p>
+<h3>4.3 Đáp ứng tần số (Bảng <code>A4-B4</code>) và độ mất mát biên độ vào</h3>
+<p>Tần số cắt dưới $f_{L} = \frac{1}{2\pi R_{3}C_{1}} = 0{,}723\text{ Hz}$; tần số cắt trên do nút ra $f_{H} = \frac{1}{2\pi R_{D}C_{\text{tải}}} = 530{,}5\text{ kHz}$ (mức $-3\text{ dB}$ là $4{,}75\text{ lần}$). Công thức $|A(f)| = \frac{6{,}72}{\sqrt{1 + (f_{L}/f)^{2}}\sqrt{1 + (f/f_{H})^{2}}}$ với sóng sin $V_{\text{in}} = 100\text{ mV}$:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tần số $f$</th>
+<th style="text-align: right;">$1\text{ Hz}$</th>
+<th style="text-align: right;">$10\text{ Hz}$</th>
+<th style="text-align: right;">$1\text{ kHz}$</th>
+<th style="text-align: right;">$50\text{ kHz}$</th>
+<th style="text-align: right;">$200\text{ kHz}$</th>
+<th style="text-align: right;">$500\text{ kHz}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Biên độ $V_{\text{out}}$ (mV)</td>
+<td style="text-align: right;">$544$</td>
+<td style="text-align: right;">$670$</td>
+<td style="text-align: right;">$672$</td>
+<td style="text-align: right;">$669$</td>
+<td style="text-align: right;">$629$</td>
+<td style="text-align: right;">$489$</td>
+</tr>
+<tr>
+<td>$A = V_{\text{out}}/V_{\text{in}}$ (lần)</td>
+<td style="text-align: right;">$5{,}44$</td>
+<td style="text-align: right;">$6{,}70$</td>
+<td style="text-align: right;">$6{,}72$</td>
+<td style="text-align: right;">$6{,}69$</td>
+<td style="text-align: right;">$6{,}29$</td>
+<td style="text-align: right;">$4{,}89$</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Mất mát biên độ do $R_{\text{in}}$:</strong> Với $R_{\text{in}} \approx R_{3} = 1\text{ M}\Omega$ và máy phát $R_{s} = 50\text{ }\Omega$, độ sụt theo <a href="../../Khai%20niem/Bo_chia_ap.html" class="wiki" data-id="Khai niem/Bo_chia_ap">bộ chia áp</a> là $\Delta\% = \frac{50}{10^{6} + 50} \times 100\% = 0{,}0050\%$ (với $R_{s} = 600\text{ }\Omega$ cũng chỉ $0{,}060\%$) — gần như bằng $0\%$ trên dao động ký.</li>
+</ul>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên dao động ký / đồng hồ</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quên cắm đồng hồ <code>mA</code> (hoặc không nối tắt cặp chốt <code>mA</code>)</td>
+<td>$I_{D} = 0$, đồng hồ <code>V</code> chỉ $0\text{ V}$, không có sóng ra ở <code>OUT C</code></td>
+<td>Cặp chốt <code>mA</code> mắc nối tiếp giữa $R_{4}$ và cực máng <code>D</code>; để hở sẽ cắt hoàn toàn nguồn cấp cho <code>T1</code></td>
+</tr>
+<tr>
+<td>Đóng đồng thời <code>J2</code> và <code>J3</code></td>
+<td>Mạch phân cực không xuống được điện áp âm, nguồn <code>-12V</code> gánh dòng $12\text{ mA}$ qua $R_{2} = 1\text{ k}\Omega$</td>
+<td><code>J3</code> nối tắt chân dưới <code>P1</code> xuống <code>GND</code>, khóa đầu dưới <code>P1</code> ở $0\text{ V}$ nên dải chỉnh chỉ còn dương $[0;\; +10{,}9]\text{ V}$</td>
+</tr>
+<tr>
+<td>Vặn <code>P1</code> sang nửa dương ($U_{V} &gt; +0{,}6\text{ V}$)</td>
+<td>$I_{D}$ tăng kịch trần chạm vùng ohmic, sóng ra bị bẹt mạnh ở đáy và mất độ lợi</td>
+<td>Tiếp giáp p-n cổng–nguồn dẫn thuận, ghim $V_{GS} \approx +0{,}5\text{–}0{,}6\text{ V}$ (dòng cổng hạn bởi $R_{3} = 1\text{ M}\Omega$ ở mức vài $\mu\text{A}$), làm mất tổng trở vào cao</td>
+</tr>
+<tr>
+<td>Đặt $Q$ quá thấp ($V_{DSQ} \approx 2\text{ V}$) hoặc quá gần ngắt ($I_{DQ} \approx 0{,}2\text{ mA}$)</td>
+<td>Khi tăng $V_{\text{in}}$, sóng ra bị xén đáy (vào vùng ohmic) hoặc xén đỉnh dương sát $+12\text{ V}$ (vào vùng ngắt)</td>
+<td>Biên độ dao động vượt ra khỏi khoảng tuyến tính $[V_{DS,\text{sat}};\; 12\text{ V}]$ của đường tải</td>
+</tr>
+<tr>
+<td>Quên rút dây DMM khỏi cực cổng <code>G</code> khi đo AC</td>
+<td>Sóng ra nhiễu $50\text{ Hz}$ lớn và biên độ giảm nhẹ ở tần số cao</td>
+<td>Trở $R_{3} = 1\text{ M}\Omega$ làm nút <code>G</code> nhạy với điện dung dây đo DMM và nhiễu lưới cảm ứng</td>
+</tr>
+<tr>
+<td>Hở tụ ghép vào $C_{1} = 0{,}22\text{ }\mu\text{F}$</td>
+<td>Sóng ra <code>CH2</code> mất hoàn toàn dù điểm tĩnh $Q$ bình thường</td>
+<td>Đứt đường truyền tín hiệu xoay chiều từ <code>IN</code> sang cực cổng <code>G</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 1.1:</strong> <em>"Nêu đặc điểm khác biệt giữa transistor trường (yếu tố điều khiển bằng thế) và transistor lưỡng cực (yếu tố điều khiển bằng dòng)."</em><ul>
+<li><strong>Trả lời:</strong> JFET điều khiển dòng kênh dẫn $I_{D}$ bằng điện trường từ điện áp phân cực ngược $V_{GS}$ với dòng cổng $I_{G} \approx 0$ (tổng trở vào riêng cỡ $10^{9}\text{–}10^{10}\text{ }\Omega$, đơn cực, tạp âm thấp, ổn định nhiệt tốt nhưng hỗ dẫn $g_{m} \propto \sqrt{I_{D}}$ nhỏ hơn nhiều). BJT điều khiển dòng $I_{C}$ bằng dòng phun hạt dẫn $I_{B}$ ở tiếp giáp BE thuận (tổng trở vào thấp $r_{\pi} \sim \text{vài k}\Omega$, nhưng hỗ dẫn $g_{m} = I_{C}/V_{T}$ cao gấp vài chục lần ở cùng mức dòng).</li>
+</ul>
+</li>
+<li><strong>Mục 1.1:</strong> <em>"Biểu diễn trên đồ thị các giá trị đo được giữa dòng $I_{D}$ (trục y) và thế $V_{DS}$ (trục x). So sánh kết quả đo được với thông số được mô tả trong datasheet của JFET."</em><ul>
+<li><strong>Trả lời:</strong> Nếu giữ cố định <code>P2</code> và quét <code>P1</code>, các điểm $(V_{DS}, I_{D})$ nằm trên một đường thẳng dốc âm (đường tải DC $V_{DS} = 12 - I_{D}R_{D}$). Nếu giữ cố định từng mức $V_{GS}$ rồi quét <code>P2</code>, đồ thị cho họ đặc tuyến ra gồm vùng ohmic tuyến tính bên trái và vùng bão hòa nằm ngang bên phải; giá trị $I_{DSS}$ (tại $V_{GS} = 0$) và $V_{P}$ (khi $I_{D} \to 0$) phải nằm trong dải công bố của Toshiba cho <code>2SK30A</code> ($0{,}3\text{–}6{,}5\text{ mA}$ và $-0{,}4\text{–}-5{,}0\text{ V}$).</li>
+</ul>
+</li>
+<li><strong>Mục 1.2:</strong> <em>"Biểu diễn kết quả sự phụ thuộc hệ số khuếch đại vào tần số."</em><ul>
+<li><strong>Trả lời:</strong> Đồ thị $|A(f)|$ theo trục tần số logarit có dạng thông dải phẳng quanh $|A_{v0}| \approx g_{m}R_{D}$ từ vài héc tới hàng trăm kilôhéc; suy giảm ở tần số thấp ($f &lt; f_{L} \approx 0{,}72\text{ Hz}$) do dung kháng $C_{1}$ và suy giảm ở tần số cao ($f &gt; f_{H} \sim \text{vài trăm kHz}$) do tụ ký sinh nút ra và tụ Miller $C_{gd}(1 + |A_{v}|)$.</li>
+</ul>
+</li>
+<li><strong>Mục 1.2:</strong> <em>"So sánh biên độ tín hiệu trong hai trường hợp, tính sự mất mát biên độ (%) do ảnh hưởng điện trở vào của sơ đồ."</em><ul>
+<li><strong>Trả lời:</strong> Biên độ khi nối vào <code>IN</code> gần như trùng khít biên độ không tải của máy phát (độ mất mát lý tưởng chỉ $0{,}005\%$ với $R_{s} = 50\text{ }\Omega$), chứng tỏ $R_{\text{in}} \approx 1\text{ M}\Omega \gg R_{s}$.</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3><p class="sang-van-dap">Mạch này dùng cho <a target="_top" href="../../index.html#b4/c1/van_dap">Câu 1-Bài 4</a>. Đề và phần trả lời xem ở chế độ Vấn đáp.</p><h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao trong Bảng <code>A4-B2</code> nếu chỉ vặn <code>P1</code> khi giữ yên <code>P2</code> thì đồ thị $I_{D}(V_{DS})$ lại ra một đường thẳng chứ không ra đường cong đặc tuyến ra?</strong><ul>
+<li>Khi <code>P2</code> cố định ($R_{D}$ không đổi), mọi cặp số đo $(V_{DS}, I_{D})$ đều bị ràng buộc bởi phương trình mạch ngoài $V_{DS} = 12 - I_{D}R_{D}$, nên chúng nằm trên đúng một <strong>đường tải DC</strong> thẳng dốc âm (còn đồ thị $I_{D}$ theo $U_{V}$ mới là đặc tuyến truyền đạt). Muốn vẽ một đường của họ đặc tuyến ra $I_{D} = f(V_{DS})|_{V_{GS}=\text{const}}$, phải giữ cố định <code>P1</code> và quét <code>P2</code>.</li>
+<li><em>Từ khóa cần nói:</em> đường tải DC, cố định $V_{GS}$ quét <code>P2</code>, đặc tuyến truyền đạt vs đặc tuyến ra.</li>
+</ul>
+</li>
+<li><strong>Vì sao cùng mức dòng tĩnh $I \approx 2\text{ mA}$, hệ số khuếch đại tầng CS dùng JFET trên <code>A4-1</code> ($|A_{v}| \approx 6{,}7$) lại nhỏ hơn nhiều lần so với tầng CE dùng BJT ở Bài 2?</strong><ul>
+<li>Hỗ dẫn của BJT tuân theo luật mũ nên $g_{m,\text{BJT}} = I_{C}/V_{T} \approx 75{,}8\text{ mS}$ ở $1{,}96\text{ mA}$, trong khi hỗ dẫn JFET tuân theo luật bình phương nên chỉ đạt $g_{m,\text{JFET}} = 2{,}24\text{ mS}$ — thấp hơn $33{,}9$ lần. Đổi lại, JFET đạt tổng trở vào $1\text{ M}\Omega$, lớn gấp hàng trăm lần tầng CE dùng BJT.</li>
+<li><em>Từ khóa cần nói:</em> hỗ dẫn $g_{m}$, luật bình phương vs hàm mũ, đánh đổi độ lợi và tổng trở vào.</li>
+</ul>
+</li>
+<li><strong>Vì sao ở bước đóng <code>J3</code> ($V_{GS} = 0\text{ V}$), có thể không chỉnh được dòng $I_{D}$ xuống đúng $1\text{ mA}$ hoặc thấy $V_{DS}$ nhỏ chưa tới $0{,}5\text{ V}$?</strong><ul>
+<li>Ở $V_{GS} = 0\text{ V}$, nếu còn trong vùng bão hòa thì $I_{D} = I_{DSS}$ (tới $4\text{–}6\text{ mA}$ với nhóm GR). Để ép dòng xuống khoảng $1\text{ mA}$, biến trở <code>P2</code> phải kéo $V_{DS}$ tụt sâu vào vùng ohmic ($V_{DS} \approx 0{,}39\text{ V}$ khi $R_{D} = 10{,}1\text{ k}\Omega$ với mẫu $4\text{ mA}$), nên JFET lúc đó hoạt động như một điện trở chứ không ở vùng khuếch đại.</li>
+<li><em>Từ khóa cần nói:</em> dòng bão hòa $I_{DSS}$, vùng ohmic, $R_{D,\max} = 10{,}1\text{ k}\Omega$.</li>
+</ul>
+</li>
+<li><strong>Điện trở $R_{3} = 1\text{ M}\Omega$ có thể giảm xuống $10\text{ k}\Omega$ hoặc tăng lên $100\text{ M}\Omega$ được không?</strong><ul>
+<li>Giảm xuống $10\text{ k}\Omega$ sẽ làm tổng trở vào $R_{\text{in}}$ sụt $100$ lần (mất ưu thế lớn nhất của JFET) và nâng tần số cắt dưới lên $72\text{ Hz}$. Tăng lên $100\text{ M}\Omega$ thì dòng rò ngược $I_{GSS}$ (tăng gấp đôi mỗi $+10\,{}^{\circ}\text{C}$) sẽ tạo sụt áp lệch điểm $Q$ hàng trăm milivôn và mạch thu nhiễu điện từ mạnh.</li>
+<li><em>Từ khóa cần nói:</em> tổng trở vào $R_{\text{in}}$, tần số cắt $f_{L}$, dòng rò $I_{GSS}$ theo nhiệt độ, nhiễu.</li>
+</ul>
+</li>
+<li><strong>Tại sao trên bo <code>A4-1</code> phải cấp cả nguồn âm <code>-12V</code> trong khi mạch khuếch đại MOSFET <code>A4-4</code> chỉ cần nguồn đơn <code>+12V</code>?</strong><ul>
+<li><code>2SK30A</code> là JFET kênh N thường dẫn nên cần điện áp cổng âm ($V_{GS} &lt; 0$) trong khi cực nguồn nối thẳng đất; vì thế cầu phân áp <code>P1</code> cần kéo xuống <code>-12V</code>. Ngược lại, <code>BS170</code> trên <code>A4-4</code> là E-MOSFET kênh cảm ứng cần $V_{GS} &gt; +V_{\text{th}} &gt; 0$ (cùng dấu với $V_{DD}$), nên chỉ cần phân áp trực tiếp từ <code>+12V</code>.</li>
+<li><em>Từ khóa cần nói:</em> JFET thường dẫn $V_{GS} \le 0$, cực nguồn nối đất, E-MOSFET $V_{GS} &gt; V_{\text{th}} &gt; 0$.</li>
+</ul>
+</li>
+<li><strong>Khi đo sóng vuông $1\text{ kHz}$ trên <code>A4-1</code> với $V_{\text{in}} = 500\text{ mV}$, tại sao đỉnh trên và đỉnh dưới so với đường tĩnh $V_{DSQ}$ không đối xứng dù chưa chạm ngưỡng cắt?</strong><ul>
+<li>Đặc tuyến $I_{D}(V_{GS})$ của JFET là hàm bậc hai, nên với độ lệch lớn $\pm 500\text{ mV}$ quanh $V_{GSQ} = -0{,}75\text{ V}$, độ dốc $g_{m}$ ở nửa dương ($V_{GS} = -0{,}25\text{ V}$) lớn hơn hẳn nửa âm ($V_{GS} = -1{,}25\text{ V}$). Hệ quả là nửa sóng ra đi xuống sâu hơn nửa sóng đi lên ($-3{,}84\text{ V}$ so với $+2{,}88\text{ V}$), tạo thành phần méo hài bậc hai.</li>
+<li><em>Từ khóa cần nói:</em> đặc tuyến parabol bậc hai, hỗ dẫn thay đổi theo $V_{GS}$, méo hài bậc hai.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Ký hiệu chốt và tên bảng trong tài liệu hướng dẫn:</strong> Mục 1.2 ghi nối <code>CH1</code> vào <em>"lối vào A"</em>, nhưng trên mặt bo <code>A4-1</code> chốt vào chỉ in nhãn <code>IN</code> (lối ra in <code>OUT C</code>). Dưới Bảng <code>A4-B3</code>, tài liệu in nhầm thành <em>"bảng A4-3"</em> — đúng là <code>Bảng A4-B3</code> (không nhầm với mạch khóa song song <code>A4-3</code>).</li>
+<li><strong>Tán xạ thông số <code>2SK30A</code>:</strong> Dòng $I_{DSS}$ ($0{,}3\text{–}6{,}5\text{ mA}$) và điện áp khóa $V_{P}$ ($-0{,}4\text{–}-5{,}0\text{ V}$) của <code>2SK30A</code> trải rộng giữa các nhóm <code>R, O, Y, GR</code>. Mọi bảng ở mục 4 tính cho mẫu giả định $I_{DSS} = 4{,}0\text{ mA},\; V_{P} = -2{,}5\text{ V}$; số đo trên bo thực tế phụ thuộc mẫu linh kiện cụ thể nhưng tuân theo đúng dạng đường cong và xu hướng đã trình bày.</li>
+<li><strong>Vị trí đặt que DMM đo $U_{V}$:</strong> Đo trực tiếp tại cực cổng <code>G</code> (sau $R_{3} = 1\text{ M}\Omega$) bằng DMM $10\text{ M}\Omega$ sẽ làm số đọc tụt đi $9{,}1\%$; nên đo tại đầu con chạy <code>P1</code> (trước $R_{3}$) hoặc tháo dây DMM trước khi đo khuếch đại xoay chiều.</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 4</h2><ul><li><strong class="hien-mach">A4-1 · Khuếch đại JFET cực nguồn chung (CS)</strong></li><li><a href="A4-2.html" class="wiki" data-id="bai/4/A4-2_ly_thuyet">A4-2 · Khóa tương tự nối tiếp dùng JFET</a></li><li><a href="A4-3.html" class="wiki" data-id="bai/4/A4-3_ly_thuyet">A4-3 · Khóa tương tự song song dùng JFET</a></li><li><a href="A4-4.html" class="wiki" data-id="bai/4/A4-4_ly_thuyet">A4-4 · Khuếch đại MOSFET cực nguồn chung (CS)</a></li><li><a href="A4-5.html" class="wiki" data-id="bai/4/A4-5_ly_thuyet">A4-5 · Khuếch đại MOSFET cực máng chung (CD)</a></li><li><a href="A4-6.html" class="wiki" data-id="bai/4/A4-6_ly_thuyet">A4-6 · Khuếch đại MOSFET cực cổng chung (CG)</a></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

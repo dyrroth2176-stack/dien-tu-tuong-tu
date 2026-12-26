@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A8-2 · Mạch đa hài tự dao động dùng KĐTT (nguồn đơn)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A8-2</div><h1>A8-2 · Mạch đa hài tự dao động dùng KĐTT (nguồn đơn)</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b8/A8-2/ly_thuyet">A8-2 · Mạch đa hài tự dao động dùng KĐTT (nguồn đơn)</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<p>Không có câu đề cương riêng; nội dung <code>A8-2</code> bổ trợ trực tiếp cho bài toán so sánh đa hài BJT ↔ KĐTT (liên quan <code>Câu 1-Bài 8</code> ở <a href="A8-1_ly_thuyet.html" class="wiki" data-id="bai/8/A8-1_ly_thuyet">A8-1</a>) và ứng dụng mạch trễ hồi tiếp dương của <a href="../../Khai%20niem/Trigger_Schmitt.html" class="wiki" data-id="Khai niem/Trigger_Schmitt">Trigger Schmitt</a> (<code>Câu 1-Bài 6</code>).</p>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao không thể áp dụng công thức $T \approx 2{,}2\,RC$ trong phần lý thuyết slide vào bo <code>A8-2</code> dù trên bo cũng có $R_{1} = R_{2} = 100\text{ k}\Omega$?</strong><ul>
+<li>Thứ nhất, công thức $2{,}2\,RC$ ứng với trường hợp $\beta = 0{,}5$, tức hai điện trở tạo hệ số hồi tiếp có giá trị bằng nhau ($R_{\text{đất}} = R_{\text{hồi tiếp}}$). Trên <code>A8-2</code>, $R_{1}$ và $R_{2}$ hợp thành cầu chia áp nguồn đơn có nội trở $R_{Th} = 50\text{ k}\Omega$, ghép với điện trở hồi tiếp dương riêng là $R_{3} = 4{,}7\text{ k}\Omega$, cho $\beta = 0{,}914$ và hệ số chu kỳ tới $6{,}21\,RC$ — lớn gấp $2{,}83$ lần so với $2{,}2\,RC$.</li>
+<li><em>Từ khóa cần nói:</em> nguồn đơn, cầu chia áp $R_{1}\parallel R_{2} = 50\text{ k}\Omega$, $R_{3} = 4{,}7\text{ k}\Omega$, $\beta = 0{,}914$, hệ số $6{,}21$.</li>
+</ul>
+</li>
+<li><strong>Nếu thay <code>LM741</code> trên <code>A8-2</code> bằng một KĐTT rail-to-rail chạy nguồn $+12\text{ V}$ thì tần số ở <code>P1 max</code> có thay đổi đáng kể không?</strong><ul>
+<li>Ở <code>P1 max</code> ($1{,}46\text{ kHz}$), chu kỳ lý tưởng phụ thuộc chủ yếu vào tỷ số $\beta = 0{,}914$ chứ không phụ thuộc biên độ đỉnh $V_{OH}, V_{OL}$ (vì chúng triệt tiêu khi đối xứng quanh $V_{m} = 6\text{ V}$). Tuy nhiên, KĐTT rail-to-rail mở rộng biên độ ra lên sát $0\text{–}12\text{ V}$ và nếu có Slew Rate cao hơn sẽ triệt tiêu hiện tượng biến dạng hình thang ở <code>P1 min</code>.</li>
+<li><em>Từ khóa cần nói:</em> biên độ bão hòa triệt tiêu khỏi $T$, đối xứng quanh $V_{m}$, Slew Rate ở <code>P1 min</code>.</li>
+</ul>
+</li>
+<li><strong>Vì sao tại <code>P1 min</code> (nối tắt <code>P1</code>), sóng ra trên <code>OUT</code> không còn vuông sắc nét mà trở thành hình thang và tần số thực đo thấp hơn $16{,}1\text{ kHz}$?</strong><ul>
+<li>Ở <code>P1 min</code>, tổng trở định thời chỉ còn $R_{4} = 1\text{ k}\Omega$, cho nửa chu kỳ lý tưởng $31{,}0\ \mu\text{s}$. Trong khi đó <code>LM741</code> có tốc độ biến thiên điển hình chỉ $\text{SR} = 0{,}5\text{ V}/\mu\text{s}$, nên riêng thời gian để ngõ ra đảo hết biên độ $9\text{ V}$ đã mất $18\ \mu\text{s}$ — chiếm hơn nửa độ rộng xung, làm sườn dốc nghiêng thành hình thang và làm tụ nạp chậm lại.</li>
+<li><em>Từ khóa cần nói:</em> tốc độ biến thiên $\text{SR} = 0{,}5\text{ V}/\mu\text{s}$, thời gian đảo cạnh $18\ \mu\text{s}$, xung hình thang.</li>
+</ul>
+</li>
+<li><strong>Muốn chỉnh <code>A8-2</code> thành mạch phát xung vuông có chu kỳ lấp đầy khác $50\%$ (ví dụ $70\%$) mà không đổi nguồn $+12\text{ V}$ thì mắc thêm linh kiện gì?</strong><ul>
+<li>Mắc song song với nhánh $R_{4} + P_{1}$ hai đường điện trở khác giá trị có gắn hai diode ngược chiều nhau: một diode cho dòng nạp đi qua nhánh $R_{\text{nạp}}$, diode còn lại cho dòng xả đi qua nhánh $R_{\text{xả}}$. Khi đó $t_{H} \propto R_{\text{nạp}}C$ và $t_{L} \propto R_{\text{xả}}C$ độc lập nhau.</li>
+<li><em>Từ khóa cần nói:</em> tách nhánh nạp và nhánh xả bằng hai diode ngược chiều, hai điện trở khác nhau.</li>
+</ul>
+</li>
+<li><strong>Nếu nối thêm một tụ $10\ \mu\text{F}$ song song với $R_{2}$ để lọc nhiễu nguồn cho điểm giữa ảo $V_{m}$, mạch có chạy ổn định hơn không?</strong><ul>
+<li>Không, mạch sẽ hỏng nguyên lý dao động hoặc chạy hoàn toàn khác! Tụ song song $R_{2}$ sẽ nối ngắn mạch AC chân <code>3</code> xuống đất, triệt tiêu bước nhảy hồi tiếp dương qua $R_{3}$ trong mỗi lần chuyển mạch, khiến hai ngưỡng $V_{+H}$ và $V_{+L}$ sập về sát $+6\text{ V}$ và mạch mất vòng trễ.</li>
+<li><em>Từ khóa cần nói:</em> nối tắt AC hồi tiếp dương, triệt tiêu vòng trễ Schmitt, mất ổn định dao động.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

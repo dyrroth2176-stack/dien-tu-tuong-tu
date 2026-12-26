@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A4-2 · Lab · Khóa tương tự nối tiếp dùng JFET</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="4/A4-2"><h1>A4-2 · Lab · Khóa tương tự nối tiếp dùng JFET</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#4/A4-2">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-104 · mảng <code>A4-2</code> · Câu đề cương: Câu 3-Bài 4 (nhánh nối tiếp)</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A4-2_ly_thuyet.html" class="wiki" data-id="bai/4/A4-2_ly_thuyet">Lý thuyết A4-2</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A4-2_bo.png" target="_blank"><img src="hinh/A4-2_bo.png" alt="Mảng mạch A4-2 trên bo thực nghiệm"></a><figcaption>Mảng mạch A4-2 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC điều chỉnh $0 \dots +15\text{ V}$, nguồn <code>-12V</code>, nguồn xoay chiều <code>~9V</code> (<code>AC SOURCE</code>), máy phát tín hiệu, dao động ký hai kênh, vôn kế DC (hoặc dùng <code>CH2</code> ghép <code>DC</code>), dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nguồn DC điều chỉnh $0 \dots +15\text{ V}$ vặn về $0\text{ V}$ rồi mới nối vào chốt <code>IN A</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>J1</code> mở; chốt <code>V</code> để trống. Không bao giờ đóng <code>J1</code> khi chốt <code>V</code> đang nối <code>-12V</code> (sẽ nối thẳng <code>-12V</code> vào <code>OUT C</code> và tải $R_{3} = 1{,}5\text{ k}\Omega$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất của dao động ký và chốt <code>~0V</code> (ở bước AC) nối chốt <code>GND</code> (hoặc <code>D</code>) của mảng <code>A4-2</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> ghép <code>DC</code>; khi chưa có tín hiệu, vệt hai kênh đặt trùng vạch giữa màn (vạch $0\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hệ số que đo cài trên máy khớp với que đang dùng ($1{:}1$ hoặc $1{:}10$).</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Khảo sát với tín hiệu một chiều DC (mục 2.1 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Để trống <code>CTRL</code>; đặt nguồn DC điều chỉnh ở $0{,}5\text{ V}$ và nối vào <code>IN A</code>. Nối vôn kế DC (hoặc <code>CH2</code> ghép <code>DC</code>) vào <code>OUT C</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Khóa mở (<code>V</code> $\to -12\text{ V}$):</strong> kiểm tra <code>J1</code> đang mở, nối chốt <code>V</code> tới <code>-12V</code>. Tăng $V_{\text{in}}$ lần lượt $0{,}5$; $1$; $2$; $3$; $4$; $5\text{ V}$; ghi $V_{\text{out}}$ vào Bảng 1. Phải thấy $V_{\text{out}} \approx 0\text{ V}$ trên cả dải (nếu còn áp lọt ra, kiểm tra chiều lắp thực tế của <code>D2</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Khóa đóng (<code>J1</code> nối):</strong> tháo dây <code>-12V</code> khỏi chốt <code>V</code> trước, sau đó mới đóng <code>J1</code>. Lặp lại 6 mức $V_{\text{in}}$ và ghi vào Bảng 1. Phải thấy $V_{\text{out}}$ tăng tuyến tính khoảng $0{,}364\,V_{\text{in}}$ do chia áp qua $R_{1} = 2{,}2\text{ k}\Omega$, $r_{\text{on}}$ và tải cố định $R_{3} = 1{,}5\text{ k}\Omega$ (đạt khoảng $1{,}82\text{ V}$ ở $V_{\text{in}} = 5\text{ V}$).</li>
+</ul>
+<h3>2.2 Khảo sát với tín hiệu xoay chiều AC (mục 2.2 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn, tháo nguồn DC khỏi <code>IN A</code>. Cấp nguồn xoay chiều <code>~9V</code> ($50\text{ Hz}$) từ <code>AC SOURCE</code> vào <code>IN A</code> (chốt <code>~0V</code> nối <code>GND</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đặt máy phát: xung vuông, $f = 1\text{ kHz}$, biên độ cực đại; nối vào <code>CTRL</code>. Nối <code>CH1</code> vào <code>IN A</code>, <code>CH2</code> vào <code>OUT C</code>, cả hai kênh ghép <code>DC</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Mở <code>J1</code>, nối chốt <code>V</code> tới <code>-12V</code>, bật nguồn: phải thấy bán kỳ dương và phần trên $-9{,}50\text{ V}$ bị chặn ở $0\text{ V}$, còn đáy âm dưới $-9{,}50\text{ V}$ lọt ra chỏm âm khoảng $-1{,}18\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Ngắt <code>-12V</code> khỏi chốt <code>V</code>, sau đó đóng <code>J1</code>: phải thấy sóng sin $50\text{ Hz}$ ($\pm 12{,}73\text{ V}$) bị băm thành chùm xung $1\text{ kHz}$ với bao hình khoảng $\pm 4{,}64\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Đo thế đế truyền qua:</strong> tắt nguồn, tháo nguồn <code>~9V</code> khỏi <code>IN A</code> và nối tắt <code>IN A</code> xuống <code>GND</code> (giữ <code>CTRL</code> và <code>J1</code> đóng); bật nguồn, tăng độ nhạy <code>CH2</code> lên $0{,}5\text{ V/div}$: phải thấy bậc thế đế âm khoảng $-0{,}561\text{ V}$ (khi <code>CTRL</code> $\pm 5\text{ V}$) hoặc $-1{,}21\text{ V}$ (khi $\pm 10\text{ V}$) kèm gai nhọn ở hai sườn xung.</li>
+</ul>
+<p><img alt="Đặc tuyến DC và dạng sóng đóng cắt AC trên A4-2" src="hinh/A4-2_dang_song.svg" /></p>
+<p><em>Quan hệ truyền đạt DC Bảng <code>A4-B5</code> (a) và dạng sóng đóng cắt AC <code>~9V</code> (b) trên mảng <code>A4-2</code>.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 ($I_{DSS} = 3{,}00\text{ mA}$, $V_{P} = -2{,}50\text{ V} \implies r_{\text{on}} = 417\ \Omega$, tải $R_{3} = 1{,}5\text{ k}\Omega$).</p>
+<p><strong>Bảng 1 — Đóng cắt tín hiệu một chiều DC (Bảng <code>A4-B5</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{\text{in}}$ (V)</th>
+<th>$V_{\text{out}}$ khóa mở dự đoán (V)</th>
+<th>Số đo (V)</th>
+<th>$V_{\text{out}}$ khóa đóng dự đoán (V)</th>
+<th>Số đo (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0{,}5$</td>
+<td>$0{,}00$</td>
+<td></td>
+<td>$0{,}182$</td>
+<td></td>
+</tr>
+<tr>
+<td>$1{,}0$</td>
+<td>$0{,}00$</td>
+<td></td>
+<td>$0{,}364$</td>
+<td></td>
+</tr>
+<tr>
+<td>$2{,}0$</td>
+<td>$0{,}00$</td>
+<td></td>
+<td>$0{,}729$</td>
+<td></td>
+</tr>
+<tr>
+<td>$3{,}0$</td>
+<td>$0{,}00$</td>
+<td></td>
+<td>1,09</td>
+<td></td>
+</tr>
+<tr>
+<td>$4{,}0$</td>
+<td>$0{,}00$</td>
+<td></td>
+<td>1,46</td>
+<td></td>
+</tr>
+<tr>
+<td>$5{,}0$</td>
+<td>$0{,}00$</td>
+<td></td>
+<td>1,82</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng vào AC <code>~9V</code></td>
+<td><code>CH1</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$, $5\text{ ms/div}$</td>
+<td>Đỉnh $\pm 12{,}73\text{ V}$ cách vạch giữa $2{,}55$ ô; một chu kỳ $20\text{ ms}$ chiếm $4{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Lọt đáy khi <code>V</code> $\to -12\text{ V}$</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$1\text{ V/div}$, $5\text{ ms/div}$</td>
+<td>Phần trên phẳng ở $0\text{ V}$; chỏm âm lọt $-1{,}18\text{ V}$ nằm dưới vạch giữa $1{,}18$ ô</td>
+</tr>
+<tr>
+<td>Sóng băm <code>1 kHz</code> (<code>J1</code> đóng)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$2\text{ V/div}$, $0{,}5\text{ ms/div}$</td>
+<td>Bao hình $\pm 4{,}64\text{ V}$ cách vạch giữa $2{,}32$ ô; chu kỳ băm $1\text{ ms}$ chiếm $2{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Thế đế (<code>CTRL</code> $\pm 5\text{ V}$)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$0{,}5\text{ V/div}$, $0{,}5\text{ ms/div}$</td>
+<td>Bậc thế đế $-0{,}561\text{ V}$ dưới vạch giữa $1{,}12$ ô (với $\pm 10\text{ V}$ là $-1{,}21\text{ V}$, dưới $2{,}42$ ô)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đọc mức đỉnh, đáy bằng con trỏ đo điện áp nếu máy có; không có thì đếm ô từ vạch giữa $0\text{ V}$ nhân với thang V/div.</p>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OUT C</code> bị ghim cứng ở $-12\text{ V}$ bất kể $V_{\text{in}}$</td>
+<td>Đang đóng <code>J1</code> khi chốt <code>V</code> vẫn nối <code>-12V</code> → rút ngay <code>-12V</code> khỏi chốt <code>V</code></td>
+</tr>
+<tr>
+<td>Nối <code>V</code> với <code>-12V</code> nhưng <code>OUT C</code> vẫn lọt dương</td>
+<td>Kiểm tra chiều thực tế của <code>D2</code>: nếu cathode hướng lên <code>G</code>, <code>D2</code> ghim cổng ở $-0{,}7\text{ V}$ nên khóa không ngắt hết</td>
+</tr>
+<tr>
+<td>Đóng <code>J1</code> thấy $V_{\text{out}}$ chỉ đạt $\approx 36\%$ của $V_{\text{in}}$</td>
+<td>Bình thường: do bộ chia áp gồm $R_{1} = 2{,}2\text{ k}\Omega$, $r_{\text{on}}$ và tải $R_{3} = 1{,}5\text{ k}\Omega$ gắn sẵn trên bo</td>
+</tr>
+<tr>
+<td>Đã tháo <code>-12V</code> khỏi <code>V</code> nhưng $V_{\text{out}}$ trôi chập chờn</td>
+<td>Quên đóng <code>J1</code> khi <code>CTRL</code> đang để trống làm cực cổng <code>G</code> bị treo hở mạch → đóng <code>J1</code></td>
+</tr>
+<tr>
+<td>Không thấy bậc thế đế âm lệch xuống dưới $0\text{ V}$</td>
+<td><code>CH2</code> đang ghép <code>AC</code> hoặc chưa nối tắt <code>IN A</code> xuống <code>GND</code> → chuyển <code>CH2</code> về <code>DC</code></td>
+</tr>
+<tr>
+<td>Sóng băm $1\text{ kHz}$ dính đặc thành khối sin</td>
+<td>Thang thời gian đang để chậm ($5\text{ ms/div}$) → vặn về <code>0,5 ms/div</code> để nhìn rõ từng xung băm</td>
+</tr>
+<tr>
+<td>Biên độ trên màn lớn hoặc nhỏ gấp $10$ lần</td>
+<td>Hệ số que đo cài trên máy khác que đang dùng ($1{:}1$ hoặc $1{:}10$)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt $R_{3}$, nối tắt <code>D1</code>, chập <code>T1</code>): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 3-Bài 4 — khóa nối tiếp dùng JFET trên <code>A4-2</code>.</strong> Với DC ($4\text{ V}$ vào <code>IN A</code>): mở <code>J1</code>, nối <code>V</code> tới <code>-12V</code> để chỉ khóa mở ($V_{\text{out}} \approx 0\text{ V}$); sau đó tháo <code>-12V</code> khỏi <code>V</code>, đóng <code>J1</code> để chỉ khóa đóng ($V_{\text{out}} \approx 1{,}46\text{ V}$). Với AC: cấp <code>~9V</code> vào <code>IN A</code>, xung vuông $1\text{ kHz}$ vào <code>CTRL</code>, nối <code>CH1</code> ở <code>IN A</code>, <code>CH2</code> ở <code>OUT C</code> (ghép <code>DC</code>), đóng <code>J1</code> (đã tháo <code>V</code>) chỉ sóng sin $50\text{ Hz}$ bị băm $1\text{ kHz}$ với bao hình $\pm 4{,}64\text{ V}$, rồi nối đất <code>IN A</code> để chỉ bậc thế đế âm truyền qua tại <code>OUT C</code>. (Nhánh song song xem trang <a href="A4-3_lab.html" class="wiki" data-id="bai/4/A4-3_lab">Lab A4-3</a>.)</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li><strong>Chiều <code>D2</code> thực tế:</strong> bản vẽ in mặt bo vẽ <code>D2</code> (<code>1N4148</code>) với pad vuông + vạch đen (cathode) hướng lên cổng <code>G</code> và pad tròn xuống <code>GND</code>; nếu hàn đúng chiều đó, <code>D2</code> ghim $V_{G} \approx -0{,}7\text{ V}$ khi cấp <code>-12V</code>. Kiểm tra vòng đen cathode trên thân thủy tinh <code>D2</code> và đo áp tại <code>G</code> nếu khóa không ngắt sạch.</li>
+<li><strong>Tải $R_{3} = 1{,}5\text{ k}\Omega$:</strong> mắc cố định từ <code>OUT C</code> xuống <code>GND</code>, nên ở trạng thái đóng $V_{\text{out}} \approx 0{,}364\,V_{\text{in}}$ (tối đa $0{,}405\,V_{\text{in}}$ nếu bỏ $r_{\text{on}}$).</li>
+<li>Thông số $r_{\text{on}} \approx 417\ \Omega$ tính theo mẫu <code>2SK30A</code> giả định $I_{DSS} = 3{,}00\text{ mA},\; V_{P} = -2{,}50\text{ V}$; mẫu thực tế có thể sai lệch vài phần trăm.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

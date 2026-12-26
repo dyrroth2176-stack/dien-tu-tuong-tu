@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<script>if (window.top !== window) document.documentElement.className = "nhung";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mô hình tín hiệu nhỏ BJT — Thư viện Điện tử tương tự</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<header><button id="nut-ben" aria-label="Mở danh mục">☰</button><a class="logo" href="../thu_vien.html">Điện tử tương tự</a>
+<input id="tim" type="search" placeholder="Tìm khái niệm…" autocomplete="off"><div id="ket-qua"></div></header>
+<div class="khung"><aside id="ben"><nav><a class="muc-lon" href="../thu_vien.html">Thư viện</a><details open><summary>Khái niệm <span class='dem'>75</span></summary><ul><li><a href="../Khai%20niem/Anh_huong_nhiet_do_diode.html">Ảnh hưởng của nhiệt độ lên diode</a></li><li><a href="../Khai%20niem/BJT_lam_khoa.html">BJT làm khóa chuyển mạch điện tử</a></li><li><a href="../Khai%20niem/Bo_chia_ap.html">Bộ chia áp</a></li><li><a href="../Khai%20niem/Bo_cong.html">Bộ cộng điện áp (Mạch lấy tổng đại số)</a></li><li><a href="../Khai%20niem/Ghep_quang.html">Bộ ghép quang</a></li><li><a href="../Khai%20niem/Bo_logarit_ham_mu.html">Bộ lôgarit và hàm mũ</a></li><li><a href="../Khai%20niem/Bo_so_sanh.html">Bộ so sánh</a></li><li><a href="../Khai%20niem/Bo_tich_phan.html">Bộ tích phân</a></li><li><a href="../Khai%20niem/Bo_tru.html">Bộ trừ điện áp (Mạch khuếch đại hiệu)</a></li><li><a href="../Khai%20niem/Bo_vi_phan.html">Bộ vi phân</a></li><li><a href="../Khai%20niem/Chinh_luu.html">Chỉnh lưu</a></li><li><a href="../Khai%20niem/Cong_huong_LC.html">Cộng hưởng LC</a></li><li><a href="../Khai%20niem/Dac_tuyen_BJT.html">Đặc tuyến BJT</a></li><li><a href="../Khai%20niem/Dap_ung_tan_so.html">Đáp ứng tần số của bộ khuếch đại</a></li><li><a href="../Khai%20niem/Dat_ao.html">Đất ảo</a></li><li><a href="../Khai%20niem/Decibel.html">Decibel</a></li><li><a href="../Khai%20niem/Diem_lam_viec_duong_tai.html">Điểm làm việc và đường tải</a></li><li><a href="../Khai%20niem/Dien_tro_dong.html">Điện trở động của diode</a></li><li><a href="../Khai%20niem/Dieu_bien_AM.html">Điều biên AM</a></li><li><a href="../Khai%20niem/Dieu_khien_pha.html">Điều khiển pha</a></li><li><a href="../Khai%20niem/Dieu_kien_dao_dong.html">Điều kiện dao động</a></li><li><a href="../Khai%20niem/Dieu_tan_FM.html">Điều tần FM</a></li><li><a href="../Khai%20niem/Dinh_luat_Kirchhoff.html">Định luật Kirchhoff</a></li><li><a href="../Khai%20niem/Dinh_luat_Ohm.html">Định luật Ohm</a></li><li><a href="../Khai%20niem/LED.html">Diode phát quang (LED)</a></li><li><a href="../Khai%20niem/FET_lam_khoa.html">FET làm khóa tương tự</a></li><li><a href="../Khai%20niem/Ghep_tang.html">Ghép tầng trong bộ khuếch đại nhiều tầng</a></li><li><a href="../Khai%20niem/CMRR.html">Hệ số nén tín hiệu đồng pha (CMRR)</a></li><li><a href="../Khai%20niem/Hoi_tiep_am.html">Hồi tiếp âm trong mạch khuếch đại</a></li><li><a href="../Khai%20niem/Khuech_dai_CB.html">Khuếch đại Base chung (CB)</a></li><li><a href="../Khai%20niem/Khuech_dai_CC.html">Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</a></li><li><a href="../Khai%20niem/Khuech_dai_dao.html">Khuếch đại đảo dùng KĐTT</a></li><li><a href="../Khai%20niem/Khuech_dai_FET.html">Khuếch đại dùng FET (CS, CD, CG)</a></li><li><a href="../Khai%20niem/Khuech_dai_CE.html">Khuếch đại Emitter chung (CE)</a></li><li><a href="../Khai%20niem/KD_khong_dao_va_lap_lai.html">Khuếch đại không đảo và bộ lặp lại điện thế</a></li><li><a href="../Khai%20niem/KDTT_ly_tuong.html">Khuếch đại thuật toán lý tưởng</a></li><li><a href="../Khai%20niem/Khuech_dai_vi_sai.html">Khuếch đại vi sai dùng BJT</a></li><li><a href="../Khai%20niem/Loc_RC_bac_mot.html">Lọc RC bậc một</a></li><li><a href="../Khai%20niem/Loc_tu_gon_song.html">Lọc tụ gợn sóng</a></li><li><a href="../Khai%20niem/Da_hai_doi.html">Mạch đa hài đợi</a></li><li><a href="../Khai%20niem/Da_hai_BJT.html">Mạch đa hài tự dao động dùng BJT</a></li><li><a href="../Khai%20niem/Da_hai_KDTT.html">Mạch đa hài tự dao động dùng KĐTT</a></li><li><a href="../Khai%20niem/Dao_dong_LC.html">Mạch dao động LC</a></li><li><a href="../Khai%20niem/Dao_dong_RC.html">Mạch dao động RC</a></li><li><a href="../Khai%20niem/Mach_dich_muc.html">Mạch dịch mức</a></li><li><a href="../Khai%20niem/Mach_dieu_bien.html">Mạch điều biên</a></li><li><a href="../Khai%20niem/Mach_han_che_bien_do.html">Mạch hạn chế biên độ</a></li><li><a href="../Khai%20niem/Xung_rang_cua.html">Mạch tạo xung răng cưa</a></li><li><a href="../Khai%20niem/Mach_tuong_duong_Thevenin.html">Mạch tương đương Thevenin</a></li><li><a href="../Khai%20niem/May_phat_ham.html">Máy phát hàm dùng KĐTT</a></li><li><a href="../Khai%20niem/Mo_hinh_gan_dung_diode.html">Mô hình gần đúng diode</a></li><li><a href="../Khai%20niem/Mo_hinh_tin_hieu_nho_BJT.html" class=hien>Mô hình tín hiệu nhỏ BJT</a></li><li><a href="../Khai%20niem/Nguon_dong_guong_dong.html">Nguồn dòng và gương dòng BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_BJT.html">Nguyên lý BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_xep_chong.html">Nguyên lý xếp chồng</a></li><li><a href="../Khai%20niem/On_ap_Zener.html">Ổn áp dùng diode Zener</a></li><li><a href="../Khai%20niem/Phan_cuc_BJT.html">Phân cực BJT</a></li><li><a href="../Khai%20niem/Phuong_trinh_Shockley.html">Phương trình Shockley</a></li><li><a href="../Khai%20niem/Qua_do_RC.html">Quá độ RC</a></li><li><a href="../Khai%20niem/Sai_so_DC_KDTT.html">Sai số một chiều (DC) của KĐTT: Điện áp lệch và dòng phân cực</a></li><li><a href="../Khai%20niem/Tach_song_duong_bao.html">Tách sóng đường bao</a></li><li><a href="../Khai%20niem/Thach_anh.html">Thạch anh và mạch dao động thạch anh</a></li><li><a href="../Khai%20niem/Thoi_gian_phuc_hoi_nguoc.html">Thời gian phục hồi ngược</a></li><li><a href="../Khai%20niem/Thyristor.html">Thyristor (SCR)</a></li><li><a href="../Khai%20niem/Tich_he_so_dai_thong.html">Tích hệ số khuếch đại – dải thông (GBW)</a></li><li><a href="../Khai%20niem/Tiep_giap_pn.html">Tiếp giáp p-n</a></li><li><a href="../Khai%20niem/Toc_do_bien_thien.html">Tốc độ biến thiên cực đại (Slew Rate)</a></li><li><a href="../Khai%20niem/MOSFET.html">Transistor trường cực cổng cách ly (MOSFET)</a></li><li><a href="../Khai%20niem/JFET.html">Transistor trường tiếp giáp (JFET)</a></li><li><a href="../Khai%20niem/Tri_hieu_dung_va_trung_binh.html">Trị hiệu dụng và giá trị trung bình</a></li><li><a href="../Khai%20niem/Triac.html">Triac</a></li><li><a href="../Khai%20niem/Trigger_Schmitt.html">Trigger Schmitt</a></li><li><a href="../Khai%20niem/Tro_khang_xoay_chieu.html">Trở kháng xoay chiều</a></li><li><a href="../Khai%20niem/Tu_dien_va_cuon_cam.html">Tụ điện và cuộn cảm</a></li><li><a href="../Khai%20niem/IC_555.html">Vi mạch định thời IC 555</a></li></ul></details><details><summary>Linh kiện <span class='dem'>17</span></summary><ul><li><a href="../Linh%20kien/1N4001.html">1N4001 — Diode chỉnh lưu tiếp mặt Silic công dụng chung</a></li><li><a href="../Linh%20kien/1N4007.html">1N4007 — Diode chỉnh lưu tiếp mặt Silic điện áp ngược cao</a></li><li><a href="../Linh%20kien/1N4148.html">1N4148 — Diode chuyển mạch nhanh tín hiệu nhỏ Silic</a></li><li><a href="../Linh%20kien/2SA1015.html">2SA1015 — Transistor lưỡng cực BJT loại PNP tần số âm tần</a></li><li><a href="../Linh%20kien/2SC1815.html">2SC1815 — Transistor lưỡng cực BJT loại NPN tần số âm tần</a></li><li><a href="../Linh%20kien/2SC535.html">2SC535 — Transistor lưỡng cực BJT loại NPN cao tần VHF</a></li><li><a href="../Linh%20kien/2SC828.html">2SC828 — Transistor lưỡng cực BJT loại NPN tín hiệu nhỏ và chuyển mạch</a></li><li><a href="../Linh%20kien/2SD468.html">2SD468 — Transistor lưỡng cực BJT loại NPN khuếch đại công suất tần số thấp</a></li><li><a href="../Linh%20kien/2SK30A.html">2SK30A — Transistor trường tiếp giáp N-JFET tín hiệu nhỏ tạp âm thấp</a></li><li><a href="../Linh%20kien/4N35.html">4N35 — Vi mạch ghép quang LED hồng ngoại – Phototransistor NPN</a></li><li><a href="../Linh%20kien/BS170.html">BS170 — Transistor trường N-MOSFET kênh cảm ứng tín hiệu nhỏ</a></li><li><a href="../Linh%20kien/BT136.html">BT136 — Triac cổng nhạy 4 góc phần tư 4 A</a></li><li><a href="../Linh%20kien/BT151.html">BT151 — Thyristor (SCR) công suất trung bình 12 A</a></li><li><a href="../Linh%20kien/BZX55C8V2.html">BZX55C8V2 — Diode Zener ổn áp 8,2 V – 500 mW</a></li><li><a href="../Linh%20kien/LM311.html">LM311 — Vi mạch so sánh điện áp vi sai chuyên dụng</a></li><li><a href="../Linh%20kien/LM555.html">LM555 — Vi mạch định thời đa năng (Timer 555)</a></li><li><a href="../Linh%20kien/LM741.html">LM741 — Bộ khuếch đại thuật toán đa dụng</a></li></ul></details><a class="muc-lon" href="../index.html#/bai">Bài học</a><ul class="bai"><li><a href="../index.html#/bai/1">Bài 1</a></li><li><a href="../index.html#/bai/2">Bài 2</a></li><li><a href="../index.html#/bai/3">Bài 3</a></li><li><a href="../index.html#/bai/4">Bài 4</a></li><li><a href="../index.html#/bai/5">Bài 5</a></li><li><a href="../index.html#/bai/6">Bài 6</a></li><li><a href="../index.html#/bai/7">Bài 7</a></li><li><a href="../index.html#/bai/8">Bài 8</a></li><li><a href="../index.html#/bai/9">Bài 9</a></li><li><a href="../index.html#/bai/10">Bài 10</a></li></ul></nav></aside><main><article><h1>Mô hình tín hiệu nhỏ BJT</h1>
+<blockquote>
+<p><strong>Mô hình tín hiệu nhỏ của BJT</strong> là mạng hai cửa tuyến tính tương đương nhận được khi khai triển bậc nhất các đường đặc tuyến hàm mũ phi tuyến quanh một điểm làm việc tĩnh $Q(I_{C}, V_{CE})$ đã định sẵn trong vùng tích cực. Bằng cách tách riêng phần biến thiên xoay chiều biên độ nhỏ ($|v_{be}| \ll V_{T}$) khỏi nền phân cực một chiều, mô hình này (dưới hai dạng tương đương hoàn toàn là <strong>mô hình $\pi$ lai</strong> và <strong>mô hình chữ T</strong>) cho phép tính chính xác hệ số khuếch đại áp $A_{v}$, tổng trở vào $R_{\text{in}}$ và tổng trở ra $R_{\text{out}}$ của mọi tầng khuếch đại đơn và nhiều tầng ở Bài 2, Bài 3 và Bài 7.</p>
+</blockquote>
+<div class="math-khoi">$$
+\boxed{\;g_{m} = \frac{I_{C}}{V_{T}}, \qquad r_{\pi} = \frac{\beta}{g_{m}} = \frac{\beta\,V_{T}}{I_{C}}, \qquad r_{e} = \frac{\alpha}{g_{m}} = \frac{V_{T}}{I_{E}} \approx \frac{1}{g_{m}}, \qquad r_{o} \approx \frac{V_{A}}{I_{C}}\;}
+$$</div>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu</th>
+<th>Ý nghĩa</th>
+<th>Đơn vị</th>
+<th>Giá trị gặp trong bài ($I_{C} \approx 1{,}5\text{ mA}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$g_{m}$</td>
+<td>Độ hỗ dẫn (transconductance) biến điện áp $v_{be}$ thành dòng $i_{c}$</td>
+<td>$\text{S}, \text{mA/V}$</td>
+<td>$\approx 58{,}0\text{ mA/V}$ (tại $1\text{ mA}$ là $38{,}7\text{ mA/V}$)</td>
+</tr>
+<tr>
+<td>$r_{\pi}$</td>
+<td>Điện trở động lối vào nhìn giữa Base và Emitter (khi E nối đất)</td>
+<td>$\text{k}\Omega$</td>
+<td>$\approx 3{,}45\text{ k}\Omega$ (với giả thiết $\beta = 200$)</td>
+</tr>
+<tr>
+<td>$r_{e}$</td>
+<td>Điện trở động nhìn vào cực Emitter ($r_{\pi} = (\beta + 1)r_{e}$)</td>
+<td>$\Omega$</td>
+<td>$\approx 17{,}2\text{ }\Omega$ (tại $1\text{ mA}$ là $\approx 25{,}8\text{ }\Omega$)</td>
+</tr>
+<tr>
+<td>$r_{o}$</td>
+<td>Điện trở động lối ra giữa Collector và Emitter do hiệu ứng Early</td>
+<td>$\text{k}\Omega$</td>
+<td>$\approx 50\text{–}70\text{ k}\Omega$ (với $V_{A} \approx 80\text{–}100\text{ V}$)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>1. Hình dung vật lý</h2>
+<p>Bản chất gốc của transistor BJT là một đường cong hàm mũ $i_{C} = I_{S}e^{v_{BE}/V_{T}}$ cong vút — vậy làm thế nào người ta lại dám áp dụng các công cụ tuyến tính như <a href="Nguyen_ly_xep_chong.html" class="wiki" data-id="Khai niem/Nguyen_ly_xep_chong">nguyên lý xếp chồng</a> hay <a href="Mach_tuong_duong_Thevenin.html" class="wiki" data-id="Khai niem/Mach_tuong_duong_Thevenin">mạch tương đương Thevenin</a> lên nó?</p>
+<p>Hãy hình dung bạn đang đứng trên sườn của một quả đồi hình hàm mũ rất lớn:</p>
+<ul>
+<li>Nếu nhìn toàn cảnh cả quả đồi từ chân tới đỉnh (tín hiệu lớn quét từ vùng cắt tới vùng bão hòa), mặt đất cong rõ rệt — bạn không thể thay quả đồi bằng một mặt phẳng.</li>
+<li>Nhưng nếu bạn đã leo lên đứng yên tại một độ cao cố định là <strong>điểm tĩnh $Q$</strong> (nhờ mạch <a href="Phan_cuc_BJT.html" class="wiki" data-id="Khai niem/Phan_cuc_BJT">phân cực BJT</a>), rồi chỉ bước tới bước lui quanh chỗ đứng một đoạn nhỏ xíu vài xentimét (tín hiệu xoay chiều biên độ vài milivôn), thì mảnh đất ngay dưới chân bạn <strong>trùng khít với đường tiếp tuyến thẳng tắp tại $Q$</strong>!</li>
+<li>Độ dốc của đường tiếp tuyến tại chỗ bạn đứng chính là <strong>độ hỗ dẫn $g_{m}$</strong>: bạn đứng ở lưng chừng đồi càng cao (dòng tĩnh $I_{C}$ càng lớn) thì sườn đồi hàm mũ càng dốc đứng ($g_{m}$ càng lớn, khuếch đại càng khỏe), đồng thời <a href="Dien_tro_dong.html" class="wiki" data-id="Khai niem/Dien_tro_dong">điện trở động</a> nhìn vào tiếp giáp ($r_{\pi}, r_{e}$) càng nhỏ lại!</li>
+</ul>
+<p><img alt="Mô hình tín hiệu nhỏ BJT" src="../Hinh/bjt_mo_hinh_pi.svg" /></p>
+<p><em>Hình 1. Hai sơ đồ tương đương tín hiệu nhỏ tần số thấp của BJT quanh điểm tĩnh $Q$ (đường dòng xoay chiều màu đỏ): (a) Mô hình $\pi$ lai (Hybrid-$\pi$) đặt điện trở vào $r_{\pi} = \beta / g_{m}$ bên nhánh Base, rất thuận tiện khi chân Emitter nối thẳng xuống đất xoay chiều; (b) Mô hình chữ T chuyển điện trở động xuống chân Emitter dưới dạng $r_{e} = \alpha / g_{m} \approx 1/g_{m}$, giúp giải trong nháy mắt các mạch có điện trở $R_{E}$ không thoát tụ, mạch lặp Emitter (CC) và mạch Base chung (CB).</em></p>
+<h2>2. Thiết lập</h2>
+<p><strong>Bước 1 — Tuyến tính hóa hàm mũ Shockley quanh điểm $Q$ để suy dẫn độ hỗ dẫn $g_{m}$.</strong>
+Trong vùng tích cực (tạm tách riêng hiệu ứng Early ra Bước 3), dòng Collector tức thời phụ thuộc vào điện áp tức thời $v_{BE}(t) = V_{BE} + v_{be}(t)$ theo <a href="Phuong_trinh_Shockley.html" class="wiki" data-id="Khai niem/Phuong_trinh_Shockley">phương trình Shockley</a> (hệ số lý tưởng của dòng thu BJT là $n = 1$):</p>
+<div class="math-khoi">$$
+i_{C}(t) = I_{S}\,e^{\frac{V_{BE} + v_{be}(t)}{V_{T}}} = \underbrace{I_{S}\,e^{\frac{V_{BE}}{V_{T}}}}_{I_{C}}\,e^{\frac{v_{be}(t)}{V_{T}}} = I_{C}\,e^{\frac{v_{be}(t)}{V_{T}}} \tag{1}
+$$</div>
+<p>Khai triển chuỗi Taylor cho hàm mũ $e^{x} = 1 + x + \frac{x^{2}}{2!} + \dots$ với biến không thứ nguyên $x = \frac{v_{be}}{V_{T}}$. Khi biên độ tín hiệu xoay chiều trên tiếp giáp đủ nhỏ sao cho $|v_{be}| \ll 2\,V_{T}$ (số hạng bậc hai $\frac{1}{2}(v_{be}/V_{T})^{2}$ bỏ qua được so với bậc nhất), phương trình (1) tách sạch thành tổng của dòng một chiều tĩnh $I_{C}$ và dòng xoay chiều tín hiệu nhỏ $i_{c}(t)$:</p>
+<div class="math-khoi">$$
+i_{C}(t) \approx I_{C}\!\left(1 + \frac{v_{be}(t)}{V_{T}}\right) = I_{C} + \frac{I_{C}}{V_{T}}\,v_{be}(t) \implies i_{c}(t) = g_{m}\,v_{be}(t) \tag{2}
+$$</div>
+<p>trong đó <strong>độ hỗ dẫn $g_{m}$</strong> chính là đạo hàm riêng của dòng ra theo áp điều khiển tại điểm $Q$:</p>
+<div class="math-khoi">$$
+g_{m} = \left.\frac{\partial i_{C}}{\partial v_{BE}}\right|_{Q} = \frac{I_{C}}{V_{T}} \tag{3}
+$$</div>
+<p><em>(Chú thích đối chiếu slide Bài 2 trang 6: slide lấy làm tròn điện áp nhiệt $V_{T} \approx 25\text{ mV} = \frac{1}{40}\text{ V}$ nên viết gọn $g_{m} = \frac{I_{C}}{V_{T}} \approx 40\,I_{C}$ khi $I_{C}$ tính bằng $\text{A}$; còn trong toàn bộ tài liệu và trình kiểm số chuẩn ở $T = 300\text{ K}$, ta dùng $V_{T} = 25{,}85\text{ mV}$ cho $\frac{1}{V_{T}} \approx 38{,}68\text{ V}^{-1}$).</em></p>
+<p><strong>Bước 2 — Suy dẫn $r_{\pi}$ (mô hình $\pi$ lai) và $r_{e}$ (mô hình chữ T).</strong>
+Vì trong vùng tích cực dòng xoay chiều tại ba cực giữ nguyên tỉ lệ <a href="Nguyen_ly_BJT.html" class="wiki" data-id="Khai niem/Nguyen_ly_BJT">nguyên lý BJT</a> là $i_{c} = \beta\,i_{b} = \alpha\,i_{e}$:</p>
+<ol>
+<li><strong>Nhìn từ cửa Base – Emitter (dẫn tới mô hình $\pi$ lai Hình 1a):</strong> Thế $i_{b} = \frac{i_{c}}{\beta} = \frac{g_{m}}{\beta}\,v_{be}$, theo <a href="Dinh_luat_Ohm.html" class="wiki" data-id="Khai niem/Dinh_luat_Ohm">định luật Ohm</a> cho biến thiên nhỏ ta định nghĩa điện trở vào $r_{\pi}$:
+   <div class="math-khoi">$$r_{\pi} = \frac{v_{be}}{i_{b}} = \frac{\beta}{g_{m}} = \frac{\beta\,V_{T}}{I_{C}} = \frac{V_{T}}{I_{B}} \tag{4}$$</div>
+   Khi đó nguồn dòng phụ thuộc ở cửa ra có thể viết theo hai cách tương đương hoàn toàn (như Hình 2.9a và 2.9b trên trang 6 slide Bài 2): nguồn dòng điều khiển bằng áp (VCCS) $i_{c} = g_{m}v_{be}$, hoặc nguồn dòng điều khiển bằng dòng (CCCS) $i_{c} = g_{m}(i_{b}r_{\pi}) = \beta\,i_{b}$.</li>
+<li><strong>Nhìn từ cửa Emitter – Base (dẫn tới mô hình chữ T Hình 1b):</strong> Toàn bộ dòng tổng $i_{e} = i_{b} + i_{c} = \frac{i_{c}}{\alpha} = \frac{g_{m}}{\alpha}\,v_{be}$ chảy qua chân Emitter, định nghĩa điện trở động Emitter $r_{e}$:
+   <div class="math-khoi">$$r_{e} = \frac{v_{be}}{i_{e}} = \frac{\alpha}{g_{m}} = \frac{\alpha\,V_{T}}{I_{C}} = \frac{V_{T}}{I_{E}} \approx \frac{1}{g_{m}} \quad (\text{vì } \alpha \approx 1) \tag{5}$$</div></li>
+<li><strong>Đẳng thức quy đổi trở kháng giữa hai mô hình:</strong> Chia (4) cho (5) với $\frac{\beta}{\alpha} = \beta + 1$, ta thu được cầu nối quan trọng bậc nhất khi giải mạch BJT:
+   <div class="math-khoi">$$r_{\pi} = (\beta + 1)\,r_{e} \tag{6}$$</div>
+   Kiểm chứng sự tương đương tuyệt đối ở ba cực trên Hình 1b: dòng $i_{b}$ đi vào cực <code>B</code> gặp dòng $\alpha i_{e}$ từ nguồn dòng trên cực <code>C</code> đổ xuống, theo <a href="Dinh_luat_Kirchhoff.html" class="wiki" data-id="Khai niem/Dinh_luat_Kirchhoff">định luật Kirchhoff</a> tại nút giữa tổng dòng chảy qua $r_{e}$ là $i_{b} + \alpha i_{e} = i_{e} \implies i_{b} = (1 - \alpha)i_{e} = \frac{i_{e}}{\beta + 1}$, và hiệu thế $v_{be} = i_{e}r_{e} = i_{b}(\beta + 1)r_{e} = i_{b}r_{\pi}$ — khớp từng phương trình với Hình 1a!</li>
+</ol>
+<p><strong>Bước 3 — Ghép thêm điện trở ra $r_{o}$ từ hiệu ứng Early.</strong>
+Khi tính đến độ nghiêng của <a href="Dac_tuyen_BJT.html" class="wiki" data-id="Khai niem/Dac_tuyen_BJT">đặc tuyến BJT</a> theo $v_{CE}$, vi phân toàn phần của $i_{C}(v_{BE}, v_{CE})$ cho:</p>
+<div class="math-khoi">$$
+i_{c} = \left.\frac{\partial i_{C}}{\partial v_{BE}}\right|_{Q} v_{be} + \left.\frac{\partial i_{C}}{\partial v_{CE}}\right|_{Q} v_{ce} = g_{m}\,v_{be} + \frac{v_{ce}}{r_{o}}, \qquad r_{o} = \frac{V_{A} + V_{CE}}{I_{C}} \approx \frac{V_{A}}{I_{C}} \tag{7}
+$$</div>
+<p>Số hạng cộng thêm $\frac{v_{ce}}{r_{o}}$ chính là một điện trở $r_{o}$ mắc song song trực tiếp giữa hai cực <code>C</code> và <code>E</code> của nguồn dòng $g_{m}v_{be}$.</p>
+<h2>3. Đọc hiểu</h2>
+<ul>
+<li><strong>Sự kỳ diệu của $g_{m} = I_{C}/V_{T}$ — hoàn toàn KHÔNG phụ thuộc vào $\beta$ hay kích thước BJT!</strong> Đây là kết quả đáng kinh ngạc nhất của vật lý bán dẫn lưỡng cực: ở nhiệt độ phòng $300\text{ K}$, bất kỳ con BJT silic nào (dù là transistor tín hiệu nhỏ <code>C1815</code> có $\beta = 300$ hay transistor công suất to có $\beta = 40$), hễ được phân cực ở cùng dòng tĩnh $I_{C} = 1{,}0\text{ mA}$ thì <strong>đều có độ hỗ dẫn $g_{m} \approx 38{,}7\text{ mA/V}$ giống hệt nhau</strong>! Hệ số $\beta$ không làm thay đổi $g_{m}$, mà chỉ làm thay đổi <strong>điện trở vào $r_{\pi} = \beta / g_{m}$</strong> (con BJT có $\beta$ lớn hơn rút ít dòng điều khiển $i_{b}$ hơn nên có trở vào $r_{\pi}$ lớn hơn, dễ kéo hơn).</li>
+<li><strong>Mẹo chọn nhanh mô hình $\pi$ hay mô hình T trong 3 giây khi làm bài thi:</strong><ul>
+<li><strong>Chân Emitter nối thẳng xuống đất xoay chiều</strong> (như tầng <a href="Khuech_dai_CE.html" class="wiki" data-id="Khai niem/Khuech_dai_CE">khuếch đại CE</a> đã đóng tụ thoát <code>C2</code>): dùng <strong>mô hình $\pi$ lai</strong> — cửa vào và cửa ra tách thành hai vòng đất độc lập qua nút <code>E</code> ở đáy, đọc kết quả ngay trên hình!</li>
+<li><strong>Chân Emitter có mắc nối tiếp điện trở $R_{E}$ không thoát tụ, hoặc lấy tín hiệu ở chân Emitter:</strong> dùng <strong>mô hình chữ T</strong> — vì trong mô hình T, $r_{e}$ nằm <strong>nối tiếp trực tiếp</strong> ngay trên đầu $R_{E}$ thành một tổng trở duy nhất $(r_{e} + R_{E})$! Áp dụng cho tầng CE có hồi tiếp $R_{4}$, tầng <a href="Khuech_dai_CC.html" class="wiki" data-id="Khai niem/Khuech_dai_CC">khuếch đại CC</a> (<code>A2-3</code>) và tầng <a href="Khuech_dai_CB.html" class="wiki" data-id="Khai niem/Khuech_dai_CB">khuếch đại CB</a> (<code>A2-4</code>) đều chỉ mất hai dòng suy dẫn mà không bao giờ sợ nhầm dấu.</li>
+</ul>
+</li>
+</ul>
+<h2>4. Phạm vi / giới hạn</h2>
+<ol>
+<li><strong>Giới hạn biên độ "tín hiệu nhỏ" ($|v_{be}| \lesssim 5\text{–}10\text{ mV}$):</strong> Điều kiện bỏ qua số hạng bậc hai $\frac{1}{2}(v_{be}/V_{T})^{2}$ đòi hỏi biên độ đỉnh rơi trực tiếp trên tiếp giáp <code>B–E</code> phải nhỏ hơn nhiều so với $2V_{T} \approx 52\text{ mV}$ (để méo hài bậc hai dưới $10\%$, cần $V_{m,be} \lesssim 5\text{ mV}$, tức đỉnh-đỉnh khoảng $10\text{ mV}_{pp}$). Vậy tại sao ở Bài 2 (<code>A2-2</code>), quy trình thí nghiệm lại cho đặt máy phát tới $50\text{ mV}_{pp}$ (đỉnh $25\text{ mV}$)?<ul>
+<li>Khi <strong>chưa đóng tụ thoát <code>J8</code></strong> (còn $R_{4} = 1\text{ k}\Omega$ ở Emitter), hầu hết $25\text{ mV}$ rơi trên $R_{4}$, phần rơi thật sự trên tiếp giáp $v_{be}$ chỉ còn dưới $0{,}5\text{ mV} \ll V_{T}$ nên mạch cực kỳ tuyến tính!</li>
+<li>Nhưng ngay khi <strong>đóng tụ thoát <code>J8</code></strong> (Kiểu 2 bảng <code>A2-B3</code>), toàn bộ $25\text{ mV}$ đặt thẳng lên tiếp giáp <code>B–E</code> ($v_{be} \approx V_{T}$)! Lúc này trên màn hình dao động ký ở Kiểu 2, sinh viên tinh mắt sẽ thấy sóng ra không chỉ rất lớn mà còn hơi <strong>bất đối xứng giữa hai nửa chu kỳ</strong> (nửa đỉnh âm kéo nhọn sâu hơn nửa đỉnh dương) — đó chính là méo phi tuyến hàm mũ do $v_{be}$ đã vượt ngưỡng tín hiệu nhỏ!</li>
+</ul>
+</li>
+<li><strong>Giới hạn tần số thấp và dải giữa:</strong> Mô hình trên Hình 1 chưa chứa hai điện dung ký sinh bên trong tiếp giáp bán dẫn là $C_{\pi}$ (tụ khuếch tán + vùng nghèo <code>B–E</code>, cỡ vài chục $\text{pF}$) và $C_{\mu}$ (tụ vùng nghèo <code>B–C</code>, cỡ vài $\text{pF}$). Khi tần số vọt lên vùng $\text{MHz}$ như ở bảng <code>A2-B4</code> và <code>A2-B6</code> ($1\text{–}20\text{ MHz}$), bắt buộc phải ghép thêm $C_{\pi}, C_{\mu}$ vào mô hình $\pi$ để giải thích sự suy giảm độ lợi cao tần (xem <a href="Dap_ung_tan_so.html" class="wiki" data-id="Khai niem/Dap_ung_tan_so">đáp ứng tần số</a>).</li>
+</ol>
+<h2>5. Ví dụ số</h2>
+<p><strong>Ví dụ 1 — Tính trọn bộ tham số tín hiệu nhỏ của <code>C1815</code> trên mảng <code>A2-2</code>.</strong>
+Xét transistor <code>C1815</code> trên mảng <code>A2-2</code> đang làm việc tại điểm tĩnh giữa đặc tuyến $I_{C} = 1{,}50\text{ mA}$, $V_{CE} = 6{,}0\text{ V}$ ở nhiệt độ phòng ($V_{T} = 25{,}85\text{ mV}$). Giả thiết thông số điển hình của <code>C1815</code> nhóm <code>GR</code> là $\beta = 200$ và điện áp Early $V_{A} = 100\text{ V}$:</p>
+<ul>
+<li>Độ hỗ dẫn theo (3):
+  <div class="math-khoi">$$g_{m} = \frac{1{,}50\text{ mA}}{25{,}85\text{ mV}} \approx 58{,}03\text{ mA/V} = 0{,}05803\text{ S}.$$</div>
+  <em>(Lưu ý: nếu tính nhẩm theo quy tắc gần đúng $40\,I_{C}$ của slide thì $g_{m} \approx 40 \times 1{,}50 \times 10^{-3} = 60{,}0\text{ mA/V}$, chỉ chênh $3{,}4\%$).</em></li>
+<li>Điện trở động lối vào nhánh Base theo (4):
+  <div class="math-khoi">$$r_{\pi} = \frac{\beta}{g_{m}} = \frac{200}{0{,}05803\text{ S}} \approx 3447\text{ }\Omega \approx 3{,}45\text{ k}\Omega.$$</div>
+  <em>(Độ nhạy với $\beta$: nếu thay con <code>C1815</code> có $\beta = 100$ ở cùng $I_{C} = 1{,}50\text{ mA}$, $g_{m}$ vẫn giữ nguyên $58{,}03\text{ mA/V}$, nhưng $r_{\pi}$ giảm một nửa xuống $1{,}72\text{ k}\Omega$!).</em></li>
+<li>Hệ số $\alpha = \frac{200}{201} \approx 0{,}9950$, suy ra điện trở động nhánh Emitter theo (5):
+  <div class="math-khoi">$$r_{e} = \frac{\alpha}{g_{m}} = \frac{r_{\pi}}{\beta + 1} = \frac{3447}{201} \approx 17{,}15\text{ }\Omega \quad \left(\text{xấp xỉ nhanh } \frac{1}{g_{m}} \approx 17{,}23\text{ }\Omega\right).$$</div></li>
+<li>Điện trở động lối ra theo (7):
+  <div class="math-khoi">$$r_{o} \approx \frac{V_{A}}{I_{C}} = \frac{100\text{ V}}{1{,}50\text{ mA}} \approx 66{,}7\text{ k}\Omega \quad \left(\text{nếu giữ cả } V_{A} + V_{CE} = 106\text{ V thì } r_{o} \approx 70{,}7\text{ k}\Omega\right).$$</div></li>
+</ul>
+<p><strong>Ví dụ 2 — So sánh biên độ $v_{be}$ thực tế khi đóng và khi hở tụ thoát <code>J8</code> với sóng vào $50\text{ mV}_{pp}$.</strong>
+Tại điểm làm việc của Ví dụ 1 ($r_{e} = 17{,}15\text{ }\Omega$, $R_{E} = R_{4} = 1000\text{ }\Omega$), cấp sóng sin $50\text{ mV}_{pp}$ (biên độ đỉnh $V_{m,\text{in}} = 25{,}0\text{ mV}$) vào cực Base:</p>
+<ul>
+<li><strong>Khi hở <code>J8</code> (còn $R_{4} = 1000\text{ }\Omega$ nối tiếp dưới $r_{e}$):</strong> Theo mô hình chữ T, điện áp vào chia áp trên chuỗi $(r_{e} + R_{E})$, nên biên độ đỉnh rơi thật trên tiếp giáp <code>B–E</code> chỉ là:
+  <div class="math-khoi">$$V_{m,be}^{(1)} = V_{m,\text{in}}\,\frac{r_{e}}{r_{e} + R_{E}} = 25{,}0 \times \frac{17{,}15}{17{,}15 + 1000} \approx 0{,}421\text{ mV} \quad (\text{chỉ bằng } 1{,}63\% \text{ của } V_{T}!).$$</div>
+  Xấp xỉ tuyến tính đúng đến $99\%$ — sóng ra tròn trịa tuyệt đối.</li>
+<li><strong>Khi đóng <code>J8</code> (tụ <code>C2</code> nối tắt hoàn toàn $R_{4}$ xuống đất AC):</strong> Toàn bộ $V_{m,be}^{(2)} = 25{,}0\text{ mV}$ đặt trực tiếp lên tiếp giáp (<code>0,967</code> lần $V_{T}$). Theo phương trình hàm mũ gốc (1), độ tăng dòng ở đỉnh dương là $\frac{\Delta i_{C}^{+}}{I_{C}} = e^{+25/25{,}85} - 1 \approx +163{,}0\%$, trong khi độ giảm dòng ở đỉnh âm chỉ là $\frac{\Delta i_{C}^{-}}{I_{C}} = e^{-25/25{,}85} - 1 \approx -62{,}0\%$ (trong khi mô hình tuyến tính dự báo đối xứng $\pm 96{,}7\%$). Con số này giải thích chính xác vì sao khi đóng <code>J8</code> trên mảng <code>A2-2</code>, nửa chu kỳ âm của sóng ra trên dao động ký luôn vọt biên độ lớn hơn nửa chu kỳ dương!</li>
+</ul>
+<h2>6. Sai lầm thường gặp</h2>
+<ul>
+<li><strong>Lấy điện trở tĩnh $V_{BE}/I_{B}$ làm điện trở vào xoay chiều $r_{\pi}$:</strong> Ở điểm tĩnh $V_{BE} = 0{,}65\text{ V}, I_{B} = 7{,}5\text{ }\mu\text{A}$, tỉ số tĩnh là $0{,}65 / (7{,}5 \times 10^{-6}) \approx 86{,}7\text{ k}\Omega$ — lớn gấp <strong>$25$ lần</strong> điện trở động thật sự $r_{\pi} = V_{T}/I_{B} \approx 3{,}45\text{ k}\Omega$! Luôn nhớ tín hiệu nhỏ chỉ cảm nhận độ dốc vi phân (tử số là điện áp nhiệt $V_{T} = 25{,}85\text{ mV}$, không bao giờ là $0{,}65\text{ V}$!).</li>
+<li><strong>Tưởng $r_{e}$ là điện trở ngoại vi $R_{E}$ hàn trên bo mạch:</strong> Trong công thức và khi ghi bài thi vấn đáp, chữ thường $r_{e} \approx 26\text{ mV}/I_{E}$ (vài chục $\Omega$) là <strong>điện trở động nội tại bên trong tiếp giáp Emitter</strong> của BJT; còn chữ hoa $R_{E}$ (<code>R4</code> $= 1\text{ k}\Omega$ trên <code>A2-2</code>) là <strong>linh kiện điện trở vật lý hàn bên ngoài chân Emitter</strong>. Hai đại lượng này mắc nối tiếp với nhau thành $(r_{e} + R_{E})$.</li>
+<li><strong>Quên tính lại $g_{m}, r_{\pi}, r_{e}$ khi chỉnh biến trở làm đổi điểm tĩnh $Q$:</strong> Các tham số tín hiệu nhỏ <strong>không phải là hằng số in trong datasheet</strong>, mà là hàm của dòng tĩnh $I_{C}$! Mỗi khi bạn vặn biến trở <code>P1</code> trên <code>A2-2</code> làm $I_{C}$ tăng gấp đôi thì ngay lập tức $g_{m}$ tăng gấp đôi, còn $r_{\pi}$ và $r_{e}$ giảm đi một nửa.</li>
+</ul><section class="nguoc"><h2>Liên quan (13)</h2><ul><li><a href="../Linh%20kien/2SC535.html" class="wiki" data-id="Linh kien/2SC535">2SC535 — Transistor lưỡng cực BJT loại NPN cao tần VHF</a></li><li><a href="../bai/2/A2-2_ly_thuyet.html" class="wiki" data-id="bai/2/A2-2_ly_thuyet">A2-2 · Khuếch đại Emitter chung (CE) và hồi tiếp âm</a></li><li><a href="../bai/2/A2-3_ly_thuyet.html" class="wiki" data-id="bai/2/A2-3_ly_thuyet">A2-3 · Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</a></li><li><a href="../bai/3/A3-1_ly_thuyet.html" class="wiki" data-id="bai/3/A3-1_ly_thuyet">A3-1 · Khuếch đại nhiều tầng ghép RC</a></li><li><a href="../bai/2/3_van_dap.html" class="wiki" data-id="bai/2/3_van_dap">Câu 3-Bài 2 · Vấn đáp · Khuếch đại CE không có hồi tiếp âm</a></li><li><a href="Dap_ung_tan_so.html" class="wiki" data-id="Khai niem/Dap_ung_tan_so">Đáp ứng tần số của bộ khuếch đại</a></li><li><a href="Dien_tro_dong.html" class="wiki" data-id="Khai niem/Dien_tro_dong">Điện trở động của diode</a></li><li><a href="Hoi_tiep_am.html" class="wiki" data-id="Khai niem/Hoi_tiep_am">Hồi tiếp âm trong mạch khuếch đại</a></li><li><a href="Khuech_dai_CB.html" class="wiki" data-id="Khai niem/Khuech_dai_CB">Khuếch đại Base chung (CB)</a></li><li><a href="Khuech_dai_CC.html" class="wiki" data-id="Khai niem/Khuech_dai_CC">Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</a></li><li><a href="Khuech_dai_CE.html" class="wiki" data-id="Khai niem/Khuech_dai_CE">Khuếch đại Emitter chung (CE)</a></li><li><a href="Nguyen_ly_BJT.html" class="wiki" data-id="Khai niem/Nguyen_ly_BJT">Nguyên lý BJT</a></li><li><a href="Nguyen_ly_xep_chong.html" class="wiki" data-id="Khai niem/Nguyen_ly_xep_chong">Nguyên lý xếp chồng</a></li></ul></section></article></main></div>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../";</script>
+<script src="../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

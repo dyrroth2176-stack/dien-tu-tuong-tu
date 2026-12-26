@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A6-3 · Lab · Bộ so sánh điện áp dùng KĐTT và vi mạch LM311</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="6/A6-3"><h1>A6-3 · Lab · Bộ so sánh điện áp dùng KĐTT và vi mạch LM311</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#6/A6-3">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-106 · mảng <code>A6-3</code></p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A6-3_ly_thuyet.html" class="wiki" data-id="bai/6/A6-3_ly_thuyet">Lý thuyết A6-3</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A6-3_bo.png" target="_blank"><img src="hinh/A6-3_bo.png" alt="Mảng mạch A6-3 trên bo thực nghiệm"></a><figcaption>Mảng mạch A6-3 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC đối xứng $\pm 12\text{ V}$, máy phát tín hiệu (sóng sin), dao động ký hai kênh (ưu tiên que đo $1{:}10$), đồng hồ vạn năng hiện số (vôn kế DC), dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Kiểm tra đúng cực nguồn $+12\text{ V}$, $-12\text{ V}$, <code>GND</code> trước khi nối mảng <code>A6-3</code>. Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nhận diện đúng hai ngõ ra trên bo: <code>OUT C2</code> thuộc <code>IC1</code> (<code>LM741</code>), <code>OUT C1</code> thuộc <code>IC2</code> (<code>LM311</code>, mặt bo in nhầm nhãn <code>LM331N</code>). Mảng <code>A6-3</code> không có jumper.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất nguồn, máy phát, vôn kế và dao động ký nối chung chốt <code>GND</code> của mảng <code>A6-3</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> đặt ghép <strong><code>DC</code></strong>; khi chưa có tín hiệu, chỉnh vệt hai kênh trùng vạch giữa màn ($0\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hệ số que đo cài trên máy khớp que đang dùng (chọn <strong><code>1:10</code></strong> cho <code>CH2</code> khi đo mặt tăng của <code>OUT C1</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Vặn biến trở <code>P1</code> về giữa thang ($V_{E} \approx 0\text{ V}$). Đặt máy phát sóng sin, $f = 1{,}00\text{ kHz}$, <code>DC Offset = 0,00 V</code>, biên độ $5{,}00\text{ V}_{\text{pp}}$ ($\pm 2{,}50\text{ V}$) kiểm trực tiếp trên <code>CH1</code> sau khi nối vào <code>IN A</code>.</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Khảo sát hai bộ so sánh theo ngưỡng <code>P1</code> (mục 5.1 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối máy phát vào <code>IN A</code> và <code>CH1</code>; nối vôn kế DC vào <code>E</code>–<code>GND</code> để đọc thế ngưỡng $V_{E}$; nối <code>CH2</code> (<code>5 V/div</code>, <code>DC</code>) vào <code>OUT C2</code> (<code>LM741</code>), bật nguồn $\pm 12\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Chỉnh <code>P1</code> đặt lần lượt $V_{E} = -2{,}50;\; -1{,}25;\; 0{,}00;\; +1{,}25;\; +2{,}00;\; +2{,}50\text{ V}$; ở mỗi mức, đo cho <code>OUT C2</code> rồi dời <code>CH2</code> sang <code>OUT C1</code> (<code>LM311</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đo hệ số đầy xung $D = (t_{H}/T)\times 100\%$ và thời gian mức cao $t_{H}$, ghi vào Bảng 1: phải thấy <code>OUT C2</code> lật giữa $-10{,}8\text{ V}$ và $+10{,}8\text{ V}$ (hình thang nhẹ), <code>OUT C1</code> lật giữa $+0{,}15\text{ V}$ và $+12{,}0\text{ V}$ (vuông sắc), và cả hai giữ phẳng một mức khi $\lvert V_{E}\rvert \ge 2{,}50\text{ V}$.</li>
+</ul>
+<h3>2.2 Độ nhạy ngưỡng và mặt tăng <code>IC1</code> vs <code>IC2</code> (mục 5.2 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ sin $5{,}00\text{ V}_{\text{pp}}$ ($\pm 2{,}50\text{ V}$), vặn chậm <code>P1</code> tiến sát biên $\pm 2{,}50\text{ V}$ khi quan sát <code>OUT C2</code> (<code>LM741</code>) và <code>OUT C1</code> (<code>LM311</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Xác định độ lệch $\Delta v = V_{m} - \lvert V_{E}\rvert$ nhỏ nhất còn xuất xung đủ biên độ, ghi vào Bảng 2: phải thấy <code>OUT C2</code> tắt hoặc sụt đỉnh sớm khi $\Delta v \lesssim 23{,}1\text{ mV}$, trong khi <code>OUT C1</code> vẫn lật đủ $+12{,}0\text{ V}$ tới $\Delta v &lt; 1\text{ mV}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đưa <code>P1</code> về $V_{E} = 0{,}00\text{ V}$, đặt <code>Trigger</code> theo sườn lên của <code>CH2</code> (que <code>1:10</code>, thang <code>5 V/div</code>):</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đo tại <code>OUT C2</code> (<code>LM741</code>, thang thời gian <code>10 µs/div</code>): đọc mặt tăng $t_{r}$ từ $10\%$ ($-8{,}64\text{ V}$) đến $90\%$ ($+8{,}64\text{ V}$), ghi mức $V_{\text{OH}}$, $V_{\text{OL}}$ và $t_{r} \approx 34{,}6\ \mu\text{s}$ vào Bảng 2.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Dời <code>CH2</code> sang <code>OUT C1</code> (<code>LM311</code>, thu nhỏ thang thời gian về <code>50 ns/div</code> hoặc <code>100 ns/div</code>): đọc mặt tăng $t_{r}$ từ $10\%$ ($+1{,}34\text{ V}$) đến $90\%$ ($+10{,}82\text{ V}$), ghi $V_{\text{OH}}$, $V_{\text{OL}}$ và $t_{r} \approx 0{,}12\text{–}0{,}30\ \mu\text{s}$ vào Bảng 2.</li>
+</ul>
+<p><img alt="Dạng sóng tính toán cho mảng A6-3" src="hinh/A6-3_dang_song.svg" /></p>
+<p><em>Dạng sóng tính toán trên <code>A6-3</code>: (a) <code>OUT C1</code> (<code>LM311</code>) và <code>OUT C2</code> (<code>LM741</code>) tại $V_{E} = 0\text{ V}$; (b) thay đổi độ rộng xung theo $V_{E}$; (c) phóng đại mặt tăng; (d) hệ số đầy xung $D(V_{E})$.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 (sin $1{,}00\text{ kHz}$, $5{,}00\text{ V}_{\text{pp}} \iff V_{m} = 2{,}50\text{ V}$; <code>LM741</code> $V_{\text{sat}} = \pm 10{,}8\text{ V}$, $SR = 0{,}50\text{ V}/\mu\text{s}$; <code>LM311</code> kéo lên $+12{,}0\text{ V}$ qua $R_{3} = 2{,}2\text{ k}\Omega$, $C_{\text{nút}} = 25\text{ pF}$).</p>
+<p><strong>Bảng 1 — Điều biến độ rộng xung theo ngưỡng $V_{E}$ (Mục 5.1)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{E}$ tại <code>E</code> (V)</th>
+<th>$D$ lý tưởng (%)</th>
+<th>Số đo (%)</th>
+<th>$t_{H}$ lý tưởng (ms)</th>
+<th>Số đo (ms)</th>
+<th>Trạng thái <code>OUT C1</code> / <code>OUT C2</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$-2{,}50$</td>
+<td>100</td>
+<td></td>
+<td>1,000</td>
+<td></td>
+<td>Phẳng mức Cao</td>
+</tr>
+<tr>
+<td>$-1{,}25$</td>
+<td>66,7</td>
+<td></td>
+<td>0,667</td>
+<td></td>
+<td>Xung đối xứng ngưỡng âm</td>
+</tr>
+<tr>
+<td>$0{,}00$</td>
+<td>50,0</td>
+<td></td>
+<td>0,500</td>
+<td></td>
+<td>Vuông / hình thang đối xứng</td>
+</tr>
+<tr>
+<td>$+1{,}25$</td>
+<td>33,3</td>
+<td></td>
+<td>0,333</td>
+<td></td>
+<td>Xung hẹp mức Cao</td>
+</tr>
+<tr>
+<td>$+2{,}00$</td>
+<td>20,5</td>
+<td></td>
+<td>0,205</td>
+<td></td>
+<td>Xung rất hẹp</td>
+</tr>
+<tr>
+<td>$+2{,}50$</td>
+<td>0,0</td>
+<td></td>
+<td>0,000</td>
+<td></td>
+<td>Phẳng mức Thấp</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Khi vặn <code>P1</code> vượt ngoài $[-2{,}50,\; +2{,}50]\text{ V}$ tới hai đầu <code>MIN</code>/<code>MAX</code> ($\pm 10{,}0\text{ V}$), $D$ giữ cố định $100\%$ hoặc $0\%$.</em></p>
+<p><strong>Bảng 2 — Đối chứng <code>IC1</code> (<code>LM741</code>, <code>OUT C2</code>) và <code>IC2</code> (<code>LM311</code>, <code>OUT C1</code>) (Mục 5.2)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Thông số</th>
+<th><code>LM741</code> dự đoán (<code>OUT C2</code>)</th>
+<th>Số đo <code>OUT C2</code></th>
+<th><code>LM311</code> dự đoán (<code>OUT C1</code>)</th>
+<th>Số đo <code>OUT C1</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mức ra Cao $V_{\text{OH}}$ (V)</td>
+<td>+10,8</td>
+<td></td>
+<td>+12,0</td>
+<td></td>
+</tr>
+<tr>
+<td>Mức ra Thấp $V_{\text{OL}}$ (V)</td>
+<td>-10,8</td>
+<td></td>
+<td>+0,15</td>
+<td></td>
+</tr>
+<tr>
+<td>Độ lệch động min $\Delta v$ ở $1\text{ kHz}$ (mV)</td>
+<td>23,1</td>
+<td></td>
+<td>0,059</td>
+<td></td>
+</tr>
+<tr>
+<td>Mặt tăng $10\% \to 90\%$ ($t_{r}$) ($\mu\text{s}$)</td>
+<td>34,6</td>
+<td></td>
+<td>0,121</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Với <code>LM311</code>, $0{,}059\text{ mV}$ là độ nhạy tĩnh (thực nghiệm giới hạn bởi nhiễu ở mức $\lesssim 0{,}2\text{ mV}$); $0{,}121\ \mu\text{s}$ ($121\text{ ns}$) là sườn kéo lên $R_{3}C_{\text{nút}}$ (kể cả trễ nội của IC đạt khoảng $0{,}2\text{–}0{,}3\ \mu\text{s}$).</em></p>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng vào <code>IN A</code></td>
+<td><code>CH1</code>, <code>DC</code></td>
+<td>$1\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Đỉnh $\pm 2{,}50\text{ V}$ cách vạch giữa $\pm 2{,}50$ ô ($5{,}00$ ô dọc); chu kỳ $1\text{ ms}$ chiếm $5{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Xung ra <code>OUT C2</code> (<code>LM741</code>)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>$\pm 10{,}8\text{ V}$ cách vạch giữa $\pm 2{,}16$ ô ($4{,}32$ ô dọc); ở $V_{E} = 0\text{ V}$, $t_{H} = 0{,}500\text{ ms}$ chiếm $2{,}50$ ô ngang</td>
+</tr>
+<tr>
+<td>Xung ra <code>OUT C1</code> (<code>LM311</code>)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Thấp $+0{,}15\text{ V}$ ở $+0{,}030$ ô, Cao $+12{,}0\text{ V}$ ở $+2{,}40$ ô trên vạch giữa (biên độ $11{,}85\text{ V}$ chiếm $2{,}37$ ô dọc)</td>
+</tr>
+<tr>
+<td>Mặt tăng <code>OUT C2</code> (<code>LM741</code>)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$, $10\ \mu\text{s/div}$</td>
+<td>Leo từ $-8{,}64\text{ V}$ ($-1{,}73$ ô) lên $+8{,}64\text{ V}$ ($+1{,}73$ ô) mất $34{,}6\ \mu\text{s}$ ($3{,}46$ ô ngang; toàn sườn $43{,}2\ \mu\text{s}$ là $4{,}32$ ô)</td>
+</tr>
+<tr>
+<td>Mặt tăng <code>OUT C1</code> (<code>LM311</code>)</td>
+<td><code>CH2</code>, <code>DC</code> (que <code>1:10</code>)</td>
+<td>$5\text{ V/div}$, $50\text{ ns/div}$</td>
+<td>Leo từ $+1{,}34\text{ V}$ ($+0{,}27$ ô) lên $+10{,}82\text{ V}$ ($+2{,}16$ ô): sườn $RC$ $121\text{ ns}$ chiếm $2{,}42$ ô ngang (tổng cả trễ nội $\sim 4\text{–}6$ ô)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dùng vôn kế DC đọc song song $V_{E}$ tại chốt <code>E</code> vì <code>CH1</code> đang nối vào <code>IN A</code> và <code>CH2</code> nối vào ngõ ra.</p>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OUT C1</code> nằm bẹp quanh $0\text{ V}$, không lên được $+12\text{ V}$</td>
+<td>Kiểm tra dây <code>+12V</code>; kiểm tra $R_{3} = 2{,}2\text{ k}\Omega$ (cực thu hở cần trở kéo lên)</td>
+</tr>
+<tr>
+<td><code>OUT C1</code> luôn treo gần $+12\text{ V}$, không kéo xuống $+0{,}15\text{ V}$</td>
+<td>Kiểm tra dây <code>GND</code> chung của mảng <code>A6-3</code> (chân $1$ <code>EMITTER</code> của <code>IC2</code> nối <code>GND</code>)</td>
+</tr>
+<tr>
+<td>Vặn <code>P1</code> nhưng hai ngõ ra phẳng lì</td>
+<td>Kiểm tra $\lvert V_{E}\rvert$ có đang vượt $\pm 2{,}50\text{ V}$ không; kiểm tra dây máy phát ở <code>IN A</code></td>
+</tr>
+<tr>
+<td>Mức $+0{,}15 \leftrightarrow +12{,}0\text{ V}$ của <code>OUT C1</code> bị dịch đối xứng quanh $0\text{ V}$</td>
+<td><code>CH2</code> đang ghép <code>AC</code> → chuyển về ghép <strong><code>DC</code></strong></td>
+</tr>
+<tr>
+<td>Mặt tăng <code>OUT C1</code> bị tù chậm bất thường ở thang <code>ns/div</code></td>
+<td>Que đo <code>CH2</code> đang ở nấc $1{:}1$ → gạt que và cài đặt máy sang <strong><code>1:10</code></strong></td>
+</tr>
+<tr>
+<td>Xuất hiện chùm xung rung mảnh quanh giao điểm ngưỡng</td>
+<td>Bình thường với bộ so sánh đơn ngưỡng khi tín hiệu có nhiễu nền</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (cắm nhầm <code>LM741</code> vào đế <code>IC2</code>, đứt $R_{3}$, chập $R_{1}/R_{2}$): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p>Mạch không có câu đề cương riêng; làm bài thực hành đối chứng nền tảng cho <strong>Câu 1-Bài 6</strong> (<a href="A6-4_lab.html" class="wiki" data-id="bai/6/A6-4_lab">A6-4</a>) về khử rung nhiễu và tốc độ lật sườn. Khi thao tác trên <code>A6-3</code>: cấp $\pm 12\text{ V}$, cấp sin $1\text{ kHz}$, $5{,}00\text{ V}_{\text{pp}}$ vào <code>IN A</code> (<code>CH1</code>), đặt <code>CH2</code> (<code>DC</code>, que <code>1:10</code>) lần lượt vào <code>OUT C2</code> (<code>IC1 = LM741</code>) và <code>OUT C1</code> (<code>IC2 = LM311</code>, bo in nhầm <code>LM331N</code>); vặn <code>P1</code> trong $[-2{,}50,\; +2{,}50]\text{ V}$ để chỉ rõ độ rộng xung đổi theo ngưỡng và phóng đại mặt tăng cho thấy <code>OUT C1</code> ($\sim 0{,}2\text{–}0{,}3\ \mu\text{s}$, $0{,}15 \leftrightarrow +12{,}0\text{ V}$) nhanh gấp hàng trăm lần <code>OUT C2</code> ($34{,}6\ \mu\text{s}$, $\pm 10{,}8\text{ V}$).</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li><strong>Lỗi in nhãn <code>IC2</code> trên bo <code>A6-3</code>:</strong> Mặt lụa bo in nhầm <strong><code>LM331N</code></strong>, thực tế vi mạch là <strong><code>LM311</code></strong> (thứ tự chân <code>2+</code>, <code>3−</code> ngược với <code>LM741</code> <code>2−</code>, <code>3+</code>; chân $1$ nối <code>GND</code>, chân $7$ nối $R_{3} = 2{,}2\text{ k}\Omega$ lên <code>+12V</code>).</li>
+<li>Tiêu đề mục <code>5.1</code> của tài liệu chỉ ghi <code>LM-741</code> nhưng các bước đo yêu cầu quan sát đồng thời cả <code>OUT C1</code> (<code>LM311</code>) và <code>OUT C2</code> (<code>LM741</code>).</li>
+<li>Tài liệu ghi sóng sin <em>"5V đỉnh - đỉnh"</em>, tức biên độ đỉnh $V_{m} = 2{,}50\text{ V}$; luôn kiểm lại biên độ thực trên <code>CH1</code> vì máy phát mặc định tải $50\ \Omega$ sẽ phát gấp đôi vào tổng trở cao.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

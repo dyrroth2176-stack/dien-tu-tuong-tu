@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<script>if (window.top !== window) document.documentElement.className = "nhung";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vi mạch định thời IC 555 — Thư viện Điện tử tương tự</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<header><button id="nut-ben" aria-label="Mở danh mục">☰</button><a class="logo" href="../thu_vien.html">Điện tử tương tự</a>
+<input id="tim" type="search" placeholder="Tìm khái niệm…" autocomplete="off"><div id="ket-qua"></div></header>
+<div class="khung"><aside id="ben"><nav><a class="muc-lon" href="../thu_vien.html">Thư viện</a><details open><summary>Khái niệm <span class='dem'>75</span></summary><ul><li><a href="../Khai%20niem/Anh_huong_nhiet_do_diode.html">Ảnh hưởng của nhiệt độ lên diode</a></li><li><a href="../Khai%20niem/BJT_lam_khoa.html">BJT làm khóa chuyển mạch điện tử</a></li><li><a href="../Khai%20niem/Bo_chia_ap.html">Bộ chia áp</a></li><li><a href="../Khai%20niem/Bo_cong.html">Bộ cộng điện áp (Mạch lấy tổng đại số)</a></li><li><a href="../Khai%20niem/Ghep_quang.html">Bộ ghép quang</a></li><li><a href="../Khai%20niem/Bo_logarit_ham_mu.html">Bộ lôgarit và hàm mũ</a></li><li><a href="../Khai%20niem/Bo_so_sanh.html">Bộ so sánh</a></li><li><a href="../Khai%20niem/Bo_tich_phan.html">Bộ tích phân</a></li><li><a href="../Khai%20niem/Bo_tru.html">Bộ trừ điện áp (Mạch khuếch đại hiệu)</a></li><li><a href="../Khai%20niem/Bo_vi_phan.html">Bộ vi phân</a></li><li><a href="../Khai%20niem/Chinh_luu.html">Chỉnh lưu</a></li><li><a href="../Khai%20niem/Cong_huong_LC.html">Cộng hưởng LC</a></li><li><a href="../Khai%20niem/Dac_tuyen_BJT.html">Đặc tuyến BJT</a></li><li><a href="../Khai%20niem/Dap_ung_tan_so.html">Đáp ứng tần số của bộ khuếch đại</a></li><li><a href="../Khai%20niem/Dat_ao.html">Đất ảo</a></li><li><a href="../Khai%20niem/Decibel.html">Decibel</a></li><li><a href="../Khai%20niem/Diem_lam_viec_duong_tai.html">Điểm làm việc và đường tải</a></li><li><a href="../Khai%20niem/Dien_tro_dong.html">Điện trở động của diode</a></li><li><a href="../Khai%20niem/Dieu_bien_AM.html">Điều biên AM</a></li><li><a href="../Khai%20niem/Dieu_khien_pha.html">Điều khiển pha</a></li><li><a href="../Khai%20niem/Dieu_kien_dao_dong.html">Điều kiện dao động</a></li><li><a href="../Khai%20niem/Dieu_tan_FM.html">Điều tần FM</a></li><li><a href="../Khai%20niem/Dinh_luat_Kirchhoff.html">Định luật Kirchhoff</a></li><li><a href="../Khai%20niem/Dinh_luat_Ohm.html">Định luật Ohm</a></li><li><a href="../Khai%20niem/LED.html">Diode phát quang (LED)</a></li><li><a href="../Khai%20niem/FET_lam_khoa.html">FET làm khóa tương tự</a></li><li><a href="../Khai%20niem/Ghep_tang.html">Ghép tầng trong bộ khuếch đại nhiều tầng</a></li><li><a href="../Khai%20niem/CMRR.html">Hệ số nén tín hiệu đồng pha (CMRR)</a></li><li><a href="../Khai%20niem/Hoi_tiep_am.html">Hồi tiếp âm trong mạch khuếch đại</a></li><li><a href="../Khai%20niem/Khuech_dai_CB.html">Khuếch đại Base chung (CB)</a></li><li><a href="../Khai%20niem/Khuech_dai_CC.html">Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</a></li><li><a href="../Khai%20niem/Khuech_dai_dao.html">Khuếch đại đảo dùng KĐTT</a></li><li><a href="../Khai%20niem/Khuech_dai_FET.html">Khuếch đại dùng FET (CS, CD, CG)</a></li><li><a href="../Khai%20niem/Khuech_dai_CE.html">Khuếch đại Emitter chung (CE)</a></li><li><a href="../Khai%20niem/KD_khong_dao_va_lap_lai.html">Khuếch đại không đảo và bộ lặp lại điện thế</a></li><li><a href="../Khai%20niem/KDTT_ly_tuong.html">Khuếch đại thuật toán lý tưởng</a></li><li><a href="../Khai%20niem/Khuech_dai_vi_sai.html">Khuếch đại vi sai dùng BJT</a></li><li><a href="../Khai%20niem/Loc_RC_bac_mot.html">Lọc RC bậc một</a></li><li><a href="../Khai%20niem/Loc_tu_gon_song.html">Lọc tụ gợn sóng</a></li><li><a href="../Khai%20niem/Da_hai_doi.html">Mạch đa hài đợi</a></li><li><a href="../Khai%20niem/Da_hai_BJT.html">Mạch đa hài tự dao động dùng BJT</a></li><li><a href="../Khai%20niem/Da_hai_KDTT.html">Mạch đa hài tự dao động dùng KĐTT</a></li><li><a href="../Khai%20niem/Dao_dong_LC.html">Mạch dao động LC</a></li><li><a href="../Khai%20niem/Dao_dong_RC.html">Mạch dao động RC</a></li><li><a href="../Khai%20niem/Mach_dich_muc.html">Mạch dịch mức</a></li><li><a href="../Khai%20niem/Mach_dieu_bien.html">Mạch điều biên</a></li><li><a href="../Khai%20niem/Mach_han_che_bien_do.html">Mạch hạn chế biên độ</a></li><li><a href="../Khai%20niem/Xung_rang_cua.html">Mạch tạo xung răng cưa</a></li><li><a href="../Khai%20niem/Mach_tuong_duong_Thevenin.html">Mạch tương đương Thevenin</a></li><li><a href="../Khai%20niem/May_phat_ham.html">Máy phát hàm dùng KĐTT</a></li><li><a href="../Khai%20niem/Mo_hinh_gan_dung_diode.html">Mô hình gần đúng diode</a></li><li><a href="../Khai%20niem/Mo_hinh_tin_hieu_nho_BJT.html">Mô hình tín hiệu nhỏ BJT</a></li><li><a href="../Khai%20niem/Nguon_dong_guong_dong.html">Nguồn dòng và gương dòng BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_BJT.html">Nguyên lý BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_xep_chong.html">Nguyên lý xếp chồng</a></li><li><a href="../Khai%20niem/On_ap_Zener.html">Ổn áp dùng diode Zener</a></li><li><a href="../Khai%20niem/Phan_cuc_BJT.html">Phân cực BJT</a></li><li><a href="../Khai%20niem/Phuong_trinh_Shockley.html">Phương trình Shockley</a></li><li><a href="../Khai%20niem/Qua_do_RC.html">Quá độ RC</a></li><li><a href="../Khai%20niem/Sai_so_DC_KDTT.html">Sai số một chiều (DC) của KĐTT: Điện áp lệch và dòng phân cực</a></li><li><a href="../Khai%20niem/Tach_song_duong_bao.html">Tách sóng đường bao</a></li><li><a href="../Khai%20niem/Thach_anh.html">Thạch anh và mạch dao động thạch anh</a></li><li><a href="../Khai%20niem/Thoi_gian_phuc_hoi_nguoc.html">Thời gian phục hồi ngược</a></li><li><a href="../Khai%20niem/Thyristor.html">Thyristor (SCR)</a></li><li><a href="../Khai%20niem/Tich_he_so_dai_thong.html">Tích hệ số khuếch đại – dải thông (GBW)</a></li><li><a href="../Khai%20niem/Tiep_giap_pn.html">Tiếp giáp p-n</a></li><li><a href="../Khai%20niem/Toc_do_bien_thien.html">Tốc độ biến thiên cực đại (Slew Rate)</a></li><li><a href="../Khai%20niem/MOSFET.html">Transistor trường cực cổng cách ly (MOSFET)</a></li><li><a href="../Khai%20niem/JFET.html">Transistor trường tiếp giáp (JFET)</a></li><li><a href="../Khai%20niem/Tri_hieu_dung_va_trung_binh.html">Trị hiệu dụng và giá trị trung bình</a></li><li><a href="../Khai%20niem/Triac.html">Triac</a></li><li><a href="../Khai%20niem/Trigger_Schmitt.html">Trigger Schmitt</a></li><li><a href="../Khai%20niem/Tro_khang_xoay_chieu.html">Trở kháng xoay chiều</a></li><li><a href="../Khai%20niem/Tu_dien_va_cuon_cam.html">Tụ điện và cuộn cảm</a></li><li><a href="../Khai%20niem/IC_555.html" class=hien>Vi mạch định thời IC 555</a></li></ul></details><details><summary>Linh kiện <span class='dem'>17</span></summary><ul><li><a href="../Linh%20kien/1N4001.html">1N4001 — Diode chỉnh lưu tiếp mặt Silic công dụng chung</a></li><li><a href="../Linh%20kien/1N4007.html">1N4007 — Diode chỉnh lưu tiếp mặt Silic điện áp ngược cao</a></li><li><a href="../Linh%20kien/1N4148.html">1N4148 — Diode chuyển mạch nhanh tín hiệu nhỏ Silic</a></li><li><a href="../Linh%20kien/2SA1015.html">2SA1015 — Transistor lưỡng cực BJT loại PNP tần số âm tần</a></li><li><a href="../Linh%20kien/2SC1815.html">2SC1815 — Transistor lưỡng cực BJT loại NPN tần số âm tần</a></li><li><a href="../Linh%20kien/2SC535.html">2SC535 — Transistor lưỡng cực BJT loại NPN cao tần VHF</a></li><li><a href="../Linh%20kien/2SC828.html">2SC828 — Transistor lưỡng cực BJT loại NPN tín hiệu nhỏ và chuyển mạch</a></li><li><a href="../Linh%20kien/2SD468.html">2SD468 — Transistor lưỡng cực BJT loại NPN khuếch đại công suất tần số thấp</a></li><li><a href="../Linh%20kien/2SK30A.html">2SK30A — Transistor trường tiếp giáp N-JFET tín hiệu nhỏ tạp âm thấp</a></li><li><a href="../Linh%20kien/4N35.html">4N35 — Vi mạch ghép quang LED hồng ngoại – Phototransistor NPN</a></li><li><a href="../Linh%20kien/BS170.html">BS170 — Transistor trường N-MOSFET kênh cảm ứng tín hiệu nhỏ</a></li><li><a href="../Linh%20kien/BT136.html">BT136 — Triac cổng nhạy 4 góc phần tư 4 A</a></li><li><a href="../Linh%20kien/BT151.html">BT151 — Thyristor (SCR) công suất trung bình 12 A</a></li><li><a href="../Linh%20kien/BZX55C8V2.html">BZX55C8V2 — Diode Zener ổn áp 8,2 V – 500 mW</a></li><li><a href="../Linh%20kien/LM311.html">LM311 — Vi mạch so sánh điện áp vi sai chuyên dụng</a></li><li><a href="../Linh%20kien/LM555.html">LM555 — Vi mạch định thời đa năng (Timer 555)</a></li><li><a href="../Linh%20kien/LM741.html">LM741 — Bộ khuếch đại thuật toán đa dụng</a></li></ul></details><a class="muc-lon" href="../index.html#/bai">Bài học</a><ul class="bai"><li><a href="../index.html#/bai/1">Bài 1</a></li><li><a href="../index.html#/bai/2">Bài 2</a></li><li><a href="../index.html#/bai/3">Bài 3</a></li><li><a href="../index.html#/bai/4">Bài 4</a></li><li><a href="../index.html#/bai/5">Bài 5</a></li><li><a href="../index.html#/bai/6">Bài 6</a></li><li><a href="../index.html#/bai/7">Bài 7</a></li><li><a href="../index.html#/bai/8">Bài 8</a></li><li><a href="../index.html#/bai/9">Bài 9</a></li><li><a href="../index.html#/bai/10">Bài 10</a></li></ul></nav></aside><main><article><h1>Vi mạch định thời IC 555</h1>
+<blockquote>
+<p><strong>Vi mạch định thời IC 555</strong> (<code>LM555</code> / <code>NE555</code>) là vi mạch tích hợp kết hợp một cầu chia áp chuẩn ba điện trở $5\text{ k}\Omega$, hai bộ so sánh điện áp, một mạch chốt RS flip-flop và một transistor xả cực thu hở. Chỉ với hai điện trở và một tụ điện ngoài, <code>LM555</code> hoạt động bền vững ở cả chế độ đơn ổn lẫn chế độ đa hài tự dao động, đồng thời cho phép thay đổi ngưỡng so sánh qua <strong>chân 5 (Control Voltage)</strong> để tạo <strong>điều tần xung (FM)</strong> — nội dung trọng tâm của Bài 10 trên mảng <code>A10-5</code> (<code>AE-110</code>).</p>
+</blockquote>
+<div class="math-khoi">$$
+\boxed{\;\text{Đa hài tự dao động: } t_{H} = (R_{A}+R_{B})C\ln 2,\quad t_{L} = R_{B}C\ln 2,\quad f = \frac{1}{(R_{A}+2R_{B})C\ln 2} \approx \frac{1{,}443}{(R_{A}+2R_{B})C}\;}
+$$</div>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu</th>
+<th>Ý nghĩa</th>
+<th>Đơn vị</th>
+<th>Giá trị trên bo <code>A10-5</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$V_{CC}$</td>
+<td>Điện áp nguồn nuôi (dải làm việc <code>LM555</code>: $4{,}5\text{–}16\text{ V}$)</td>
+<td>$\text{V}$</td>
+<td>$+5\text{ V}$ (lọc nguồn $C_{2} = 100\ \mu\text{F}$)</td>
+</tr>
+<tr>
+<td>$R_{A}, R_{B}$</td>
+<td>Điện trở nạp/xả tụ định thời (trên <code>A10-5</code> là $R_{1}, R_{2}$)</td>
+<td>$\text{k}\Omega$</td>
+<td>$R_{1} = 3{,}9\text{ k}\Omega$, $R_{2} = 3{,}0\text{ k}\Omega$</td>
+</tr>
+<tr>
+<td>$C$</td>
+<td>Tụ định thời nối từ chân 2–6 xuống <code>GND</code></td>
+<td>$\text{nF}$</td>
+<td>$C_{1} = 10\text{ nF}$</td>
+</tr>
+<tr>
+<td>$V_{C5}$</td>
+<td>Điện áp điều khiển đặt vào chân 5 (<code>CONT</code>)</td>
+<td>$\text{V}$</td>
+<td>Để hở: $\frac{2}{3}V_{CC} \approx 3{,}33\text{ V}$; <code>A10-5</code> nối vào <code>IN</code></td>
+</tr>
+<tr>
+<td>$t_{H}, t_{L}$</td>
+<td>Thời gian lối ra chân 3 ở mức cao và mức thấp</td>
+<td>$\mu\text{s}$</td>
+<td>Không điều chế: $t_{H} \approx 47{,}8\ \mu\text{s}$, $t_{L} \approx 20{,}8\ \mu\text{s}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>1. Hình dung vật lý</h2>
+<p>Bên trong vỏ 8 chân của <code>LM555</code> là một <strong>trạm bơm tự động hai mực nước cố định</strong> ở $\frac{1}{3}V_{CC}$ và $\frac{2}{3}V_{CC}$ (do ba điện trở $5\text{ k}\Omega$ giống hệt nhau nối tiếp chia đều nguồn nuôi — cũng là nguồn gốc tên gọi <code>555</code>):</p>
+<ul>
+<li><strong>Bộ so sánh trên (<code>CMP1</code>, chân 6 — Threshold)</strong> canh mực nước đỉnh $\frac{2}{3}V_{CC}$: khi áp tụ dâng tới đây, nó đặt lại flip-flop, kéo lối ra chân 3 xuống thấp và bật transistor xả chân 7 tháo tụ.</li>
+<li><strong>Bộ so sánh dưới (<code>CMP2</code>, chân 2 — Trigger)</strong> canh mực đáy $\frac{1}{3}V_{CC}$: khi áp tụ tụt tới đây, nó bật lại flip-flop, ngắt transistor xả chân 7 và đẩy lối ra chân 3 lên cao để tụ nạp trở lại.</li>
+<li><strong>Chân 5 (<code>Control Voltage</code>)</strong> nối thẳng vào nút $\frac{2}{3}V_{CC}$ của cầu chia áp nội: khi bạn đưa một tín hiệu âm tần vào chân 5, bạn trực tiếp <strong>nhấc lên hoặc hạ xuống cả hai mức chuẩn</strong> ($V_{C5}$ và $\frac{1}{2}V_{C5}$), khiến thời gian nạp tụ dài ra hoặc ngắn lại theo từng khoảnh khắc — tạo ngay chuỗi xung có tần số biến thiên theo tín hiệu vào (<a href="Dieu_tan_FM.html" class="wiki" data-id="Khai niem/Dieu_tan_FM">điều tần FM</a>)!</li>
+</ul>
+<p><img alt="Cấu trúc nội bộ IC 555 và dạng sóng trên bo A10-5" src="../Hinh/xung_ic555_astable.svg" /></p>
+<p><em>Hình 1. (a) Sơ đồ khối nội bộ <code>LM555</code> cùng đường dòng nạp (mũi tên đỏ nét liền qua $R_{A} + R_{B}$) và đường dòng xả (mũi tên đỏ nét đứt qua $R_{B}$ vào chân 7). (b) Dạng sóng điện áp tụ và lối ra chân 3 trên bo <code>A10-5</code> ($V_{CC} = 5\text{ V}$, $R_{1} = 3{,}9\text{ k}\Omega$, $R_{2} = 3\text{ k}\Omega$, $C_{1} = 10\text{ nF}$): $t_{H} \approx 47{,}8\ \mu\text{s}$, $t_{L} \approx 20{,}8\ \mu\text{s}$.</em></p>
+<h2>2. Thiết lập</h2>
+<p><strong>Bước 1 — Chế độ đa hài tự dao động (chân 5 để hở).</strong>
+Ba điện trở $5\text{ k}\Omega$ tạo hai ngưỡng chuẩn $V_{H} = \frac{2}{3}V_{CC}$ và $V_{L} = \frac{1}{3}V_{CC}$.</p>
+<ul>
+<li><strong>Pha nạp ($Q_{\text{xả}}$ ngắt, chân 3 ở mức cao):</strong> Tụ $C$ nạp từ $V_{1} = \frac{1}{3}V_{CC}$ lên $V_{2} = \frac{2}{3}V_{CC}$ hướng về đích $V_{f} = V_{CC}$ qua tổng trở $R_{A} + R_{B}$. Áp dụng công thức <a href="Qua_do_RC.html" class="wiki" data-id="Khai niem/Qua_do_RC">quá độ RC</a>:</li>
+</ul>
+<div class="math-khoi">$$
+t_{H} = (R_{A} + R_{B})C\,\ln\!\left(\frac{V_{CC} - \frac{1}{3}V_{CC}}{V_{CC} - \frac{2}{3}V_{CC}}\right) = (R_{A} + R_{B})C\,\ln 2 \approx 0{,}693\,(R_{A} + R_{B})C. \tag{1}
+$$</div>
+<ul>
+<li><strong>Pha xả ($Q_{\text{xả}}$ bão hòa kéo chân 7 về $0\text{ V}$, chân 3 ở mức thấp):</strong> Tụ $C$ xả từ $\frac{2}{3}V_{CC}$ xuống $\frac{1}{3}V_{CC}$ hướng về $0\text{ V}$ chỉ qua $R_{B}$:</li>
+</ul>
+<div class="math-khoi">$$
+t_{L} = R_{B}C\,\ln\!\left(\frac{\frac{2}{3}V_{CC} - 0}{\frac{1}{3}V_{CC} - 0}\right) = R_{B}C\,\ln 2 \approx 0{,}693\,R_{B}C. \tag{2}
+$$</div>
+<p>Cộng (1) và (2) thu được chu kỳ, tần số (khớp datasheet Texas Instruments <code>SNAS548</code>) và hệ số lấp đầy (duty cycle):</p>
+<div class="math-khoi">$$
+T = t_{H} + t_{L} = (R_{A} + 2R_{B})C\,\ln 2, \qquad f = \frac{1}{T} = \frac{1}{(R_{A} + 2R_{B})C\,\ln 2} \approx \frac{1{,}443}{(R_{A} + 2R_{B})C}, \qquad D = \frac{t_{H}}{T} = \frac{R_{A} + R_{B}}{R_{A} + 2R_{B}}. \tag{3}
+$$</div>
+<p><strong>Bước 2 — Chế độ đơn ổn (monostable).</strong>
+Khi kích xung âm ở chân 2, tụ $C$ nạp từ $0\text{ V}$ lên $\frac{2}{3}V_{CC}$ qua $R$:</p>
+<div class="math-khoi">$$
+t_{p} = RC\,\ln\!\left(\frac{V_{CC} - 0}{V_{CC} - \frac{2}{3}V_{CC}}\right) = RC\,\ln 3 \approx 1{,}099\,RC \approx 1{,}10\,RC. \tag{4}
+$$</div>
+<p><strong>Bước 3 — Điều tần xung qua chân 5 trên bo <code>A10-5</code>.</strong>
+Đặt điện áp tức thời $V_{C5}$ vào chân 5 (với $0 &lt; V_{C5} &lt; V_{CC}$). Ngưỡng trên của <code>CMP1</code> trở thành $V_{H} = V_{C5}$; do hai điện trở $5\text{ k}\Omega$ phía dưới chia đôi áp từ chân 5 xuống đất, ngưỡng dưới của <code>CMP2</code> luôn bằng đúng $V_{L} = \frac{1}{2}V_{C5}$:</p>
+<ul>
+<li>Pha xả từ $V_{C5}$ xuống $\frac{1}{2}V_{C5}$ về $0\text{ V}$ có tỉ số $\frac{V_{C5}}{\frac{1}{2}V_{C5}} = 2$, nên <strong>$t_{L} = R_{B}C\ln 2$ không đổi theo $V_{C5}$</strong>.</li>
+<li>Pha nạp từ $\frac{1}{2}V_{C5}$ lên $V_{C5}$ hướng về $V_{CC}$ có thời gian phụ thuộc trực tiếp vào $V_{C5}$:</li>
+</ul>
+<div class="math-khoi">$$
+t_{H}(V_{C5}) = (R_{A} + R_{B})C\,\ln\!\left(\frac{V_{CC} - \frac{1}{2}V_{C5}}{V_{CC} - V_{C5}}\right). \tag{5}
+$$</div>
+<p>Khi tín hiệu điều chế làm $V_{C5}$ tăng lên gần $V_{CC}$, mẫu số $V_{CC} - V_{C5}$ nhỏ lại nên $t_{H}$ kéo dài ra mạnh và tần số xung ra <strong>giảm</strong>; ngược lại khi $V_{C5}$ giảm xuống, $t_{H}$ ngắn lại và tần số xung ra <strong>tăng</strong>. Trong suốt quá trình đó, biên độ xung ra ở chân 3 vẫn giữ cố định giữa mức thấp và mức cao của nguồn $+5\text{ V}$.</p>
+<h2>Đường đi của dòng điện</h2>
+<ul>
+<li><strong>Pha nạp ($t_{H}$):</strong> Dòng đi từ $+5\text{ V}$ qua $R_{1} = 3{,}9\text{ k}\Omega$ nối tiếp $R_{2} = 3\text{ k}\Omega$ nạp vào tụ $C_{1} = 10\text{ nF}$ xuống đất (chân 7 đang ngắt hở, chân 2 và 6 có tổng trở vào lớn nên không rút dòng).</li>
+<li><strong>Pha xả ($t_{L}$):</strong> Transistor xả $Q_{\text{xả}}$ bên trong IC dẫn bão hòa nối chân 7 xuống đất (chân 1). Dòng xả đi từ bản trên tụ $C_{1}$ ngược lên qua $R_{2} = 3\text{ k}\Omega$ vào chân 7 xuống đất; đồng thời một dòng phụ đi từ $+5\text{ V}$ qua $R_{1} = 3{,}9\text{ k}\Omega$ thẳng vào chân 7 xuống đất (vì vậy $R_{1}$ không được quá nhỏ).</li>
+</ul>
+<h2>3. Đọc hiểu</h2>
+<ul>
+<li><strong>Vì sao tần số (3) không phụ thuộc $V_{CC}$?</strong> Khi $V_{CC}$ tăng hay giảm, cả đích nạp lẫn hai ngưỡng $\frac{1}{3}V_{CC}, \frac{2}{3}V_{CC}$ đều co giãn theo đúng cùng một tỉ lệ, nên $V_{CC}$ tự triệt tiêu khỏi biểu thức lôgarit.</li>
+<li><strong>Hệ số lấp đầy $D$ luôn lớn hơn $50\%$</strong> trong cấu hình chuẩn vì đường nạp qua $R_{A} + R_{B}$ luôn lớn hơn đường xả qua $R_{B}$.</li>
+<li><strong>Thông số chính hãng <code>LM555</code> (Texas Instruments <code>SNAS548</code>):</strong> nguồn nuôi hoạt động $4{,}5\text{–}16\text{ V}$ (tối đa tuyệt đối $18\text{ V}$), dòng ra tối đa $\pm 200\text{ mA}$, công suất tiêu tán tối đa $1180\text{ mW}$ (PDIP-8), mức cao lối ra $V_{OH}$ điển hình $3{,}3\text{ V}$ ở $V_{CC} = 5\text{ V}, I_{\text{source}} = 100\text{ mA}$ (và gần $4\text{–}4{,}5\text{ V}$ khi không tải).</li>
+</ul>
+<h2>4. Phạm vi / giới hạn</h2>
+<ul>
+<li><strong>Dự đoán dạng sóng trên <code>A10-5</code> khi cấp trực tiếp sóng sin $5\text{ V}_{pp}$ không có offset vào chân 5:</strong><ul>
+<li>Trên mặt bo <code>A10-5</code>, chốt <code>IN</code> nối trực tiếp vào chân 5 của <code>LM555</code> không qua tụ ghép. Cầu chia áp nội của <code>LM555</code> có điện trở Thevenin $R_{Th5} = 5\text{ k}\Omega \parallel 10\text{ k}\Omega \approx 3{,}33\text{ k}\Omega$, lớn gấp $67$ lần nội trở $R_{\text{ng}} = 50\text{ }\Omega$ của máy phát tín hiệu. Do đó máy phát áp đặt gần như trọn vẹn điện thế tức thời lên chân 5:
+<div class="math-khoi">$$V_{C5}(t) = \frac{3{,}33\text{ V}\cdot R_{\text{ng}} + v_{\text{mf}}(t)\cdot R_{Th5}}{R_{Th5} + R_{\text{ng}}} \approx 0{,}049\text{ V} + 0{,}985\,v_{\text{mf}}(t) \approx v_{\text{mf}}(t).$$</div></li>
+<li><strong>Dải $V_{C5}$ duy trì dao động:</strong> Từ (5), điều kiện toán học để tụ nạp vượt ngưỡng trên và xả chạm ngưỡng dưới là $0 &lt; V_{C5} &lt; V_{CC} = 5{,}0\text{ V}$ (trong thực tế khoảng $0{,}5\text{ V} \lesssim V_{C5} \lesssim 4{,}5\text{ V}$ để hai bộ so sánh và transistor xả làm việc ổn định).</li>
+<li><strong>Dự đoán khi dùng sóng sin $5\text{ V}_{pp}$ ($v_{\text{mf}} \in [-2{,}5\text{ V},\, +2{,}5\text{ V}]$) không có offset DC:</strong> Trong suốt <strong>nửa chu kỳ âm</strong> ($v_{\text{mf}} \le -0{,}05\text{ V} \Rightarrow V_{C5} \le 0\text{ V}$), cả hai ngưỡng so sánh đều tụt xuống dưới $0\text{ V}$ nên mạch <strong>ngừng dao động</strong> (lối ra giữ mức thấp). Ở <strong>nửa chu kỳ dương</strong> ($0 &lt; V_{C5} \le +2{,}51\text{ V}$), mạch phát ra một <strong>chùm xung (burst)</strong> có tần số biến thiên mạnh: <strong>tần số cao nhất khi $V_{C5}$ nhỏ</strong> sát điểm qua $0$ (ví dụ $f \approx 40{,}2\text{ kHz}$ tại $v_{\text{mf}} = +0{,}5\text{ V}$) và giảm xuống thấp nhất $f \approx 20{,}4\text{ kHz}$ tại đỉnh dương $v_{\text{mf}} = +2{,}5\text{ V}$!</li>
+<li><strong>Cách khắc phục để thu được điều tần FM liên tục:</strong> Cộng thêm mức <strong>DC offset khoảng $+3{,}3\text{ V}$</strong> trên máy phát (hoặc ghép qua tụ chặn DC và giảm biên độ xuống $\le 2\text{ V}_{pp}$) để $V_{C5}$ dao động quanh mức nghỉ $3{,}33\text{ V}$ (ví dụ trong dải $2{,}3\text{–}4{,}3\text{ V}$, cho dải tần số liên tục từ $8{,}50\text{ kHz}$ tới $22{,}1\text{ kHz}$).</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Lưu ý:</strong> Phân tích trên là <strong>dự đoán</strong> theo sơ đồ <code>A10-5</code> nối trực tiếp chân 5 với máy phát có nội trở $50\text{ }\Omega$. Nếu máy phát phòng thí nghiệm được đặt sẵn mức DC offset dương (hoặc có nội trở ra lớn hơn nhiều $50\text{ }\Omega$), dạng sóng thực tế sẽ tiến gần về chế độ FM liên tục hơn.</p>
+</blockquote>
+<h2>5. Ví dụ số</h2>
+<p>Trên bo <code>A10-5</code> ($V_{CC} = 5{,}0\text{ V}$, $R_{1} = 3{,}9\text{ k}\Omega$, $R_{2} = 3{,}0\text{ k}\Omega$, $C_{1} = 10\text{ nF}$):</p>
+<ol>
+<li><strong>Khi chưa cấp tín hiệu điều chế (chân 5 hở, $V_{C5} = \frac{2}{3} \times 5{,}0 \approx 3{,}33\text{ V}$, ngưỡng dưới $1{,}67\text{ V}$):</strong><ul>
+<li>$t_{H} = (3{,}9 + 3{,}0) \times 10^{3} \times 10^{-8} \times \ln 2 \approx 47{,}8\ \mu\text{s}$.</li>
+<li>$t_{L} = 3{,}0 \times 10^{3} \times 10^{-8} \times \ln 2 \approx 20{,}8\ \mu\text{s}$.</li>
+<li>$T = 68{,}6\ \mu\text{s}$, tần số sóng mang trung tâm $f_{0} \approx 14{,}6\text{ kHz}$, hệ số lấp đầy $D = 6{,}9 / 9{,}9 \approx 69{,}7\%$.</li>
+</ul>
+</li>
+<li><strong>Khi đặt điện áp điều khiển chân 5 lệch khỏi $3{,}33\text{ V}$ theo (5):</strong><ul>
+<li>Tăng $V_{C5} = 4{,}0\text{ V}$ (ngưỡng dưới $2{,}0\text{ V}$): $t_{H} = 69\ \mu\text{s} \times \ln\frac{5 - 2}{5 - 4} = 69 \times \ln 3 \approx 75{,}8\ \mu\text{s}$; $t_{L} = 20{,}8\ \mu\text{s}$ không đổi $\implies T = 96{,}6\ \mu\text{s}$, $f \approx 10{,}4\text{ kHz}$ (tần số giảm $28{,}9\%$).</li>
+<li>Giảm $V_{C5} = 2{,}0\text{ V}$ (ngưỡng dưới $1{,}0\text{ V}$): $t_{H} = 69\ \mu\text{s} \times \ln\frac{5 - 1}{5 - 2} = 69 \times \ln\frac{4}{3} \approx 19{,}8\ \mu\text{s}$; $t_{L} = 20{,}8\ \mu\text{s} \implies T = 40{,}6\ \mu\text{s}$, $f \approx 24{,}6\text{ kHz}$ (tần số tăng $68{,}8\%$).</li>
+</ul>
+</li>
+</ol>
+<h2>6. Sai lầm thường gặp</h2>
+<ul>
+<li><strong>Nhầm $R_{A}$ và $R_{B}$ trong công thức $f = \frac{1{,}443}{(R_{A} + 2R_{B})C}$:</strong> Điện trở mắc từ $+V_{CC}$ tới chân 7 ($R_{1} = R_{A}$) chỉ xuất hiện <strong>một lần</strong> (tham gia lúc nạp), còn điện trở giữa chân 7 và chân 6 ($R_{2} = R_{B}$) xuất hiện <strong>hai lần</strong> (tham gia cả lúc nạp lẫn lúc xả).</li>
+<li><strong>Cho rằng tín hiệu đưa vào chân 5 làm thay đổi biên độ xung ra:</strong> Chân 5 chỉ dịch chuyển ngưỡng so sánh bên trong, còn tầng ra chân 3 luôn chuyển mạch giữa hai mức cố định của nguồn $+5\text{ V}$, nên biên độ xung ra không đổi — đây là điều tần thuần túy.</li>
+<li><strong>Nhầm hằng số $0{,}693$ (đa hài tự dao động, $\ln 2$) với $1{,}10$ (đơn ổn, $\ln 3$):</strong> Khi nạp từ $\frac{1}{3}V_{CC}$ lên $\frac{2}{3}V_{CC}$ tỉ số khoảng cách là $\frac{2/3}{1/3} = 2 \Rightarrow \ln 2$; còn ở chế độ đơn ổn nạp từ $0\text{ V}$ lên $\frac{2}{3}V_{CC}$ tỉ số là $\frac{1}{1/3} = 3 \Rightarrow \ln 3$.</li>
+</ul><section class="nguoc"><h2>Liên quan (8)</h2><ul><li><a href="../bai/10/A10-5_ly_thuyet.html" class="wiki" data-id="bai/10/A10-5_ly_thuyet">A10-5 · Bộ điều tần xung dùng vi mạch IC LM555</a></li><li><a href="Bo_chia_ap.html" class="wiki" data-id="Khai niem/Bo_chia_ap">Bộ chia áp</a></li><li><a href="../bai/10/4_van_dap.html" class="wiki" data-id="bai/10/4_van_dap">Câu 4-Bài 10 · Vấn đáp · Điều tần xung dùng IC LM555</a></li><li><a href="Dieu_tan_FM.html" class="wiki" data-id="Khai niem/Dieu_tan_FM">Điều tần FM</a></li><li><a href="../Linh%20kien/LM555.html" class="wiki" data-id="Linh kien/LM555">LM555 — Vi mạch định thời đa năng (Timer 555)</a></li><li><a href="Qua_do_RC.html" class="wiki" data-id="Khai niem/Qua_do_RC">Quá độ RC</a></li><li><a href="Tri_hieu_dung_va_trung_binh.html" class="wiki" data-id="Khai niem/Tri_hieu_dung_va_trung_binh">Trị hiệu dụng và giá trị trung bình</a></li><li><a href="Trigger_Schmitt.html" class="wiki" data-id="Khai niem/Trigger_Schmitt">Trigger Schmitt</a></li></ul></section></article></main></div>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../";</script>
+<script src="../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

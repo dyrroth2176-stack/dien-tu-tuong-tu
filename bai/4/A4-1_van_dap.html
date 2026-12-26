@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A4-1 · Khuếch đại JFET cực nguồn chung (CS)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A4-1</div><h1>A4-1 · Khuếch đại JFET cực nguồn chung (CS)</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b4/A4-1/ly_thuyet">A4-1 · Khuếch đại JFET cực nguồn chung (CS)</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-4-1">Câu 1-Bài 4</h4>
+<blockquote>
+<p><strong>Câu 1-Bài 4</strong><br>
+a) Phần thực hành: khảo sát họ đặc tuyến lối ra ID = f(UDS) trong sơ đồ A4-1<br>
+b) Giải thích nguyên lý hoạt động của mạch đo, vai trò các linh kiện trong mạch; cách xác định và điều khiển điểm làm việc tĩnh (Q-Point) và ảnh hưởng của nó lên tín hiệu ra của mạch khuếch đại.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp $\pm 12\text{ V}$ cho <code>A4-1</code>, mắc đồng hồ <code>mA</code> (đo $I_{D}$) và đồng hồ <code>V</code> (đo $V_{DS}$).</li>
+<li>Thử bước <code>J3</code> đóng (<code>J1, J2</code> ngắt) để kiểm tra dòng dẫn tại $V_{GS} = 0\text{ V}$.</li>
+<li>Ngắt <code>J3</code>, đóng <code>J1, J2</code>; chọn cố định 3–4 mức $V_{GS} \le 0$ bằng <code>P1</code> (đo bằng DMM trước $R_{3}$, ví dụ $0;\; -0{,}5;\; -1{,}0;\; -1{,}5\text{ V}$). Ở mỗi mức $V_{GS}$, vặn <code>P2</code> từ cực đại về cực tiểu để quét $V_{DS}$ từ gần $0\text{ V}$ lên gần $12\text{ V}$, ghi cặp $(V_{DS}, I_{D})$ vẽ họ đặc tuyến ra (kèm ghi Bảng <code>A4-B2</code> nếu quét <code>P1</code> ở <code>P2</code> cố định).</li>
+<li>Chỉnh <code>P1</code> và <code>P2</code> đặt điểm $Q$ ở vùng bão hòa ($I_{DQ} \approx 1\text{–}2\text{ mA}$, $V_{DSQ} \approx 6\text{ V}$), đưa sóng vào <code>IN</code> để kiểm chứng khuếch đại đảo pha trên dao động ký (Bảng <code>A4-B3</code>, <code>A4-B4</code>).</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý mạch đo và vai trò linh kiện:</em> Cầu <code>R1–P1–R2</code> tạo nguồn thế phân cực ngược $V_{GS} \le 0$ đưa qua $R_{3} = 1\text{ M}\Omega$ tới cổng (không tiêu thụ dòng, giữ $R_{\text{in}}$ cao); nhánh máng <code>P2 + R4</code> đóng vai trò tải điều chỉnh để quét $V_{DS}$ dọc đường tải; đồng hồ <code>mA</code> và <code>V</code> đo trực tiếp tọa độ $(V_{DS}, I_{D})$; $C_{1} = 0{,}22\text{ }\mu\text{F}$ tách DC khi đo AC.</li>
+<li><em>Xác định và điều khiển điểm $Q$:</em> Điểm $Q(V_{DSQ}, I_{DQ})$ là giao điểm giữa đặc tuyến ra ứng với $V_{GSQ}$ (chọn bằng <code>P1</code>) và đường tải DC $V_{DS} = 12 - I_{D}(R_{4} + R_{P2})$ (chọn độ dốc bằng <code>P2</code>).</li>
+<li><em>Ảnh hưởng của $Q$ lên tín hiệu ra:</em> Nếu $Q$ quá gần vùng ngắt ($V_{DSQ}$ gần $12\text{ V}$, $I_{DQ}$ nhỏ), $g_{m}$ giảm và sóng ra bị xén phẳng đỉnh dương; nếu $Q$ quá gần vùng ohmic ($V_{DSQ}$ sát $V_{DS,\text{sat}}$), sóng ra bị xén đáy âm. Đặt $Q$ vào giữa khoảng $[V_{DS,\text{sat}};\; 12\text{ V}]$ (khoảng $6\text{ V}$) cho biên độ ra đối xứng lớn nhất.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao trong Bảng <code>A4-B2</code> nếu chỉ vặn <code>P1</code> khi giữ yên <code>P2</code> thì đồ thị $I_{D}(V_{DS})$ lại ra một đường thẳng chứ không ra đường cong đặc tuyến ra?</strong><ul>
+<li>Khi <code>P2</code> cố định ($R_{D}$ không đổi), mọi cặp số đo $(V_{DS}, I_{D})$ đều bị ràng buộc bởi phương trình mạch ngoài $V_{DS} = 12 - I_{D}R_{D}$, nên chúng nằm trên đúng một <strong>đường tải DC</strong> thẳng dốc âm (còn đồ thị $I_{D}$ theo $U_{V}$ mới là đặc tuyến truyền đạt). Muốn vẽ một đường của họ đặc tuyến ra $I_{D} = f(V_{DS})|_{V_{GS}=\text{const}}$, phải giữ cố định <code>P1</code> và quét <code>P2</code>.</li>
+<li><em>Từ khóa cần nói:</em> đường tải DC, cố định $V_{GS}$ quét <code>P2</code>, đặc tuyến truyền đạt vs đặc tuyến ra.</li>
+</ul>
+</li>
+<li><strong>Vì sao cùng mức dòng tĩnh $I \approx 2\text{ mA}$, hệ số khuếch đại tầng CS dùng JFET trên <code>A4-1</code> ($|A_{v}| \approx 6{,}7$) lại nhỏ hơn nhiều lần so với tầng CE dùng BJT ở Bài 2?</strong><ul>
+<li>Hỗ dẫn của BJT tuân theo luật mũ nên $g_{m,\text{BJT}} = I_{C}/V_{T} \approx 75{,}8\text{ mS}$ ở $1{,}96\text{ mA}$, trong khi hỗ dẫn JFET tuân theo luật bình phương nên chỉ đạt $g_{m,\text{JFET}} = 2{,}24\text{ mS}$ — thấp hơn $33{,}9$ lần. Đổi lại, JFET đạt tổng trở vào $1\text{ M}\Omega$, lớn gấp hàng trăm lần tầng CE dùng BJT.</li>
+<li><em>Từ khóa cần nói:</em> hỗ dẫn $g_{m}$, luật bình phương vs hàm mũ, đánh đổi độ lợi và tổng trở vào.</li>
+</ul>
+</li>
+<li><strong>Vì sao ở bước đóng <code>J3</code> ($V_{GS} = 0\text{ V}$), có thể không chỉnh được dòng $I_{D}$ xuống đúng $1\text{ mA}$ hoặc thấy $V_{DS}$ nhỏ chưa tới $0{,}5\text{ V}$?</strong><ul>
+<li>Ở $V_{GS} = 0\text{ V}$, nếu còn trong vùng bão hòa thì $I_{D} = I_{DSS}$ (tới $4\text{–}6\text{ mA}$ với nhóm GR). Để ép dòng xuống khoảng $1\text{ mA}$, biến trở <code>P2</code> phải kéo $V_{DS}$ tụt sâu vào vùng ohmic ($V_{DS} \approx 0{,}39\text{ V}$ khi $R_{D} = 10{,}1\text{ k}\Omega$ với mẫu $4\text{ mA}$), nên JFET lúc đó hoạt động như một điện trở chứ không ở vùng khuếch đại.</li>
+<li><em>Từ khóa cần nói:</em> dòng bão hòa $I_{DSS}$, vùng ohmic, $R_{D,\max} = 10{,}1\text{ k}\Omega$.</li>
+</ul>
+</li>
+<li><strong>Điện trở $R_{3} = 1\text{ M}\Omega$ có thể giảm xuống $10\text{ k}\Omega$ hoặc tăng lên $100\text{ M}\Omega$ được không?</strong><ul>
+<li>Giảm xuống $10\text{ k}\Omega$ sẽ làm tổng trở vào $R_{\text{in}}$ sụt $100$ lần (mất ưu thế lớn nhất của JFET) và nâng tần số cắt dưới lên $72\text{ Hz}$. Tăng lên $100\text{ M}\Omega$ thì dòng rò ngược $I_{GSS}$ (tăng gấp đôi mỗi $+10\,{}^{\circ}\text{C}$) sẽ tạo sụt áp lệch điểm $Q$ hàng trăm milivôn và mạch thu nhiễu điện từ mạnh.</li>
+<li><em>Từ khóa cần nói:</em> tổng trở vào $R_{\text{in}}$, tần số cắt $f_{L}$, dòng rò $I_{GSS}$ theo nhiệt độ, nhiễu.</li>
+</ul>
+</li>
+<li><strong>Tại sao trên bo <code>A4-1</code> phải cấp cả nguồn âm <code>-12V</code> trong khi mạch khuếch đại MOSFET <code>A4-4</code> chỉ cần nguồn đơn <code>+12V</code>?</strong><ul>
+<li><code>2SK30A</code> là JFET kênh N thường dẫn nên cần điện áp cổng âm ($V_{GS} &lt; 0$) trong khi cực nguồn nối thẳng đất; vì thế cầu phân áp <code>P1</code> cần kéo xuống <code>-12V</code>. Ngược lại, <code>BS170</code> trên <code>A4-4</code> là E-MOSFET kênh cảm ứng cần $V_{GS} &gt; +V_{\text{th}} &gt; 0$ (cùng dấu với $V_{DD}$), nên chỉ cần phân áp trực tiếp từ <code>+12V</code>.</li>
+<li><em>Từ khóa cần nói:</em> JFET thường dẫn $V_{GS} \le 0$, cực nguồn nối đất, E-MOSFET $V_{GS} &gt; V_{\text{th}} &gt; 0$.</li>
+</ul>
+</li>
+<li><strong>Khi đo sóng vuông $1\text{ kHz}$ trên <code>A4-1</code> với $V_{\text{in}} = 500\text{ mV}$, tại sao đỉnh trên và đỉnh dưới so với đường tĩnh $V_{DSQ}$ không đối xứng dù chưa chạm ngưỡng cắt?</strong><ul>
+<li>Đặc tuyến $I_{D}(V_{GS})$ của JFET là hàm bậc hai, nên với độ lệch lớn $\pm 500\text{ mV}$ quanh $V_{GSQ} = -0{,}75\text{ V}$, độ dốc $g_{m}$ ở nửa dương ($V_{GS} = -0{,}25\text{ V}$) lớn hơn hẳn nửa âm ($V_{GS} = -1{,}25\text{ V}$). Hệ quả là nửa sóng ra đi xuống sâu hơn nửa sóng đi lên ($-3{,}84\text{ V}$ so với $+2{,}88\text{ V}$), tạo thành phần méo hài bậc hai.</li>
+<li><em>Từ khóa cần nói:</em> đặc tuyến parabol bậc hai, hỗ dẫn thay đổi theo $V_{GS}$, méo hài bậc hai.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

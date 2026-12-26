@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A3-2b · Bộ khuếch đại thuật toán lắp trên transistor rời rạc</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A3-2b</div><h1>A3-2b · Bộ khuếch đại thuật toán lắp trên transistor rời rạc</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b3/A3-2b/ly_thuyet">A3-2b · Bộ khuếch đại thuật toán lắp trên transistor rời rạc</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-3-3">Câu 3-Bài 3</h4>
+<blockquote>
+<p><strong>Câu 3-Bài 3:</strong><br>
+a) Phần thực hành: khảo sát mạch khuếch đại thuật toán lắp trên các transistor rời rạc trong sơ đồ A3-2<br>
+b) Xác định và trình bầy vai trò của từng tầng khuếch đại của bộ khuếch đại thuật toán trong sơ đồ A3-2. Phân tích ảnh hưởng của tín hiệu phản hồi khi nối J4/J5 tới tín hiệu ra của mạch khuếch đại.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp nguồn $\pm 12\text{ V}$ cho mảng <code>A3-2</code>; ngắt <code>J1</code>, đóng <code>J2</code>, nối dây <code>C1</code> với <code>B4</code>; nối nhánh hồi tiếp <code>J4</code> ($R_{11} = 5{,}1\text{ k}\Omega$; lưu ý kiểm tra trạng thái <code>J3</code> như mục 2).</li>
+<li>Đặt máy phát sóng sin $1\text{ kHz}$, $\pm 10\text{ mV}$ nối vào <code>IN1</code>; đặt <code>CH1</code> (<code>IN1</code>) và <code>CH2</code> (<code>OUT C</code>) ở chế độ <code>AC</code> để đo $V_{\text{out}}$, tính độ lợi và quan sát thêm sóng tại <code>C1</code>, <code>C2</code>.</li>
+<li>Quét $10$ mốc tần số từ $50\text{ Hz}$ đến $1\text{ MHz}$ (luôn giữ biên độ vào không đổi) ghi vào <code>Bảng A3-B3</code> cho <code>J4</code>; tháo <code>J4</code>, đóng <code>J5</code> ($R_{12} = 100\text{ k}\Omega$) và lặp lại phép đo đáp ứng tần số; vẽ đồ thị $A_{v}(f)$ trên trục tần số logarit để so sánh dải thông.</li>
+</ol>
+</li>
+<li><strong>b) Vai trò từng tầng và ảnh hưởng của hồi tiếp <code>J4</code> / <code>J5</code>:</strong><ul>
+<li><em>Ba tầng khuếch đại trên bo <code>A3-2</code> (7 BJT):</em>
+1. <strong>Tầng 1 — Khuếch đại vi sai đầu vào (<code>T1, T2</code> <code>C1815</code> + nguồn dòng đuôi <code>T3</code>):</strong> Tạo trở vào cao, nén nhiễu đồng pha, cung cấp cửa không đảo (<code>IN1</code>–<code>T1</code>) và cửa đảo (<code>A2</code>–<code>T2</code> nhận tín hiệu phản hồi), đưa tín hiệu đơn cực từ <code>C1</code> sang <code>B4</code>.
+2. <strong>Tầng 2 — Khuếch đại điện áp lớn &amp; dịch mức (<code>T4</code> PNP <code>A1015</code> mắc CE + tải tích cực nguồn dòng <code>T5</code> <code>C1815</code> + tụ bù $C_{3} = 3{,}3\text{ nF}$ + hai diode <code>D1, D2</code>):</strong> Đóng góp phần lớn độ lợi vòng hở nhờ tải động trở kháng cao <code>T5</code>, dịch mức DC xuống quanh $0\text{ V}$; tụ $C_{3}$ tạo cực trội ổn định pha chống tự kích; <code>D1, D2</code> tạo áp phân cực lớp AB khử méo xuyên tâm cho tầng cuối.
+3. <strong>Tầng 3 — Đệm công suất đẩy–kéo bổ phụ (<code>T6</code> <code>C1815</code>, <code>T7</code> <code>A1015</code> + $R_{13}, R_{14} = 10\text{ }\Omega$):</strong> Hệ số khuếch đại áp $\approx 1$, hạ thấp trở ra để cấp dòng cho tải ngoài và mạng hồi tiếp mà không làm sụt độ lợi tầng 2.</li>
+<li><em>Ảnh hưởng của phản hồi <code>J4</code> và <code>J5</code>:</em> Mạng hồi tiếp âm áp – nối tiếp về cực đảo <code>A2</code> có hệ số $\beta_{\text{ht}} = \frac{R_{8}}{R_{8} + R_{f}}$. Khi nối <strong><code>J4</code></strong> ($R_{11} = 5{,}1\text{ k}\Omega$ nhỏ $\implies \beta_{\text{ht}} \approx 0{,}164$ <strong>lớn</strong>): độ lợi vòng kín giảm xuống thấp ($A_{f4} \approx 6{,}1$), biên độ ra nhỏ, ít méo, độ ổn định cao và băng thông rộng ($f_{H4} \approx 115\text{ kHz}$). Khi nối <strong><code>J5</code></strong> ($R_{12} = 100\text{ k}\Omega$ lớn $\implies \beta_{\text{ht}} \approx 0{,}0099$ <strong>nhỏ</strong>): độ lợi tăng mạnh ($A_{f5} \approx 94{,}6$), sóng ra lớn hơn nhiều ở tần số thấp nhưng băng thông bị thu hẹp tương ứng ($f_{H5} \approx 7{,}37\text{ kHz}$).</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao phải nối <code>C1</code> với <code>B4</code> chứ không nối <code>C2</code> với <code>B4</code>? Nếu nối nhầm <code>C2</code> với <code>B4</code> thì chuyện gì xảy ra?</strong><ul>
+<li>Với <code>C1–B4</code>, tín hiệu từ cửa đảo <code>A2</code> (<code>T2</code>) sang <code>C1</code> là cùng pha ($0^{\circ}$), qua tầng CE <code>T4</code> đảo pha ($180^{\circ}$) và qua đệm <code>T6–T7</code> không đảo ($0^{\circ}$) $\implies$ tổng đường vòng từ <code>A2</code> ra <code>OUT</code> là <strong>ngược pha ($180^{\circ}$)</strong>, tạo đúng <strong>hồi tiếp âm</strong>. Nếu nối <code>C2–B4</code>, tín hiệu từ <code>A2</code> sang <code>C2</code> đã đảo pha $180^{\circ}$, qua <code>T4</code> đảo thêm $180^{\circ}$ thành cùng pha $360^{\circ}$, biến nhánh <code>J4</code>/<code>J5</code> thành <strong>hồi tiếp dương</strong> khiến lối ra lập tức chốt cứng vào bão hòa $\pm 11\text{ V}$!</li>
+<li><em>Từ khóa cần nói:</em> tổng dịch pha vòng lặp, <code>C1</code> tạo hồi tiếp âm từ <code>A2</code>, <code>C2</code> biến thành hồi tiếp dương gây chốt bão hòa.</li>
+</ul>
+</li>
+<li><strong>Tại sao điện trở hồi tiếp $R_{11} = 5{,}1\text{ k}\Omega$ nhỏ hơn $R_{12} = 100\text{ k}\Omega$ nhưng lại gọi là "hệ số phản hồi lớn hơn"?</strong><ul>
+<li>Tín hiệu hồi tiếp đưa về cực đảo <code>A2</code> đi qua bộ chia áp $R_{f}$ và $R_{8} = 1\text{ k}\Omega$ xuống đất, nên $\beta_{\text{ht}} = \frac{v_{f}}{v_{\text{out}}} = \frac{R_{8}}{R_{8} + R_{f}}$ nghịch biến với $R_{f}$. Điện trở $R_{11}$ càng nhỏ thì phần điện áp đầu ra trích ngược về <code>A2</code> càng lớn ($16{,}4\%$ so với $0{,}99\%$), tức hồi tiếp âm càng sâu.</li>
+<li><em>Từ khóa cần nói:</em> bộ chia áp $R_{8}/(R_{8}+R_{f})$, tỷ lệ nghịch với $R_{f}$, trích áp phản hồi mạnh hơn.</li>
+</ul>
+</li>
+<li><strong>Ở tầng 2, vì sao phải chọn <code>T4</code> là transistor PNP (<code>A1015</code>) mà không dùng tiếp một transistor NPN (<code>C1815</code>) giống tầng 1?</strong><ul>
+<li>Collector <code>C1</code> của tầng vi sai NPN nằm ở điện thế DC dương cao ($\approx +10{,}5\text{–}11{,}3\text{ V}$). Nếu dùng tiếp tầng CE NPN emitter xuống $-12\text{ V}$, tiếp giáp B–E sẽ bị đặt áp thuận quá mức phá hỏng mạch nếu không có mạng dịch mức phức tạp. Transistor PNP <code>T4</code> treo emitter lên $+12\text{ V}$ đón vừa khít áp DC $+11{,}3\text{ V}$ ở <code>C1</code> và đưa ngay đầu ra collector về quanh $0\text{ V}$ cho tầng đẩy–kéo.</li>
+<li><em>Từ khóa cần nói:</em> ghép transistor bù NPN–PNP, dịch mức một chiều, emitter <code>T4</code> nối $+12\text{ V}$.</li>
+</ul>
+</li>
+<li><strong>Sơ đồ bo <code>A3-2</code> có $7$ transistor, ít hơn $1$ transistor so với Hình 3.7 ($8$ transistor); bớt con nào và có đánh đổi nhược điểm gì không?</strong><ul>
+<li>Bo <code>A3-2</code> bỏ transistor <code>T4</code> mắc kiểu diode của mạch gương dòng trong Hình 3.7, thay bằng bộ chia áp điện trở $R_{7} = 2{,}7\text{ k}\Omega$ và biến trở $R_{6} = 5\text{ k}\Omega$ để dễ tinh chỉnh bằng tay trên bo rời. Nhược điểm đánh đổi là mất cơ chế tự bù nhiệt $-2\text{ mV}/^{\circ}\text{C}$ của tiếp giáp B–E mắc diode, nên dòng tĩnh $I_{C3}, I_{C5}$ trôi theo nhiệt độ nhiều hơn gương dòng IC (dù đã được giảm nhẹ nhờ hai trở emitter $R_{5}, R_{15}$).</li>
+<li><em>Từ khóa cần nói:</em> bỏ BJT mắc diode gương dòng, thay bằng phân áp $R_{6}$–$R_{7}$, mất bù nhiệt hoàn toàn.</li>
+</ul>
+</li>
+<li><strong>Nếu tăng điện dung tụ bù $C_{3}$ từ $3{,}3\text{ nF}$ lên $33\text{ nF}$ (gấp $10$ lần), độ lợi dải giữa $A_{f4}$ và tần số cắt $f_{H4}$ thay đổi thế nào?</strong><ul>
+<li>Độ lợi dải giữa $A_{f4} \approx 6{,}08$ gần như <strong>không đổi</strong> vì chỉ phụ thuộc tỷ số điện trở $R_{11}/R_{8}$ và $A_{0}$ ở tần số thấp. Tuy nhiên tích $GBW = \frac{g_{m,\text{vi sai}}}{2\pi C_{3}}$ giảm $10$ lần (từ $697\text{ kHz}$ xuống $\approx 70\text{ kHz}$), kéo tần số cắt trên $f_{H4}$ thu hẹp $10$ lần (từ $115\text{ kHz}$ xuống $\approx 11{,}5\text{ kHz}$), đổi lại biên dự trữ pha an toàn hơn nữa.</li>
+<li><em>Từ khóa cần nói:</em> $A_{f}$ dải giữa không đổi, $GBW \propto 1/C_{3}$, băng thông giảm $10$ lần, tăng dự trữ ổn định.</li>
+</ul>
+</li>
+<li><strong>Vì sao tầng đẩy–kéo <code>T6–T7</code> cần thêm hai điện trở nhỏ $R_{13} = R_{14} = 10\text{ }\Omega$ ở cực emitter?</strong><ul>
+<li>Hai điện trở này tạo hồi tiếp âm cục bộ nhỏ ở dòng lớn nhằm ngăn hiện tượng <strong>trôi nhiệt dây chuyền (thermal runaway)</strong>: khi <code>T6</code> hoặc <code>T7</code> nóng lên làm $V_{BE}$ giảm và dòng tĩnh tăng, sụt áp trên $10\text{ }\Omega$ tăng theo tự động hãm dòng lại. Ngoài ra chúng giúp hạn chế dòng đỉnh khi lỡ chập ngắn mạch chốt <code>OUT</code> xuống <code>GND</code>.</li>
+<li><em>Từ khóa cần nói:</em> chống trôi nhiệt (thermal runaway), ổn định dòng tĩnh lớp AB, hạn dòng ngắn mạch.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

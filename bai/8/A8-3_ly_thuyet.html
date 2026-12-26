@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A8-3 · Mạch đa hài đợi dùng BJT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A8-3 · Mạch đa hài đợi dùng BJT</h1>
+<blockquote>
+<p>Bo AE-108 · mảng <code>A8-3</code> · Câu đề cương: Câu 2-Bài 8</p>
+<p>Mảng mạch <code>A8-3</code> (<code>BJT BASED ONE-SHOT</code>) là mạch đa hài đơn ổn (một trạng thái ổn định bền) dùng cặp transistor NPN <code>2SC1815</code> ghép hồi tiếp một chiều qua điện trở emitter chung $R_{4} = 560\ \Omega$. Khi đứng yên, <code>T1</code> khóa còn <code>T2</code> dẫn bão hòa; mỗi khi nhận xung kích dương đủ ngưỡng tại <code>IN/A</code>, mạch phát ra một xung dương có độ rộng xác định ở <code>OUT2</code> rồi tự trở về trạng thái đợi ban đầu. Trong thực tế, mạch dùng để chuẩn hóa độ rộng xung, tạo trễ thời gian và khử dội nút nhấn.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A8-3_bo.png" target="_blank"><img src="hinh/A8-3_bo.png" alt="Mảng mạch A8-3 trên bo thực nghiệm"></a><figcaption>Mảng mạch A8-3 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 8).</figcaption></figure>
+<p>Mảng <code>A8-3</code> gồm ba khối chức năng phối hợp: khâu vi phân kích &amp; đặt ngưỡng tĩnh (<code>C1</code>, <code>R1</code>, <code>P1</code>, <code>R2</code>), tầng kích vào &amp; hồi tiếp emitter chung (<code>T1</code>, <code>R3</code>, <code>R4</code>) và khối định thời &amp; tầng ra (<code>C2</code>, <code>R5</code>, <code>T2</code>, <code>R6</code>).</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A8-3" src="hinh/A8-3_so_do.svg" /></p>
+<h3>1.2 Sơ đồ khối</h3>
+<p><img alt="Sơ đồ khối A8-3" src="hinh/A8-3_khoi.svg" /></p>
+<h3>1.3 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt / jumper</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+12V</code></td>
+<td>Chốt nguồn trên phải</td>
+<td>Thanh nguồn chung nối đầu trên <code>R1</code>, <code>R3</code>, <code>R5</code>, <code>R6</code></td>
+</tr>
+<tr>
+<td><code>GND</code> (trái, phải)</td>
+<td>Hai chốt đất dưới</td>
+<td>Thanh đất chung có hai ký hiệu đất, nối đầu dưới <code>R2</code> và đầu dưới <code>R4</code></td>
+</tr>
+<tr>
+<td><code>IN</code> / <code>A</code></td>
+<td>Chốt vào bên trái</td>
+<td>Đầu trái tụ ghép kích <code>C1</code> (<code>10n</code>)</td>
+</tr>
+<tr>
+<td><code>C1</code> (<code>10n</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trái nối <code>IN/A</code>; đầu phải nối vào nút base <code>T1</code> (chung nút với đầu dưới <code>P1</code> và đầu trên <code>R2</code>)</td>
+</tr>
+<tr>
+<td><code>R1</code> (<code>20K</code>), <code>P1</code> (<code>100K</code>), <code>R2</code> (<code>5K6</code>)</td>
+<td>Cầu phân áp base <code>T1</code></td>
+<td><code>R1</code> nối <code>+12V</code> $\to$ đầu trên <code>P1</code>; con chạy <code>P1</code> nối chập với đầu trên <code>P1</code>; đầu dưới <code>P1</code> nối base <code>T1</code> và đầu trên <code>R2</code>; đầu dưới <code>R2</code> xuống <code>GND</code></td>
+</tr>
+<tr>
+<td><code>R3</code> (<code>1K5</code>), <code>C2</code> (<code>0.1u</code>), <code>R5</code> (<code>22K</code>)</td>
+<td>Nhánh định thời</td>
+<td><code>R3</code> nối <code>+12V</code> $\to$ collector <code>T1</code> và đầu trái <code>C2</code>; <code>C2</code> nối từ collector <code>T1</code> sang nút base <code>T2</code>; <code>R5</code> nối <code>+12V</code> $\to$ đầu phải <code>C2</code> và base <code>T2</code></td>
+</tr>
+<tr>
+<td><code>T1</code>, <code>T2</code> (<code>C1815</code>)</td>
+<td><code>C</code> / <code>B</code> / <code>E</code></td>
+<td>Emitter của cả <code>T1</code> và <code>T2</code> nối chung vào một thanh ngang tới đầu trên <code>R4</code>; collector <code>T2</code> nối đầu dưới <code>R6</code> (<code>1K5</code>) và chốt <code>OUT2</code></td>
+</tr>
+<tr>
+<td><code>R4</code> (<code>560</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trên nối thanh emitter chung của <code>T1</code> và <code>T2</code>; đầu dưới xuống <code>GND</code></td>
+</tr>
+<tr>
+<td><code>R6</code> (<code>1K5</code>), <code>OUT2</code></td>
+<td>Tải ra và chốt ra</td>
+<td><code>R6</code> nối <code>+12V</code> $\to$ collector <code>T2</code> và chốt <code>OUT2</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Khác với <code>A8-1</code>, bo <code>A8-3</code> không có chốt cắm riêng cho base <code>T1</code>, collector <code>T1</code> và base <code>T2</code>. Khi cần đo các điểm này theo yêu cầu bài thí nghiệm, cần kẹp trực tiếp que đo vào chân linh kiện tương ứng (đầu phải <code>C1</code> cho <code>B1</code>, đầu dưới <code>R3</code> cho <code>C1</code>, đầu dưới <code>R5</code> cho <code>B2</code>).</p>
+</blockquote>
+<h3>1.4 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code>, <code>T2</code></td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a> (NPN)</td>
+<td>Cặp khóa – khuếch đại tái sinh ghép emitter chung</td>
+<td>Hệ số $h_{FE}$ cao (điển hình $\approx 200$) giúp <code>T2</code> bão hòa dễ qua $R_{5} = 22\text{ k}\Omega$ và <code>T1</code> dẫn ổn định trong vùng tích cực</td>
+</tr>
+<tr>
+<td>$C_{1}$</td>
+<td>$10\text{ nF}$</td>
+<td>Tụ ghép vi phân biến đổi sườn lên xung vào thành xung nhọn kích mở <code>T1</code></td>
+<td>Kết hợp với nội trở $R_{Th1} \approx 4{,}38\text{ k}\Omega$ cho $\tau_{\text{vào}} = 43{,}8\ \mu\text{s} \ll T = 1\text{ ms}$, truyền trọn bước nhảy biên độ sườn lên mà không giữ dòng DC</td>
+</tr>
+<tr>
+<td>$R_{1}$, <code>P1</code>, $R_{2}$</td>
+<td>$20\text{ k}\Omega$, $0\text{–}100\text{ k}\Omega$, $5{,}6\text{ k}\Omega$</td>
+<td>Cầu phân áp đặt điện áp tĩnh $V_{Th1}$ cho base <code>T1</code></td>
+<td>Giữ $V_{Th1} \in [0{,}535\text{ V},\; 2{,}625\text{ V}]$ luôn thấp hơn ngưỡng mở trạng thái bền ($4{,}06\text{ V}$) để <code>T1</code> khóa chắc khi đợi, nhưng khi <code>T2</code> tắt thì $V_{Th1}$ đủ giữ <code>T1</code> mở ở vùng tích cực</td>
+</tr>
+<tr>
+<td>$R_{4}$</td>
+<td>$560\ \Omega$</td>
+<td>Điện trở emitter chung khép vòng hồi tiếp dương một chiều</td>
+<td>Khi <code>T2</code> bão hòa ($I_{E2} \approx 6{,}0\text{ mA}$), $R_{4}$ nâng điện thế emitter chung lên $3{,}36\text{ V}$ để khóa chặt <code>T1</code>; khi <code>T1</code> dẫn, $R_{4}$ tự hạ về $1{,}85\text{ V}$</td>
+</tr>
+<tr>
+<td>$R_{3}, R_{6}$</td>
+<td>$1{,}5\text{ k}\Omega$</td>
+<td>Điện trở tải collector cho <code>T1</code> và <code>T2</code></td>
+<td>Đặt dòng collector <code>T2</code> cỡ $5{,}63\text{ mA}$ khi bão hòa và xác định bước nhảy collector <code>T1</code> cùng thời gian hồi phục tụ $\tau_{\text{hồi}} = R_{3}C_{2} = 0{,}150\text{ ms}$</td>
+</tr>
+<tr>
+<td>$C_{2}, R_{5}$</td>
+<td>$0{,}1\ \mu\text{F}$, $22\text{ k}\Omega$</td>
+<td>Mạng định thời quyết định độ rộng xung chuẩn bền $t_{x}$ và giữ <code>T2</code> bão hòa lúc đợi</td>
+<td>$R_{5} = 22\text{ k}\Omega$ cấp dòng $I_{B2} = 0{,}361\text{ mA}$ bão hòa <code>T2</code>; hằng số $(R_{3}+R_{5})C_{2} = 2{,}35\text{ ms}$ cho độ rộng xung $t_{x} \approx 0{,}574\text{ ms}$ tại $P_{1} = 0$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<ol>
+<li><strong>Cấp nguồn <code>+12V</code>, <code>GND</code> và kiểm tra chế độ DC (chưa nối máy phát vào <code>IN/A</code>):</strong> Đo sụt áp trên $R_{3}, R_{6}$ và thế tại <code>OUT2</code>; vặn <code>P1</code> để chắc chắn <code>T1</code> tắt ($V_{R3} \approx 0\text{ V}$, $I_{C1} = 0$) còn <code>T2</code> dẫn bão hòa ($V_{R6} \approx 8{,}45\text{ V}$, $V_{\text{OUT2}} \approx 3{,}56\text{ V}$). <em>Lý do:</em> Xác nhận trạng thái ổn định bền đúng trước khi đưa xung kích.</li>
+<li><strong>Đấu dao động ký chế độ <code>DC</code>:</strong> Nối <code>CH1</code> với <code>IN/A</code> (để làm chuẩn thời gian kích), <code>CH2</code> với <code>OUT2</code>; sau đó di chuyển <code>CH2</code> sang chân <code>B1</code>, <code>C1</code>, <code>B2</code> để vẽ đủ $5$ giản đồ sóng theo yêu cầu slide. <em>Lý do:</em> Đo chế độ <code>DC</code> để nhìn chính xác các mức $2{,}63\text{ V}$, $4{,}06\text{ V}$, $7{,}88\text{ V}$ và $-0{,}06\text{ V}$ so với đất.</li>
+<li><strong>Đặt máy phát xung:</strong> Sóng vuông, tần số $1\text{ kHz}$ ($T = 1{,}00\text{ ms}$), bắt đầu từ biên độ nhỏ ($100\text{ mV}$) nối vào <code>IN/A</code> rồi tăng dần biên độ cho tới khi <code>OUT2</code> xuất hiện xung lật lên $+12\text{ V}$ (xem thêm mục 8 về mức biên độ tối thiểu thực tế). <em>Lý do:</em> Tìm đúng ngưỡng khởi động tối thiểu phụ thuộc vị trí biến trở <code>P1</code>.</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Cơ sở lý thuyết và chứng minh từng bước được trình bày trong phần 2.1 của ghi chú <a href="../../Khai%20niem/Da_hai_doi.html" class="wiki" data-id="Khai niem/Da_hai_doi">Mạch đa hài đợi</a>, dựa trên <a href="../../Khai%20niem/Dinh_luat_Kirchhoff.html" class="wiki" data-id="Khai niem/Dinh_luat_Kirchhoff">định luật Kirchhoff</a> và <a href="../../Khai%20niem/Qua_do_RC.html" class="wiki" data-id="Khai niem/Qua_do_RC">quá độ RC</a>. Điểm đặc biệt quan trọng của bo <code>A8-3</code> là mạch ghép hồi tiếp qua điện trở emitter chung $R_{4} = 560\ \Omega$ (khác với Hình 8.8 trong tài liệu lý thuyết nối thẳng hai emitter xuống đất và hồi tiếp bằng điện trở $R_{1}$ từ collector <code>T2</code> về base <code>T1</code>).</p>
+<ul>
+<li><strong>Trạng thái ổn định bền (<code>T1</code> khóa, <code>T2</code> bão hòa):</strong><ul>
+<li><code>T2</code> nhận dòng base qua $R_{5} = 22\text{ k}\Omega$ nên dẫn bão hòa, kéo dòng qua $R_{6} = 1{,}5\text{ k}\Omega$ và $R_{4} = 560\ \Omega$, giữ điện thế emitter chung ở $V_{E,\text{bền}} \approx 3{,}36\text{ V}$ và base <code>T2</code> ở $V_{B2,\text{bền}} \approx 4{,}06\text{ V}$.</li>
+<li>Trong khi đó, cầu phân áp $R_{1} + P_{1}, R_{2}$ chỉ đặt base <code>T1</code> trong dải $V_{Th1} \in [0{,}535\text{ V},\, 2{,}625\text{ V}] &lt; V_{E,\text{bền}} + 0{,}70\text{ V}$, nên <code>T1</code> khóa chắc chắn (<code>C1</code> ở $+12\text{ V}$).</li>
+</ul>
+</li>
+<li><strong>Trạng thái chuẩn bền (<code>T1</code> dẫn ở vùng tích cực — không bão hòa, <code>T2</code> khóa):</strong><ul>
+<li>Khi sườn lên của xung vuông qua $C_{1} = 10\text{ nF}$ đẩy $v_{B1}$ vượt ngưỡng $4{,}06\text{ V}$, <code>T1</code> mở dẫn làm $v_{C1}$ sụt xuống. Bước nhảy âm $\Delta v_{C1}$ truyền trọn qua $C_{2} = 0{,}1\ \mu\text{F}$ kéo $v_{B2}$ tụt xuống dưới điện thế emitter, lập tức khóa chặt <code>T2</code> và đẩy <code>OUT2</code> lên $+12\text{ V}$.</li>
+<li>Khi <code>T2</code> đã ngắt, <code>T1</code> một mình cấp dòng qua $R_{4} = 560\ \Omega$ với nguồn phân áp base $V_{Th1} \le 2{,}625\text{ V}$. Vì $V_{E,\text{chb}} \le 1{,}85\text{ V}$ và $v_{C1} \ge 7{,}06\text{ V} \gg V_{E,\text{chb}} + 0{,}2\text{ V}$, <strong><code>T1</code> làm việc hoàn toàn trong vùng tích cực (không bão hòa)</strong> với dòng collector ổn định $I_{C1}$.</li>
+<li>Đường đi dòng điện trong pha chuẩn bền: dòng collector $I_{C1}$ gồm phần chảy từ <code>+12V</code> qua $R_{3} = 1{,}5\text{ k}\Omega$ cộng với dòng nạp định thời chảy từ <code>+12V</code> qua $R_{5} = 22\text{ k}\Omega \to C_{2}$ vào nút collector <code>T1</code>, rồi gộp chung đi qua <code>T1</code> xuống $R_{4} = 560\ \Omega$ về <code>GND</code>. Do <code>T1</code> hoạt động như nguồn dòng không đổi tại <code>C1</code>, điện trở tương đương nhìn từ tụ $C_{2}$ là $R_{\text{eff}} = R_{3} + R_{5} = 23{,}5\text{ k}\Omega$ và:
+<div class="math-khoi">$$t_{x} = (R_{3} + R_{5})\,C_{2}\,\ln\!\left(\frac{V_{CC} - v_{B2}(0^{+})}{V_{CC} - (V_{E,\text{chb}} + V_{BE})}\right) = k\,R_{5}C_{2}.$$</div></li>
+<li>Ngay khi $v_{B2}$ nạp tới ngưỡng mở lại $V_{E,\text{chb}} + V_{BE}$, <code>T2</code> bật dẫn trở lại, nâng nhanh $V_{E}$ lên $3{,}36\text{ V}$ và khóa ngay <code>T1</code>; tụ $C_{2}$ hồi phục về trạng thái đầu qua $R_{3}$ với hằng số $\tau_{\text{hồi}} = R_{3}C_{2} = 0{,}150\text{ ms}$.</li>
+</ul>
+</li>
+</ul>
+<p><img alt="Dạng sóng tính toán cho mạch A8-3" src="hinh/A8-3_dang_song.svg" /></p>
+<p><em>Hình 1. Dạng sóng tính toán tại $5$ điểm đo của mảng <code>A8-3</code> khi $P_{1} = 0, \beta = 200$: (a) Xung kích <code>IN/A</code> ($1\text{ kHz}$, $\tau_{x} = 0{,}65\text{ ms}$); (b) Điện áp base <code>T1</code> vượt ngưỡng $4{,}06\text{ V}$ để khởi động; (c) Collector <code>T1</code> chỉ nhảy xuống $7{,}88\text{ V}$ vì <code>T1</code> dẫn vùng tích cực; (d) Base <code>T2</code> tụt xuống $-0{,}061\text{ V}$ rồi nạp lại tới $2{,}55\text{ V}$ sau $t_{x} = 0{,}574\text{ ms}$; (e) Ngõ ra <code>OUT2</code> nhảy từ $+3{,}56\text{ V}$ lên $+12\text{ V}$; (f) Độ rộng $t_{x}$ và ngưỡng kích theo <code>P1</code>.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> $V_{CC} = 12{,}0\text{ V}$, <code>T1 = T2 = 2SC1815</code> có $\beta = 200$, $V_{BE,\text{on}} = 0{,}70\text{ V}$, $V_{CE,\text{sat}} = 0{,}20\text{ V}$; kích hoạt bằng sườn lên xung vuông tại <code>IN/A</code>.</p>
+<h3>4.1 Chế độ một chiều tại trạng thái bền (<code>T1</code> khóa, <code>T2</code> bão hòa)</h3>
+<ul>
+<li>Điện thế nút emitter chung (phương trình nút Kirchhoff): $V_{E,\text{bền}} = 3{,}36\text{ V}$; thế base <code>T2</code>: $V_{B2,\text{bền}} = 4{,}06\text{ V}$.</li>
+<li>Thế tại ngõ ra <code>OUT2</code>: $V_{\text{OUT2,bền}} = V_{E,\text{bền}} + V_{CE,\text{sat}} = 3{,}56\text{ V}$ (sụt áp trên $R_{6} = 1{,}5\text{ k}\Omega$ là $8{,}45\text{ V}$, $I_{C2} = 5{,}63\text{ mA}$, $I_{B2} = 0{,}361\text{ mA}$, thỏa mãn $\beta &gt; 15{,}6$).</li>
+<li>Thế collector <code>T1</code>: $V_{C1,\text{bền}} = 12{,}0\text{ V}$ ($V_{R3} = 0\text{ V}, I_{C1} = 0$).</li>
+<li>Dải thế tĩnh base <code>T1</code> theo <code>P1</code>: từ $V_{Th1,\min} = 0{,}535\text{ V}$ (<code>P1 = 100 kΩ</code>) tới $V_{Th1,\max} = 2{,}625\text{ V}$ (<code>P1 = 0</code>).</li>
+</ul>
+<h3>4.2 Biên độ kích tối thiểu, độ rộng xung $t_{x}$ và hệ số $k$ (tại $P_{1} = 0$)</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Đại lượng</th>
+<th>Công thức</th>
+<th>Giá trị lý tưởng</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Biên độ kích tối thiểu $\Delta V_{\text{kích},\min}$</td>
+<td>$V_{B2,\text{bền}} - V_{Th1}$</td>
+<td>$1{,}43\text{ V}$ (<code>P1 = 0</code>) đến $3{,}52\text{ V}$ (<code>P1 = 100 kΩ</code>)</td>
+<td>Tăng dần khi tăng <code>P1</code></td>
+</tr>
+<tr>
+<td>Dòng collector <code>T1</code> ($I_{C1}$)</td>
+<td>$\frac{\beta(V_{Th1} - V_{BE})}{R_{Th1} + (\beta + 1)R_{4}}$</td>
+<td>$3{,}29\text{ mA}$ (<code>P1 = 0</code>)</td>
+<td>$V_{E,\text{chb}} = 1{,}85\text{ V}$, $v_{C1,\infty} = 7{,}06\text{ V}$ (tích cực)</td>
+</tr>
+<tr>
+<td>Bước nhảy collector <code>T1</code> ($\Delta v_{C1}$)</td>
+<td>$\frac{I_{C1} - (V_{CC} - V_{B2,\text{bền}})/R_{5}}{1/R_{3} + 1/R_{5}}$</td>
+<td>$4{,}12\text{ V}$</td>
+<td>$v_{C1}(0^{+}) = 7{,}88\text{ V}$ (giảm còn $7{,}71\text{ V}$ ở $t_{x}^{-}$)</td>
+</tr>
+<tr>
+<td>Mức nhảy base <code>T2</code> ($v_{B2}(0^{+})$)</td>
+<td>$V_{B2,\text{bền}} - \Delta v_{C1}$</td>
+<td>$-0{,}061\text{ V}$</td>
+<td>Nhỏ hơn nhiều so với $-11{,}1\text{ V}$ ở mạch bão hòa</td>
+</tr>
+<tr>
+<td>Ngưỡng mở lại <code>T2</code> ($V_{B2,\text{mở}}$)</td>
+<td>$V_{E,\text{chb}} + V_{BE}$</td>
+<td>$2{,}55\text{ V}$</td>
+<td>Thấp hơn $V_{B2,\text{bền}} = 4{,}06\text{ V}$</td>
+</tr>
+<tr>
+<td>Độ rộng xung chuẩn bền $t_{x}$</td>
+<td>$(R_{3}+R_{5})C_{2}\ln\!\left(\frac{V_{CC}-v_{B2}(0^{+})}{V_{CC}-V_{B2,\text{mở}}}\right)$</td>
+<td><strong>$0{,}574\text{ ms}$</strong></td>
+<td>$\tau_{\text{eff}} = 2{,}35\text{ ms}$</td>
+</tr>
+<tr>
+<td>Hệ số $k = t_{x} / (R_{5}C_{2})$</td>
+<td>$t_{x} / 2{,}20\text{ ms}$</td>
+<td><strong>$0{,}261$</strong></td>
+<td>Nhỏ hơn nhiều so với $0{,}693$ kinh điển</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Dự đoán khi cấp xung kích $1\text{ kHz}$ ($T = 1{,}00\text{ ms}$):</strong> Nếu áp dụng nhầm công thức kinh điển $0{,}7\,R_{5}C_{2} = 1{,}54\text{ ms} &gt; T = 1{,}00\text{ ms}$, ta sẽ dự đoán sai rằng mạch bị chia tần (bỏ xung). Trên thực tế bo <code>A8-3</code>, do <code>T1</code> không bão hòa nên $t_{x} \approx 0{,}574\text{ ms} &lt; 1{,}00\text{ ms}$ (và càng ngắn hơn khi tăng nhẹ <code>P1</code> hoặc $\beta$ nhỏ hơn $200$): <strong>dự đoán ở $1\text{ kHz}$ mạch bám nhịp $1{:}1$, không bị bỏ xung hay chia tần</strong> (với điều kiện sườn xuống của xung vuông kích không đến quá sớm trước khi kết thúc $t_{x}$; xem mục 8). Tuy nhiên, do $t_{x} + 3\tau_{\text{hồi}} = 0{,}574 + 0{,}450 = 1{,}024\text{ ms}$ xấp xỉ đúng $1{,}00\text{ ms}$, tụ $C_{2}$ ở $P_{1} = 0$ vừa kịp hồi phục sát giới hạn của chu kỳ $1\text{ ms}$.</li>
+</ul>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên dao động ký (<code>OUT2</code>)</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đặt biên độ xung kích quá nhỏ (ví dụ $0{,}5\text{ V}$)</td>
+<td><code>OUT2</code> đứng im một chiều tại $+3{,}56\text{ V}$, không xuất hiện xung ra ở mọi vị trí <code>P1</code></td>
+<td>Ngay cả khi <code>P1 = 0</code>, biên độ kích tối thiểu vẫn phải vượt $1{,}43\text{ V}$ để kéo $v_{B1}$ từ $2{,}63\text{ V}$ lên $4{,}06\text{ V}$</td>
+</tr>
+<tr>
+<td>Vặn <code>P1</code> quá lớn (với $\beta = 200$, khi $P_{1} &gt; 10{,}8\text{ k}\Omega$)</td>
+<td>Biên độ xung ra yếu hẳn rồi tắt lịm ngay sau sườn kích dù đã tăng biên độ máy phát</td>
+<td>Khi $P_{1} &gt; 10{,}8\text{ k}\Omega$, dòng $I_{C1}$ giảm khiến bước nhảy $\Delta v_{C1} \le 2{,}22\text{ V}$ không đủ kéo $v_{B2}(0^{+})$ xuống dưới ngưỡng mở lại $V_{E,\text{chb}} + 0{,}7\text{ V}$ để khóa <code>T2</code></td>
+</tr>
+<tr>
+<td>Đứt hở điện trở emitter chung $R_{4} = 560\ \Omega$</td>
+<td><code>OUT2</code> kẹt ở $+12\text{ V}$, mất dao động</td>
+<td>Cả <code>T1</code> và <code>T2</code> đều mất đường thoát dòng emitter xuống đất nên đều tắt</td>
+</tr>
+<tr>
+<td>Đứt hở tụ định thời $C_{2} = 0{,}1\ \mu\text{F}$</td>
+<td><code>OUT2</code> đứng im ở $+3{,}56\text{ V}$ (hoặc chỉ nhấp nháy nhẹ theo xung vào mà không lật hết biên độ)</td>
+<td>Mất đường truyền bước nhảy $\Delta v_{C1}$ từ collector <code>T1</code> sang khóa <code>T2</code></td>
+</tr>
+<tr>
+<td>Cấp nhầm tần số kích rất cao (ví dụ $f_{\text{vào}} = 3\text{ kHz}$, $T = 0{,}33\text{ ms} &lt; t_{x}$)</td>
+<td>Tần số xung ra tại <code>OUT2</code> giảm còn một nửa ($1{,}5\text{ kHz}$), tức xảy ra chia tần</td>
+<td>Xung kích tiếp theo tới vào lúc <code>T2</code> vẫn đang khóa ($v_{B2}$ còn âm sâu), bị mạch bỏ qua</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 3 (<code>trang 11</code>):</strong> <em>"Giải thích mối liên hệ giữa thế base T1 và biên độ xung cần thiết để khởi động sơ đồ."</em><ul>
+<li><strong>Trả lời:</strong> Khi đợi, emitter chung bị <code>T2</code> giữ ở $V_{E,\text{bền}} = 3{,}36\text{ V}$, nên <code>T1</code> chỉ mở dẫn khi $v_{B1}$ vượt ngưỡng $V_{E,\text{bền}} + 0{,}70\text{ V} = 4{,}06\text{ V}$. Do đó biên độ xung kích tối thiểu cần đạt đúng bằng hiệu thế chênh lệch $\Delta V_{\text{kích},\min} = 4{,}06\text{ V} - V_{Th1}$: càng vặn nhỏ <code>P1</code> (tăng $V_{Th1}$ lên gần $2{,}63\text{ V}$), biên độ kích cần thiết càng giảm (tối thiểu $1{,}43\text{ V}$); ngược lại vặn tăng <code>P1</code> sẽ đẩy ngưỡng kích tăng tới $3{,}52\text{ V}$ và quá $10{,}8\text{ k}\Omega$ thì <code>T1</code> không còn đủ dòng để khóa <code>T2</code>.</li>
+</ul>
+</li>
+<li><strong>Mục 3 (<code>trang 11</code>):</strong> <em>"Giải thích quá trình hình thành độ rộng xung ra."</em><ul>
+<li><strong>Trả lời:</strong> Ngay khi xung kích dương mở <code>T1</code> ở vùng tích cực, dòng $I_{C1}$ kéo collector <code>T1</code> sụt một bước $\Delta v_{C1} \approx 4{,}12\text{ V}$; nhờ tụ $C_{2}$ nối giữa <code>C1</code> và <code>B2</code>, bước nhảy này đẩy <code>B2</code> tụt xuống $-0{,}061\text{ V}$ làm <code>T2</code> tắt và <code>OUT2</code> lên $+12\text{ V}$. Trong thời gian <code>T2</code> khóa, tụ $C_{2}$ nạp lại qua $R_{3} + R_{5}$ làm thế <code>B2</code> dâng dần theo hàm mũ hướng về $+12\text{ V}$; vừa chạm ngưỡng $V_{E,\text{chb}} + 0{,}70\text{ V} = 2{,}55\text{ V}$, <code>T2</code> mở bão hòa trở lại, kéo <code>V_E</code> lên khóa <code>T1</code> và kết thúc xung có độ rộng $t_{x} \approx 0{,}574\text{ ms}$ ($k \approx 0{,}261$).</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3><p class="sang-van-dap">Mạch này dùng cho <a target="_top" href="../../index.html#b8/c2/van_dap">Câu 2-Bài 8</a>. Đề và phần trả lời xem ở chế độ Vấn đáp.</p><h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao trên <code>A8-3</code>, mức thấp của xung ra <code>OUT2</code> lại là $\approx 3{,}56\text{ V}$ chứ không chạm gần $0\text{ V}$ như <code>A8-1</code>?</strong><ul>
+<li>Trên <code>A8-3</code>, emitter của <code>T2</code> không nối thẳng xuống đất mà nối qua điện trở chung $R_{4} = 560\ \Omega$. Khi <code>T2</code> dẫn bão hòa ở trạng thái đợi, dòng $I_{E2} \approx 6{,}0\text{ mA}$ tạo điện thế emitter $V_{E,\text{bền}} = 3{,}36\text{ V}$, nên <code>OUT2</code> dừng ở $V_{E,\text{bền}} + V_{CE,\text{sat}} \approx 3{,}56\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> điện trở emitter chung $R_{4} = 560\ \Omega$, $V_{E,\text{bền}} = 3{,}36\text{ V}$, cộng $V_{CE,\text{sat}}$.</li>
+</ul>
+</li>
+<li><strong>Vì sao hệ số $k = t_{x}/(R_{5}C_{2})$ trên <code>A8-3</code> chỉ xấp xỉ $0{,}26$ chứ không bằng $\ln 2 \approx 0{,}693$ như công thức trong tài liệu lý thuyết?</strong><ul>
+<li>Trong mạch thực tế <code>A8-3</code>, <code>T1</code> làm việc ở <strong>vùng tích cực</strong> chứ không bão hòa nên điện áp collector <code>T1</code> chỉ nhảy xuống $\Delta v_{C1} \approx 4{,}12\text{ V}$ thay vì sụt hết $11{,}8\text{ V}$ như mạch bão hòa. Điểm xuất phát $v_{B2}(0^{+}) \approx -0{,}06\text{ V}$ cao hơn nhiều so với $-11\text{ V}$ khiến tụ nạp tới ngưỡng mở $2{,}55\text{ V}$ rất nhanh, hạ $k$ xuống khoảng $0{,}261$.</li>
+<li><em>Từ khóa cần nói:</em> <code>T1</code> vùng tích cực (không bão hòa), bước nhảy nhỏ $\Delta v_{C1} \approx 4{,}12\text{ V}$, $v_{B2}(0^{+}) \approx 0\text{ V}$.</li>
+</ul>
+</li>
+<li><strong>Nếu giảm điện trở $R_{4}$ xuống $0\ \Omega$ (nối thẳng hai emitter xuống đất) trên sơ đồ <code>A8-3</code> thì mạch còn là đa hài đợi không?</strong><ul>
+<li>Không. Khi hai emitter nối đất ($V_{E} = 0\text{ V}$), thiên áp tĩnh $V_{Th1} \ge 0{,}535\text{ V}$ (và tới $2{,}63\text{ V}$ ở <code>P1 = 0</code>) sẽ mở sẵn <code>T1</code> mà không còn cơ chế nâng $V_{E}$ từ <code>T2</code> để khóa <code>T1</code>, phá vỡ trạng thái ổn định bền (mạch Hình 8.8 dùng điện trở hồi tiếp từ collector <code>T2</code> về base <code>T1</code> thay cho $R_{4}$).</li>
+<li><em>Từ khóa cần nói:</em> mất hồi tiếp nâng thế $V_{E}$ từ <code>T2</code>, <code>T1</code> không khóa được ở trạng thái bền.</li>
+</ul>
+</li>
+<li><strong>Cần điều chỉnh thông số nào để kéo dài độ rộng xung $t_{x}$ trên <code>A8-3</code> lên gấp $10$ lần mà không làm hỏng điểm làm việc một chiều?</strong><ul>
+<li>Chỉ cần tăng điện dung tụ định thời $C_{2}$ lên gấp $10$ lần (từ $0{,}1\ \mu\text{F}$ lên $1\ \mu\text{F}$). Cách này giữ nguyên hoàn toàn mọi dòng và áp một chiều khi đợi ($V_{E}, I_{C2}, I_{B2}$), trong khi tăng tuyến tính $t_{x} = kR_{5}C_{2}$ lên gấp $10$ lần. (Nếu tăng $R_{5}$ quá lớn, <code>T2</code> có thể thoát khỏi bão hòa).</li>
+<li><em>Từ khóa cần nói:</em> tăng $C_{2}$, giữ nguyên chế độ một chiều, không tăng $R_{5}$ quá giới hạn bão hòa <code>T2</code>.</li>
+</ul>
+</li>
+<li><strong>Điều kiện giữa chu kỳ vào $T$, độ rộng xung ra $t_{x}$ và độ rộng xung kích vào $\tau_{x}$ trong đa hài đợi có ý nghĩa gì?</strong><ul>
+<li>Theo slide, cần $T &gt; t_{x} &gt; \tau_{x}$ để mỗi xung kích tạo đúng một xung ra độc lập ($T &gt; t_{x}$, tránh chia tần) và xung kích phải kết thúc trước khi kết thúc xung ra để không kích lại lần hai hay làm sai lệch độ rộng; tuy nhiên với <code>A8-3</code> không có diode chặn ở <code>IN/A</code>, sườn xuống xung kích cũng có thể cắt sớm <code>T1</code> nếu rơi ngay trước lúc kết thúc $t_{x}$.</li>
+<li><em>Từ khóa cần nói:</em> $T &gt; t_{x} &gt; \tau_{x}$, tránh chia tần, tránh kích đè hoặc cắt sớm do sườn xuống qua $C_{1}$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Mức biên độ <code>500 mV</code> trong hướng dẫn (<code>trang 11</code>):</strong> Bước thực hành yêu cầu đặt biên độ máy phát $= 500\text{ mV}$ rồi vặn <code>P1</code> để kích sơ đồ. Theo tính toán từ thông số bo <code>A8-3</code>, biên độ kích tối thiểu ngay tại <code>P1 = 0</code> đã là $\Delta V_{\text{kích},\min} \approx 1{,}43\text{ V}$ (tăng tới $3{,}52\text{ V}$ khi <code>P1 = 100 kΩ</code>). Nếu máy phát đặt $0{,}5\text{ V}$ (đỉnh hoặc đỉnh–đỉnh) mà mạch chưa kích được, cần tăng biên độ xung kích lên $\ge 1{,}5\text{–}3\text{ V}$ và vặn <code>P1</code> về gần $0$.</li>
+<li><strong>Ảnh hưởng của sườn xuống xung vuông $1\text{ kHz}$ ($50\%$):</strong> Nếu cấp xung vuông đối xứng $50\%$ ở $1\text{ kHz}$ (sườn xuống xảy ra tại $t = 0{,}50\text{ ms} &lt; t_{x} = 0{,}574\text{ ms}$) với biên độ lớn, xung âm qua $C_{1} = 10\text{ nF}$ lúc $t = 0{,}50\text{ ms}$ có thể kéo tụt <code>B1</code> và tắt sớm <code>T1</code> tại $0{,}50\text{ ms}$. Muốn quan sát trọn độ rộng tự nhiên $t_{x}$, nên chọn chu kỳ đủ dài hoặc vặn nhẹ <code>P1</code> (vài kilôôm) sao cho $t_{x} &lt; 0{,}50\text{ ms}$, hoặc dùng xung kích có độ rộng hẹp ($\tau_{x} \approx 20\text{–}50\ \mu\text{s}$).</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 8</h2><ul><li><a href="A8-1.html" class="wiki" data-id="bai/8/A8-1_ly_thuyet">A8-1 · Mạch đa hài tự dao động dùng BJT</a></li><li><a href="A8-2.html" class="wiki" data-id="bai/8/A8-2_ly_thuyet">A8-2 · Mạch đa hài tự dao động dùng KĐTT (nguồn đơn)</a></li><li><strong class="hien-mach">A8-3 · Mạch đa hài đợi dùng BJT</strong></li><li><a href="A8-4.html" class="wiki" data-id="bai/8/A8-4_ly_thuyet">A8-4 · Mạch đa hài đợi dùng KĐTT</a></li><li><a href="A8-5.html" class="wiki" data-id="bai/8/A8-5_ly_thuyet">A8-5 · Mạch tạo xung răng cưa</a></li><li><a href="A8-6.html" class="wiki" data-id="bai/8/A8-6_ly_thuyet">A8-6 · Máy phát hàm dùng KĐTT</a></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

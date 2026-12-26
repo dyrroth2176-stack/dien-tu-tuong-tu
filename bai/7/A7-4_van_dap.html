@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A7-4 · Mạch dao động RC dịch pha zero (Cầu Wien)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A7-4</div><h1>A7-4 · Mạch dao động RC dịch pha zero (Cầu Wien)</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b7/A7-4/ly_thuyet">A7-4 · Mạch dao động RC dịch pha zero (Cầu Wien)</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-7-2">Câu 2-Bài 7</h4>
+<blockquote>
+<p><strong>Câu 2-Bài 7:</strong><br>
+a) Phần thực hành: khảo sát mạch dao động RC trong sơ đồ A7-4.<br>
+b) Giải thích nguyên lý hoạt động của mạch và vai trò các linh kiện trong mạch?<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp $+12\text{ V}$ và <code>GND</code> cho <code>A7-4</code>, mở <code>J1</code>, <code>J2</code>. Đưa sóng sin $1\text{ kHz}$, $100\text{ mV}_{pp}$ từ máy phát vào <code>IN / A</code>; chỉnh <code>P1</code> và kiểm tra trên dao động ký thấy collector <code>T1</code> ngược pha $180^{\circ}$, collector <code>T2</code> cùng pha $0^{\circ}$ với lối vào, rồi <strong>ngắt máy phát</strong>.</li>
+<li>Đo sụt áp trên $R_{3}, R_{7}$ để kiểm tra dòng tĩnh qua <code>T1, T2</code>.</li>
+<li>Đóng <code>J1</code>, chỉnh <code>P1</code> cho sóng sin tại <code>OUT</code> không méo dạng; đo chu kỳ và tính tần số ứng với $3$ vị trí <code>P2</code> (<code>min</code>, <code>giữa</code>, <code>max</code>), điền <code>Bảng A7-B1</code>.</li>
+<li>Đóng thêm <code>J2</code> (giữ <code>J1</code>), lặp lại phép đo $3$ vị trí <code>P2</code> và so sánh kết quả đo với công thức tính.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý hoạt động:</em> Mạch gồm hai tầng khuếch đại CE <code>T1</code>, <code>T2</code> mắc nối tiếp tạo góc dịch pha tổng $\varphi_{A} = 180^{\circ} + 180^{\circ} = 360^{\circ} \equiv 0^{\circ}$, kết hợp mạng cầu Wien (<code>R9, C5</code> nối tiếp; <code>P2+R2 // C2, C1</code> rẽ xuống đất) đóng vai trò mạch lọc thông dải hồi tiếp dương về base <code>T1</code>. Chỉ tại tần số cộng hưởng $f_{0} = \frac{1}{2\pi\sqrt{C_{5}R_{9}C_{b}(R_{2}+P_{2})}}$, cầu Wien có góc pha bằng $0^{\circ}$ (khớp điều kiện cân bằng pha) và hệ số truyền $\beta_{\max}$ đạt cực đại. Khi chỉnh <code>P1</code> đủ độ lợi $A \ge 1/\beta_{\max}$, mạch tự dao động hình sin tại $f_{0}$.</li>
+<li><em>Vai trò linh kiện:</em> <code>R10, C7</code> lọc nhiễu nguồn; <code>T1, T2</code> (<code>C1815</code>) khuếch đại đồng pha $0^{\circ}$; <code>C4</code> ($22\ \mu\text{F}$) ghép tín hiệu AC giữa hai tầng và chặn DC; <code>R1, R3, R4, C3</code> và <code>R5–R8</code> phân cực điểm tĩnh cho <code>T1, T2</code>; <code>P1</code> ($1\text{ k}\Omega$) điều chỉnh độ lợi tầng 1 để sóng sin không méo; <code>J1</code> đóng cắt vòng hồi tiếp; <code>R9, C5</code> là nhánh nối tiếp vừa chọn tần vừa chặn DC từ collector <code>T2</code>; <code>P2</code> tinh chỉnh tần số; <code>R2, C2</code> định dải tần cơ bản; <code>J2</code> ghép thêm <code>C1</code> ($0{,}1\ \mu\text{F}$) để hạ tần số xuống dải thấp hơn; <code>C6</code> ($0{,}22\ \mu\text{F}$) ghép tín hiệu ra <code>OUT</code>.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao cầu Wien trên <code>A7-4</code> lại không chọn $R_{9} = R_{2}$ và $C_{5} = C_{2}$ để có $\beta_{\max} = 1/3$ như công thức kinh điển trong sách giáo khoa?</strong><ul>
+<li>Với tầng 2 (<code>T2</code>) có $R_{8} = 4{,}7\text{ k}\Omega$ không thoát tụ, độ lợi áp của <code>T2</code> chỉ đạt $\approx 0{,}8\text{–}0{,}9$; đồng thời cầu Wien mắc song song với $R_{1} = 33\text{ k}\Omega$ và $R_{\text{in}1}$ của <code>T1</code> nên chịu suy hao tải khá mạnh. Thiết kế bất đối xứng $R_{9} = 2{,}7\text{ k}\Omega &lt; R_{2}$ và $C_{5} = 0{,}22\ \mu\text{F} &gt; C_{2}$ nâng $\beta_{\max}$ không tải lên $0{,}52\text{–}0{,}69$ ($1/\beta_{\max} \approx 1{,}44\text{–}1{,}93$), giúp mạch dễ khởi động ổn định dù chịu tải của tầng <code>T1</code> và độ lợi nhỏ của <code>T2</code>.</li>
+<li><em>Từ khóa cần nói:</em> cầu Wien bất đối xứng, tăng $\beta_{\max}$ vượt $1/3$, bù tải của $R_{\text{in}1}$ và $|A_{2}| &lt; 1$.</li>
+</ul>
+</li>
+<li><strong>Nếu biến trở <code>P1</code> tăng trị số (vặn lên <code>MAX</code>) thì biên độ sóng ra tăng hay giảm? Vì sao?</strong><ul>
+<li>Khi tăng <code>P1</code>, phần điện trở emitter chưa được tụ $C_{3}$ nối tắt tăng lên từ $0$ đến $1\text{ k}\Omega$, làm tăng hồi tiếp âm dòng nối tiếp tại <code>T1</code> và kéo độ lợi $|A_{1}| \approx \frac{R_{L1}}{r_{e1} + P_{1}}$ giảm mạnh (từ $\sim 80$ xuống $\sim 2{,}8$). Do đó độ lợi vòng giảm, giúp sóng sin hết méo xén (giảm biên độ về mức tuyến tính hoặc tắt hẳn nếu thấp hơn $1/\beta_{\max}$).</li>
+<li><em>Từ khóa cần nói:</em> $P_{1}$ không thoát tụ qua $C_{3}$, hồi tiếp âm dòng nối tiếp, giảm $|A_{1}|$.</li>
+</ul>
+</li>
+<li><strong>Ở bước chuẩn bị mục 2, nếu cắm thẳng máy phát hàm $50\ \Omega$ (offset DC $0\text{ V}$) vào <code>IN / A</code> trong lúc mở <code>J1</code> thì tại sao nhiều khi thấy <code>T1</code> không khuếch đại?</strong><ul>
+<li>Chốt <code>IN / A</code> nối trực tiếp vào cực base <code>T1</code> mà không có tụ chặn DC trên bo. Nếu máy phát không có tụ ghép đầu ra (trở nội DC $50\ \Omega$ kéo về <code>GND</code>), nó sẽ kéo điện thế tĩnh tại base <code>T1</code> tụt về gần $0\text{ V} &lt; 0{,}65\text{ V}$, làm <code>T1</code> bị khóa hoàn toàn; ngược lại nếu dùng tụ ghép ngoài hoặc máy phát ghép AC, cần đóng <code>J1</code> để có nhánh $R_{2} + P_{2}$ ổn định điểm làm việc.</li>
+<li><em>Từ khóa cần nói:</em> <code>IN / A</code> không có tụ chặn DC, tải DC $50\ \Omega$ của máy phát làm khóa <code>T1</code>.</li>
+</ul>
+</li>
+<li><strong>Khi đóng thêm jumper <code>J2</code>, tại sao tần số giảm khoảng $2$ lần ($385 \to 192\text{ Hz}$) dù điện dung $C_{1} = 0{,}1\ \mu\text{F}$ lớn hơn $C_{2} = 33\text{ nF}$ tới $3$ lần?</strong><ul>
+<li>Vì $C_{1}$ mắc song song $C_{2}$ nên $C_{b}$ tăng lên $33 + 100 = 133\text{ nF}$ (gấp $4{,}03$ lần), và trong công thức cầu Wien $f_{0} = \frac{1}{2\pi\sqrt{C_{5}R_{9}C_{b}R_{b}}}$ điện dung $C_{b}$ nằm dưới dấu căn bậc hai (do $C_{5}$ không đổi!), nên $f_{0}$ giảm theo $\sqrt{4{,}03} \approx 2{,}01$ lần.</li>
+<li><em>Từ khóa cần nói:</em> $C_{1} \parallel C_{2} = 133\text{ nF}$, chỉ đổi một nhánh tụ của cầu, tỷ lệ $1/\sqrt{C_{b}}$.</li>
+</ul>
+</li>
+<li><strong>Làm thế nào để mở rộng mạch <code>A7-4</code> sao cho sóng sin đầu ra giữ biên độ ổn định tuyệt đối mà không cần chỉnh tay <code>P1</code> mỗi khi đổi <code>P2</code> hay <code>J2</code>?</strong><ul>
+<li>Các bộ tạo sóng cầu Wien chuyên nghiệp thay điện trở emitter cố định bằng một bóng đèn sợi đốt nhỏ (hệ số nhiệt dương PTC) hoặc cặp diode/JFET hồi tiếp tự điều chỉnh độ lợi (AGC): khi biên độ tăng, điện trở hồi tiếp âm tự tăng để ghim $|\beta A| = 1{,}00$ trong vùng tuyến tính mà không gây méo đỉnh.</li>
+<li><em>Từ khóa cần nói:</em> ổn định biên độ tự động (AGC), đèn sợi đốt PTC / JFET, giữ vùng tuyến tính.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

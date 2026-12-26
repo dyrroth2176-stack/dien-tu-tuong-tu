@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A7-1 · Mạch dao động LC ghép biến áp (Armstrong)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A7-1</div><h1>A7-1 · Mạch dao động LC ghép biến áp (Armstrong)</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b7/A7-1/ly_thuyet">A7-1 · Mạch dao động LC ghép biến áp (Armstrong)</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-7-1">Câu 1-Bài 7</h4>
+<blockquote>
+<p><strong>Câu 1-Bài 7:</strong><br>
+a) Phần thực hành: khảo sát mạch dao động cao tần LC ghép biến áp (Armstrong) trong sơ đồ A7-1 và đo tần số dao động của mạch.<br>
+b) Giải thích nguyên lý hoạt động của mạch và vai trò các linh kiện trong mạch.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp $+12\text{ V}$ và <code>GND</code> cho mảng <code>A7-1</code>. Nối tạm <code>E–F</code>, đo sụt áp trên <code>P1</code> và chỉnh <code>P1</code> sao cho dòng qua <code>T1</code> đạt $3\text{–}4\text{ mA}$.</li>
+<li>Tháo dây <code>E–F</code>, nối cặp dây <code>A–E</code> và <code>B–F</code>; nối <code>OUT C</code> vào kênh 1 dao động ký (chế độ <code>AC</code>, que <code>1:10</code>). Nếu chưa thấy sóng ra thì đảo cặp dây thành <code>A–F</code> và <code>B–E</code>.</li>
+<li>Lần lượt đóng <code>J1</code> ($15\text{ nF}$), <code>J2</code> ($33\text{ nF}$) và <code>J1+J2</code> ($48\text{ nF}$); ở mỗi cấu hình, chỉnh <code>P1</code> cho sóng sin hết méo, đo chu kỳ $T$ và tính tần số $f = 1/T$.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý hoạt động:</em> Mạch gồm tầng khuếch đại CE <code>T1</code> đảo pha $180^{\circ}$ với tải collector là khung cộng hưởng LC song song (<code>TF1</code> cùng <code>C3</code>, <code>C4</code>). Nhờ ghép hỗ cảm với hệ số hỗ cảm $M &lt; 0$ khi nối đúng cặp <code>A–B</code> tới <code>E–F</code>, cuộn thứ cấp đảo pha thêm $180^{\circ}$, tạo tổng dịch pha $360^{\circ}$ (hồi tiếp dương). Tại tần số cộng hưởng $f_{0} = \frac{1}{2\pi\sqrt{L\,C}}$, khung LC thuần trở có trở kháng cực đại $R_{p}$, giúp độ lợi vòng đạt $S\,R_{p}\,n \ge 1$ để tự phát và duy trì dao động sin.</li>
+<li><em>Vai trò linh kiện:</em> <code>T1</code> (<code>C1815</code>) khuếch đại bù suy hao khung; <code>TF1</code> ($3\text{ mH}$) vừa làm cuộn cảm cộng hưởng vừa ghép hồi tiếp đảo pha và cách ly DC; <code>C3</code> ($15\text{ nF}$, <code>J1</code>) và <code>C4</code> ($33\text{ nF}$, <code>J2</code>) xác định tần số dao động; <code>R1, R2</code> phân áp định thế base tại <code>E</code>; <code>C1</code> ($15\text{ nF}$) nối đất AC cho chốt <code>E</code>; <code>P1</code> ($10\text{ k}\Omega$) đặt điểm làm việc tĩnh và điều chỉnh độ lợi để khử méo; <code>C2</code> ($22\text{ }\mu\text{F}$) chặn áp DC khi đưa tín hiệu ra <code>OUT C</code>.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao trên mảng <code>A7-1</code> lại tách rời cặp chốt <code>A–B</code> và <code>E–F</code> thay vì hàn chết cuộn thứ cấp biến áp vào mạch phân áp và base <code>T1</code>?</strong><ul>
+<li>Việc tách rời cho phép thực hiện hai thao tác thí nghiệm trực tiếp: đầu tiên nối tắt <code>E–F</code> để đo và chỉnh chế độ tĩnh DC mà không có dao động tự kích xen vào, sau đó mắc qua <code>A–B</code> và chủ động đảo cực dây nối để quan sát tận mắt ranh giới giữa hồi tiếp dương ($M &lt; 0$, mạch phát) và hồi tiếp âm ($M &gt; 0$, mạch tắt).</li>
+<li><em>Từ khóa cần nói:</em> kiểm tra DC độc lập, đảo dấu hỗ cảm $M$, minh họa điều kiện cân bằng pha.</li>
+</ul>
+</li>
+<li><strong>Vì sao nhánh emitter <code>P1</code> trên bo <code>A7-1</code> không có tụ thoát emitter $C_{E}$ song song, và điều này ảnh hưởng gì tới cách chỉnh <code>P1</code>?</strong><ul>
+<li>Vì không có tụ thoát $C_{E}$, <code>P1</code> vừa điều chỉnh dòng tĩnh $I_{C}$ vừa tạo hồi tiếp âm dòng nối tiếp về AC, làm độ hỗ dẫn hiệu dụng giảm còn $G_{m} \approx \frac{1}{r_{e} + P_{1}}$. Nhờ vậy chỉ cần xoay nhẹ <code>P1</code> là độ lợi vòng thay đổi êm và dễ tìm được ngưỡng $|\beta A_{0}|$ vừa nhỉnh hơn $1$ để sóng sin không bị méo xén.</li>
+<li><em>Từ khóa cần nói:</em> hồi tiếp âm emitter, độ hỗ dẫn hiệu dụng $1/(r_{e}+P_{1})$, điều chỉnh mượt biên độ.</li>
+</ul>
+</li>
+<li><strong>Nếu nối đồng thời cả <code>J1</code> và <code>J2</code>, tần số dao động giảm như thế nào so với chỉ đóng <code>J1</code>?</strong><ul>
+<li>Khi đóng đồng thời <code>J1</code> và <code>J2</code>, hai tụ $C_{3} = 15\text{ nF}$ và $C_{4} = 33\text{ nF}$ mắc song song nên điện dung tổng tăng từ $15\text{ nF}$ lên $48\text{ nF}$ (gấp $3{,}20$ lần). Vì $f_{0} \propto 1/\sqrt{C}$, tần số giảm $\sqrt{3{,}20} \approx 1{,}79$ lần, từ $23{,}7\text{ kHz}$ xuống $13{,}3\text{ kHz}$.</li>
+<li><em>Từ khóa cần nói:</em> ghép tụ song song, $C_{\text{tổng}} = C_{3}+C_{4}$, quy luật $1/\sqrt{C}$.</li>
+</ul>
+</li>
+<li><strong>Tụ <code>C1</code> ($15\text{ nF}$) ở chân <code>E</code> có vai trò gì? Nếu giá trị này lớn hơn nữa (ví dụ $0{,}1\ \mu\text{F}$) thì có lợi hay hại?</strong><ul>
+<li><code>C1</code> nối tắt điểm <code>E</code> xuống đất về xoay chiều để toàn bộ sức điện động cảm ứng trên cuộn thứ cấp đặt vào cực base <code>F</code>. Nếu tăng <code>C1</code> lên $0{,}1\ \mu\text{F}$, dung kháng tại $13\text{–}24\text{ kHz}$ giảm từ $447\text{–}798\ \Omega$ xuống còn $67\text{–}120\ \Omega$, giúp giữ điểm <code>E</code> làm đất AC tốt hơn và giảm suy hao tín hiệu hồi tiếp.</li>
+<li><em>Từ khóa cần nói:</em> đất xoay chiều tại <code>E</code>, dung kháng $X_{C1}$, giảm suy hao hồi tiếp.</li>
+</ul>
+</li>
+<li><strong>So với mạch ba điểm điện dung <a href="A7-2_ly_thuyet.html" class="wiki" data-id="bai/7/A7-2_ly_thuyet">Colpitts <code>A7-2</code></a>, mạch Armstrong <code>A7-1</code> có nhược điểm gì ở dải tần siêu cao (hàng chục MHz trở lên)?</strong><ul>
+<li>Mạch Armstrong đòi hỏi biến áp hai cuộn có hỗ cảm ổn định, ở tần số cao tổn hao lõi từ và điện dung ký sinh giữa hai cuộn dây làm sai lệch pha và giảm phẩm chất $Q$. Trong thực tế VHF/UHF, các mạch ba điểm điện dung như <a href="A7-2_ly_thuyet.html" class="wiki" data-id="bai/7/A7-2_ly_thuyet">Colpitts <code>A7-2</code></a> chỉ cần một cuộn cảm đơn giản nên gọn nhẹ và ổn định hơn.</li>
+<li><em>Từ khóa cần nói:</em> tổn hao lõi biến áp, điện dung ký sinh liên cuộn, ưu thế một cuộn cảm của Colpitts.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 2-Bài 7 · Khảo sát mạch dao động RC</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Câu 2-Bài 7 · Vấn đáp</div><h1>Khảo sát mạch dao động RC</h1><ul class="de-cau"><li><b>a)</b> Phần thực hành: khảo sát mạch dao động RC trong sơ đồ A7-4.</li><li><b>b)</b> Giải thích nguyên lý hoạt động của mạch và vai trò các linh kiện trong mạch?</li><li><b>c)</b> Câu hỏi tùy chọn của cán bộ hỏi thi.</li></ul><p class="mach-cau">Mạch trên bo: <a target="_top" href="../../index.html#b7/A7-4/ly_thuyet">A7-4 · Mạch dao động RC dịch pha zero (Cầu Wien)</a>. Lý thuyết của mạch xem ở chế độ Lý thuyết.</p></section><article>
+<blockquote>
+<p>Mạch <code>A7-4</code> · <a href="A7-4_ly_thuyet.html" class="wiki" data-id="bai/7/A7-4_ly_thuyet">Lý thuyết A7-4</a> · <a href="A7-4_lab.html" class="wiki" data-id="bai/7/A7-4_lab">Lab A7-4</a></p>
+</blockquote>
+<h2>1. Ý chính</h2>
+<ul>
+<li>Mạch <code>A7-4</code> là bộ phát sóng sin âm tần <a href="../../Khai%20niem/Dao_dong_RC.html" class="wiki" data-id="Khai niem/Dao_dong_RC">RC</a> kiểu cầu Wien, gồm hai tầng CE <code>T1</code>, <code>T2</code> (<code>C1815</code>) mắc nối tiếp tạo tổng góc pha $\varphi_{A} = 180^{\circ} + 180^{\circ} = 360^{\circ} \equiv 0^{\circ}$.</li>
+<li>Mạng hồi tiếp cầu Wien qua <code>J1</code> gồm nhánh nối tiếp $R_{9}$–$C_{5}$ ($2{,}7\text{ k}\Omega, 0{,}22\ \mu\text{F}$) và nhánh rẽ $P_{2}+R_{2} \parallel C_{2}$ ($8{,}2\text{–}9{,}2\text{ k}\Omega, 33\text{ nF}$, đóng <code>J2</code> thêm $C_{1} = 0{,}1\ \mu\text{F}$), có dịch pha $\varphi_{\beta} = 0^{\circ}$ đúng tại tần số cộng hưởng $f_{0}$.</li>
+<li>Trên bo, cầu thiết kế bất đối xứng ($R_{9} &lt; R_{2}, C_{5} &gt; C_{2}$) nên hệ số hồi tiếp đạt $\beta_{\max} \approx 0{,}676$ (<code>J1</code>, <code>P2</code> cực tiểu; lên $0{,}693$ ở <code>P2</code> cực đại) thay vì $1/3$, chỉ cần độ lợi $A \ge 1{,}44\text{–}1{,}93$.</li>
+<li>Tần số tính toán <code>Bảng A7-B1</code> là $375\text{–}397\text{ Hz}$ (<code>J1</code>) và giảm gần một nửa còn $187\text{–}198\text{ Hz}$ (<code>J1+J2</code>); biến trở <code>P1</code> chỉnh độ lợi tầng 1 giữ sin sạch hoặc tăng mạnh sang chế độ phát xung.</li>
+<li>Khi đo phải kiểm tra pha hai tầng ở vòng hở qua <code>IN / A</code>, sau đó <strong>rút hoàn toàn máy phát</strong> rồi mới đóng <code>J1</code> để tự kích.</li>
+</ul>
+<h2>2. a) Phần thực hành</h2>
+<p>Làm và nói theo thứ tự:</p>
+<ol>
+<li>Cấp $+12\text{ V}$ và <code>GND</code> cho mảng <code>A7-4</code>, để hở <code>J1</code>, <code>J2</code>. Đưa sin $1\text{ kHz}$, $100\text{ mV}_{pp}$ (ghép qua tụ ngoài nếu máy phát có nội trở DC nối đất) vào <code>IN / A</code>; kiểm tra trên dao động ký thấy collector <code>T1</code> ngược pha $180^{\circ}$ và <code>OUT</code> cùng pha $0^{\circ}$ với lối vào, sau đó <strong>ngắt hoàn toàn máy phát</strong>.</li>
+<li>Tắt nguồn, cắm jumper <code>J1</code>, bật lại; dùng đồng hồ số thang DC đo sụt áp trên $R_{3}, R_{7}$ (<code>4K7</code>) để kiểm tra dòng tĩnh ($V_{R3} \approx 3{,}34\text{ V} \implies I_{C1} \approx 0{,}710\text{ mA}$; $V_{R7} \approx 1{,}73\text{ V} \implies I_{C2} \approx 0{,}369\text{ mA}$).</li>
+<li>Nối <code>CH1</code> dao động ký (<code>AC</code>, thang $2\text{ V/div}$, $1\text{ ms/div}$) vào <code>OUT</code> và <code>GND</code>, xoay <code>P1</code> thu sóng sin sạch không méo.</li>
+<li>Lần lượt đặt <code>P2</code> ở $3$ vị trí <code>min</code>, giữa, <code>max</code>, đo chu kỳ $T$ và tính $f = 1/T$ điền <code>Bảng A7-B1</code> ($397 \to 375\text{ Hz}$ lý thuyết).</li>
+<li>Tắt nguồn, đóng thêm <code>J2</code> ($C_{1} = 0{,}1\ \mu\text{F}$), chuyển thang $2\text{ ms/div}$ và lặp lại $3$ vị trí <code>P2</code> ($198 \to 187\text{ Hz}$ lý thuyết); vặn <code>P1</code> về <code>MIN</code> để chỉ chế độ phát xung khi được hỏi.</li>
+</ol>
+<p>Thao tác chi tiết: <a href="A7-4_lab.html" class="wiki" data-id="bai/7/A7-4_lab">Lab A7-4</a> mục 6.</p>
+<h2>3. b) Trả lời mẫu</h2>
+<h3>3.1 Nguyên lý</h3>
+<p>Hai tầng <a href="../../Khai%20niem/Khuech_dai_CE.html" class="wiki" data-id="Khai niem/Khuech_dai_CE">CE</a> <code>T1</code>, <code>T2</code> <a href="../../Khai%20niem/Ghep_tang.html" class="wiki" data-id="Khai niem/Ghep_tang">ghép tụ</a> qua $C_{4}$, mỗi tầng đảo pha $180^{\circ}$ nên tổng góc pha bằng $360^{\circ} \equiv 0^{\circ}$. Khi đóng <code>J1</code>, tín hiệu từ collector <code>T2</code> qua nhánh nối tiếp $C_{5}$–$R_{9}$ tới nhánh rẽ $P_{2}+R_{2} \parallel C_{b}$ hồi tiếp về base <code>T1</code>. Đúng tại tần số cộng hưởng $f_{0}$, phần ảo hai nhánh triệt tiêu nhau nên <a href="../../Khai%20niem/Dao_dong_RC.html" class="wiki" data-id="Khai niem/Dao_dong_RC">cầu Wien</a> đạt pha $0^{\circ}$ (<a href="../../Khai%20niem/Dieu_kien_dao_dong.html" class="wiki" data-id="Khai niem/Dieu_kien_dao_dong">cân bằng pha</a>) và độ truyền $\beta_{\max}$ cực đại. Chỉnh <code>P1</code> sao cho $A \ge 1/\beta_{\max}$ ($1{,}44\text{–}1{,}93$) thì mạch phát sóng sin sạch; tăng dư độ lợi quá lớn sẽ xén hai đầu thành dạng xung.</p>
+<h3>3.2 Vai trò linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Vai trò</th>
+<th>Bỏ đi hoặc thay đổi thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code>, <code>T2</code> (<code>2SC1815</code>)</td>
+<td>Hai tầng khuếch đại CE ghép nối tiếp tạo độ lợi đồng pha $0^{\circ}$</td>
+<td>Hỏng một tầng: tổng pha thành $180^{\circ}$ (hoặc hở), mất dao động</td>
+</tr>
+<tr>
+<td>$R_{10}, C_{7}$ (<code>100 Ω</code>, <code>100 µF</code>)</td>
+<td>Mắt <a href="../../Khai%20niem/Loc_RC_bac_mot.html" class="wiki" data-id="Khai niem/Loc_RC_bac_mot">lọc nguồn RC</a> ($f_{c} = 15{,}9\text{ Hz}$) khử hồi tiếp ký sinh qua đường <code>+12V</code></td>
+<td>Bỏ lọc khi nguồn nội trở lớn: dễ méo hoặc dao động ký sinh</td>
+</tr>
+<tr>
+<td><code>P1</code> (<code>1 kΩ</code>), <code>R4</code> (<code>2 kΩ</code>), <code>C3</code> (<code>100 µF</code>)</td>
+<td>Chỉnh độ lợi tầng 1 (<code>P1</code> không thoát tụ, $C_{3}$ nối tắt AC cho $R_{4}$)</td>
+<td>Đứt <code>C3</code>: độ lợi tụt dưới $1/\beta_{\max}$, tắt dao động. <code>P1 = 0</code>: sóng xén xung</td>
+</tr>
+<tr>
+<td>$C_{4}$ (<code>22 µF</code>)</td>
+<td>Tụ ghép xoay chiều từ collector <code>T1</code> sang base <code>T2</code>, chặn DC</td>
+<td>Đứt $C_{4}$: tín hiệu không qua được tầng 2, mất sóng ra</td>
+</tr>
+<tr>
+<td>$R_{8}$ (<code>4,7 kΩ</code>)</td>
+<td>Trở emitter <code>T2</code> không thoát tụ, ổn định pha và giữ $R_{\text{in}2} \approx 7{,}87\text{ k}\Omega$</td>
+<td>Giảm $R_{8}$: <code>T2</code> dễ bão hòa sớm và tải nặng lên <code>T1</code></td>
+</tr>
+<tr>
+<td><code>J1</code>, <code>R9</code> (<code>2,7 kΩ</code>), <code>C5</code> (<code>0,22 µF</code>)</td>
+<td><code>J1</code> khép vòng hồi tiếp; <code>R9, C5</code> làm nhánh nối tiếp cầu Wien và chặn DC từ <code>T2</code></td>
+<td>Mở <code>J1</code>: không hồi tiếp và <code>T1</code> mất trở kéo đất nên bão hòa DC</td>
+</tr>
+<tr>
+<td><code>P2</code> (<code>1 kΩ</code>), <code>R2</code> (<code>8,2 kΩ</code>), <code>C2</code> (<code>33 nF</code>)</td>
+<td>Nhánh rẽ cầu Wien định dải tần cao và tinh chỉnh liên tục tần số</td>
+<td>Tăng <code>P2</code>: tần số giảm từ $397$ xuống $375\text{ Hz}$ (<code>J1</code>)</td>
+</tr>
+<tr>
+<td><code>J2</code>, $C_{1}$ (<code>0,1 µF</code>)</td>
+<td>Đóng <code>J2</code> mắc $C_{1}$ song song $C_{2}$ ($C_{b} = 133\text{ nF}$) để hạ dải tần</td>
+<td>Đóng <code>J2</code>: tần số giảm gần $2$ lần xuống vùng $187\text{–}198\text{ Hz}$</td>
+</tr>
+<tr>
+<td>$C_{6}$ (<code>0,22 µF</code>)</td>
+<td>Tụ ghép xoay chiều chặn áp tĩnh $+10{,}11\text{ V}$ tại collector <code>T2</code> ra <code>OUT</code></td>
+<td>Đứt $C_{6}$: mất sóng ở chốt <code>OUT</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tín hiệu thu được</h3>
+<p>Tại <code>OUT</code> thu sóng sin dự đoán $V_{pp} \approx 6{,}4\text{ V}$; <code>Bảng A7-B1</code> tính lý thuyết (trên bo thấp hơn $25\text{–}30\%$):</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Cấu hình</th>
+<th style="text-align: right;">$R_{b}$ (kΩ)</th>
+<th style="text-align: right;">$C_{b}$ (nF)</th>
+<th style="text-align: right;">$f$ (Hz)</th>
+<th style="text-align: right;">$T_{0}$ (ms)</th>
+<th style="text-align: right;">$\beta_{\max}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>J1</code>, min</td>
+<td style="text-align: right;">$8{,}2$</td>
+<td style="text-align: right;">$33$</td>
+<td style="text-align: right;">$397$</td>
+<td style="text-align: right;">$2{,}52$</td>
+<td style="text-align: right;">$0{,}676$</td>
+</tr>
+<tr>
+<td><code>J1</code>, giữa</td>
+<td style="text-align: right;">$8{,}7$</td>
+<td style="text-align: right;">$33$</td>
+<td style="text-align: right;">$385$</td>
+<td style="text-align: right;">$2{,}59$</td>
+<td style="text-align: right;">$0{,}685$</td>
+</tr>
+<tr>
+<td><code>J1</code>, max</td>
+<td style="text-align: right;">$9{,}2$</td>
+<td style="text-align: right;">$33$</td>
+<td style="text-align: right;">$375$</td>
+<td style="text-align: right;">$2{,}67$</td>
+<td style="text-align: right;">$0{,}693$</td>
+</tr>
+<tr>
+<td><code>J1+J2</code>, min</td>
+<td style="text-align: right;">$8{,}2$</td>
+<td style="text-align: right;">$133$</td>
+<td style="text-align: right;">$198$</td>
+<td style="text-align: right;">$5{,}06$</td>
+<td style="text-align: right;">$0{,}517$</td>
+</tr>
+<tr>
+<td><code>J1+J2</code>, giữa</td>
+<td style="text-align: right;">$8{,}7$</td>
+<td style="text-align: right;">$133$</td>
+<td style="text-align: right;">$192$</td>
+<td style="text-align: right;">$5{,}21$</td>
+<td style="text-align: right;">$0{,}522$</td>
+</tr>
+<tr>
+<td><code>J1+J2</code>, max</td>
+<td style="text-align: right;">$9{,}2$</td>
+<td style="text-align: right;">$133$</td>
+<td style="text-align: right;">$187$</td>
+<td style="text-align: right;">$5{,}36$</td>
+<td style="text-align: right;">$0{,}527$</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Đáp ứng cầu Wien và dạng sóng A7-4" src="hinh/A7-4_dac_tuyen.svg" /></p>
+<h3>3.4 Công thức viết lên giấy</h3>
+<ul>
+<li>Tần số cộng hưởng cầu Wien (<code>Bảng A7-B1</code>): $f_{0} = \dfrac{1}{2\pi\sqrt{C_{5}\,R_{9}\,C_{b}\,(R_{2}+P_{2})}}$ ($C_{b} = C_{2}$ hoặc $C_{1}+C_{2}$).</li>
+<li>Hệ số hồi tiếp cực đại cầu bất đối xứng: $\beta_{\max} = \dfrac{1}{1 + \dfrac{R_{9}}{R_{2}+P_{2}} + \dfrac{C_{b}}{C_{5}}}$.</li>
+<li>Điều kiện duy trì dao động: $\varphi_{A} + \varphi_{\beta} = 0^{\circ}$ ($360^{\circ}$) và $A = |A_{1}||A_{2}| \ge \dfrac{1}{\beta_{\max}}$.</li>
+</ul>
+<h2>4. c) Câu hỏi thêm của cán bộ</h2><p class="goi-y">Tự trả lời trước, rồi bấm vào câu hỏi để xem đáp án.</p>
+<details class="hoi"><summary>Vì sao cầu Wien trên <code>A7-4</code> không chọn $R_{9} = R_{2}$ và $C_{5} = C_{2}$ để có $\beta_{\max} = 1/3$ như công thức kinh điển?</summary><div class="dap">
+<p>Trên bo, tầng <code>T2</code> có trở emitter $R_{8} = 4{,}7\text{ k}\Omega$ không thoát tụ nên độ lợi chỉ đạt $\approx 0{,}8\text{–}0{,}9$, đồng thời nhánh rẽ cầu Wien bị $R_{1} = 33\text{ k}\Omega$ và $R_{\text{in}1}$ của <code>T1</code> chất tải song song. Chọn $R_{9} &lt; R_{2}$ và $C_{5} &gt; C_{2}$ nâng $\beta_{\max}$ không tải lên $0{,}52\text{–}0{,}69$ ($0{,}676$ tại <code>J1</code>, <code>P2 min</code>), hạ ngưỡng cần thiết xuống $A \ge 1{,}44\text{–}1{,}93$ để mạch dễ khởi động.</p>
+<p><strong>Từ khóa:</strong> cầu Wien bất đối xứng, $\beta_{\max}$ vượt $1/3$, bù tải $R_{\text{in}1}$ và $|A_{2}| &lt; 1$.</p>
+</div></details><details class="hoi"><summary>Cần hai đặc điểm cụ thể nào về khuếch đại và phản hồi để sơ đồ <code>A7-4</code> làm việc ở chế độ phát xung?</summary><div class="dap">
+<p>Thứ nhất, về khuếch đại, độ lợi vòng hở phải vượt xa ngưỡng khởi động ($|A_{0}| \gg 1/\beta_{\max}$, chẳng hạn vặn <code>P1</code> về $0\ \Omega$ để $|A_{1}| \approx 81$) làm tầng khuếch đại quá tải nhanh. Thứ hai, về phản hồi, độ lợi vòng dương phải đủ mạnh ($\lvert\beta A_{0}\rvert \gg 1$) để ép <code>T1</code> và <code>T2</code> chuyển gắt giữa cắt dòng và bão hòa, xén phẳng hai đầu sóng sin thành xung.</p>
+<p><strong>Từ khóa:</strong> $|A_{0}| \gg 1/\beta_{\max}$, hồi tiếp dương mạnh, cắt dòng và bão hòa.</p>
+</div></details><details class="hoi"><summary>Nếu tăng trị số biến trở <code>P1</code> (vặn về phía <code>MAX</code> $= 1\text{ k}\Omega$) thì biên độ sóng ra tăng hay giảm, vì sao?</summary><div class="dap">
+<p>Biên độ sóng ra giảm dần rồi có thể tắt hẳn khi đóng <code>J2</code>. Vì <code>P1</code> không được tụ $C_{3}$ nối tắt, tăng <code>P1</code> làm tăng hồi tiếp âm dòng nối tiếp tại emitter <code>T1</code>, kéo độ lợi $|A_{1}|$ từ $\sim 81$ xuống $\sim 2{,}84$ nên tích $|\beta A|$ giảm về sát hoặc dưới ngưỡng $1{,}93$.</p>
+<p><strong>Từ khóa:</strong> <code>P1</code> không thoát tụ, hồi tiếp âm nối tiếp, giảm $|A_{1}|$.</p>
+</div></details><details class="hoi"><summary>Ở bước thử khuếch đại qua <code>IN / A</code>, vì sao cắm thẳng máy phát $50\ \Omega$ (offset $0\text{ V}$) thường làm <code>T1</code> không khuếch đại?</summary><div class="dap">
+<p>Chốt <code>IN / A</code> nối trực tiếp vào base <code>T1</code> mà không có tụ chặn DC trên bo. Nếu ngõ ra máy phát có trở nội DC $50\ \Omega$ kéo về đất, nó dìm thế tĩnh base <code>T1</code> tụt xuống gần $0\text{ V}$ (nhỏ hơn $0{,}65\text{ V}$) làm khóa <code>T1</code>; cần ghép qua tụ ngoài hoặc dùng ngõ ra ghép <code>AC</code>.</p>
+<p><strong>Từ khóa:</strong> <code>IN / A</code> không có tụ chặn DC, tải DC $50\ \Omega$, khóa <code>T1</code>.</p>
+</div></details><details class="hoi"><summary>Nếu đứt tụ thoát $C_{3}$ ($100\ \mu\text{F}$) hoặc đứt tụ ghép tầng $C_{4}$ ($22\ \mu\text{F}$) thì mạch có hiện tượng gì?</summary><div class="dap">
+<p>Đứt $C_{3}$ đưa toàn bộ $R_{4} = 2\text{ k}\Omega$ vào hồi tiếp âm emitter làm $|A_{1}|$ tụt dưới $1{,}5$, không thắng nổi ngưỡng của cầu Wien nên mạch tắt dao động. Đứt $C_{4}$ cắt đường truyền tín hiệu xoay chiều từ collector <code>T1</code> sang base <code>T2</code>, mất cả tín hiệu thử $1\text{ kHz}$ lẫn tự kích tại <code>OUT</code>.</p>
+<p><strong>Từ khóa:</strong> hở tụ thoát $C_{3}$, hồi tiếp âm qua $R_{4}$, đứt đường ghép $C_{4}$.</p>
+</div></details><details class="hoi"><summary>Mắt $R_{10}$–$C_{7}$ trên đường nguồn <code>+12V</code> có tác dụng gì; nếu bỏ nó đi khi dây nguồn dài thì sao?</summary><div class="dap">
+<p>Mắt <a href="../../Khai%20niem/Loc_RC_bac_mot.html" class="wiki" data-id="Khai niem/Loc_RC_bac_mot">lọc RC bậc một</a> $R_{10} = 100\ \Omega, C_{7} = 100\ \mu\text{F}$ có tần số cắt $15{,}9\text{ Hz} \ll 187\text{ Hz}$, ngăn tín hiệu công suất từ tầng 2 vòng qua đường nguồn quay lại kích tầng 1. Nếu bỏ đi khi nguồn nuôi có trở kháng cao, dễ phát sinh hồi tiếp ký sinh làm méo hoặc rung dạng sóng.</p>
+<p><strong>Từ khóa:</strong> khử ghép nguồn, tần số cắt $15{,}9\text{ Hz}$, hồi tiếp ký sinh qua nguồn.</p>
+</div></details><details class="hoi"><summary>Khi đóng thêm <code>J2</code> ($C_{1} = 0{,}1\ \mu\text{F}$), vì sao tần số giảm gần $2$ lần ($385 \to 192\text{ Hz}$) dù $C_{1}$ lớn hơn $C_{2}$ ($33\text{ nF}$) tới $3$ lần?</summary><div class="dap">
+<p>Vì $C_{1}$ mắc song song $C_{2}$ nên điện dung nhánh rẽ tăng thành $33 + 100 = 133\text{ nF}$, gấp $4{,}03$ lần ban đầu. Trong công thức cầu Wien $f_{0} = \frac{1}{2\pi\sqrt{C_{5}R_{9}C_{b}R_{b}}}$, chỉ có $C_{b}$ thay đổi (còn $C_{5}$ giữ nguyên) và nằm dưới dấu căn bậc hai nên $f_{0}$ giảm $\sqrt{4{,}03} \approx 2$ lần.</p>
+<p><strong>Từ khóa:</strong> $C_{1} \parallel C_{2} = 133\text{ nF}$, chỉ đổi một nhánh tụ, tỉ lệ $1/\sqrt{C_{b}}$.</p>
+</div></details><details class="hoi"><summary>Khi đóng <code>J1</code> (<code>P1 = P2 = 500 Ω</code>), đo sụt áp trên $R_{3}, R_{7}$ thì tính nhanh dòng tĩnh $I_{C1}, I_{C2}$ và điện áp $V_{CE}$ thế nào?</summary><div class="dap">
+<p>Với $R_{3} = R_{7} = 4{,}7\text{ k}\Omega$, lấy $I_{C1} = V_{R3}/4{,}7\text{ k}\Omega \approx 3{,}34/4{,}7 \approx 0{,}710\text{ mA}$ và $I_{C2} = V_{R7}/4{,}7\text{ k}\Omega \approx 1{,}73/4{,}7 \approx 0{,}369\text{ mA}$. Sau khi trừ sụt áp qua $R_{10}$ ($V_{CC}&#x27; \approx 11{,}84\text{ V}$) và emitter, $V_{CE1} \approx 6{,}71\text{ V}$ và $V_{CE2} \approx 8{,}36\text{ V}$, cả hai đều nằm gọn trong vùng tích cực.</p>
+<p><strong>Từ khóa:</strong> $I_{C} = V_{R}/4{,}7\text{ k}\Omega$, $0{,}710\text{ mA}$ và $0{,}369\text{ mA}$, vùng tích cực.</p>
+</div></details><details class="hoi"><summary>Trên dao động ký, cần đặt thang đo nào để quan sát rõ sóng ra khi mở <code>J2</code> và khi đóng <code>J2</code>?</summary><div class="dap">
+<p>Đặt <code>CH1</code> ghép <code>AC</code> (que <code>1:10</code> đồng bộ <code>10X</code>), thang dọc $2\text{ V/div}$ để sóng $V_{pp} \approx 6{,}4\text{ V}$ chiếm $3{,}20$ ô. Chọn thang ngang $1\text{ ms/div}$ khi đóng mỗi <code>J1</code> (một chu kỳ chiếm $2{,}52\text{–}2{,}67$ ô) và chuyển sang $2\text{ ms/div}$ khi đóng thêm <code>J2</code> (một chu kỳ chiếm $2{,}53\text{–}2{,}68$ ô).</p>
+<p><strong>Từ khóa:</strong> ghép <code>AC</code>, thang $2\text{ V/div}$, thang $1\text{ ms/div}$ và $2\text{ ms/div}$.</p>
+</div></details><details class="hoi"><summary>Nếu đóng <code>J1</code> mà ngõ ra vẫn dao động ở $1\text{ kHz}$ hoặc không tự kích ở dải $200\text{–}400\text{ Hz}$ thì kiểm tra gì trước?</summary><div class="dap">
+<p>Đầu tiên kiểm tra xem dây máy phát đã rút hoàn toàn khỏi <code>IN / A</code> chưa, vì máy phát sẽ áp đặt tín hiệu ngoài hoặc nối tắt cầu Wien xuống đất qua $50\ \Omega$. Tiếp theo kiểm tra độ tiếp xúc của chân <code>J1</code>, và xoay giảm <code>P1</code> nếu <code>P1</code> đang đặt sát <code>MAX</code> khi đã đóng <code>J2</code>.</p>
+<p><strong>Từ khóa:</strong> quên rút máy phát <code>IN / A</code>, tiếp xúc <code>J1</code>, <code>P1</code> gần <code>MAX</code>.</p>
+</div></details><details class="hoi"><summary>Vì sao khi ngắt <code>J1</code> và hở <code>IN / A</code>, đo $V_{R3}$ lại vọt lên tới khoảng $7{,}52\text{ V}$ thay vì $3{,}34\text{ V}$?</summary><div class="dap">
+<p>Trên mạch in <code>A7-4</code>, nhánh $R_{2}+P_{2}$ nối xuống đất nằm ở phía sau jumper <code>J1</code>. Khi rút <code>J1</code> và để hở <code>IN / A</code>, base <code>T1</code> mất điện trở kéo đất nên $R_{1} = 33\text{ k}\Omega$ đẩy <code>T1</code> vào bão hòa DC ($I_{C1,\text{sat}} \approx 1{,}60\text{ mA}$, $V_{R3} \approx 7{,}52\text{ V}$); do đó chỉ đo điểm tĩnh chuẩn của <code>T1</code> khi đóng <code>J1</code> (đã ngắt máy phát).</p>
+<p><strong>Từ khóa:</strong> $R_{2}+P_{2}$ sau <code>J1</code>, mất trở kéo đất, <code>T1</code> bão hòa DC.</p>
+</div></details><details class="hoi"><summary>So sánh cầu Wien <code>A7-4</code> với mạch dịch pha ba mắt <a href="A7-5_ly_thuyet.html" class="wiki" data-id="bai/7/A7-5_ly_thuyet"><code>A7-5</code></a> về số tầng, suy hao hồi tiếp và tính linh hoạt khi chỉnh tần số?</summary><div class="dap">
+<p><code>A7-4</code> phải dùng $2$ tầng khuếch đại để đồng pha $0^{\circ}$, nhưng bù lại mạng cầu Wien suy hao ít ($\beta_{\max} = 1/3$ nếu đối xứng, trên bo đạt $0{,}52\text{–}0{,}69$), cho sóng sin ít méo và <code>P2</code> chỉnh tần số khá độc lập với <code>P1</code>. Mạch dịch pha <code>A7-5</code> gọn chỉ $1$ transistor nhưng suy hao tới $29$ lần và đổi biến trở làm đổi đồng thời pha lẫn độ lợi.</p>
+<p><strong>Từ khóa:</strong> $2$ tầng đồng pha vs $1$ tầng, suy hao cầu Wien vs $1/29$, chỉnh tần độc lập.</p>
+</div></details><details class="hoi"><summary>Làm thế nào để giữ biên độ sóng sin cầu Wien tự động ổn định khi quét dải tần mà không phải chỉnh tay <code>P1</code>?</summary><div class="dap">
+<p>Thay phần điện trở emitter bằng phần tử có hệ số phản hồi âm tự tăng theo biên độ (như bóng đèn sợi đốt PTC hoặc JFET/diode trong mạch AGC). Khi biên độ nhích tăng, điện trở hồi tiếp âm tự tăng để ghim $|\beta A| = 1$ ngay trong vùng tuyến tính mà không bị xén đỉnh.</p>
+<p><strong>Từ khóa:</strong> ổn định biên độ tự động AGC, đèn PTC hoặc JFET, ghim vùng tuyến tính.</p>
+</div></details><details class="hoi"><summary>Nhận dạng thứ tự chân hai transistor <code>T1, T2</code> (<code>2SC1815</code>) và lưu ý nếu thay bằng <code>2SC535</code> từ mạch khác trên bo?</summary><div class="dap">
+<p>Nhìn vào mặt vát phẳng in chữ <code>C1815</code> hướng chân xuống dưới, thứ tự từ trái sang phải theo <a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">thẻ 2SC1815</a> là <code>E – C – B</code>, chịu dòng tới $150\text{ mA}$ và $V_{CEO} = 50\text{ V}$. Không nên thay bằng <code>2SC535</code> của mạch cao tần dù cùng thứ tự chân vì <code>2SC535</code> có $h_{FE}$ thấp hơn ($60\text{–}200$) và chỉ chịu tối đa $20\text{ mA} / 100\text{ mW}$.</p>
+<p><strong>Từ khóa:</strong> thứ tự chân <code>E – C – B</code>, giới hạn $150\text{ mA} / 50\text{ V}$, khác <code>2SC535</code>.</p>
+</div></details><details class="hoi"><summary>Vì sao tần số đo thực trên bo <code>A7-4</code> lại thấp hơn <code>Bảng A7-B1</code> tới $25\text{–}30\%$ (khoảng $273\text{–}280\text{ Hz}$ thay vì $385\text{ Hz}$)?</summary><div class="dap">
+<p>Công thức <code>Bảng A7-B1</code> giả thiết cầu Wien không chịu tải đầu vào và trở ra tầng phát bằng $0$. Trên bo thực, trở collector $R_{7} = 4{,}7\text{ k}\Omega$ của <code>T2</code> cộng nối tiếp với $R_{9} = 2{,}7\text{ k}\Omega$, mạnh hơn mức giảm điện trở nhánh rẽ do $R_{1} = 33\text{ k}\Omega$ và $R_{\text{in}1}$ mắc song song $R_{b}$, khiến tích $R_{a}R_{b}$ tăng và kéo tần số cắt pha $0^{\circ}$ tụt xuống $25\text{–}30\%$.</p>
+<p><strong>Từ khóa:</strong> ảnh hưởng tải $R_{7}$ nối tiếp $R_{9}$, $R_{1} \parallel R_{\text{in}1}$, hạ tần số $25\text{–}30\%$.</p>
+</div></details><details class="hoi"><summary>Tại sao tầng <code>T2</code> dùng trở emitter $R_{8} = 4{,}7\text{ k}\Omega$ không thoát tụ (chấp nhận $|A_{2}| &lt; 1$) thay vì mắc tụ thoát như <code>T1</code>?</summary><div class="dap">
+<p>Không thoát tụ tại <code>T2</code> giữ cho trở vào $R_{\text{in}2} \approx 7{,}87\text{ k}\Omega$ đủ lớn để không chất tải nặng lên collector <code>T1</code>, đồng thời tạo hồi tiếp âm ổn định pha và kìm độ lợi tổng $A$ ở mức vừa phải. Nhờ $|A_{2}| \approx 0{,}8\text{–}0{,}9$, biến trở <code>P1</code> có dải xoay rộng để tinh chỉnh sát ngưỡng $1/\beta_{\max}$ thay vì vọt thẳng vào chế độ xén xung.</p>
+<p><strong>Từ khóa:</strong> $R_{8}$ không thoát tụ, giữ $R_{\text{in}2}$ cao, dễ tinh chỉnh <code>P1</code>.</p>
+</div></details><details class="hoi"><summary>Có thể thay hai tầng BJT bằng một KĐTT không đảo để lái cầu Wien <code>A7-4</code> không; khi đó cần đặt độ lợi bao nhiêu?</summary><div class="dap">
+<p>Có thể dùng một KĐTT mắc <a href="../../Khai%20niem/KD_khong_dao_va_lap_lai.html" class="wiki" data-id="Khai niem/KD_khong_dao_va_lap_lai">khuếch đại không đảo</a> vì bản thân nó đã có dịch pha $0^{\circ}$, trở vào rất lớn (không gây sai số tải như <code>R1</code> và <code>T1</code>) và trở ra nhỏ (loại bỏ sai số của <code>R7</code>). Khi mắc vào mạng cầu Wien bất đối xứng của <code>A7-4</code>, chỉ cần độ lợi $1 + R_{f}/R_{g} \ge 1{,}44\text{–}1{,}93$ (cầu đối xứng cần tối thiểu $3$).</p>
+<p><strong>Từ khóa:</strong> KĐTT không đảo $\varphi_{A} = 0^{\circ}$, loại sai số tải, ngưỡng $1/\beta_{\max}$.</p>
+</div></details><h2>5. Lỗi hay gặp khi trả lời</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nói sai</th>
+<th>Nói đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Cầu Wien luôn có $\beta_{\max} = 1/3$ nên cần $A \ge 3$"</td>
+<td>Trên <code>A7-4</code>, cầu bất đối xứng nên $\beta_{\max} \approx 0{,}676\text{–}0{,}693$ (<code>J1</code>) và $0{,}517\text{–}0{,}527$ (<code>J1+J2</code>)</td>
+</tr>
+<tr>
+<td>"Xoay <code>P1</code> để đổi tần số dao động"</td>
+<td><code>P2</code> chỉnh tần số (cùng <code>J2</code>), còn <code>P1</code> chỉnh độ lợi tầng 1 để hết méo</td>
+</tr>
+<tr>
+<td>"Đóng <code>J1</code> ngay khi vẫn cắm máy phát để kích mồi"</td>
+<td>Phải rút hoàn toàn dây máy phát khỏi <code>IN / A</code> rồi mới đóng <code>J1</code></td>
+</tr>
+<tr>
+<td>"Số đo thực tế phải bằng đúng $397\text{ Hz}$ hay $198\text{ Hz}$"</td>
+<td>Thực tế thấp hơn bảng tính $25\text{–}30\%$ do tải của $R_{1}, R_{\text{in}1}$ và trở collector $R_{7}$</td>
+</tr>
+<tr>
+<td>"Đóng <code>J2</code> làm $C_{b}$ tăng $3$ lần nên tần số giảm $3$ lần"</td>
+<td>$C_{b}$ tăng từ $33$ lên $133\text{ nF}$ ($4{,}03$ lần) và nằm dưới căn bậc hai nên $f_{0}$ giảm $\approx 2$ lần</td>
+</tr>
+</tbody>
+</table></div></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

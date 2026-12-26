@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A8-5 · Mạch tạo xung răng cưa</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A8-5</div><h1>A8-5 · Mạch tạo xung răng cưa</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b8/A8-5/ly_thuyet">A8-5 · Mạch tạo xung răng cưa</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-8-3">Câu 3-Bài 8</h4>
+<blockquote>
+<p><strong>Câu 3-Bài 8:</strong><br>
+a) Phần thực hành: Khảo sát mạch tạo xung răng cưa trong sơ đồ A8-5.<br>
+b) Giải thích nguyên lý hoạt động và nêu tác dụng của các linh kiện trong sơ đồ.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp nguồn <code>+12V</code>, <code>GND</code> cho mảng <code>A8-5</code>; kiểm tra dải điện áp tại base <code>T2</code> ($5{,}71\text{–}11{,}43\text{ V}$) theo biến trở <code>P1</code>.</li>
+<li>Đưa xung vuông $1\text{ kHz}$ (<code>0–5 V</code>) từ máy phát vào <code>IN</code> (<code>CH1</code>), đo ngõ ra trên <code>OUT</code> (<code>CH2</code>, chế độ <code>DC</code>).</li>
+<li>Xoay <code>P1</code> từ phía $+12\text{ V}$ (dòng nhỏ $\sim 160\ \mu\text{A}$ cho dốc tuyến tính trải hết nửa chu kỳ $500\ \mu\text{s}$) về phía tăng dòng ($3{,}64\text{ mA}$) để quan sát độ dốc tăng lên và hiện tượng chạm trần bão hòa <code>T2</code> ($6{,}31\text{ V}$).</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý hoạt động:</em> Dựa trên quá trình nạp tụ $C_{1}$ bằng nguồn dòng không đổi <code>T2</code> khi khóa xả <code>T1</code> ngắt (<code>IN</code> thấp), giúp điện áp tăng tuyến tính thay vì cong hàm mũ, và xả cưỡng bức nhanh về $V_{CE,\text{sat}}$ khi <code>T1</code> mở bão hòa (<code>IN</code> cao).</li>
+<li><em>Tác dụng các linh kiện:</em> <code>T2</code> (<code>2SA1015</code>) cùng cầu chia áp <code>R3, P1, R4</code> và điện trở emitter <code>R5</code> tạo nguồn dòng hằng điều chỉnh được giá trị $I_{0}$; <code>T1</code> (<code>2SC1815</code>) làm khóa xả tụ; <code>R2 = 560 kΩ</code> cấp dòng thiên áp nền nhỏ cho <code>T1</code>; <code>R1 = 10 kΩ</code> hạn dòng kích từ <code>IN</code> và <code>C2 = 100 pF</code> làm tụ tăng tốc rút ngắn sườn đóng/cắt của <code>T1</code>; <code>C1 = 10 nF</code> làm tụ tích phân tạo điện áp răng cưa.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao trong bài thực hành <code>A8-5</code>, ngay cả khi vặn hết <code>P1</code> vẫn không thể chỉnh được dòng nạp $I_{0} = 5\text{–}6\text{ mA}$ như ghi chú trong slide?</strong><ul>
+<li>Vì trên bo thực tế, cầu phân áp base <code>T2</code> gồm $R_{3} = 1\text{ k}\Omega$, $P_{1} = 10\text{ k}\Omega$ và $R_{4} = 10\text{ k}\Omega$ đặt điện thế tối thiểu ở chân base <code>T2</code> là $V_{B2,\min} = 12 \times \frac{10}{21} = 5{,}714\text{ V}$. Khi trừ $V_{EB2} = 0{,}70\text{ V}$, sụt áp cực đại trên $R_{5} = 1{,}5\text{ k}\Omega$ chỉ đạt $5{,}59\text{ V}$ lý tưởng ($5{,}49\text{ V}$ khi xét $\beta = 200$), cho dòng collector tối đa chỉ <strong>$3{,}64\text{–}3{,}72\text{ mA}$</strong>.</li>
+<li><em>Từ khóa cần nói:</em> $V_{B2,\min} = 5{,}71\text{ V}$, $R_{5} = 1{,}5\text{ k}\Omega$, dòng tối đa $3{,}64\text{–}3{,}72\text{ mA} &lt; 5\text{–}6\text{ mA}$.</li>
+</ul>
+</li>
+<li><strong>Tại sao nếu tăng dòng $I_{0}$ lên mức $3{,}64\text{ mA}$ ở tần số $1\text{ kHz}$ thì sóng ra không còn là răng cưa tam giác nhọn mà lại có đoạn nằm ngang ở đỉnh?</strong><ul>
+<li>Ở $3{,}64\text{ mA}$, tốc độ tăng áp trên tụ $C_{1} = 10\text{ nF}$ lên tới $0{,}364\text{ V}/\mu\text{s}$, khiến tụ nạp chạm trần bão hòa <code>T2</code> ($V_{C,\max} = 6{,}31\text{ V}$) chỉ trong $16{,}8\ \mu\text{s}$. Từ sau thời điểm đó cho tới hết nửa chu kỳ $500\ \mu\text{s}$, <code>T2</code> đã bão hòa không thể đẩy áp cao hơn được nữa nên ngõ ra nằm ngang.</li>
+<li><em>Từ khóa cần nói:</em> độ dốc $I_{0}/C_{1}$ quá lớn, chạm trần bão hòa <code>T2</code> $V_{CC} - V_{R5} - V_{EC,\text{sat}}$ sau $16{,}8\ \mu\text{s}$.</li>
+</ul>
+</li>
+<li><strong>Tại sao nối trực tiếp tụ <code>C1</code> lên nguồn $+12\text{ V}$ qua một điện trở cũng tăng áp mà phải dùng transistor <code>T2</code> làm gì cho phức tạp?</strong><ul>
+<li>Nạp qua điện trở tạo đường cong hàm mũ $1 - e^{-t/(RC)}$, độ tuyến tính kém và chỉ gần thẳng khi biên độ rất nhỏ so với $V_{CC}$. Transistor <code>T2</code> mắc kiểu nguồn dòng cố định sụt áp $V_{R5}$ không phụ thuộc vào $v_{C1}$ (chừng nào chưa bão hòa), giữ dòng nạp $I_{0}$ không đổi giúp sườn tăng thẳng tuyệt đối.</li>
+<li><em>Từ khóa cần nói:</em> nạp qua trở là hàm mũ, nguồn dòng <code>T2</code> giữ dòng không đổi giúp dốc thẳng tuyến tính.</li>
+</ul>
+</li>
+<li><strong>Tác dụng của tụ nhỏ $C_{2} = 100\text{ pF}$ mắc song song với $R_{1} = 10\text{ k}\Omega$ là gì?</strong><ul>
+<li>$C_{2}$ là tụ tăng tốc (speed-up capacitor): ở sườn xung, điện áp trên tụ không đổi tức thời nên dẫn thẳng xung bước nhảy vào base <code>T1</code> mà không bị $R_{1} = 10\text{ k}\Omega$ cản trở, giúp nạp/xả nhanh điện tích base-emitter và rút ngắn thời gian sườn xả tụ <code>C1</code>.</li>
+<li><em>Từ khóa cần nói:</em> tụ tăng tốc, truyền tức thời sườn xung, xả nhanh điện tích base <code>T1</code>.</li>
+</ul>
+</li>
+<li><strong>Nếu xoay <code>P1</code> để tăng dòng nạp $I_{0}$ thì trần điện áp đỉnh tối đa $V_{C,\max}$ trên tụ thay đổi tăng lên hay giảm xuống? Vì sao?</strong><ul>
+<li>Giảm xuống! Vì $V_{C,\max} = V_{CC} - I_{E2}R_{5} - V_{EC,\text{sat}}$: khi tăng dòng $I_{0}$, sụt áp trên $R_{5}$ tăng tỷ lệ thuận (tới $5{,}49\text{ V}$ ở dòng cực đại), làm khoảng điện áp còn lại cho collector <code>T2</code> bị thu hẹp xuống còn $6{,}31\text{ V}$ (so với $11{,}56\text{ V}$ ở dòng $160\ \mu\text{A}$).</li>
+<li><em>Từ khóa cần nói:</em> $V_{C,\max} = V_{CC} - I_{E2}R_{5} - V_{EC,\text{sat}}$, dòng tăng thì sụt áp $R_{5}$ tăng nên trần đỉnh giảm.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

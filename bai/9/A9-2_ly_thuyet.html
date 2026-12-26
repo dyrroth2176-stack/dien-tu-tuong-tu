@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A9-2 · Khảo sát đặc tuyến I–V của Thyristor và Triac</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A9-2 · Khảo sát đặc tuyến I–V của Thyristor và Triac</h1>
+<blockquote>
+<p>Bo AE-109 · mảng <code>A9-2</code> (nối với khối <code>A9-5</code>) · Câu đề cương: Câu 1-Bài 9</p>
+<p>Mảng mạch <code>A9-2</code> là bàn đo đặc tuyến tĩnh vôn–ampe $I(U)$ cho hai linh kiện bán dẫn công suất rời gắn trên khối <code>A9-5</code>: <a href="../../Khai%20niem/Thyristor.html" class="wiki" data-id="Khai niem/Thyristor">Thyristor</a> (SCR) một chiều có chốt tự giữ và <a href="../../Khai%20niem/Triac.html" class="wiki" data-id="Khai niem/Triac">Triac</a> hai chiều điều khiển qua $4$ góc phần tư. Trong thực tế kỹ thuật, hai linh kiện này là khóa đóng cắt cốt lõi trong các bộ chỉnh lưu có điều khiển, điều chỉnh độ sáng đèn, điều tốc động cơ xoay chiều và rơle bán dẫn công suất lớn.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A9-2_bo.png" target="_blank"><img src="hinh/A9-2_bo.png" alt="Mảng mạch A9-2 trên bo thực nghiệm"></a><figcaption>Mảng mạch A9-2 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 9).</figcaption></figure>
+<p>Bàn đo <code>A9-2</code> (<code>I-V CHARACTERISTICS OF THYRISTOR</code>) cấp dòng kích cổng hai cực tính qua <a href="../../Khai%20niem/Bo_chia_ap.html" class="wiki" data-id="Khai niem/Bo_chia_ap">bộ chia áp</a> $\pm 12\text{ V}$ tới cặp chốt <code>G</code>, đồng thời quét nguồn công suất điều chỉnh $0 \dots \pm 15\text{ V}$ từ chốt <code>V</code> qua điện trở hạn dòng $R_{4}$ và ampe kế <code>mA (E)</code> tới cặp chốt <code>E–F</code>. Linh kiện khảo sát (<code>THYRYSTOR</code> hoặc <code>TRIAC</code>) đặt trong khối phụ trợ <code>A9-5</code> ngay bên phải và được nối dây ngoài sang <code>E, G, F</code> của <code>A9-2</code>.</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A9-2 kết hợp A9-5" src="hinh/A9-2_so_do.svg" /></p>
+<p><em>Sơ đồ nguyên lý bàn đo <code>A9-2</code> và khối linh kiện rời <code>A9-5</code> dựng lại từ bản vẽ tổng thể bo <code>AE-109</code> (kèm đối chiếu giá trị $R_{4} = 100\ \Omega / 2\text{ W}$ trên sơ đồ nối dây <code>A13-2</code>).</em></p>
+<h3>1.2 Sơ đồ khối</h3>
+<p><img alt="Sơ đồ khối A9-2 kết hợp A9-5" src="hinh/A9-2_khoi.svg" /></p>
+<p><em>Sơ đồ khối hệ đo đặc tuyến $I\text{–}V$ gồm mạch phân cực cổng <code>G</code>, nguồn quét và hạn dòng <code>V</code>–$R_{4}$, đối tượng đo trên <code>A9-5</code> và khối đồng hồ <code>V</code>, <code>mA</code>.</em></p>
+<h3>1.3 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mảng <code>A9-2</code> — <code>+12V</code>, <code>-12V</code></strong></td>
+<td>Hai chốt nguồn phụ trợ</td>
+<td><code>+12V</code> nối đầu trên <code>R1</code>; <code>-12V</code> nối đầu dưới <code>R2</code></td>
+</tr>
+<tr>
+<td><strong>Mảng <code>A9-2</code> — <code>R1</code>, <code>P1</code>, <code>R2</code></strong></td>
+<td><code>R1</code> ($470$), <code>P1</code> ($1\text{ k}\Omega$), <code>R2</code> ($470$)</td>
+<td>Mắc nối tiếp từ <code>+12V</code> $\to$ <code>R1</code> $\to$ <code>P1</code> $\to$ <code>R2</code> $\to$ <code>-12V</code>; con chạy <code>P1</code> nối đầu trái <code>R3</code></td>
+</tr>
+<tr>
+<td><strong>Mảng <code>A9-2</code> — <code>R3</code> (<code>100</code>)</strong></td>
+<td>Hai đầu</td>
+<td>Đầu trái nối con chạy <code>P1</code>; đầu phải nối chốt trái của ampe kế cổng <code>mA (G)</code></td>
+</tr>
+<tr>
+<td><strong>Mảng <code>A9-2</code> — Cụm <code>mA (G)</code></strong></td>
+<td>Hai chốt cắm đồng hồ</td>
+<td>Chốt trái nhận đầu phải <code>R3</code>; chốt phải nối thẳng tới cặp chốt <code>G</code></td>
+</tr>
+<tr>
+<td><strong>Mảng <code>A9-2</code> — Cụm chốt <code>E, G, F</code></strong></td>
+<td>Ba cặp chốt nối đôi</td>
+<td>Mỗi hàng gồm hai chốt nối ngang nhau: hàng trên <code>E</code> nối nhánh sau <code>mA (E)</code> và cực trên vôn kế <code>V</code>; hàng giữa <code>G</code> nối sau <code>mA (G)</code>; hàng dưới <code>F</code> nối cực dưới vôn kế <code>V</code> và thanh <code>GND</code></td>
+</tr>
+<tr>
+<td><strong>Mảng <code>A9-2</code> — Chốt <code>V</code> (góc phải)</strong></td>
+<td>Ngõ vào nguồn quét <code>0 ... ±15 V</code></td>
+<td>Nối đầu phải của điện trở công suất <code>R4</code></td>
+</tr>
+<tr>
+<td><strong>Mảng <code>A9-2</code> — <code>R4</code></strong></td>
+<td><code>10/2W</code> (bo <code>AE-109</code>) / <code>100 2W</code> (hình <code>A13-2</code>)</td>
+<td>Đầu phải nối chốt <code>V</code>; đầu trái nối chốt phải của ampe kế <code>mA (E)</code></td>
+</tr>
+<tr>
+<td><strong>Mảng <code>A9-2</code> — Cụm <code>mA (E)</code></strong></td>
+<td>Hai chốt cắm đồng hồ</td>
+<td>Chốt phải nhận đầu trái <code>R4</code>; chốt trái nối hàng chốt <code>E</code> và chốt trên vôn kế <code>V</code></td>
+</tr>
+<tr>
+<td><strong>Mảng <code>A9-2</code> — Cụm vôn kế <code>V</code></strong></td>
+<td>Hai chốt cắm vôn kế</td>
+<td>Chốt trên nối nút giữa <code>mA (E)</code> và <code>E</code>; chốt dưới nối thanh đất chung <code>F</code>–<code>GND</code></td>
+</tr>
+<tr>
+<td><strong>Mảng <code>A9-2</code> — <code>GND</code></strong></td>
+<td>Chốt đất chung</td>
+<td>Nối thanh đất dưới cùng (có ký hiệu đất mạch in), chốt dưới vôn kế <code>V</code> và cặp chốt <code>F</code></td>
+</tr>
+<tr>
+<td><strong>Khối <code>A9-5</code> — <code>THYRYSTOR</code></strong></td>
+<td>Ba cặp chốt <code>A, G, K</code> và đế <code>1–2–3</code></td>
+<td>Ký hiệu SCR nối thẳng ra cặp chốt đôi <code>A</code> (trên), <code>G</code> (giữa), <code>K</code> (dưới) và đế cắm linh kiện $3$ chân <code>1–2–3</code></td>
+</tr>
+<tr>
+<td><strong>Khối <code>A9-5</code> — <code>TRIAC</code></strong></td>
+<td>Ba cặp chốt <code>T1, G, T2</code> và đế <code>1–2–3</code></td>
+<td>Ký hiệu Triac nối thẳng ra cặp chốt đôi <code>T1</code> (trên), <code>G</code> (giữa), <code>T2</code> (dưới) và đế cắm linh kiện $3$ chân <code>1–2–3</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Trên bản vẽ tổng thể bo <code>AE-109</code>, điện trở <code>R4</code> ghi <strong><code>10/2W</code></strong> ($10\text{ }\Omega / 2\text{ W}$), còn trên hình sơ đồ nối dây rời mã cũ <code>A13-2</code> trong tài liệu thực hành ghi <strong><code>100 2W</code></strong> ($100\text{ }\Omega / 2\text{ W}$). Khối <code>A9-5</code> không in thanh tiêu đề đen trên bo <code>AE-109</code> và nằm phía dưới bên phải (bên phải <code>A9-4</code>); hình núm xoay <code>MIN – MAX</code> góc trên trái <code>A9-2</code> chỉ minh họa trục vặn cơ khí của biến trở <code>P1</code>.</p>
+</blockquote>
+<h3>1.4 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>THYRYSTOR</code> (<code>A9-5</code>)</td>
+<td>Tham chiếu <a href="../../Linh%20kien/BT151.html" class="wiki" data-id="Linh kien/BT151">BT151</a> (SCR $12\text{ A}$, $500\text{–}800\text{ V}$)</td>
+<td>Đối tượng khảo sát đặc tuyến $I_{A}(U_{AK})$ theo $I_{G}$ và chế độ tự chốt một chiều</td>
+<td>Dòng kích điển hình $I_{GT} \approx 2\text{ mA}$ (tối đa $15\text{ mA}$), dòng duy trì $I_{H} \approx 7\text{ mA}$, dòng chốt $I_{L} \approx 10\text{ mA}$ phù hợp dải đo vài chục tới hơn trăm miliampe</td>
+</tr>
+<tr>
+<td><code>TRIAC</code> (<code>A9-5</code>)</td>
+<td>Tham chiếu <a href="../../Linh%20kien/BT136.html" class="wiki" data-id="Linh kien/BT136">BT136</a> (Triac $4\text{ A}$, $600\text{ V}$)</td>
+<td>Đối tượng khảo sát đặc tuyến $I_{T}(U_{T})$ hai chiều ở cả $4$ góc phần tư kích mở</td>
+<td>Ba góc phần tư Q-I, Q-II, Q-III có $I_{GT}$ điển hình $2{,}5\text{–}5\text{ mA}$ nằm gọn trong tầm điều chỉnh của <code>A9-2</code>, còn Q-IV ($I_{GT}$ tới $11\text{–}25\text{ mA}$) bộc lộ rõ sự kém nhạy đặc trưng</td>
+</tr>
+<tr>
+<td>$R_{1}, R_{2}$</td>
+<td>$470\text{ }\Omega$</td>
+<td>Hai điện trở hạn biên đối xứng hai đầu biến trở <code>P1</code> giữa $+12\text{ V}$ và $-12\text{ V}$</td>
+<td>Nén điện áp hở mạch của con chạy vào dải $\pm 6{,}19\text{ V}$ (khi nối cổng có sụt áp $0{,}75\text{ V}$, hạn chế dòng cực đại ở mức an toàn cho cổng)</td>
+</tr>
+<tr>
+<td>$P_{1}$</td>
+<td>$1\text{ k}\Omega$</td>
+<td>Biến trở điều chỉnh trơn dòng cổng $I_{G}$ từ âm sang dương qua mốc $0\text{ mA}$</td>
+<td>Điện trở đủ nhỏ để <a href="../../Khai%20niem/Mach_tuong_duong_Thevenin.html" class="wiki" data-id="Khai niem/Mach_tuong_duong_Thevenin">mạch tương đương Thevenin</a> có $R_{Th} \le 356{,}1\ \Omega$, cấp được dòng cổng tới $\approx \pm 11{,}9\text{ mA}$ mà không sụt áp quá mạnh khi cổng dẫn</td>
+</tr>
+<tr>
+<td>$R_{3}$</td>
+<td>$100\text{ }\Omega$</td>
+<td>Điện trở hạn dòng mắc nối tiếp sau con chạy <code>P1</code> tới cổng <code>G</code></td>
+<td>Bảo vệ tiếp giáp <code>G–K</code> khỏi quá dòng khi vặn kịch <code>P1</code> về $\pm 6{,}19\text{ V}$, giữ $|I_{G,\max}| \approx 11{,}8\text{–}11{,}9\text{ mA}$</td>
+</tr>
+<tr>
+<td>$R_{4}$</td>
+<td>$10\ \Omega / 2\text{ W}$ (bo <code>AE-109</code>) hoặc $100\ \Omega / 2\text{ W}$ (hình <code>A13-2</code>)</td>
+<td>Điện trở công suất hạn dòng mạch chính và tạo đường tải $I_{A}(U_{AK})$</td>
+<td>Khi SCR/Triac sập chốt dẫn ($U_{\text{on}} \approx 1\text{ V}$), $R_{4}$ gánh gần toàn bộ điện áp nguồn $0 \dots \pm 15\text{ V}$ để giới hạn dòng ở mức an toàn và xác định độ dốc đường tải; bản $100\ \Omega / 2\text{ W}$ cho $I_{\max} = 140\text{ mA}$ và $P_{\max} = 1{,}96\text{ W} &lt; 2\text{ W}$ tại $15\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<h3>2.1 Khảo sát đặc tuyến I–V của Thyristor (mục 2, <code>Bảng A9-B2</code>, <code>A9-B3</code>)</h3>
+<ol>
+<li><strong>Cấp nguồn và mắc đồng hồ:</strong> Cấp nguồn $\pm 12\text{ V}$ vào <code>+12V</code> và <code>-12V</code> của <code>A9-2</code>; nối <code>GND</code> của mạch với đất nguồn điều chỉnh ngoài. Mắc ba đồng hồ số (hoặc hai ampe kế <code>DC mA</code> và một vôn kế <code>DC V</code>): ampe kế cổng cắm vào cặp chốt <code>mA (G)</code>, ampe kế tải cắm vào cặp chốt <code>mA (E)</code>, vôn kế cắm vào cặp chốt <code>V</code> (đều đặt cực dương về phía nguồn dương ở bước thuận). <em>Lý do:</em> Mạch sử dụng cặp đồng hồ tách biệt dòng cổng $I_{G}$ và dòng tải $I_{A}$ cùng sụt áp $U_{AK}$ trực tiếp trên linh kiện.</li>
+<li><strong>Nối Thyristor từ <code>A9-5</code> sang <code>A9-2</code>:</strong> Dùng dây cắm ngoài nối <code>G–G</code>, <code>E–A</code>, <code>F–K</code> (<code>F</code> đã nối sẵn xuống <code>GND</code>). Nối nguồn điều chỉnh $0 \dots +15\text{ V}$ vào chốt <code>V</code> (ban đầu vặn về $0\text{ V}$).</li>
+<li><strong>Thử kích bằng dòng cổng âm ($I_{G} &lt; 0$):</strong> Đặt nguồn <code>V</code> tăng dần trong dải $0 \dots +15\text{ V}$ và vặn <code>P1</code> sang nửa âm ($I_{G} &lt; 0$); quan sát vôn kế <code>V</code> và ampe kế <code>mA (E)</code> để xác nhận SCR luôn khóa.</li>
+<li><strong>Đo <code>Bảng A9-B2</code> và <code>Bảng A9-B3</code> ($I_{G} &gt; 0$):</strong><ul>
+<li>Hạ nguồn <code>0 ... +15 V</code> về $0\text{ V}$, vặn <code>P1</code> đặt dòng cổng dương nhỏ $I_{(G)1}$ (ví dụ $0{,}5\text{–}1{,}5\text{ mA}$ tùy độ nhạy SCR thực tế trên bo). Tăng dần nguồn <code>V</code> từ $0 \to +15\text{ V}$, ghi cặp $(U_{A}, I_{A})$ vào <code>Bảng A9-B2</code> (chú ý ghi nhận chính xác điểm trước và ngay sau khi vôn kế tụt đột ngột về $\approx 1\text{ V}$).</li>
+<li><strong>Bắt buộc hạ nguồn <code>V</code> về $0\text{ V}$</strong> (để $I_{A} &lt; I_{H}$ cho SCR khóa lại), tăng dòng cổng lên mức lớn hơn $I_{(G)2} &gt; I_{(G)1}$, rồi lặp lại phép quét cho <code>Bảng A9-B3</code>.</li>
+</ul>
+</li>
+<li><strong>Khảo sát chế độ kích SCR bằng xung:</strong> Tháo hai dây nguồn $\pm 12\text{ V}$ khỏi <code>A9-2</code>, giữ nguyên các dây đo và nguồn <code>V</code> (đặt ở mức dương ổn định, ví dụ $+10\text{ V}$). Đưa máy phát xung vuông (từ <code>0 V</code> lên <code>+5 V</code>) vào đầu trên nhánh <code>P1</code> (chốt <code>+12V</code> của <code>A9-2</code> khi đã rút nguồn DC, vặn <code>P1</code> về cực đại, xem lưu ý mục 8); thay đổi biên độ và tần số xung để tìm ngưỡng xung mở tối thiểu.</li>
+</ol>
+<h3>2.2 Khảo sát đặc tuyến I–V của Triac (mục 3, <code>Bảng A9-B4</code>..<code>A9-B7</code>)</h3>
+<ol>
+<li><strong>Chuyển dây sang <code>TRIAC</code> trên <code>A9-5</code>:</strong> Tháo dây khỏi <code>THYRYSTOR</code>, giữ nguyên $\pm 12\text{ V}$ và ba đồng hồ; nối <code>A9-2</code> với <code>TRIAC</code> trong <code>A9-5</code> theo đúng thứ tự <strong><code>G–G</code>, <code>E–T1</code>, <code>F–T2</code></strong>. <em>Lý do:</em> Trong quy ước tài liệu bo <code>AE-109</code>, <code>T2</code> là cực gốc tham chiếu nối đất <code>F</code> (tương ứng <code>MT1</code> trên datasheet), tuyệt đối không cắm ngược với <code>T1</code>.</li>
+<li><strong>Đo nửa dương nguồn <code>0 ... +15 V</code> (<code>Bảng A9-B4</code> và <code>A9-B5</code>):</strong><ul>
+<li><code>Bảng A9-B4</code> (<strong>Q-II</strong>): vặn <code>P1</code> đặt $I_{(G)1} &lt; 0$, quét nguồn dương $0 \dots +15\text{ V}$, ghi $(U_{A}, I_{A})$.</li>
+<li>Hạ nguồn <code>V</code> về $0\text{ V}$ để Triac tắt; vặn <code>P1</code> đặt $I_{(G)2} &gt; 0$, quét nguồn dương $0 \dots +15\text{ V}$ vào <code>Bảng A9-B5</code> (<strong>Q-I</strong>).</li>
+</ul>
+</li>
+<li><strong>Đo nửa âm nguồn <code>0 ... -15 V</code> (<code>Bảng A9-B6</code> và <code>A9-B7</code>):</strong><ul>
+<li>Chuyển chốt <code>V</code> sang bộ nguồn điều chỉnh âm $0 \dots -15\text{ V}$ (giữ nguyên phép đọc dấu âm trên DMM số, hoặc chú ý đổi dấu nếu dùng đồng hồ kim).</li>
+<li><code>Bảng A9-B6</code> (<strong>Q-III</strong>): vặn <code>P1</code> đặt $I_{(G)3} &lt; 0$, tăng độ lớn nguồn âm $0 \dots -15\text{ V}$, ghi $(U_{A}, I_{A})$.</li>
+<li>Hạ nguồn <code>V</code> về $0\text{ V}$; vặn <code>P1</code> đặt dòng cổng dương $I_{(G)3} &gt; 0$, tăng độ lớn nguồn âm $0 \dots -15\text{ V}$ vào <code>Bảng A9-B7</code> (<strong>Q-IV</strong>).</li>
+</ul>
+</li>
+<li><strong>Khảo sát kích Triac bằng xung:</strong> Tháo nguồn $\pm 12\text{ V}$, giữ nguyên mạch tải và đưa xung vuông từ máy phát vào nhánh <code>P1</code> để xác định ngưỡng biên độ/tần số xung mở cho Triac.</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Cơ chế hồi tiếp dương hai transistor tương đương $I_{A} = \frac{\alpha_{2}I_{G} + I_{CBO}}{1 - (\alpha_{1} + \alpha_{2})}$ của SCR và cấu trúc $5$ lớp đối xứng hai chiều của Triac được chứng minh chi tiết trong hai ghi chú <a href="../../Khai%20niem/Thyristor.html" class="wiki" data-id="Khai niem/Thyristor">Thyristor</a> và <a href="../../Khai%20niem/Triac.html" class="wiki" data-id="Khai niem/Triac">Triac</a>. Áp dụng trực tiếp cho hệ <code>A9-2</code> + <code>A9-5</code>:</p>
+<ul>
+<li><strong>Đường đi dòng điện ở nhánh điều khiển cổng <code>G</code>:</strong> Dòng tĩnh chảy từ <code>+12V</code> qua $R_{1} = 470\ \Omega$, $P_{1} = 1\text{ k}\Omega$ và $R_{2} = 470\ \Omega$ xuống <code>-12V</code>. Khi vặn con chạy lên trên mức $0\text{ V}$, dòng kích dương đi từ con chạy <code>P1</code> $\to R_{3} = 100\ \Omega \to$ <code>mA (G)</code> $\to$ <code>G</code> $\to$ tiếp giáp <code>G–K</code> (hoặc <code>G–T2</code>) $\to$ <code>F</code> $\to$ <code>GND</code>. Khi vặn xuống dưới mức $0\text{ V}$, dòng đảo chiều đi từ <code>GND</code>/<code>F</code> ngược qua cổng ra <code>G</code> $\to$ <code>mA (G)</code> $\to R_{3} \to$ con chạy <code>P1</code> về <code>-12V</code>.</li>
+<li><strong>Đường đi dòng điện ở nhánh công suất (<code>E–F</code>):</strong> Khi $V &gt; 0$, dòng chính chảy từ chốt <code>V</code> $\to R_{4} \to$ <code>mA (E)</code> $\to$ <code>E</code> $\to$ Anode <code>A</code> (hoặc <code>T1</code>) xuyên qua linh kiện sang Cathode <code>K</code> (hoặc <code>T2</code>) $\to$ <code>F</code> $\to$ <code>GND</code>. Khi nguồn chỉnh đặt giá trị âm ($0 \dots -15\text{ V}$ ở phép đo Triac Q-III, Q-IV), dòng đảo chiều đi từ <code>GND</code> $\to$ <code>F</code> $\to$ <code>T2</code> $\to$ <code>T1</code> $\to$ <code>E</code> $\to$ <code>mA (E)</code> $\to R_{4} \to$ cực âm chốt <code>V</code>.</li>
+<li><strong>Sự hình thành đặc tuyến $I\text{–}V$ trên màn hình đo:</strong> Theo <a href="../../Khai%20niem/Diem_lam_viec_duong_tai.html" class="wiki" data-id="Khai niem/Diem_lam_viec_duong_tai">điểm làm việc và đường tải</a>, trước lúc chốt dẫn ($I \approx 0$), toàn bộ điện áp nguồn $V$ rơi lên linh kiện nên $U \approx V$. Tại khoảnh khắc $V$ đạt điện áp chuyển tiếp thuận $V_{BO}(I_{G})$, linh kiện chuyển sang bão hòa sâu với sụt áp thấp $U_{\text{on}} \approx 1{,}0\text{ V}$; lúc này vôn kế <code>V</code> tụt lùi đột ngột từ $V_{BO}(I_{G})$ về $\approx 1{,}0\text{ V}$ trong khi dòng nhảy thẳng lên giao điểm với đường tải $I = (V - U_{\text{on}})/R_{4}$. Một khi đã chốt ($I &gt; I_{L}$), cực cổng <code>G</code> mất hoàn toàn khả năng ngắt dòng; chỉ khi hạ nguồn về gần $0\text{ V}$ sao cho $I &lt; I_{H}$ thì linh kiện mới trở về trạng thái khóa.</li>
+<li><strong>Đối chiếu ký hiệu <code>T1/T2</code> và đính chính lỗi gõ góc phần tư IV trong tài liệu thực hành:</strong> Trên sơ đồ Hình 9.14, Hình 9.16 và bước nối dây <code>G–G, E–T1, F–T2</code> của tài liệu Bài 9, cực nối đất tham chiếu <code>F</code> được ký hiệu là <strong><code>T2</code></strong> còn cực tải nối <code>E</code> ký hiệu là <strong><code>T1</code></strong> (ngược tên với chuẩn quốc tế <a href="../../Linh%20kien/BT136.html" class="wiki" data-id="Linh kien/BT136">BT136</a> vốn đặt <strong><code>MT1</code></strong> ở chân gốc tham chiếu và <strong><code>MT2</code></strong> ở chân tải). Ngoài ra, ở mục <em>3.3 Mồi triac</em> trong tài liệu lý thuyết có lỗi đánh máy ghi nhầm <em>"Góc phần tư thứ tư: $U_{T}$ âm, $U_{G.T2}$ âm"</em> (trùng chữ với góc thứ ba), trong khi ngay ở <strong>Hình 9.16</strong> và quy trình <strong>Bảng <code>A9-B7</code></strong> đều xác nhận đúng <strong>góc phần tư IV là $U_{T1\text{-}T2} &lt; 0$ ($0 \dots -15\text{ V}$) kích bằng cực cổng dương $U_{GT2} &gt; 0$ ($I_{G} &gt; 0$)</strong>.</li>
+</ul>
+<p><img alt="Đặc tuyến I-V tính toán cho Thyristor và Triac trên A9-2" src="hinh/A9-2_dac_tuyen.svg" /></p>
+<p><em>Hình 1. (a) Đặc tuyến $I_{A}(U_{AK})$ tính toán của Thyristor ứng với <code>Bảng A9-B2</code> ($I_{G1}$) và <code>Bảng A9-B3</code> ($I_{G2} &gt; I_{G1}$) cùng đường tải $R_{4} = 100\ \Omega$ tại $V = 12\text{ V}$ và $15\text{ V}$; (b) Đặc tuyến hai chiều của Triac theo $4$ góc phần tư (<code>Bảng A9-B4..B7</code>), thể hiện rõ Q-I nhạy nhất và Q-IV kém nhạy nhất.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> Nguồn phân cực cổng $\pm 12{,}0\text{ V}$, $R_{1} = R_{2} = 470\ \Omega$, $P_{1} = 1000\ \Omega$, $R_{3} = 100\ \Omega$; sụt áp cổng khi dẫn lấy $V_{GT,\text{SCR}} = 0{,}75\text{ V}$ (tham chiếu <a href="../../Linh%20kien/BT151.html" class="wiki" data-id="Linh kien/BT151">BT151</a> có điển hình $0{,}60\text{ V}$, tối đa $1{,}0\text{ V}$) và $|V_{GT,\text{Triac}}| = 0{,}80\text{ V}$ (tham chiếu <a href="../../Linh%20kien/BT136.html" class="wiki" data-id="Linh kien/BT136">BT136</a> có điển hình $0{,}70\text{ V}$); sụt áp dẫn bão hòa $U_{\text{on}} = 1{,}00\text{ V}$; bỏ qua nội trở ampe kế (<code>mA</code>) và dòng rò vôn kế (<code>V</code>). Với nhánh tải công suất, các bảng dưới đây tính theo điện trở $R_{4} = 100\ \Omega / 2\text{ W}$ (hình <code>A13-2</code>, tương ứng dải $\le 140\text{ mA}$ trên thang <code>mA</code>) và bổ sung đối chiếu cho trị số $R_{4} = 10\ \Omega / 2\text{ W}$ in trên bản vẽ bo <code>AE-109</code>.</p>
+<h3>4.1 Giới hạn dòng kích cổng $I_{G}$ của bàn đo <code>A9-2</code></h3>
+<p>Áp dụng <a href="../../Khai%20niem/Mach_tuong_duong_Thevenin.html" class="wiki" data-id="Khai niem/Mach_tuong_duong_Thevenin">mạch tương đương Thevenin</a> nhìn từ đầu trái $R_{3}$ vào chuỗi phân áp $R_{\Sigma} = 470 + 1000 + 470 = 1940\ \Omega$ (dòng tĩnh $I_{\text{div}} = \frac{24{,}0}{1940} = 12{,}37\text{ mA}$):</p>
+<div class="math-khoi">$$
+V_{Th,\max/\min} = \pm 6{,}186\text{ V}, \qquad R_{Th} = 470 \parallel 1470 = 356{,}1\ \Omega
+$$</div>
+<ul>
+<li>Với <strong>SCR</strong> ($V_{GT} = 0{,}75\text{ V}$): $I_{G,\max} = \frac{6{,}186 - 0{,}75}{356{,}1 + 100} \approx +11{,}92\text{ mA}$ (đạt $+12{,}25\text{ mA}$ nếu $V_{GT} = 0{,}60\text{ V}$); khi vặn về nửa âm, $I_{G}$ quét xuống tới $\approx -11{,}9\text{ mA}$.</li>
+<li>Với <strong>Triac</strong> ($|V_{GT}| = 0{,}80\text{ V}$): $|I_{G,\max}| = \frac{6{,}186 - 0{,}80}{456{,}1} \approx 11{,}81\text{ mA}$ ở cả hai chiều dương và âm (đạt $12{,}03\text{ mA}$ nếu $|V_{GT}| = 0{,}70\text{ V}$).</li>
+</ul>
+<h3>4.2 Dự đoán cho Thyristor — <code>Bảng A9-B2</code> và <code>Bảng A9-B3</code> ($R_{4} = 100\ \Omega / 2\text{ W}$)</h3>
+<ul>
+<li><strong>Khi $I_{G} &lt; 0$ (bước kiểm tra khóa):</strong> Trong toàn dải $V = 0 \dots +15\text{ V}$, đồng hồ <code>mA (E)</code> giữ $I_{A} \approx 0{,}0\text{ mA}$ và vôn kế chỉ $U_{A} = V$ (vì $15\text{ V} \ll V_{BO} \approx 500\text{ V}$).</li>
+<li><strong>Minh họa <code>Bảng A9-B2</code> ($I_{(G)1}$ dương nhỏ, giả sử ngưỡng mở $V_{BO1} = 8{,}50\text{ V}$) và <code>Bảng A9-B3</code> ($I_{(G)2} &gt; I_{(G)1}$, giả sử ngưỡng mở sớm $V_{BO2} = 4{,}00\text{ V}$):</strong> Khi chưa mở, $U_{A} = V, I_{A} \approx 0$; ngay khi vượt ngưỡng mở, SCR chốt dẫn tại $U_{A} \approx 1{,}00\text{ V}$ và dòng tuân theo $I_{A} = \frac{V - 1{,}00}{100}$ (giá trị thực phụ thuộc mẫu linh kiện trên bo).</li>
+</ul>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Bảng &amp; trạng thái</th>
+<th>Nguồn $V = 0\text{ V}$</th>
+<th>$V = 2{,}0\text{ V}$</th>
+<th>$V = 4{,}0\text{ V}$</th>
+<th>$V = 5{,}0\text{ V}$</th>
+<th>$V = 8{,}5\text{ V}$</th>
+<th>$V = 10{,}0\text{ V}$</th>
+<th>$V = 12{,}0\text{ V}$</th>
+<th>$V = 15{,}0\text{ V}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>Bảng A9-B2</code></strong> ($I_{(G)1}$, $V_{BO1} = 8{,}5\text{ V}$) — $U_{A}$</td>
+<td>$0{,}0\text{ V}$</td>
+<td>$2{,}00\text{ V}$</td>
+<td>$4{,}00\text{ V}$</td>
+<td>$5{,}00\text{ V}$</td>
+<td>$8{,}5 \to 1{,}00\text{ V}$</td>
+<td>$1{,}00\text{ V}$</td>
+<td>$1{,}00\text{ V}$</td>
+<td>$1{,}00\text{ V}$</td>
+</tr>
+<tr>
+<td><strong><code>Bảng A9-B2</code></strong> — $I_{A}$ ($\text{mA}$)</td>
+<td>$0{,}0$</td>
+<td>$0{,}0$</td>
+<td>$0{,}0$</td>
+<td>$0{,}0$</td>
+<td>$0 \to 75{,}0$</td>
+<td>$90{,}0$</td>
+<td>$110$</td>
+<td>$140$</td>
+</tr>
+<tr>
+<td><strong><code>Bảng A9-B3</code></strong> ($I_{(G)2}$, $V_{BO2} = 4{,}0\text{ V}$) — $U_{A}$</td>
+<td>$0{,}0\text{ V}$</td>
+<td>$2{,}00\text{ V}$</td>
+<td>$4{,}0 \to 1{,}00\text{ V}$</td>
+<td>$1{,}00\text{ V}$</td>
+<td>$1{,}00\text{ V}$</td>
+<td>$1{,}00\text{ V}$</td>
+<td>$1{,}00\text{ V}$</td>
+<td>$1{,}00\text{ V}$</td>
+</tr>
+<tr>
+<td><strong><code>Bảng A9-B3</code></strong> — $I_{A}$ ($\text{mA}$)</td>
+<td>$0{,}0$</td>
+<td>$0{,}0$</td>
+<td>$0 \to 30{,}0$</td>
+<td>$40{,}0$</td>
+<td>$75{,}0$</td>
+<td>$90{,}0$</td>
+<td>$110$</td>
+<td>$140$</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Ngưỡng tắt theo dòng duy trì $I_{H}$:</strong> Khi rút $I_{G} = 0$ và giảm nguồn $V$ từ $15\text{ V}$ về $0\text{ V}$, SCR chỉ tắt khi $V$ hạ xuống dưới $V_{\text{tắt}} = 1{,}00 + I_{H}R_{4}$: đạt $1{,}70\text{ V}$ (với $I_{H} = 7{,}0\text{ mA}$ điển hình của <code>BT151</code>) hoặc $1{,}50\text{ V}$ (với $I_{H} = 5{,}0\text{ mA}$). Công suất tỏa nhiệt trên $R_{4} = 100\ \Omega$ đạt $0{,}160\text{ W}$ ở $5\text{ V}$, $0{,}810\text{ W}$ ở $10\text{ V}$, $1{,}21\text{ W}$ ở $12\text{ V}$ và $1{,}96\text{ W} &lt; 2\text{ W}$ ở $15\text{ V}$.</li>
+<li><strong>Đối chiếu nếu bo lắp $R_{4} = 10\ \Omega / 2\text{ W}$ (như nhãn trên tổng thể <code>AE-109</code>):</strong> Tại $V = 5{,}0\text{ V}$, dòng đạt $I_{A} = \frac{5{,}0 - 1{,}0}{10} = 400\text{ mA}$ và $P_{R4} = 1{,}60\text{ W}$. Giới hạn công suất $2\text{ W}$ ứng với $I_{\max,2\text{W}} = \sqrt{2 / 10} = 447{,}2\text{ mA}$ ($V_{\max} = 5{,}47\text{ V}$); nếu vặn tới $V = 15\text{ V}$ với nguồn không giới hạn dòng thì $I_{A} = 1{,}40\text{ A}$ và $P_{R4} = 19{,}6\text{ W}$ (quá tải nặng cho điện trở $2\text{ W}$ và thang $\text{mA}$).</li>
+</ul>
+<h3>4.3 Dự đoán cho Triac — Bốn bảng <code>A9-B4</code> đến <code>A9-B7</code> ($R_{4} = 100\ \Omega / 2\text{ W}$)</h3>
+<p>Dòng duy trì điển hình của <code>BT136</code> là $I_{H} \approx 2{,}2\text{ mA}$, ứng với $V_{\text{tắt}} \approx 1{,}00 + 0{,}0022 \times 100 = 1{,}22\text{ V}$. Giá trị điện áp chuyển tiếp ở từng bảng phụ thuộc trực tiếp độ lớn dòng cổng đặt trước so với $I_{GT}$ của từng góc phần tư (dòng tải sau khi chốt dẫn ở cả $4$ bảng đều bám theo đường tải $|I_{T}| = (|V| - 1{,}00)/R_{4}$):</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Bảng đo</th>
+<th>Góc phần tư</th>
+<th>Nguồn chốt <code>V</code></th>
+<th>Cực tính cổng <code>G</code></th>
+<th>Cơ chế &amp; ngưỡng mở dự đoán</th>
+<th>Sau khi chốt dẫn ($|U_{T}| \approx 1{,}0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>Bảng A9-B4</code></strong></td>
+<td><strong>Q-II</strong> (<code>T1+ G−</code> / <code>MT2+ G−</code>)</td>
+<td>$0 \dots +15\text{ V}$</td>
+<td>$I_{(G)1} &lt; 0$</td>
+<td>Nhạy cao ($I_{GT} \approx 4\text{ mA}$ typ); mở ở $V$ thấp ($U_{T} \approx 1{,}5\text{–}6\text{ V}$ khi $|I_{G}| \lesssim I_{GT}$)</td>
+<td>$U_{T} \approx +1{,}0\text{ V}$; $I_{T} = +40, +90, +110, +140\text{ mA}$ tại $V = +5, +10, +12, +15\text{ V}$</td>
+</tr>
+<tr>
+<td><strong><code>Bảng A9-B5</code></strong></td>
+<td><strong>Q-I</strong> (<code>T1+ G+</code> / <code>MT2+ G+</code>)</td>
+<td>$0 \dots +15\text{ V}$</td>
+<td>$I_{(G)2} &gt; 0$</td>
+<td><strong>Nhạy nhất</strong> ($I_{GT} \approx 2{,}5\text{ mA}$ typ); với cùng độ lớn $|I_{G}|$ thì chốt mở sớm hơn cả <code>A9-B4</code></td>
+<td>$U_{T} \approx +1{,}0\text{ V}$; $I_{T} = +40, +90, +110, +140\text{ mA}$ tại $V = +5, +10, +12, +15\text{ V}$</td>
+</tr>
+<tr>
+<td><strong><code>Bảng A9-B6</code></strong></td>
+<td><strong>Q-III</strong> (<code>T1− G−</code> / <code>MT2− G−</code>)</td>
+<td>$0 \dots -15\text{ V}$</td>
+<td>$I_{(G)3} &lt; 0$</td>
+<td>Nhạy tốt ($I_{GT} \approx 5\text{ mA}$ typ); kích âm dễ chốt tại nửa âm</td>
+<td>$U_{T} \approx -1{,}0\text{ V}$; $I_{T} = -40, -90, -110, -140\text{ mA}$ tại $V = -5, -10, -12, -15\text{ V}$</td>
+</tr>
+<tr>
+<td><strong><code>Bảng A9-B7</code></strong></td>
+<td><strong>Q-IV</strong> (<code>T1− G+</code> / <code>MT2− G+</code>)</td>
+<td>$0 \dots -15\text{ V}$</td>
+<td>$I_{(G)3} &gt; 0$</td>
+<td><strong>Kém nhạy nhất</strong> ($I_{GT}$ tới $11\text{–}25\text{ mA}$); có thể cần vặn kịch $I_{G} \approx +11{,}8\text{ mA}$ và tăng $|V|$ lên cao (hoặc không mở nổi nếu mẫu có $I_{GT(\text{IV})} &gt; 12\text{ mA}$)</td>
+<td>Khi mở được: $U_{T} \approx -1{,}0\text{ V}$; $I_{T} = -40, -90, -110, -140\text{ mA}$ tại $V = -5, -10, -12, -15\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Bước kích xung cuối mục 2 &amp; 3:</strong> Khi tháo nguồn $\pm 12\text{ V}$ và đưa xung vuông biên độ $+5{,}0\text{ V}$ vào đầu trên nhánh cổng (tổng trở cổng $R_{1} + R_{3} = 570\ \Omega$ khi <code>P1</code> vặn cực đại), dòng xung cổng đạt $I_{G,\text{xung}} = \frac{5{,}0 - 0{,}75}{570} \approx 7{,}46\text{ mA} &gt; I_{GT,\text{typ}}$, kích mở được cả SCR lẫn Triac miễn là độ rộng xung đủ lớn hơn thời gian đóng $t_{\text{gt}}$ ($\sim 2\text{–}5\ \mu\text{s}$) và dòng tải vượt $I_{L}$ trước khi xung dứt.</li>
+</ul>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên các đồng hồ <code>V</code>, <code>mA (E)</code>, <code>mA (G)</code></th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quên hạ nguồn <code>0 ... +15 V</code> về $0\text{ V}$ trước khi đổi $I_{G}$ sang <code>Bảng A9-B3</code> (hoặc sau khi vặn $I_{G} &lt; 0$)</td>
+<td>SCR/Triac vẫn giữ nguyên trạng thái dẫn ($U \approx 1\text{ V}$, $I \approx 110\text{ mA}$), không hề tắt hay thay đổi điểm mở</td>
+<td>Khi đã chốt dẫn ($I_{A} &gt; I_{H}$), cực cổng <code>G</code> mất hoàn toàn quyền điều khiển; chỉ có ngắt hoặc giảm dòng chính xuống dưới $I_{H}$ mới giải phóng trạng thái chốt</td>
+</tr>
+<tr>
+<td>Cắm ngược dây <code>E–T1</code> và <code>F–T2</code> (đảo hai cực chính của Triac)</td>
+<td>Mạch không mở đều hai chiều hoặc không mở được khi chỉnh dòng cổng <code>G</code> theo đúng $4$ bảng</td>
+<td>Chỉ cực <code>T2</code> (tức <code>MT1</code> quốc tế) nối tiếp giáp điều khiển với cực cổng <code>G</code>; đảo ngược dây làm dòng cổng đi qua tải và nguồn quét <code>V</code></td>
+</tr>
+<tr>
+<td>Cắm nhầm <code>E–K</code> và <code>F–A</code> ở SCR (phân cực ngược Anode–Cathode)</td>
+<td>Ở mọi giá trị $I_{G} &gt; 0$, <code>mA (E)</code> luôn chỉ $0{,}0\text{ mA}$ và vôn kế chỉ nguyên điện áp nguồn $V$</td>
+<td>Tiếp giáp $J_{1}$ và $J_{3}$ của SCR bị phân cực ngược nên khóa cứng như diode phân cực ngược</td>
+</tr>
+<tr>
+<td>Đứt cầu chì thang <code>mA</code> trong đồng hồ <code>mA (E)</code> (hoặc quên chưa cắm dây vào chốt <code>mA (E)</code>)</td>
+<td>Vôn kế <code>V</code> luôn chỉ $0{,}0\text{ V}$ dù nguồn <code>V</code> đã vặn lên $+15\text{ V}$</td>
+<td>Vòng mạch tải bị hở tại <code>mA (E)</code>, không có dòng đi tới nút <code>E</code> nên <code>E</code> giữ ở $0\text{ V}$ qua nhánh vôn kế trở kháng cao</td>
+</tr>
+<tr>
+<td>Hỏng đứt $R_{3} = 100\ \Omega$ (hoặc quên cắm đồng hồ/dây nối tại chốt <code>mA (G)</code>)</td>
+<td>Không có dòng $I_{G}$ qua ampe kế, SCR/Triac không bao giờ mở trong dải $\pm 15\text{ V}$</td>
+<td>Hở mạch điều khiển cổng ($I_{G} = 0$); với điện áp $\pm 15\text{ V} \ll V_{BO}$, linh kiện ở trạng thái khóa</td>
+</tr>
+<tr>
+<td>Đứt dây nối nguồn <code>-12V</code> vào chân dưới <code>R2</code></td>
+<td>Chỉnh <code>P1</code> chỉ tạo được dòng cổng dương ($I_{G} &gt; 0$), không thể kéo $I_{G} &lt; 0$ cho các bảng <code>A9-B4</code> và <code>A9-B6</code></td>
+<td>Điểm thế thấp nhất của con chạy <code>P1</code> chỉ còn tụt về gần $0\text{ V}$ thay vì $-6{,}19\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 2 (Thyristor, trang 137):</strong> <em>"Nhận xét trạng thái hoạt động của Thyristor khi điều khiển bằng dòng phân cực âm."</em> và <em>"Xác định chế độ cụ thể để kích SCR bằng xung."</em><ul>
+<li><strong>Trả lời:</strong> Khi điều khiển bằng dòng phân cực âm ($I_{G} &lt; 0$), tiếp giáp <code>G–K</code> phân cực ngược nên không có dòng hạt dẫn phun vào vùng base <code>P2</code>, SCR luôn ở trạng thái khóa ($I_{A} \approx 0$) trên toàn dải $0 \dots +15\text{ V}$. Khi kích bằng xung vuông dương, SCR chỉ cần một xung ngắn có biên độ đủ đẩy dòng cổng vượt $I_{GT}$ (cỡ vài $\text{mA}$, tương ứng xung $\ge 1{,}5\text{–}3\text{ V}$ trên mạch cổng) và bề rộng xung đủ dài ($\ge \text{vài }\mu\text{s}$) để dòng Anode kịp vượt ngưỡng chốt $I_{L}$; sau khi chốt, SCR duy trì dẫn liên tục bất kể xung đã tắt hay đổi tần số.</li>
+</ul>
+</li>
+<li><strong>Mục 3 (Triac, trang 138):</strong> <em>"Xác định chế độ cụ thể để kích Triac bằng xung."</em><ul>
+<li><strong>Trả lời:</strong> Triac kích mở được bằng xung vuông có cực tính dương hoặc âm ở cả nửa dương lẫn nửa âm của điện áp tải, trong đó ba góc phần tư Q-I, Q-II và Q-III nhạy nhất (cần xung cổng $\pm 2\text{–}5\text{ V}$, dòng vài $\text{mA}$); với tải DC trên bàn đo, chỉ cần một xung đơn đủ rộng để vượt $I_{L}$ là Triac chốt dẫn vĩnh viễn tới khi hạ nguồn tải về $0\text{ V}$.</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3><p class="sang-van-dap">Mạch này dùng cho <a target="_top" href="../../index.html#b9/c1/van_dap">Câu 1-Bài 9</a>. Đề và phần trả lời xem ở chế độ Vấn đáp.</p><h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Khi đã kích mở SCR trên <code>A9-2</code>, tại sao vặn <code>P1</code> về $0$ hoặc sang vùng dòng cổng âm ($I_{G} &lt; 0$) mà dòng tải <code>mA (E)</code> vẫn không đổi?</strong><ul>
+<li>Vì khi SCR đã chốt dẫn, vòng hồi tiếp dương giữa hai transistor tương đương bên trong (<code>T1</code> PNP và <code>T2</code> NPN) tự nuôi nhau với $\alpha_{1} + \alpha_{2} \ge 1$ nhờ dòng tải $I_{A}$ gấp nhiều lần dòng cổng nhỏ bé. Cực <code>G</code> chỉ điều khiển được quá trình <em>mở</em>; muốn <em>khóa</em> SCR trong mạch DC trên <code>A9-2</code>, bắt buộc phải vặn nguồn <code>V</code> về gần $0\text{ V}$ để hạ dòng $I_{A}$ xuống dưới dòng duy trì $I_{H}$.</li>
+<li><em>Từ khóa cần nói:</em> tự chốt (latching), vòng hồi tiếp dương $\alpha_{1} + \alpha_{2} \ge 1$, hạ $I_{A} &lt; I_{H}$.</li>
+</ul>
+</li>
+<li><strong>Nếu sinh viên ghi nhầm cột điện áp nguồn ngoài $V$ ($0 \dots +15\text{ V}$) thay cho số chỉ của vôn kế tại chốt <code>V</code> thì đồ thị $I\text{–}V$ thu được sẽ biến dạng ra sao?</strong><ul>
+<li>Trước khi SCR mở thì $U_{AK} = V$, nhưng ngay khi SCR mở thì sụt áp trên SCR tụt mạnh xuống $\approx 1{,}0\text{ V}$ còn phần dư $V - 1{,}0\text{ V}$ rơi trên trở hạn dòng $R_{4}$. Nếu lấy nhầm $V$ làm trục hoành $U_{AK}$, đồ thị sẽ mất hoàn toàn đoạn gập ngược (vùng điện trở âm) mà đi chéo lên theo đường thẳng của $R_{4}$.</li>
+<li><em>Từ khóa cần nói:</em> sụt áp trên $R_{4}$, gập lùi về $1{,}0\text{ V}$, vùng điện trở vi phân âm.</li>
+</ul>
+</li>
+<li><strong>Phân biệt dòng kích $I_{GT}$, dòng chốt $I_{L}$ và dòng duy trì $I_{H}$ — tại sao luôn có $I_{L} &gt; I_{H}$?</strong><ul>
+<li>$I_{GT}$ là dòng tối thiểu ở <em>cực cổng <code>G</code></em> để kích phát dẫn, còn $I_{L}$ và $I_{H}$ là dòng ở <em>cực chính Anode</em>. $I_{L}$ (dòng chốt) là dòng tải tối thiểu phải đạt ngay lúc xung cổng vừa dứt để SCR không tắt lại khi chuyển từ TẮT sang BẬT; $I_{H}$ (dòng duy trì) là ngưỡng dòng tải tối thiểu để giữ SCR tiếp tục dẫn khi đã bão hòa ổn định (từ BẬT về TẮT). Khi vừa khởi phát dẫn, mật độ hạt dẫn chưa lan hết tiết diện nên cần dòng cao hơn ($I_{L} \approx 2\text{–}3\,I_{H}$).</li>
+<li><em>Từ khóa cần nói:</em> $I_{GT}$ ở cổng, $I_{L}$ chuyển tắt $\to$ bật, $I_{H}$ chuyển bật $\to$ tắt, $I_{L} &gt; I_{H}$.</li>
+</ul>
+</li>
+<li><strong>Trong <code>4</code> góc phần tư kích Triac (<code>Bảng A9-B4..B7</code>), vì sao góc phần tư IV (<code>Bảng A9-B7</code>) kém nhạy nhất và trong thiết kế thực tế người ta tránh nó như thế nào?</strong><ul>
+<li>Ở góc phần tư IV ($U_{T} &lt; 0, I_{G} &gt; 0$, theo quy ước <code>T2</code> làm gốc), cực cổng dương bơm hạt dẫn ở vùng khuếch tán <code>N4</code> nằm xa vùng chuyển tiếp chính <code>P1-N2</code> của nhánh SCR ngược; hạt thiểu số phải di chuyển quãng đường dài và bị tái hợp mất nhiều trước khi gây thác lũ nên cần $I_{GT}$ gấp $2\text{–}4$ lần các góc khác. Trong mạch vi điều khiển thực tế, người ta nối nguồn sao cho cổng luôn <em>hút dòng âm</em> ($I_{G} &lt; 0$) ở cả hai nửa chu kỳ để Triac chỉ làm việc ở cặp Q-II và Q-III.</li>
+<li><em>Từ khóa cần nói:</em> mồi cổng xa, tỷ lệ tái hợp cao, ưu tiên cặp Q-I/Q-III hoặc Q-II/Q-III.</li>
+</ul>
+</li>
+<li><strong>Tại sao cùng cấu trúc bán dẫn điều khiển được cả hai nửa chu kỳ, nhưng trong tải cảm lớn công nghiệp người ta vẫn dùng hai SCR rời đấu song song ngược thay cho một Triac?</strong><ul>
+<li>Do hai nhánh SCR của Triac dùng chung một đơn tinh thể silic nên tại điểm dòng tải qua không, điện áp nguồn xoay chiều đã nhảy vọt lên chiều ngược lại; tốc độ biến thiên áp chuyển mạch $dV/dt$ lớn dễ làm các hạt dẫn dư từ nửa chu kỳ trước kích mở nhầm luôn nhánh SCR kia khiến Triac mất điều khiển. Hai SCR rời tách biệt hoàn toàn về khối silic và cho khả năng chịu dòng, tản nhiệt cao hơn nhiều.</li>
+<li><em>Từ khóa cần nói:</em> chung tinh thể silic, $dV/dt$ chuyển mạch, hạt dẫn dư ở tải cảm.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Sai khác giá trị điện trở $R_{4}$ giữa các hình vẽ trong tài liệu:</strong> Bản vẽ tổng thể bo <code>AE-109</code> in <code>R4 = 10/2W</code> ($10\ \Omega / 2\text{ W}$), trong khi hình sơ đồ rời mang mã cũ <code>A13-2</code> in <code>R4 = 100 2W</code> ($100\ \Omega / 2\text{ W}$). Với $100\ \Omega / 2\text{ W}$, dòng tối đa tại $15\text{ V}$ là $140\text{ mA}$ ($1{,}96\text{ W} &lt; 2\text{ W}$); nếu bo thực tế hàn đúng trị số $10\ \Omega / 2\text{ W}$, không vặn nguồn <code>V</code> quá $5{,}5\text{ V}$ (hoặc cần bật giới hạn dòng của bộ nguồn DC) để tránh vượt mức $2\text{ W}$ của $R_{4}$ và đứt cầu chì thang $\text{mA}$.</li>
+<li><strong>Sót mã bo cũ và thiếu chốt nhãn <code>P1</code> trong bước kích xung:</strong> Tài liệu mục 2 (trang 137) còn sót ký hiệu cũ <code>A13-2</code>, <code>A13-6</code> (tương ứng <code>A9-2</code> và <code>A9-5</code>) và yêu cầu <em>"nối chốt <code>P1/A9-2</code> với máy phát xung"</em> sau khi tháo nguồn $\pm 12\text{ V}$. Thực tế trên bo <code>A9-2</code> không có chốt cắm riêng tên <code>P1</code>; khi đã tháo dây nguồn $\pm 12\text{ V}$, ta vặn <code>P1</code> hết cỡ về phía <code>R1</code> (để <code>R1 + R3 = 570 Ω</code> hạn dòng) rồi đưa dây dương máy phát xung vào chốt <code>+12V</code> và dây đất vào <code>GND</code> (hoặc đưa xung qua điện trở hạn dòng nối tiếp vào chốt trái <code>mA (G)</code>).</li>
+<li><strong>Quy ước <code>T1/T2</code> và lỗi đánh máy trong phần lý thuyết Triac:</strong> Trên bo <code>AE-109</code>, chốt <code>T2</code> của Triac là cực tham chiếu nối đất <code>F</code> (ứng với <code>MT1</code> trong datasheet <code>BT136</code>), còn <code>T1</code> là cực tải nối <code>E</code> (ứng với <code>MT2</code>); hình cấu trúc 9.14 bên trái in nhầm chữ <code>T1</code> thành <code>TA</code>. Phần chữ mô tả góc phần tư thứ tư trang 134 gõ nhầm thành "$U_{G.T2}$ âm", nhưng hình 9.16 và <code>Bảng A9-B7</code> đều xác nhận đúng là cực cổng dương ($I_{G} &gt; 0$, $U_{GT2} &gt; 0$). Riêng phần chữ bước đo <code>Bảng A9-B7</code> trang 138 lặp lại tên biến $I_{(G)3}$ của <code>Bảng A9-B6</code> (chỉ đổi dấu từ âm sang dương).</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 9</h2><ul><li><a href="A9-1.html" class="wiki" data-id="bai/9/A9-1_ly_thuyet">A9-1 · Bộ liên kết quang</a></li><li><strong class="hien-mach">A9-2 · Khảo sát đặc tuyến I–V của Thyristor và Triac</strong></li><li><a href="A9-4.html" class="wiki" data-id="bai/9/A9-4_ly_thuyet">A9-4 · Mạch điều khiển đồng bộ Thyristor theo góc pha</a></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

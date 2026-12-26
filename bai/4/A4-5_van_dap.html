@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A4-5 · Khuếch đại MOSFET cực máng chung (CD)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A4-5</div><h1>A4-5 · Khuếch đại MOSFET cực máng chung (CD)</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b4/A4-5/ly_thuyet">A4-5 · Khuếch đại MOSFET cực máng chung (CD)</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-4-4">Câu 4-Bài 4</h4>
+<blockquote>
+<p><strong>Câu 4-Bài 4</strong><br>
+a) Phần thực hành: Khảo sát mạch khuếch đại mắc theo kiểu Drain chung trong sơ đồ hình A4-5. Đo hệ số khuếch đại điện áp của mạch.<br>
+b) Nêu những đặc điểm chính của tầng khuếch đại dùng transistor MOSFET với các sơ đồ Source chung, Drain chung, Gate chung và các ứng dụng của các sơ đồ đó.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp <code>+12V</code>, <code>GND</code> cho <code>A4-5</code>, nối đồng hồ <code>mA</code> và <code>V</code>, ghi dòng tĩnh ban đầu $I_{DQ}$ và $V_{SQ}$.</li>
+<li>Nối máy phát tín hiệu ($1\text{ kHz}$) vào <code>IN A</code> và <code>CH1</code>; nối <code>OUT C</code> vào <code>CH2</code> (ghép <code>AC</code>).</li>
+<li>Thay đổi $V_{\text{in}}$ qua 6 mốc Bảng <code>A4-B9</code> ($10\text{–}500\text{ mV}$), đo $V_{\text{out}}$, tính $A = V_{\text{out}}/V_{\text{in}} &lt; 1$ và vẽ sóng vào – ra cùng pha.</li>
+</ol>
+</li>
+<li><strong>b) Đặc điểm chính và ứng dụng 3 sơ đồ MOSFET (đối chiếu <a href="A4-4_ly_thuyet.html" class="wiki" data-id="bai/4/A4-4_ly_thuyet">CS <code>A4-4</code></a>, CD <code>A4-5</code> và <a href="A4-6_ly_thuyet.html" class="wiki" data-id="bai/4/A4-6_ly_thuyet">CG <code>A4-6</code></a>):</strong></li>
+</ul>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Đặc trưng</th>
+<th>Nguồn chung CS (<code>A4-4</code>)</th>
+<th>Máng chung CD (<code>A4-5</code>)</th>
+<th>Cổng chung CG (<code>A4-6</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cực vào / Cực ra</strong></td>
+<td>Vào <code>G</code> / Ra <code>D</code> (<code>S</code> chung)</td>
+<td>Vào <code>G</code> / Ra <code>S</code> (<code>D</code> chung AC)</td>
+<td>Vào <code>S</code> / Ra <code>D</code> (<code>G</code> chung AC)</td>
+</tr>
+<tr>
+<td><strong>Độ lợi áp $A_{v}$</strong></td>
+<td>$-g_{m}R_{D}$ (lớn hơn $1$, <strong>ngược pha</strong>)</td>
+<td>$\dfrac{g_{m}R_{S}}{1+g_{m}R_{S}} &lt; 1$ (<strong>cùng pha</strong>)</td>
+<td>$+g_{m}R_{D}$ (lớn hơn $1$, <strong>cùng pha</strong>)</td>
+</tr>
+<tr>
+<td><strong>Tổng trở vào $R_{\text{in}}$</strong></td>
+<td>Lớn ($R_{1} \parallel R_{2} = 166\text{ k}\Omega$)</td>
+<td>Lớn ($R_{4} \parallel R_{5} = 166\text{ k}\Omega$)</td>
+<td>Nhỏ ($R_{8} \parallel \frac{1}{g_{m}} \approx 135\text{ }\Omega$)</td>
+</tr>
+<tr>
+<td><strong>Tổng trở ra $R_{\text{out}}$</strong></td>
+<td>Trung bình – lớn ($\approx R_{D}$, vài $\text{k}\Omega$)</td>
+<td>Nhỏ ($R_{6} \parallel \frac{1}{g_{m}} \approx 501\text{ }\Omega$)</td>
+<td>Trung bình – lớn ($\approx R_{11} = 1{,}2\text{ k}\Omega$)</td>
+</tr>
+<tr>
+<td><strong>Ứng dụng chính</strong></td>
+<td>Khuếch đại điện áp chủ lực, tầng đầu nguồn trở kháng cao</td>
+<td>Tầng đệm (buffer) phối hợp trở kháng cao xuống thấp, chống tải tầng trước</td>
+<td>Khuếch đại cao tần băng rộng (triệt hiệu ứng Miller), phối hợp đường truyền $50\text{–}75\text{ }\Omega$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao tầng CD dùng MOSFET trên <code>A4-5</code> chỉ có $A_{v} \approx 0{,}75$ trong khi tầng CC dùng BJT ở Bài 2 lại đạt tới $0{,}98\text{–}0{,}99$?</strong><ul>
+<li>Hệ số truyền phụ thuộc tích $g_{m}R_{S}$ trong công thức $\frac{g_{m}R_{S}}{1 + g_{m}R_{S}}$. Ở BJT tại vài miliampe, $g_{m} \sim 40\text{–}80\text{ mS}$ nên $g_{m}R_{E} \sim 80 \implies A_{v} \approx 0{,}99$; còn ở <code>BS170</code> trên <code>A4-5</code>, dòng tĩnh chỉ $0{,}28\text{ mA}$ nên $g_{m} = 1{,}50\text{ mS}$, tích $g_{m}R_{6} = 3{,}0 \implies A_{v} = 3/4 = 0{,}75$.</li>
+<li><em>Từ khóa cần nói:</em> tích $g_{m}R_{S}$, độ hỗ dẫn MOSFET nhỏ hơn BJT, $g_{m}R_{6}/(1 + g_{m}R_{6})$.</li>
+</ul>
+</li>
+<li><strong>Nếu $A_{v} &lt; 1$ (không khuếch đại điện áp), vậy tầng CD <code>A4-5</code> có lợi ích gì mà người ta vẫn dùng?</strong><ul>
+<li>Tầng CD khuếch đại <strong>công suất và dòng điện</strong> nhờ biến đổi tổng trở: phía vào hút dòng gần như bằng không ($R_{\text{in}} = 166\text{ k}\Omega$), còn phía ra có nội trở chỉ $R_{\text{out}} \approx 501\text{ }\Omega$ (nhỏ hơn $330$ lần). Khi đặt <code>A4-5</code> làm tầng đệm giữa tầng CS (<code>A4-4</code>, $R_{\text{out}} = 3{,}44\text{ k}\Omega$) và một tải $1\text{ k}\Omega$, biên độ truyền ra tải tăng gấp đôi so với nối trực tiếp.</li>
+<li><em>Từ khóa cần nói:</em> tầng đệm (buffer), phối hợp trở kháng, $R_{\text{in}} \gg R_{\text{out}}$, khuếch đại công suất.</li>
+</ul>
+</li>
+<li><strong>Trên <code>A4-5</code>, đồng hồ <code>V</code> đang đo điện áp nào — có phải $V_{DS}$ như ở <code>A4-4</code> không?</strong><ul>
+<li>Không. Quan sát mặt bo <code>A4-5</code>, chốt <code>+</code> của đồng hồ <code>V</code> nối vào cực nguồn <code>S</code> (<code>OUT C</code>) và chốt <code>-</code> nối xuống <code>GND</code>, nên đồng hồ <code>V</code> đo trực tiếp <strong>$V_{S} = I_{D}R_{6}$</strong> ($\approx 0{,}56\text{ V}$). Muốn biết $V_{DS}$, phải lấy $V_{DS} = 12\text{ V} - V_{S} \approx 11{,}44\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> đo $V_{S} = I_{D}R_{6}$, không phải $V_{DS}$, $V_{DS} = V_{DD} - V_{S}$.</li>
+</ul>
+</li>
+<li><strong>Vì sao trong Bảng <code>A4-B9</code>, tầng CD chịu được tín hiệu tới $500\text{ mV}$ mà độ tuyến tính vẫn cao hơn hẳn tầng CS <code>A4-4</code>?</strong><ul>
+<li>Nhờ vòng hồi tiếp âm điện áp nối tiếp $100\%$ ở cực nguồn, biên độ thực sự rơi trên tiếp giáp cổng–nguồn chỉ bằng $v_{gs} = v_{\text{in}} - v_{\text{out}} = \frac{v_{\text{in}}}{1 + g_{m}R_{6}} \approx 0{,}25\,v_{\text{in}}$ (tức chỉ $\pm 125\text{ mV}$ khi $V_{\text{in}} = 500\text{ mV}$), giúp transistor luôn chạy trong dải nhỏ gần điểm tĩnh và giảm mạnh méo hài bậc hai.</li>
+<li><em>Từ khóa cần nói:</em> hồi tiếp âm $100\%$, thu nhỏ $v_{gs} = v_{\text{in}}/(1+g_{m}R_{6})$, giảm méo phi tuyến.</li>
+</ul>
+</li>
+<li><strong>Băng thông tần số cao của tầng CD <code>A4-5</code> lớn hơn hay nhỏ hơn tầng CS <code>A4-4</code>?</strong><ul>
+<li>Lớn hơn rõ rệt. Ở tầng CS đảo pha, điện dung $C_{gd}$ bị nhân lên $(1 + |A_{v}|) \approx 13{,}9$ lần theo hiệu ứng Miller. Ở tầng CD cùng pha có cực máng nối đất AC, $C_{gd}$ chỉ mắc đơn thuần từ cổng xuống đất (không bị nhân), còn $C_{gs}$ nối giữa cổng và nguồn cùng pha nên điện dung tương đương nhìn từ cổng chỉ còn $C_{gs}(1 - A_{v}) \approx 0{,}25\,C_{gs}$.</li>
+<li><em>Từ khóa cần nói:</em> không có hiệu ứng Miller trên $C_{gd}$, hiệu ứng bootstrap giảm $C_{gs}(1 - A_{v})$, băng thông rộng.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

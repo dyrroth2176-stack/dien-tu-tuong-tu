@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A10-4 · Lab · Bộ điều tần FM dùng transistor</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="10/A10-4"><h1>A10-4 · Lab · Bộ điều tần FM dùng transistor</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#10/A10-4">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-110 · mảng <code>A10-4</code> · Câu đề cương: Câu 3-10 (<code>Câu 3-Bài 10</code>)</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A10-4_ly_thuyet.html" class="wiki" data-id="bai/10/A10-4_ly_thuyet">Lý thuyết A10-4</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A10-4_bo.png" target="_blank"><img src="hinh/A10-4_bo.png" alt="Mảng mạch A10-4 trên bo thực nghiệm"></a><figcaption>Mảng mạch A10-4 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC <strong><code>+5V</code></strong>, đồng hồ vạn năng số (DMM), máy phát tín hiệu (vuông, tam giác, sin), dao động ký hai kênh (que đo <code>1:10</code>), dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Chỉ cấp nguồn <strong><code>+5V</code></strong> vào chốt <code>+5V</code> của <code>A10-4</code>, không cắm <code>+12V</code>: mạch và các giá trị ở Bảng 1 tính cho $+5\text{ V}$; nguồn khác làm sai chế độ tĩnh và tần số dao động. Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất nguồn <code>+5V</code>, máy phát và dao động ký nối chung chốt <code>GND</code> của mảng <code>A10-4</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> đặt chế độ ghép <code>AC</code> (hoặc <code>CH1</code> ghép <code>DC</code>), đặt vệt hai kênh trùng vạch giữa màn khi chưa có tín hiệu.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Gạt que đo <code>CH2</code> sang nấc <code>1:10</code> và cài đúng hệ số <strong><code>10X</code></strong> trên dao động ký (que <code>1X</code> $\sim 100\text{ pF}$ kéo tụt $f_{c}$ gần $30\%$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Để hở <code>IN A</code> khi đo chế độ tĩnh và tần số trung tâm $f_{c}$; khi nối máy phát, đặt sóng vuông $1{,}00\text{–}3{,}00\text{ kHz}$ (chọn $2{,}00\text{ kHz}$), biên độ nhỏ $0{,}10\text{–}0{,}40\text{ V}_{pp}$.</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Kiểm tra chế độ tĩnh và tần số trung tâm $f_{c}$ (mục 4 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Kiểm tra kỹ đầu dây nguồn đúng <code>+5V</code> – <code>GND</code> rồi mới cấp điện cho mảng <code>A10-4</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Dùng DMM (thang <code>20 V</code> DC) đo độ sụt thế $V_{R6}$ trên $R_{6} = 1\text{ k}\Omega$ để tính dòng collector <strong><code>T2</code></strong> ($I_{C2} \approx V_{R6}/R_{6}$, dự đoán $1{,}840\text{ V}$ và $1{,}825\text{ mA}$) và độ sụt thế $V_{R9+R10}$ trên $(R_{9} + R_{10}) = 1{,}97\text{ k}\Omega$ để tính dòng emitter <strong><code>T1</code></strong> ($I_{E1} = V_{R9+R10}/1{,}97\text{ k}\Omega$, dự đoán $0{,}887\text{ V}$ và $0{,}450\text{ mA}$). <em>(Đính chính nhãn chốt tĩnh theo mặt bo: <code>R6</code> thuộc <code>T2</code>, còn <code>R9+R10</code> thuộc <code>T1</code>, ngược với chữ trang 168).</em> Ghi vào Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Để hở <code>IN A</code>; nối <code>CH2</code> (que <code>10X</code>, ghép <code>AC</code>) vào <code>OUT C</code> – <code>GND</code> (trigger <code>CH2</code>). Đo chu kỳ $T_{c}$ và tính $f_{c} = 1/T_{c}$ (ước lượng chuẩn $155{,}7\text{ kHz}$, với que <code>10X</code> khoảng $147{,}5\text{ kHz}$), ghi vào Bảng 2.</li>
+</ul>
+<h3>2.2 Khảo sát điều tần với sóng vuông, tam giác, sin (mục 4 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; đặt máy phát phát <strong>sóng vuông</strong> $2{,}00\text{ kHz}$, biên độ $0{,}10\text{–}0{,}40\text{ V}_{pp}$, nối vào <code>IN A</code> – <code>GND</code> và đồng thời vào <code>CH1</code>; bật nguồn và chuyển <strong>trigger theo <code>CH1</code></strong>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tăng nhẹ biên độ vào ($\le 0{,}40\text{ V}_{pp}$) tới mức <code>OUT C</code> nhảy bậc rõ hai tần số $f_{\max}$ và $f_{\min}$ ở hai nửa chu kỳ vuông trong khi biên độ sóng ra giữ ổn định nhất. Đo $T_{\min}$ và $T_{\max}$, tính $f_{\max}, f_{\min}$ và $\Delta f = (f_{\max} - f_{\min})/2$, ghi vào Bảng 3.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Chuyển máy phát sang <strong>sóng tam giác</strong> ($2{,}00\text{ kHz}$, $0{,}10\text{–}0{,}40\text{ V}_{pp}$), chỉnh biên độ tối ưu ít đổi biên độ ra nhất, đo $T_{\min}$ tại đỉnh và $T_{\max}$ tại đáy, tính $\Delta f$ ghi vào Bảng 3.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Chuyển máy phát sang <strong>sóng sin</strong>, lặp lại phép đo $T_{\min}, T_{\max}$ và tính $\Delta f$ ghi vào Bảng 3.</li>
+</ul>
+<p><img alt="Dạng sóng điều tần vuông, sin, tần số tức thời và phổ Bessel của A10-4" src="hinh/A10-4_dang_song.svg" /></p>
+<p><em>Sóng điều tần bằng sóng vuông (a), sóng sin (b), biến thiên tần số tức thời theo ba dạng sóng vào (c) và phổ Bessel với $\beta_{\text{FM}} = 5{,}0$ (d) minh họa cho mảng <code>A10-4</code>.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 (<code>+5V</code>, $\beta = 120$, $V_{BE} = 0{,}70\text{ V}$; $L_{1} = 10\text{ mH}$, $C_{2} = 22\text{ pF}$, $C_{3} = 100\text{ pF}$, $C_{4} = 470\text{ pF}$; Bảng 3 dùng ví dụ minh họa $f_{m} = 2{,}00\text{ kHz}$).</p>
+<p><strong>Bảng 1 — Chế độ tĩnh một chiều của <code>T2</code> và <code>T1</code> (<code>+5V</code>, theo nhãn in trên bo)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nhánh đo (đính chính tên transistor)</th>
+<th>Điện áp dự đoán (V)</th>
+<th>Số đo áp (V)</th>
+<th>Dòng tĩnh dự đoán (mA)</th>
+<th>Số đo dòng (mA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Collector <strong><code>T2</code></strong> ($R_{6} = 1\text{ k}\Omega$ — trang 168 ghi nhầm <code>T1</code>)</td>
+<td>1,840</td>
+<td></td>
+<td>1,825</td>
+<td></td>
+</tr>
+<tr>
+<td>Emitter <strong><code>T1</code></strong> ($R_{9}+R_{10} = 1{,}97\text{ k}\Omega$ — trang 168 ghi nhầm <code>T2</code>)</td>
+<td>0,887</td>
+<td></td>
+<td>0,450</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2 — Tần số trung tâm $f_{c}$ khi để hở <code>IN A</code></strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Điều kiện đo</th>
+<th>$f_{c}$ dự đoán (kHz)</th>
+<th>Số đo (kHz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mô hình Colpitts chuẩn ($C_{\text{tổng}} = 104{,}46\text{ pF}$)</td>
+<td>155,7</td>
+<td></td>
+</tr>
+<tr>
+<td>Cộng điện dung que đo <code>10X</code> ($+12\text{ pF}$)</td>
+<td>147,5</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 3 — Độ di tần $\Delta f = (f_{\max} - f_{\min})/2$ theo dạng sóng vào (minh họa $f_{m} = 2{,}00\text{ kHz}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Dạng sóng điều chế</th>
+<th>$f_{\max}$ dự đoán (kHz)</th>
+<th>Số đo max (kHz)</th>
+<th>$f_{\min}$ dự đoán (kHz)</th>
+<th>Số đo min (kHz)</th>
+<th>$\Delta f$ dự đoán (kHz)</th>
+<th>Số đo di tần (kHz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng vuông (băng rộng minh họa)</td>
+<td>160,0</td>
+<td></td>
+<td>140,0</td>
+<td></td>
+<td>10,0</td>
+<td></td>
+</tr>
+<tr>
+<td>Sóng tam giác (băng hẹp minh họa)</td>
+<td>156,2</td>
+<td></td>
+<td>155,2</td>
+<td></td>
+<td>0,50</td>
+<td></td>
+</tr>
+<tr>
+<td>Sóng sin (băng hẹp minh họa)</td>
+<td>156,2</td>
+<td></td>
+<td>155,2</td>
+<td></td>
+<td>0,50</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng vào <code>IN A</code> ($0{,}40\text{ V}_{pp}$, $2{,}00\text{ kHz}$)</td>
+<td><code>CH1</code>, <code>AC</code></td>
+<td>$0{,}1\text{ V/div}$, $0{,}1\text{ ms/div}$</td>
+<td>$0{,}40\text{ V}_{pp}$ chiếm $4{,}00$ ô dọc ($\pm 2{,}00$ ô); $1$ chu kỳ $0{,}500\text{ ms}$ chiếm $5{,}00$ ô ngang (với $1{,}00\text{ kHz}$ dùng <code>0,2 ms/div</code>: $5{,}00$ ô)</td>
+</tr>
+<tr>
+<td>Đo $T_{c}$ trung tâm tại <code>OUT C</code></td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>Tùy biên độ, $1\ \mu\text{s/div}$</td>
+<td>$T_{c} = 6{,}42\ \mu\text{s}$ ($155{,}7\text{ kHz}$) chiếm $6{,}42$ ô ngang; với que <code>10X</code> ($6{,}78\ \mu\text{s}$) chiếm $6{,}78$ ô ngang</td>
+</tr>
+<tr>
+<td>Đo $T_{\min}, T_{\max}$ sóng vuông</td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>Tùy biên độ, $1\ \mu\text{s/div}$</td>
+<td>Ở ví dụ $\Delta f = 10{,}0\text{ kHz}$: $T_{\min} = 6{,}25\ \mu\text{s}$ chiếm $6{,}25$ ô ngang, $T_{\max} = 7{,}14\ \mu\text{s}$ chiếm $7{,}14$ ô ngang</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chỉnh thang dọc <code>CH2</code> (que <code>10X</code>) sao cho sóng ra chiếm $3\text{–}6$ ô dọc; quan sát toàn chùm ở <code>0,1 ms/div</code> rồi phóng về <code>1 µs/div</code> (hoặc <code>2 µs/div</code>) để đọc $T_{\min}, T_{\max}$.</p>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mạch không dao động, $V_{R6}$ hoặc $V_{R9+R10}$ bất thường</td>
+<td>Kiểm tra đã cấp đúng <code>+5V</code> chưa; đo lại $V_{R6}$, $V_{R9+R10}$ sau khi sửa nguồn</td>
+</tr>
+<tr>
+<td>Hình sóng <code>CH2</code> nhòe chồng lấn, không tách được hai tần số</td>
+<td>Trigger đang đặt theo <code>CH2</code> → bắt buộc chuyển trigger theo <code>CH1</code> (<code>IN A</code>)</td>
+</tr>
+<tr>
+<td>Sóng ra vừa đổi tần vừa nhấp nhô biên độ mạnh</td>
+<td>Biên độ vào <code>IN A</code> vượt quá $0{,}40\text{ V}_{pp}$ → hạ biên độ về vùng $0{,}10\text{–}0{,}40\text{ V}_{pp}$</td>
+</tr>
+<tr>
+<td>Tần số $f_{c}$ tụt thấp ($\sim 111\text{ kHz}$) hoặc tắt hẳn khi đo</td>
+<td>Que đo <code>CH2</code> đang ở nấc <code>1:1</code> → chuyển sang <code>1:10</code> và cài <code>10X</code> trên dao động ký</td>
+</tr>
+<tr>
+<td>Sóng ra giữ nguyên $f_{c}$, không đổi tần theo <code>IN A</code></td>
+<td>Kiểm tra dây nối máy phát vào <code>IN A</code> – <code>GND</code> và mức ra máy phát đã bật chưa</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt $C_{8}$, hở hoặc chập $C_{5}$, đứt $L_{1}$/$C_{3}$/$C_{4}$): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 3-10 (<code>Câu 3-Bài 10</code>) — khảo sát điều tần transistor trên <code>A10-4</code>.</strong> Cấp nguồn <strong><code>+5V</code></strong> – <code>GND</code>. Đo sụt áp trên $R_{6}$ (dòng collector <strong><code>T2</code></strong>) và $R_{9} + R_{10}$ (dòng emitter <strong><code>T1</code></strong>), nêu rõ đính chính tên chốt tĩnh so với tài liệu trang 168. Để hở <code>IN A</code>, nối <code>OUT C</code> vào <code>CH2</code> (que <code>10X</code>, ghép <code>AC</code>), đo $T_{c}$ và tính $f_{c} = 1/T_{c}$. Sau đó nối máy phát ($1{,}00\text{–}3{,}00\text{ kHz}$, $0{,}10\text{–}0{,}40\text{ V}_{pp}$) vào <code>IN A</code> và <code>CH1</code>, đặt <strong>trigger theo <code>CH1</code></strong>, lần lượt thử sóng <strong>vuông</strong>, <strong>tam giác</strong>, <strong>sin</strong>, chỉnh biên độ vào sao cho lệch tần lớn nhất mà biên độ <code>OUT C</code> giữ ổn định nhất, đọc $T_{\min}, T_{\max}$ để chỉ cho cán bộ $\Delta f = (f_{\max} - f_{\min})/2$.</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li><strong>Nguồn <code>+5V</code>:</strong> mọi giá trị dự đoán của trang này tính với $+5\text{ V}$. Cấp nguồn khác thì chế độ tĩnh và tần số dao động không còn khớp bảng.</li>
+<li><strong>Đính chính tên chốt tĩnh trang 168:</strong> trên mặt bo <code>A10-4</code>, trở $R_{6} = 1\text{ k}\Omega$ nằm ở collector <strong><code>T2</code></strong> (tầng khuếch đại trái) và $(R_{9}+R_{10}) = 1{,}97\text{ k}\Omega$ nằm ở emitter <strong><code>T1</code></strong> (tầng dao động phải), ngược tên với văn bản trang 168.</li>
+<li>Tần số $f_{c} \approx 155{,}7\text{ kHz}$ là ước lượng sơ bộ chưa kể điện dung nội BJT và dung sai $L_{1}$ ($\pm 10\text{–}20\%$); giá trị thực có thể nằm trong khoảng $140\text{–}195\text{ kHz}$.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

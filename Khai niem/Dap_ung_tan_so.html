@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<script>if (window.top !== window) document.documentElement.className = "nhung";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đáp ứng tần số của bộ khuếch đại — Thư viện Điện tử tương tự</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<header><button id="nut-ben" aria-label="Mở danh mục">☰</button><a class="logo" href="../thu_vien.html">Điện tử tương tự</a>
+<input id="tim" type="search" placeholder="Tìm khái niệm…" autocomplete="off"><div id="ket-qua"></div></header>
+<div class="khung"><aside id="ben"><nav><a class="muc-lon" href="../thu_vien.html">Thư viện</a><details open><summary>Khái niệm <span class='dem'>75</span></summary><ul><li><a href="../Khai%20niem/Anh_huong_nhiet_do_diode.html">Ảnh hưởng của nhiệt độ lên diode</a></li><li><a href="../Khai%20niem/BJT_lam_khoa.html">BJT làm khóa chuyển mạch điện tử</a></li><li><a href="../Khai%20niem/Bo_chia_ap.html">Bộ chia áp</a></li><li><a href="../Khai%20niem/Bo_cong.html">Bộ cộng điện áp (Mạch lấy tổng đại số)</a></li><li><a href="../Khai%20niem/Ghep_quang.html">Bộ ghép quang</a></li><li><a href="../Khai%20niem/Bo_logarit_ham_mu.html">Bộ lôgarit và hàm mũ</a></li><li><a href="../Khai%20niem/Bo_so_sanh.html">Bộ so sánh</a></li><li><a href="../Khai%20niem/Bo_tich_phan.html">Bộ tích phân</a></li><li><a href="../Khai%20niem/Bo_tru.html">Bộ trừ điện áp (Mạch khuếch đại hiệu)</a></li><li><a href="../Khai%20niem/Bo_vi_phan.html">Bộ vi phân</a></li><li><a href="../Khai%20niem/Chinh_luu.html">Chỉnh lưu</a></li><li><a href="../Khai%20niem/Cong_huong_LC.html">Cộng hưởng LC</a></li><li><a href="../Khai%20niem/Dac_tuyen_BJT.html">Đặc tuyến BJT</a></li><li><a href="../Khai%20niem/Dap_ung_tan_so.html" class=hien>Đáp ứng tần số của bộ khuếch đại</a></li><li><a href="../Khai%20niem/Dat_ao.html">Đất ảo</a></li><li><a href="../Khai%20niem/Decibel.html">Decibel</a></li><li><a href="../Khai%20niem/Diem_lam_viec_duong_tai.html">Điểm làm việc và đường tải</a></li><li><a href="../Khai%20niem/Dien_tro_dong.html">Điện trở động của diode</a></li><li><a href="../Khai%20niem/Dieu_bien_AM.html">Điều biên AM</a></li><li><a href="../Khai%20niem/Dieu_khien_pha.html">Điều khiển pha</a></li><li><a href="../Khai%20niem/Dieu_kien_dao_dong.html">Điều kiện dao động</a></li><li><a href="../Khai%20niem/Dieu_tan_FM.html">Điều tần FM</a></li><li><a href="../Khai%20niem/Dinh_luat_Kirchhoff.html">Định luật Kirchhoff</a></li><li><a href="../Khai%20niem/Dinh_luat_Ohm.html">Định luật Ohm</a></li><li><a href="../Khai%20niem/LED.html">Diode phát quang (LED)</a></li><li><a href="../Khai%20niem/FET_lam_khoa.html">FET làm khóa tương tự</a></li><li><a href="../Khai%20niem/Ghep_tang.html">Ghép tầng trong bộ khuếch đại nhiều tầng</a></li><li><a href="../Khai%20niem/CMRR.html">Hệ số nén tín hiệu đồng pha (CMRR)</a></li><li><a href="../Khai%20niem/Hoi_tiep_am.html">Hồi tiếp âm trong mạch khuếch đại</a></li><li><a href="../Khai%20niem/Khuech_dai_CB.html">Khuếch đại Base chung (CB)</a></li><li><a href="../Khai%20niem/Khuech_dai_CC.html">Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</a></li><li><a href="../Khai%20niem/Khuech_dai_dao.html">Khuếch đại đảo dùng KĐTT</a></li><li><a href="../Khai%20niem/Khuech_dai_FET.html">Khuếch đại dùng FET (CS, CD, CG)</a></li><li><a href="../Khai%20niem/Khuech_dai_CE.html">Khuếch đại Emitter chung (CE)</a></li><li><a href="../Khai%20niem/KD_khong_dao_va_lap_lai.html">Khuếch đại không đảo và bộ lặp lại điện thế</a></li><li><a href="../Khai%20niem/KDTT_ly_tuong.html">Khuếch đại thuật toán lý tưởng</a></li><li><a href="../Khai%20niem/Khuech_dai_vi_sai.html">Khuếch đại vi sai dùng BJT</a></li><li><a href="../Khai%20niem/Loc_RC_bac_mot.html">Lọc RC bậc một</a></li><li><a href="../Khai%20niem/Loc_tu_gon_song.html">Lọc tụ gợn sóng</a></li><li><a href="../Khai%20niem/Da_hai_doi.html">Mạch đa hài đợi</a></li><li><a href="../Khai%20niem/Da_hai_BJT.html">Mạch đa hài tự dao động dùng BJT</a></li><li><a href="../Khai%20niem/Da_hai_KDTT.html">Mạch đa hài tự dao động dùng KĐTT</a></li><li><a href="../Khai%20niem/Dao_dong_LC.html">Mạch dao động LC</a></li><li><a href="../Khai%20niem/Dao_dong_RC.html">Mạch dao động RC</a></li><li><a href="../Khai%20niem/Mach_dich_muc.html">Mạch dịch mức</a></li><li><a href="../Khai%20niem/Mach_dieu_bien.html">Mạch điều biên</a></li><li><a href="../Khai%20niem/Mach_han_che_bien_do.html">Mạch hạn chế biên độ</a></li><li><a href="../Khai%20niem/Xung_rang_cua.html">Mạch tạo xung răng cưa</a></li><li><a href="../Khai%20niem/Mach_tuong_duong_Thevenin.html">Mạch tương đương Thevenin</a></li><li><a href="../Khai%20niem/May_phat_ham.html">Máy phát hàm dùng KĐTT</a></li><li><a href="../Khai%20niem/Mo_hinh_gan_dung_diode.html">Mô hình gần đúng diode</a></li><li><a href="../Khai%20niem/Mo_hinh_tin_hieu_nho_BJT.html">Mô hình tín hiệu nhỏ BJT</a></li><li><a href="../Khai%20niem/Nguon_dong_guong_dong.html">Nguồn dòng và gương dòng BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_BJT.html">Nguyên lý BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_xep_chong.html">Nguyên lý xếp chồng</a></li><li><a href="../Khai%20niem/On_ap_Zener.html">Ổn áp dùng diode Zener</a></li><li><a href="../Khai%20niem/Phan_cuc_BJT.html">Phân cực BJT</a></li><li><a href="../Khai%20niem/Phuong_trinh_Shockley.html">Phương trình Shockley</a></li><li><a href="../Khai%20niem/Qua_do_RC.html">Quá độ RC</a></li><li><a href="../Khai%20niem/Sai_so_DC_KDTT.html">Sai số một chiều (DC) của KĐTT: Điện áp lệch và dòng phân cực</a></li><li><a href="../Khai%20niem/Tach_song_duong_bao.html">Tách sóng đường bao</a></li><li><a href="../Khai%20niem/Thach_anh.html">Thạch anh và mạch dao động thạch anh</a></li><li><a href="../Khai%20niem/Thoi_gian_phuc_hoi_nguoc.html">Thời gian phục hồi ngược</a></li><li><a href="../Khai%20niem/Thyristor.html">Thyristor (SCR)</a></li><li><a href="../Khai%20niem/Tich_he_so_dai_thong.html">Tích hệ số khuếch đại – dải thông (GBW)</a></li><li><a href="../Khai%20niem/Tiep_giap_pn.html">Tiếp giáp p-n</a></li><li><a href="../Khai%20niem/Toc_do_bien_thien.html">Tốc độ biến thiên cực đại (Slew Rate)</a></li><li><a href="../Khai%20niem/MOSFET.html">Transistor trường cực cổng cách ly (MOSFET)</a></li><li><a href="../Khai%20niem/JFET.html">Transistor trường tiếp giáp (JFET)</a></li><li><a href="../Khai%20niem/Tri_hieu_dung_va_trung_binh.html">Trị hiệu dụng và giá trị trung bình</a></li><li><a href="../Khai%20niem/Triac.html">Triac</a></li><li><a href="../Khai%20niem/Trigger_Schmitt.html">Trigger Schmitt</a></li><li><a href="../Khai%20niem/Tro_khang_xoay_chieu.html">Trở kháng xoay chiều</a></li><li><a href="../Khai%20niem/Tu_dien_va_cuon_cam.html">Tụ điện và cuộn cảm</a></li><li><a href="../Khai%20niem/IC_555.html">Vi mạch định thời IC 555</a></li></ul></details><details><summary>Linh kiện <span class='dem'>17</span></summary><ul><li><a href="../Linh%20kien/1N4001.html">1N4001 — Diode chỉnh lưu tiếp mặt Silic công dụng chung</a></li><li><a href="../Linh%20kien/1N4007.html">1N4007 — Diode chỉnh lưu tiếp mặt Silic điện áp ngược cao</a></li><li><a href="../Linh%20kien/1N4148.html">1N4148 — Diode chuyển mạch nhanh tín hiệu nhỏ Silic</a></li><li><a href="../Linh%20kien/2SA1015.html">2SA1015 — Transistor lưỡng cực BJT loại PNP tần số âm tần</a></li><li><a href="../Linh%20kien/2SC1815.html">2SC1815 — Transistor lưỡng cực BJT loại NPN tần số âm tần</a></li><li><a href="../Linh%20kien/2SC535.html">2SC535 — Transistor lưỡng cực BJT loại NPN cao tần VHF</a></li><li><a href="../Linh%20kien/2SC828.html">2SC828 — Transistor lưỡng cực BJT loại NPN tín hiệu nhỏ và chuyển mạch</a></li><li><a href="../Linh%20kien/2SD468.html">2SD468 — Transistor lưỡng cực BJT loại NPN khuếch đại công suất tần số thấp</a></li><li><a href="../Linh%20kien/2SK30A.html">2SK30A — Transistor trường tiếp giáp N-JFET tín hiệu nhỏ tạp âm thấp</a></li><li><a href="../Linh%20kien/4N35.html">4N35 — Vi mạch ghép quang LED hồng ngoại – Phototransistor NPN</a></li><li><a href="../Linh%20kien/BS170.html">BS170 — Transistor trường N-MOSFET kênh cảm ứng tín hiệu nhỏ</a></li><li><a href="../Linh%20kien/BT136.html">BT136 — Triac cổng nhạy 4 góc phần tư 4 A</a></li><li><a href="../Linh%20kien/BT151.html">BT151 — Thyristor (SCR) công suất trung bình 12 A</a></li><li><a href="../Linh%20kien/BZX55C8V2.html">BZX55C8V2 — Diode Zener ổn áp 8,2 V – 500 mW</a></li><li><a href="../Linh%20kien/LM311.html">LM311 — Vi mạch so sánh điện áp vi sai chuyên dụng</a></li><li><a href="../Linh%20kien/LM555.html">LM555 — Vi mạch định thời đa năng (Timer 555)</a></li><li><a href="../Linh%20kien/LM741.html">LM741 — Bộ khuếch đại thuật toán đa dụng</a></li></ul></details><a class="muc-lon" href="../index.html#/bai">Bài học</a><ul class="bai"><li><a href="../index.html#/bai/1">Bài 1</a></li><li><a href="../index.html#/bai/2">Bài 2</a></li><li><a href="../index.html#/bai/3">Bài 3</a></li><li><a href="../index.html#/bai/4">Bài 4</a></li><li><a href="../index.html#/bai/5">Bài 5</a></li><li><a href="../index.html#/bai/6">Bài 6</a></li><li><a href="../index.html#/bai/7">Bài 7</a></li><li><a href="../index.html#/bai/8">Bài 8</a></li><li><a href="../index.html#/bai/9">Bài 9</a></li><li><a href="../index.html#/bai/10">Bài 10</a></li></ul></nav></aside><main><article><h1>Đáp ứng tần số của bộ khuếch đại</h1>
+<blockquote>
+<p><strong>Đáp ứng tần số</strong> mô tả sự biến thiên biên độ (và góc pha) của hệ số khuếch đại $A_{v}(f)$ khi tần số tín hiệu vào quét từ rất thấp lên rất cao. Không một bộ khuếch đại thực tế nào khuếch đại đều mọi tần số: ở miền tần số thấp, các tụ ghép và tụ thoát bên ngoài chưa kịp nối tắt nên chặn bớt tín hiệu; ở miền tần số cao, các điện dung ký sinh của lớp tiếp giáp bán dẫn lại rẽ tắt tín hiệu xuống đất. Đây là nội dung khảo sát trực tiếp ở Bài 2 (<code>A2-2</code> mục <code>2.2</code> — Bảng <code>A2-B4</code>, và mục <code>2.3.2</code> — Bảng <code>A2-B6</code>), Bài 3 (<code>A3-2</code> mục <code>3.3</code> — Bảng <code>A3-B3</code>) và Bài 5 (<code>A5-1</code>).</p>
+</blockquote>
+<div class="math-khoi">$$
+\boxed{\;BW = f_{H} - f_{L} \quad\text{tại }\; |A_{v}(f_{L})| = |A_{v}(f_{H})| = \frac{|A_{v,\text{mid}}|}{\sqrt{2}} \approx 0{,}707\,|A_{v,\text{mid}}| \; (-3\text{ dB}), \qquad C_{\text{in,CE}} = C_{\pi} + (1 + |A_{v,bc}|)\,C_{\mu}\;}
+$$</div>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu</th>
+<th>Ý nghĩa</th>
+<th>Đơn vị</th>
+<th>Giá trị gặp trong bài</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$A_{v,\text{mid}}$</td>
+<td>Hệ số khuếch đại điện áp ở dải tần giữa (midband)</td>
+<td>lần (V/V)</td>
+<td>$40\text{–}200$ lần ở tầng CE <code>A2-2</code> (khi có thoát tụ)</td>
+</tr>
+<tr>
+<td>$f_{L}, f_{H}$</td>
+<td>Tần số cắt dưới và tần số cắt trên tại mức suy giảm $-3\text{ dB}$</td>
+<td>$\text{Hz}, \text{MHz}$</td>
+<td>Trên <code>A2-2</code>: $f_{L} \sim 100\text{–}450\text{ Hz}$, $f_{H} \sim 1\text{–}5\text{ MHz}$</td>
+</tr>
+<tr>
+<td>$BW$</td>
+<td>Băng thông (dải truyền qua) của bộ khuếch đại ($f_{H} - f_{L}$)</td>
+<td>$\text{Hz}, \text{MHz}$</td>
+<td>Xấp xỉ $f_{H}$ khi $f_{H} \gg f_{L}$</td>
+</tr>
+<tr>
+<td>$C_{1}, C_{3}, C_{E}$</td>
+<td>Tụ ghép vào, tụ ghép ra và tụ thoát cực emitter (tụ mạch ngoài)</td>
+<td>$\mu\text{F}$</td>
+<td><code>C1 = C2 = C3 = 22 μF</code> trên mảng <code>A2-2</code> (<code>AE-102</code>)</td>
+</tr>
+<tr>
+<td>$C_{\pi}, C_{\mu}$</td>
+<td>Điện dung tiếp giáp nội B–E và B–C của BJT ở tần số cao</td>
+<td>$\text{pF}$</td>
+<td><code>C1815</code>: $C_{\pi} \sim 20\text{–}30\text{ pF}$, $C_{\mu} \approx 2{,}0\text{–}3{,}5\text{ pF}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>1. Hình dung vật lý</h2>
+<p>Hãy hình dung tín hiệu xoay chiều đi qua tầng <a href="Khuech_dai_CE.html" class="wiki" data-id="Khai niem/Khuech_dai_CE">khuếch đại CE</a> giống như dòng xe chạy qua một cây cầu có hai loại chướng ngại vật hoạt động ngược chiều nhau theo tốc độ (tần số):</p>
+<ul>
+<li><strong>Ở đầu vào, đầu ra và nhánh thoát emitter</strong> có các tụ điện lớn ($C_{1}, C_{3}, C_{E}$ cỡ chục $\mu\text{F}$) mắc <strong>chắn ngang hoặc nối tắt đường đi</strong>. Theo công thức <a href="Tro_khang_xoay_chieu.html" class="wiki" data-id="Khai niem/Tro_khang_xoay_chieu">trở kháng xoay chiều</a> $|Z_{C}| = \frac{1}{2\pi f C}$, khi tần số $f$ quá thấp (<strong>dải thấp</strong>), dung kháng của các tụ này phình to ra hàng $\text{k}\Omega$: tụ ghép $C_{1}, C_{3}$ trở thành rào cản chặn sụt áp tín hiệu, còn tụ thoát $C_{E}$ không còn nối tắt nổi điện trở emitter $R_{E}$ khiến <a href="Hoi_tiep_am.html" class="wiki" data-id="Khai niem/Hoi_tiep_am">hồi tiếp âm</a> trỗi dậy đè tụt độ lợi xuống!</li>
+<li><strong>Ở dải tần giữa (midband, điển hình quanh $1\text{ kHz}\text{–}100\text{ kHz}$):</strong> Tần số đã đủ lớn để các tụ $\mu\text{F}$ ngoài mạch trở thành dây nối tắt ($|Z_{C}| \approx 0$), trong khi các điện dung tiếp giáp siêu nhỏ cỡ $\text{pF}$ nằm ẩn bên trong lõi BJT ($C_{\pi}, C_{\mu}$) vẫn có dung kháng hàng trăm $\text{k}\Omega\text{–}\text{M}\Omega$ coi như hở mạch. Đây là "vùng đất phẳng" lý tưởng nơi độ lợi đạt đỉnh không đổi $|A_{v,\text{mid}}|$.</li>
+<li><strong>Khi tần số vọt lên vùng $\text{MHz}$ (dải cao):</strong> Các tụ tiếp giáp nội $C_{\pi}, C_{\mu}$ bắt đầu có dung kháng nhỏ đi, biến thành những "lỗ rò" <strong>mắc song song xuống đất</strong> rút bớt dòng tín hiệu trước khi transistor kịp khuếch đại. Tệ hơn nữa, ở tầng CE có tụ $C_{\mu}$ nối bắc cầu giữa đầu vào base và đầu ra collector ngược pha: đầu bên này vừa nhích lên $+1\text{ mV}$ thì đầu bên kia lao vọt xuống $-100\text{ mV}$, kéo một dòng nạp lớn gấp $101$ lần qua $C_{\mu}$ — đó chính là <strong>hiệu ứng Miller</strong>, thủ phạm chính giới hạn tần số cắt trên của tầng CE!</li>
+</ul>
+<p><img alt="Đáp ứng tần số bộ khuếch đại BJT" src="../Hinh/bjt_dap_ung_tan_so.svg" /></p>
+<p><em>Hình 1. (a) Đặc tuyến biên độ–tần số của tầng khuếch đại BJT chia làm ba miền rõ rệt; băng thông $BW = f_{H} - f_{L}$ xác định giữa hai điểm mà độ lợi hạ xuống $1/\sqrt{2} \approx 0{,}707$ giá trị dải giữa (mức $-3\text{ dB}$). (b) Cơ chế hiệu ứng Miller ở tần số cao: điện áp collector đảo pha $v_{c} = -|A_{v}|v_{b}$ căng hiệu điện thế trên $C_{\mu}$ lên $(1 + |A_{v}|)$ lần, làm dòng dịch chuyển $i_{\mu}$ (mũi tên đỏ) tăng tương ứng.</em></p>
+<h2>2. Thiết lập</h2>
+<p><strong>Bước 1 — Định nghĩa mốc cắt $-3\text{ dB}$ ($0{,}707\,|A_{v,\text{mid}}|$) và băng thông.</strong>
+Công suất xoay chiều đưa ra tải thuần trở $R_{L}$ tỉ lệ với bình phương biên độ điện áp ($P_{\text{out}} = V_{\text{out,rms}}^{2}/R_{L}$). Ranh giới giữa vùng truyền qua và vùng suy giảm được quy ước tại các tần số mà <strong>công suất ra tải giảm đi đúng một nửa</strong> ($P_{\text{out}} = \frac{1}{2}P_{\text{out,mid}}$), gọi là các tần số nửa công suất. Lấy căn bậc hai cho biên độ áp và đổi sang đơn vị <a href="Decibel.html" class="wiki" data-id="Khai niem/Decibel">decibel</a>:</p>
+<div class="math-khoi">$$
+\frac{|A_{v}(f_{\text{cắt}})|}{|A_{v,\text{mid}}|} = \frac{1}{\sqrt{2}} \approx 0{,}7071 \quad \Longleftrightarrow \quad 20\log_{10}\left(\frac{1}{\sqrt{2}}\right) \approx -3{,}01\text{ dB} \approx -3\text{ dB} \tag{1}
+$$</div>
+<p>Khoảng tần số nằm giữa tần số cắt dưới $f_{L}$ và tần số cắt trên $f_{H}$ gọi là <strong>băng thông</strong> (hay dải truyền qua) của bộ khuếch đại: $BW = f_{H} - f_{L}$.</p>
+<p><strong>Bước 2 — Thiết lập tần số cắt dưới $f_{L}$ và chứng minh tụ thoát $C_{E}$ thống trị.</strong>
+Ở miền tần số thấp ($C_{\pi}, C_{\mu}$ hở mạch), mỗi tụ ngoài mạch tạo thành một khâu <a href="Loc_RC_bac_mot.html" class="wiki" data-id="Khai niem/Loc_RC_bac_mot">lọc RC bậc một</a> kiểu thông cao. Theo phương pháp hằng số thời gian ngắn mạch (xét từng tụ $C_{i}$ trong khi coi hai tụ kia đã nối tắt và tìm điện trở tương đương <a href="Mach_tuong_duong_Thevenin.html" class="wiki" data-id="Khai niem/Mach_tuong_duong_Thevenin">Thevenin</a> $R_{\text{eq},i}$ nhìn từ hai bản cực của $C_{i}$ khi tắt nguồn tín hiệu $v_{s} = 0$):</p>
+<ol>
+<li><strong>Tụ ghép vào $C_{1}$:</strong> Nằm nối tiếp giữa nguồn tín hiệu (nội trở $R_{s}$) và cửa vào bộ khuếch đại ($R_{\text{in}} = R_{B} \parallel r_{\pi}$), nên nhìn thấy $R_{\text{eq},1} = R_{s} + R_{\text{in}}$:</li>
+</ol>
+<div class="math-khoi">$$
+f_{L1} = \frac{1}{2\pi\,(R_{s} + R_{\text{in}})\,C_{1}} \tag{2}
+$$</div>
+<ol start="2">
+<li><strong>Tụ ghép ra $C_{3}$:</strong> Nằm nối tiếp giữa lối ra collector (trở ra xấp xỉ $R_{C}$) và tải ngoài $R_{L}$, nhìn thấy $R_{\text{eq},3} = R_{C} + R_{L}$:</li>
+</ol>
+<div class="math-khoi">$$
+f_{L3} = \frac{1}{2\pi\,(R_{C} + R_{L})\,C_{3}} \tag{3}
+$$</div>
+<ol start="3">
+<li><strong>Tụ thoát emitter $C_{E}$ (<code>C2</code> trên mảng <code>A2-2</code>):</strong> Mắc song song với $R_{E}$ (<code>R4</code>). Khi nhìn ngược vào cực emitter của BJT (với base nối xuống đất qua $R_{s}&#x27; = R_{s} \parallel R_{B}$), áp dụng <a href="Mo_hinh_tin_hieu_nho_BJT.html" class="wiki" data-id="Khai niem/Mo_hinh_tin_hieu_nho_BJT">mô hình tín hiệu nhỏ BJT</a> tại cực emitter ta thấy mọi điện trở phía cực base đều bị <strong>chia nhỏ đi $(\beta + 1)$ lần</strong>! Do đó điện trở tương đương mà $C_{E}$ nhìn thấy là:</li>
+</ol>
+<div class="math-khoi">$$
+R_{\text{eq},E} = R_{E} \parallel \left(r_{e} + \frac{R_{s} \parallel R_{B}}{\beta + 1}\right), \qquad f_{LE} = \frac{1}{2\pi\,R_{\text{eq},E}\,C_{E}} \tag{4}
+$$</div>
+<p>Vì $r_{e} = V_{T}/I_{E}$ chỉ cỡ $10\text{–}25\text{ }\Omega$ (nhỏ hơn $R_{\text{eq},1}$ và $R_{\text{eq},3}$ từ một trăm đến gần một nghìn lần!), nên dù bo <code>AE-102</code> dùng cùng một trị số <code>C1 = C2 = C3 = 22 μF</code>, cực $f_{LE}$ vẫn cao vọt lên hàng trăm $\text{Hz}$ và quyết định gần như toàn bộ tần số cắt dưới của tầng khuếch đại ($f_{L} \approx f_{LE}$, hoặc tổng hợp chính xác hơn khi các cực gần nhau: $f_{L} \approx \sqrt{f_{L1}^{2} + f_{L3}^{2} + f_{LE}^{2}}$).</p>
+<p><strong>Bước 3 — Định lý Miller và tần số cắt trên $f_{H}$.</strong>
+Ở miền tần số cao ($C_{1}, C_{3}, C_{E}$ đã nối tắt hoàn toàn), xét mô hình Hybrid-$\pi$ tần số cao (Hình 1b) có $C_{\pi}$ nối từ base xuống emitter (đất AC) và $C_{\mu}$ nối bắc cầu từ base sang collector. Trong vùng gần dải giữa, điện áp xoay chiều tại collector liên hệ với điện áp tại base qua độ lợi bản thân $v_{c} = A_{v,bc}\,v_{b} = -g_{m}R_{C}&#x27;\,v_{b}$ (với $R_{C}&#x27; = R_{C} \parallel R_{L}$ và $|A_{v,bc}| = g_{m}R_{C}&#x27;$). Theo <a href="Dinh_luat_Ohm.html" class="wiki" data-id="Khai niem/Dinh_luat_Ohm">định luật Ohm</a> dạng phức cho tụ $C_{\mu}$, dòng tín hiệu bị hút qua nhánh $C_{\mu}$ là:</p>
+<div class="math-khoi">$$
+i_{\mu} = j\omega C_{\mu}\,(v_{b} - v_{c}) = j\omega C_{\mu}\,\bigl(1 - A_{v,bc}\bigr)\,v_{b} = j\omega\,\bigl[(1 + |A_{v,bc}|)\,C_{\mu}\bigr]\,v_{b} \tag{5}
+$$</div>
+<p>Phương trình (5) chứng minh rằng nhìn từ cực base, tụ phản hồi nhỏ $C_{\mu}$ hành xử y hệt một tụ điện lớn gấp $(1 + |A_{v,bc}|)$ lần nối thẳng từ base xuống đất! Cộng song song với $C_{\pi}$, tổng điện dung đầu vào tại cực base là:</p>
+<div class="math-khoi">$$
+C_{\text{in}} = C_{\pi} + C_{M,\text{in}} = C_{\pi} + \bigl(1 + g_{m}R_{C}&#x27;\bigr)\,C_{\mu} \tag{6}
+$$</div>
+<p>Điện dung $C_{\text{in}}$ rất lớn này kết hợp với trở Thevenin phía cửa vào $R_{Th,\text{in}} = (R_{s} \parallel R_{B}) \parallel r_{\pi}$ tạo ra cực thông thấp đầu vào thống trị tần số cắt trên của tầng CE:</p>
+<div class="math-khoi">$$
+f_{H} \approx f_{H,\text{in}} = \frac{1}{2\pi\,R_{Th,\text{in}}\,C_{\text{in}}} \tag{7}
+$$</div>
+<p><em>(Ở phía đầu ra collector, phép quy đổi Miller tương tự chỉ biến $C_{\mu}$ thành $C_{M,\text{out}} = \left(1 + \frac{1}{|A_{v,bc}|}\right)C_{\mu} \approx C_{\mu}$ rất nhỏ, tạo cực phụ $f_{H,\text{out}} = \frac{1}{2\pi R_{C}&#x27;(C_{\mu} + C_{\text{dây}})}$ thường cao hơn hoặc cùng bậc tùy điện dung đầu dò).</em></p>
+<h2>3. Đọc hiểu</h2>
+<ul>
+<li><strong>Vì sao tầng Base chung (<a href="Khuech_dai_CB.html" class="wiki" data-id="Khai niem/Khuech_dai_CB">khuếch đại CB</a>) và mạch Cascode không bị hiệu ứng Miller?</strong><ul>
+<li>Ở tầng <strong>CB</strong> (<code>A2-4</code>), cực base được nối cứng xuống đất xoay chiều ($v_{b} = 0$). Tụ $C_{\pi}$ nằm giữa emitter và đất, còn tụ $C_{\mu}$ nằm giữa collector và đất — hai cửa vào/ra bị màn chắn đất tại base tách rời hoàn toàn, không có tụ nào nối phản hồi ngược pha nên <strong>không tồn tại nhân bội Miller</strong>! Đó là lý do sơ đồ CB được ưu tiên trong các bộ khuếch đại cao tần RF (Bài 7, Bài 10).</li>
+<li>Ở cấu trúc <strong>Cascode</strong> (ghép nối tiếp một tầng CE bên dưới lái thẳng vào cực emitter của một tầng CB bên trên): tầng CE bên dưới vẫn giữ tổng trở vào cao của cực base, nhưng tải tại collector của nó chính là trở vào cực nhỏ của tầng CB ($R_{\text{in,CB}} \approx r_{e} = 1/g_{m}$). Nhờ vậy độ lợi áp riêng từ base tới collector của con CE bên dưới chỉ bằng $A_{v1} \approx -g_{m}(1/g_{m}) = -1$! Hệ số nhân Miller $(1 + |A_{v1}|)$ sụp từ hàng trăm xuống chỉ còn $2$, xóa bỏ nút thắt cổ chai tần số cao mà vẫn đạt hệ số khuếch đại áp tổng $-g_{m}R_{C}$ ở đầu ra tầng CB!</li>
+</ul>
+</li>
+<li><strong>Sự đánh đổi độ lợi – băng thông khi ngắt tụ thoát $C_{E}$ (Bảng <code>A2-B6</code>):</strong> Khi ngắt tụ thoát (<code>J8</code>/<code>J7</code> trên <code>A2-2</code>), hồi tiếp âm qua $R_{4} = 1\text{ k}\Omega$ vừa xóa bỏ cực $f_{LE}$ (kéo $f_{L}$ giảm xuống rất thấp chỉ còn vài $\text{Hz}$ do $C_{1}, C_{3}$), vừa hạ $|A_{v}|$ xuống $\approx R_{C}/R_{4}$ làm tụ Miller $C_{\text{in}}$ teo nhỏ và tăng $R_{\text{in}}$, đẩy $f_{H}$ mở rộng vọt lên hàng chục $\text{MHz}$!</li>
+</ul>
+<h2>4. Phạm vi / giới hạn</h2>
+<ol>
+<li><strong>Tần số cắt riêng của bản thân BJT ($f_{T}$):</strong> Ngay cả khi nối tắt tải collector ($R_{C}&#x27; \to 0$, không còn Miller), hệ số khuếch đại dòng ngắn mạch $\beta(f)$ của bản thân transistor vẫn giảm theo tần số do thời gian bay của hạt dẫn qua miền base, rơi xuống bằng $1$ tại tần số chuyển tiếp $f_{T} = \frac{g_{m}}{2\pi(C_{\pi} + C_{\mu})}$ (với <code>2SC1815</code>, datasheet cho $f_{T} \ge 80\text{ MHz}$). Không mạch khuếch đại nào dùng BJT đó có thể khuếch đại công suất vượt quá giới hạn vật lý này.</li>
+<li><strong>Điện dung ký sinh của cáp đồng trục và đầu dò dao động ký:</strong> Trong thí nghiệm Bảng <code>A2-B4</code> và <code>A2-B6</code> (đo tới $10\text{–}20\text{ MHz}$), nếu que đo dao động ký gạt ở nấc <code>1X</code>, riêng sợi cáp đồng trục đã gắn thêm một tụ ký sinh rất lớn $C_{\text{probe}} \approx 80\text{–}120\text{ pF}$ thẳng từ chốt <code>OUT/C</code> xuống đất! Với $R_{C} \approx 3\text{ k}\Omega$, riêng bản thân que đo <code>1X</code> đã tạo một cực lọc thông thấp tại $f = \frac{1}{2\pi \times 3000 \times 100\text{ pF}} \approx 530\text{ kHz}$ làm bóp méo kết quả đo cao tần. Khi đo trên $1\text{ MHz}$ nên gạt que đo sang nấc <code>10X</code> ($C_{\text{probe}} \approx 12\text{–}15\text{ pF}$).</li>
+<li><strong>Không nhầm lẫn $f_{H}$ tín hiệu nhỏ với giới hạn tốc độ biến thiên tín hiệu lớn:</strong> Công thức (7) áp dụng cho biên độ nhỏ ($V_{\text{in}} = 50\text{ mV}_{pp}$ trong Bài 2); khi biên độ ra lớn hàng chục vôn ở KĐTT, méo tần số cao còn bị khống chế sớm hơn bởi <a href="Toc_do_bien_thien.html" class="wiki" data-id="Khai niem/Toc_do_bien_thien">tốc độ biến thiên</a> (Slew Rate).</li>
+</ol>
+<h2>5. Ví dụ số</h2>
+<p><strong>Ví dụ 1 — Chứng minh bằng số vì sao tụ thoát <code>C2 = 22 μF</code> thống trị $f_{L}$ trên mảng <code>A2-2</code> (<code>AE-102</code>).</strong>
+Xét tầng CE dùng <code>C1815</code> trên mảng <code>A2-2</code> (đóng <code>J1, J5</code>, đóng tụ thoát <code>J8</code> với $C_{2} = 22\text{ }\mu\text{F}$ và đóng tải <code>J9</code> với $R_{L} = R_{7} = 10\text{ k}\Omega$), có $C_{1} = C_{3} = 22\text{ }\mu\text{F}$, $R_{4} = 1{,}0\text{ k}\Omega$. Điểm tĩnh chỉnh ở $I_{C} = 1{,}5\text{ mA}$ ($\beta = 150$, $V_{T} = 25{,}85\text{ mV}$, $I_{E} \approx I_{C}\frac{\beta+1}{\beta} = 1{,}51\text{ mA}$), biến trở collector đặt ở $R_{C} = 3{,}0\text{ k}\Omega$, trở phân cực tương đương tại base $R_{B} = 8{,}0\text{ k}\Omega$, máy phát có nội trở $R_{s} = 50\text{ }\Omega$:</p>
+<ul>
+<li>Các tham số tín hiệu nhỏ: $g_{m} = \frac{1{,}5}{25{,}85} \approx 58{,}03\text{ mA/V}$; $r_{\pi} = \frac{150}{58{,}03} \approx 2{,}585\text{ k}\Omega$; $r_{e} = \frac{r_{\pi}}{\beta + 1} = \frac{2585}{151} \approx 17{,}12\text{ }\Omega$. Tổng trở vào dải giữa là $R_{\text{in}} = R_{B} \parallel r_{\pi} = 8{,}0 \parallel 2{,}585 \approx 1{,}954\text{ k}\Omega$.</li>
+<li>Ba tần số cắt dưới riêng phần theo (2), (3), (4) là:</li>
+</ul>
+<div class="math-khoi">$$
+f_{L1} = \frac{1}{2\pi\,(50 + 1954) \times 22 \times 10^{-6}} \approx 3{,}61\text{ Hz}, \qquad f_{L3} = \frac{1}{2\pi\,(3000 + 10\,000) \times 22 \times 10^{-6}} \approx 0{,}557\text{ Hz}
+$$</div>
+<div class="math-khoi">$$
+R_{\text{eq},E} = 1000 \parallel \left(17{,}12 + \frac{50 \parallel 8000}{151}\right) \approx 17{,}15\text{ }\Omega \implies f_{LE} = \frac{1}{2\pi \times 17{,}15 \times 22 \times 10^{-6}} \approx 422\text{ Hz}
+$$</div>
+<ul>
+<li>Rõ ràng $f_{LE} = 422\text{ Hz}$ lớn gấp hơn $115$ lần $f_{L1}$ và hơn $750$ lần $f_{L3}$! Điều này giải thích ngay kết quả đo ở cột đầu tiên ($100\text{ Hz}$) của Bảng <code>A2-B4</code>: nếu có thoát tụ <code>C2</code>, tại $100\text{ Hz} &lt; 422\text{ Hz}$ biên độ ra bị tụt rõ rệt so với tại $1\text{ kHz}$; còn nếu khảo sát ở cấu hình Kiểu 1 (chưa nối <code>J8</code>, không dùng <code>C2</code>), cực $422\text{ Hz}$ biến mất nên độ lợi ở $100\text{ Hz}$ và $1\text{ kHz}$ hầu như bằng nhau!</li>
+</ul>
+<p><strong>Ví dụ 2 — Tính điện dung Miller, tần số cắt trên $f_{H}$ và cách đọc băng thông từ Bảng <code>A2-B4</code>.</strong>
+Vẫn mạch ở Ví dụ 1, ở dải tần giữa có tải xoay chiều tổng tại collector $R_{C}&#x27; = R_{C} \parallel R_{L} = 3{,}0 \parallel 10 \approx 2{,}308\text{ k}\Omega$, cho độ lợi áp từ base tới collector $A_{v,bc} = -g_{m}R_{C}&#x27; \approx -58{,}03 \times 2{,}308 \approx -133{,}9$ lần. Với <code>C1815</code> có $C_{\pi} = 25\text{ pF}$ và $C_{\mu} = 3{,}5\text{ pF}$:</p>
+<ul>
+<li>Theo (6), tổng điện dung tương đương tại cực base bị hiệu ứng Miller thổi phồng lên thành:</li>
+</ul>
+<div class="math-khoi">$$
+C_{\text{in}} = 25 + (1 + 133{,}9) \times 3{,}5 \approx 25 + 472{,}2 = 497{,}2\text{ pF}
+$$</div>
+<ul>
+<li>Khi nguồn tín hiệu đi qua điện trở nội $R_{I} = 500\text{ }\Omega$ (như cấu hình máy phát trang 38 slide), trở Thevenin nhìn từ $C_{\text{in}}$ là $R_{Th,\text{in}} = 500 \parallel 8000 \parallel 2585 \approx 398{,}4\text{ }\Omega$, cho tần số cắt trên theo (7):</li>
+</ul>
+<div class="math-khoi">$$
+f_{H} \approx \frac{1}{2\pi \times 398{,}4 \times 497{,}2 \times 10^{-12}} \approx 803\text{ kHz} \approx 0{,}80\text{ MHz}
+$$</div>
+<p><em>(Còn nếu máy phát có trở nội thấp $R_{s} = 50\text{ }\Omega$ nối trực tiếp, $R_{Th,\text{in}} = 50 \parallel 1954 \approx 48{,}75\text{ }\Omega$ sẽ đẩy cực đầu vào lên $6{,}57\text{ MHz}$, lúc này $f_{H}$ thực tế trên Bảng <code>A2-B4</code> rơi vào khoảng $1{,}5\text{–}3\text{ MHz}$ do kết hợp thêm cực đầu ra của điện dung dây đo).</em></p>
+<ul>
+<li>Khi vẽ đồ thị thực nghiệm từ Bảng <code>A2-B4</code>: giả sử với $V_{\text{in}} = 50\text{ mV}_{pp}$ không đổi, tại dải giữa $1\text{ kHz}\text{–}100\text{ kHz}$ sinh viên đo được $V_{\text{out,mid}} = 3{,}20\text{ V}_{pp}$ ($|A_{v,\text{mid}}| = 64{,}0$). Để tìm $f_{L}$ và $f_{H}$, ta kẻ đường ngang tại mức $0{,}707\,|A_{v,\text{mid}}| = \frac{64{,}0}{\sqrt{2}} \approx 45{,}25$ lần (ứng với $V_{\text{out}} = \frac{3{,}20}{\sqrt{2}} \approx 2{,}26\text{ V}_{pp}$) cắt đường cong đo được ở hai phía!</li>
+</ul>
+<h2>6. Sai lầm thường gặp</h2>
+<ul>
+<li><strong>Lấy mốc cắt băng thông tại $0{,}5\,|A_{v,\text{mid}}|$ thay vì $0{,}707\,|A_{v,\text{mid}}|$:</strong> Trong vấn đáp Bài 2 và Bài 5, rất nhiều bạn nghe thuật ngữ <em>"tần số nửa công suất"</em> liền chia đôi biên độ điện áp trên dao động ký! Nhớ kỹ: công suất giảm một nửa ($\frac{1}{2} = 0{,}5$) tương ứng <strong>biên độ điện áp giảm còn $\frac{1}{\sqrt{2}} \approx 0{,}707$</strong> (tức $-3\text{ dB}$, chứ chia đôi biên độ áp là mất tới $-6\text{ dB}$, công suất chỉ còn $1/4$!).</li>
+<li><strong>Quên kiểm tra và chỉnh lại $V_{\text{in}} = 50\text{ mV}_{pp}$ mỗi khi tăng tần số lên vùng $\text{MHz}$ (Bảng <code>A2-B4</code>, <code>A2-B6</code>):</strong> Ở tần số $5\text{–}20\text{ MHz}$, tổng trở vào của mạch giảm mạnh do điện dung Miller $C_{\text{in}}$ nối tắt xuống đất, tạo thành <a href="Bo_chia_ap.html" class="wiki" data-id="Khai niem/Bo_chia_ap">bộ chia áp</a> với nội trở máy phát làm biên độ thực tại chốt <code>IN/A</code> tụt đi! Đó là lý do slide trang 36 in nghiêng dòng cảnh báo bắt buộc phải nhìn kênh 1 dao động ký và chỉnh lại $V_{\text{in}}$ (hoặc ghi đúng $V_{\text{in}}$ thực đo để chia tỉ số $A = V_{\text{out}}/V_{\text{in}}$).</li>
+<li><strong>Trả lời ngược vai trò các tụ trong vấn đáp:</strong> Cán bộ hỏi thi rất hay hỏi: <em>"Tụ nào gây suy giảm ở tần số thấp, tụ nào gây suy giảm ở tần số cao?"</em> Đừng bao giờ gộp chung "do tụ điện"! Phải tách rạch ròi: <strong>tần số thấp</strong> suy giảm do các <strong>tụ mạch ngoài cỡ $\mu\text{F}$</strong> ($C_{1}, C_{3}, C_{E}$) mắc nối tiếp/thoát có dung kháng quá lớn; còn <strong>tần số cao</strong> suy giảm do các <strong>tụ ký sinh tiếp giáp nội cỡ $\text{pF}$</strong> ($C_{\pi}, C_{\mu}$ nhân Miller) mắc song song rẽ tắt tín hiệu xuống đất.</li>
+<li><strong>Vẽ trục tần số theo thang tuyến tính khi trải từ $100\text{ Hz}$ đến $10\text{ MHz}$:</strong> Dải đo của Bảng <code>A2-B4</code> rộng gấp $10^{5}$ lần; nếu vẽ trên giấy kẻ ô ly theo thang tuyến tính, toàn bộ các điểm $100\text{ Hz}, 1\text{ kHz}, 100\text{ kHz}$ sẽ dính bệt sát gốc tọa độ $0$! Khi vẽ thang logarit, mỗi khoảng gấp $10$ lần tần số (một <em>decade</em>: $10^{2}, 10^{3}, 10^{4}\dots\text{ Hz}$) được chia cách đều nhau bằng đúng một đoạn dài cố định.</li>
+</ul><section class="nguoc"><h2>Liên quan (13)</h2><ul><li><a href="../bai/2/A2-2_ly_thuyet.html" class="wiki" data-id="bai/2/A2-2_ly_thuyet">A2-2 · Khuếch đại Emitter chung (CE) và hồi tiếp âm</a></li><li><a href="../bai/3/A3-1_ly_thuyet.html" class="wiki" data-id="bai/3/A3-1_ly_thuyet">A3-1 · Khuếch đại nhiều tầng ghép RC</a></li><li><a href="../bai/4/A4-1_ly_thuyet.html" class="wiki" data-id="bai/4/A4-1_ly_thuyet">A4-1 · Khuếch đại JFET cực nguồn chung (CS)</a></li><li><a href="../bai/4/A4-4_ly_thuyet.html" class="wiki" data-id="bai/4/A4-4_ly_thuyet">A4-4 · Khuếch đại MOSFET cực nguồn chung (CS)</a></li><li><a href="../bai/2/3_van_dap.html" class="wiki" data-id="bai/2/3_van_dap">Câu 3-Bài 2 · Vấn đáp · Khuếch đại CE không có hồi tiếp âm</a></li><li><a href="Hoi_tiep_am.html" class="wiki" data-id="Khai niem/Hoi_tiep_am">Hồi tiếp âm trong mạch khuếch đại</a></li><li><a href="Khuech_dai_CB.html" class="wiki" data-id="Khai niem/Khuech_dai_CB">Khuếch đại Base chung (CB)</a></li><li><a href="Khuech_dai_FET.html" class="wiki" data-id="Khai niem/Khuech_dai_FET">Khuếch đại dùng FET (CS, CD, CG)</a></li><li><a href="Khuech_dai_CE.html" class="wiki" data-id="Khai niem/Khuech_dai_CE">Khuếch đại Emitter chung (CE)</a></li><li><a href="Loc_RC_bac_mot.html" class="wiki" data-id="Khai niem/Loc_RC_bac_mot">Lọc RC bậc một</a></li><li><a href="Mo_hinh_tin_hieu_nho_BJT.html" class="wiki" data-id="Khai niem/Mo_hinh_tin_hieu_nho_BJT">Mô hình tín hiệu nhỏ BJT</a></li><li><a href="Nguyen_ly_xep_chong.html" class="wiki" data-id="Khai niem/Nguyen_ly_xep_chong">Nguyên lý xếp chồng</a></li><li><a href="Tich_he_so_dai_thong.html" class="wiki" data-id="Khai niem/Tich_he_so_dai_thong">Tích hệ số khuếch đại – dải thông (GBW)</a></li></ul></section></article></main></div>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../";</script>
+<script src="../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

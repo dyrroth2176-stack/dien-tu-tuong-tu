@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A4-5 · Lab · Khuếch đại MOSFET cực máng chung (CD)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="4/A4-5"><h1>A4-5 · Lab · Khuếch đại MOSFET cực máng chung (CD)</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#4/A4-5">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-104 · mảng <code>A4-5</code> · Câu đề cương: Câu 4-Bài 4</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A4-5_ly_thuyet.html" class="wiki" data-id="bai/4/A4-5_ly_thuyet">Lý thuyết A4-5</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A4-5_bo.png" target="_blank"><img src="hinh/A4-5_bo.png" alt="Mảng mạch A4-5 trên bo thực nghiệm"></a><figcaption>Mảng mạch A4-5 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn <code>+12V</code>, đồng hồ ampe hiện số (<code>DIGITAL mAMETER</code>, thang <code>mA</code>), đồng hồ vôn hiện số (<code>DIGITAL VOLTMETER</code>, thang <code>V</code>), máy phát tín hiệu, dao động ký hai kênh, dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tránh chạm tay trực tiếp vào chân <code>T1</code> (<code>BS170</code>) để phòng phóng tĩnh điện đánh thủng lớp ôxit cổng ($\pm 20\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Mắc đồng hồ <code>mA</code> đúng cực (<code>+</code> ở cực nguồn <code>S</code>, <code>-</code> đi xuống $R_{6}$) vào cặp chốt <code>mA</code> (để hở sẽ cắt dòng $I_{D}$); mắc đồng hồ <code>V</code> vào cặp chốt <code>V</code> (đo $V_{S} = I_{D}R_{6}$, không phải $V_{DS}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất của dao động ký nối chốt <code>GND</code> (hoặc <code>D</code>) của mảng <code>A4-5</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> ghép <code>AC</code>; hệ số que đo cài trên máy khớp với que đang dùng ($1{:}1$ hoặc $1{:}10$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát (tạm tắt ngõ ra): sóng sin, $f = 1\text{ kHz}$, biên độ $10\text{ mV}$.</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Cấp nguồn <code>+12V</code> và <code>GND</code> cho mảng <code>A4-5</code>, bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đọc dòng tĩnh ban đầu $I_{DQ}$ trên đồng hồ <code>mA</code> và điện thế cực nguồn $V_{SQ}$ trên đồng hồ <code>V</code> (mẫu <code>BS170</code>: $I_{DQ} = 0{,}280\text{ mA}$, $V_{SQ} = 0{,}559\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối máy phát ($1\text{ kHz}$, sóng sin) vào <code>IN A</code> và <code>CH1</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối <code>OUT C</code> vào <code>CH2</code>; đặt cả hai kênh ghép <code>AC</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Thay đổi biên độ vào lần lượt $10$; $100$; $200$; $300$; $400$; $500\text{ mV}$; đo biên độ ra $V_{\text{out}}$ tại <code>OUT C</code> và tính $A = V_{\text{out}}/V_{\text{in}}$, ghi vào Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đặt hai kênh cùng thang <code>V/div</code> (<code>50 mV/div</code> ở $100\text{ mV}$ hoặc <code>0,2 V/div</code> ở $500\text{ mV}$): phải thấy sóng ra <strong>cùng pha $0^{\circ}$</strong> và biên độ luôn nhỏ hơn sóng vào với tỉ số $A \approx 0{,}74\text{–}0{,}75$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <em>(Kiểm tra cắt đáy)</em> Nếu thử tăng $V_{\text{in}}$ vượt $1{,}0\text{ V}$ (tới $1{,}5\text{–}5\text{ V}$) với <code>CH2</code> ghép <code>DC</code>, phải thấy nửa sóng âm bị xén phẳng tại vạch $0\text{ V}$ do $V_{G} - V_{\text{th}} \approx 0{,}93\text{ V}$.</li>
+</ul>
+<p><img alt="Dạng sóng cùng pha và đặc tuyến biên độ A4-5" src="hinh/A4-5_dac_tuyen.svg" /></p>
+<p><em>Sóng vào – ra cùng pha (a) và đặc tuyến biên độ Bảng <code>A4-B9</code> nằm dưới đường $A_{v} = 1$ (b).</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 ($V_{\text{th}} = 2{,}00\text{ V}$, $k_{n} = 4{,}00\text{ mA/V}^{2}$, $R_{6} = 2{,}00\text{ k}\Omega$).</p>
+<p><strong>Bảng 1 — Khuếch đại lặp cực nguồn theo biên độ vào (Bảng <code>A4-B9</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{\text{in}}$ (mV)</th>
+<th>$V_{\text{out}}$ dự đoán (mV)</th>
+<th>Số đo (mV)</th>
+<th>$A$ dự đoán (lần)</th>
+<th>Số đo (lần)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$10$</td>
+<td>7,50</td>
+<td></td>
+<td>$0{,}749$</td>
+<td></td>
+</tr>
+<tr>
+<td>$100$</td>
+<td>74,9</td>
+<td></td>
+<td>$0{,}749$</td>
+<td></td>
+</tr>
+<tr>
+<td>$200$</td>
+<td>150</td>
+<td></td>
+<td>$0{,}748$</td>
+<td></td>
+</tr>
+<tr>
+<td>$300$</td>
+<td>224</td>
+<td></td>
+<td>$0{,}747$</td>
+<td></td>
+</tr>
+<tr>
+<td>$400$</td>
+<td>298</td>
+<td></td>
+<td>$0{,}744$</td>
+<td></td>
+</tr>
+<tr>
+<td>$500$</td>
+<td>370</td>
+<td></td>
+<td>$0{,}741$</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng vào $100\text{ mV}$</td>
+<td><code>CH1</code>, <code>AC</code></td>
+<td>$50\text{ mV/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Đỉnh $\pm 2{,}00$ ô ($V_{pp} = 4{,}00$ ô); chu kỳ $1\text{ ms}$ chiếm $5{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Sóng ra $100\text{ mV}$</td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>$50\text{ mV/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Đỉnh $\pm 1{,}50$ ô ($74{,}9\text{ mV}$), cùng pha <code>CH1</code></td>
+</tr>
+<tr>
+<td>Sóng vào $500\text{ mV}$</td>
+<td><code>CH1</code>, <code>AC</code></td>
+<td>$0{,}2\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Đỉnh $\pm 2{,}50$ ô ($V_{pp} = 5{,}00$ ô)</td>
+</tr>
+<tr>
+<td>Sóng ra $500\text{ mV}$</td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>$0{,}2\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Đỉnh $\pm 1{,}85$ ô ($370\text{ mV}$), bằng $0{,}741$ lần <code>CH1</code></td>
+</tr>
+<tr>
+<td>Kiểm tra mức tĩnh $V_{SQ}$</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$1\text{ V/div}$</td>
+<td>Đường tĩnh $+0{,}559\text{ V}$ nằm trên vạch giữa $0{,}56$ ô; xén đáy tại vạch $0\text{ V}$ khi $V_{\text{in}} &gt; 0{,}93\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đọc mức đỉnh, đáy bằng con trỏ đo điện áp nếu máy có; không có thì đếm ô từ vạch giữa nhân với thang V/div.</p>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$I_{D} = 0$, $V_{S} \approx 0\text{ V}$, mất sóng ra</td>
+<td>Đã cắm đồng hồ <code>mA</code> vào cặp chốt <code>mA</code> chưa; đồng hồ đặt đúng thang <code>mA</code> chưa</td>
+</tr>
+<tr>
+<td>Đồng hồ <code>V</code> chỉ $\approx 0{,}56\text{ V}$ thay vì $\approx 11{,}4\text{ V}$</td>
+<td>Bình thường: trên <code>A4-5</code> cặp chốt <code>V</code> đo $V_{S} = I_{D}R_{6}$ chứ không đo $V_{DS}$ ($V_{DS} = 12 - V_{S}$)</td>
+</tr>
+<tr>
+<td>Nửa dưới sóng ra bị xén phẳng tại $0\text{ V}$</td>
+<td>Biên độ vào đặt vượt quá $0{,}93\text{ V}$ (ví dụ $1\text{–}5\text{ V}$) → giảm về dải $10\text{–}500\text{ mV}$</td>
+</tr>
+<tr>
+<td>Độ lợi $A$ luôn nhỏ hơn $1$ (khoảng $0{,}75$)</td>
+<td>Bình thường đối với tầng lặp cực nguồn MOSFET (<code>BS170</code>)</td>
+</tr>
+<tr>
+<td>Nối tải ngoài nhỏ ($500\ \Omega$) làm $V_{\text{out}}$ sụt một nửa</td>
+<td>Tải ngoài xấp xỉ $R_{\text{out}} = 501\ \Omega$ → tháo tải ngoài khi đo hệ số $A$ không tải</td>
+</tr>
+<tr>
+<td>Biên độ trên màn lớn hoặc nhỏ gấp $10$ lần</td>
+<td>Hệ số que đo cài trên máy khác que đang dùng ($1{:}1$ hoặc $1{:}10$)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (chập $R_{6}$, đứt $R_{5}$): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 4-Bài 4 — khuếch đại MOSFET cực máng chung CD trên <code>A4-5</code>.</strong> Cấp <code>+12V</code>, nối đồng hồ <code>mA</code> và <code>V</code>, đọc dòng tĩnh ban đầu ($I_{DQ} \approx 0{,}28\text{ mA}$, $V_{SQ} \approx 0{,}56\text{ V}$). Đưa sóng sin $1\text{ kHz}$, $400\text{ mV}$ vào <code>IN A</code> và <code>CH1</code>, nối <code>OUT C</code> vào <code>CH2</code> (cả hai ghép <code>AC</code>, đặt cùng thang <code>0,2 V/div</code>). Chỉ cho cán bộ thấy hai sóng <strong>cùng pha $0^{\circ}$</strong>, biên độ ra khoảng $298\text{ mV}$ ($A = V_{\text{out}}/V_{\text{in}} \approx 0{,}74\text{–}0{,}75 &lt; 1$). Chuẩn bị sẵn phần đối chiếu 3 sơ đồ CS (<code>A4-4</code>), CD (<code>A4-5</code>), CG (<code>A4-6</code>) cho ý (b).</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Lời dẫn mục 4.2 ghi dải $100\text{ mV} \to 5\text{ V}$, nhưng các cột in trong Bảng <code>A4-B9</code> là $10;\; 100;\; 200;\; 300;\; 400;\; 500\text{ mV}$; nếu tăng $V_{\text{in}}$ lên $1\text{–}5\text{ V}$ nửa âm bị xén ở $0\text{ V}$.</li>
+<li>Tài liệu không nêu lại dạng sóng và tần số cho mục 4.2; phiếu dùng sóng sin $f = 1\text{ kHz}$ kế thừa từ mục 4.1.</li>
+<li>Do tán xạ $V_{\text{th}}$ của <code>BS170</code>, mẫu có $V_{\text{th}} = 1{,}5\text{ V}$ cho $I_{DQ} = 0{,}47\text{ mA}$ và $A \approx 0{,}80$; số đo trong dải $0{,}70\text{–}0{,}85$ đều phù hợp.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

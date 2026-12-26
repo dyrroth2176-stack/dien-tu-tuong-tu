@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A8-3 · Mạch đa hài đợi dùng BJT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A8-3</div><h1>A8-3 · Mạch đa hài đợi dùng BJT</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b8/A8-3/ly_thuyet">A8-3 · Mạch đa hài đợi dùng BJT</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-8-2">Câu 2-Bài 8</h4>
+<blockquote>
+<p><strong>Câu 2-Bài 8:</strong><br>
+a) Phần thực hành: Khảo sát mạch tạo dao động đa hài đợi trong sơ đồ A8-3. Quan sát dạng tín hiệu ở Base và Collector của transistor T1, T2.<br>
+b) Phân tích nguyên lý hoạt động của mạch đa hài đợi và tác dụng của các linh kiện.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp nguồn <code>+12V</code> và <code>GND</code> cho <code>A8-3</code>, kiểm tra chế độ DC (chưa cấp xung vào): đo sụt áp trên $R_{3}$ ($\approx 0\text{ V}$, <code>T1</code> khóa) và $R_{6}$ ($\approx 8{,}45\text{ V}$, <code>T2</code> bão hòa tại $V_{\text{OUT2}} \approx 3{,}56\text{ V}$).</li>
+<li>Đặt máy phát xung vuông $1\text{ kHz}$, nối vào <code>IN/A</code> và <code>CH1</code> (ghép <code>DC</code>), nối <code>CH2</code> vào <code>OUT2</code>. Tăng dần biên độ xung vào vượt ngưỡng kích (trên $1{,}43\text{ V}$ ở $P_{1} = 0$) cho tới khi <code>OUT2</code> xuất hiện xung chuẩn bền, rồi đo lần lượt các điểm <code>B1</code>, <code>C1</code>, <code>B2</code> và <code>OUT2</code>.</li>
+<li>Đo độ rộng xung $t_{x}$ trên <code>OUT2</code>, tính hệ số $k = t_{x}/(R_{5}C_{2})$ và thử thay đổi <code>P1</code> để quan sát sự thay đổi ngưỡng kích và độ rộng xung.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý hoạt động:</em> Mạch có một trạng thái bền (<code>T1</code> khóa, <code>T2</code> bão hòa nhờ trở emitter chung $R_{4}$ giữ $V_{E} = 3{,}36\text{ V}$ cao hơn thiên áp $V_{Th1}$) và một trạng thái chuẩn bền (<code>T1</code> dẫn vùng tích cực, <code>T2</code> khóa). Khi sườn lên từ <code>IN/A</code> qua $C_{1}$ kích <code>T1</code> vượt $4{,}06\text{ V}$, bước sụt áp tại collector <code>T1</code> truyền qua $C_{2}$ kéo tụt <code>B2</code> xuống khóa <code>T2</code> và đẩy <code>OUT2</code> lên $+12\text{ V}$. Tụ $C_{2}$ nạp lại qua $R_{3} + R_{5}$ tới ngưỡng mở lại của <code>T2</code> sau thời gian $t_{x}$, đưa mạch về trạng thái bền.</li>
+<li><em>Tác dụng các linh kiện:</em> <code>T1</code>, <code>T2</code> (<code>2SC1815</code>) tạo cặp chuyển mạch tái sinh; $C_{1}$ tách lấy xung kích ở sườn lên và cách ly DC ngõ vào; $R_{1}, P_{1}, R_{2}$ đặt thiên áp tĩnh $V_{Th1}$ để điều chỉnh độ nhạy kích và dòng <code>T1</code>; $R_{4} = 560\ \Omega$ tạo hồi tiếp âm/dương chung qua emitter; $C_{2}, R_{5}$ tạo nhánh định thời $t_{x}$ và giữ <code>T2</code> bão hòa khi đợi; $R_{3}, R_{6}$ làm tải collector cho hai BJT.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao trên <code>A8-3</code>, mức thấp của xung ra <code>OUT2</code> lại là $\approx 3{,}56\text{ V}$ chứ không chạm gần $0\text{ V}$ như <code>A8-1</code>?</strong><ul>
+<li>Trên <code>A8-3</code>, emitter của <code>T2</code> không nối thẳng xuống đất mà nối qua điện trở chung $R_{4} = 560\ \Omega$. Khi <code>T2</code> dẫn bão hòa ở trạng thái đợi, dòng $I_{E2} \approx 6{,}0\text{ mA}$ tạo điện thế emitter $V_{E,\text{bền}} = 3{,}36\text{ V}$, nên <code>OUT2</code> dừng ở $V_{E,\text{bền}} + V_{CE,\text{sat}} \approx 3{,}56\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> điện trở emitter chung $R_{4} = 560\ \Omega$, $V_{E,\text{bền}} = 3{,}36\text{ V}$, cộng $V_{CE,\text{sat}}$.</li>
+</ul>
+</li>
+<li><strong>Vì sao hệ số $k = t_{x}/(R_{5}C_{2})$ trên <code>A8-3</code> chỉ xấp xỉ $0{,}26$ chứ không bằng $\ln 2 \approx 0{,}693$ như công thức trong tài liệu lý thuyết?</strong><ul>
+<li>Trong mạch thực tế <code>A8-3</code>, <code>T1</code> làm việc ở <strong>vùng tích cực</strong> chứ không bão hòa nên điện áp collector <code>T1</code> chỉ nhảy xuống $\Delta v_{C1} \approx 4{,}12\text{ V}$ thay vì sụt hết $11{,}8\text{ V}$ như mạch bão hòa. Điểm xuất phát $v_{B2}(0^{+}) \approx -0{,}06\text{ V}$ cao hơn nhiều so với $-11\text{ V}$ khiến tụ nạp tới ngưỡng mở $2{,}55\text{ V}$ rất nhanh, hạ $k$ xuống khoảng $0{,}261$.</li>
+<li><em>Từ khóa cần nói:</em> <code>T1</code> vùng tích cực (không bão hòa), bước nhảy nhỏ $\Delta v_{C1} \approx 4{,}12\text{ V}$, $v_{B2}(0^{+}) \approx 0\text{ V}$.</li>
+</ul>
+</li>
+<li><strong>Nếu giảm điện trở $R_{4}$ xuống $0\ \Omega$ (nối thẳng hai emitter xuống đất) trên sơ đồ <code>A8-3</code> thì mạch còn là đa hài đợi không?</strong><ul>
+<li>Không. Khi hai emitter nối đất ($V_{E} = 0\text{ V}$), thiên áp tĩnh $V_{Th1} \ge 0{,}535\text{ V}$ (và tới $2{,}63\text{ V}$ ở <code>P1 = 0</code>) sẽ mở sẵn <code>T1</code> mà không còn cơ chế nâng $V_{E}$ từ <code>T2</code> để khóa <code>T1</code>, phá vỡ trạng thái ổn định bền (mạch Hình 8.8 dùng điện trở hồi tiếp từ collector <code>T2</code> về base <code>T1</code> thay cho $R_{4}$).</li>
+<li><em>Từ khóa cần nói:</em> mất hồi tiếp nâng thế $V_{E}$ từ <code>T2</code>, <code>T1</code> không khóa được ở trạng thái bền.</li>
+</ul>
+</li>
+<li><strong>Cần điều chỉnh thông số nào để kéo dài độ rộng xung $t_{x}$ trên <code>A8-3</code> lên gấp $10$ lần mà không làm hỏng điểm làm việc một chiều?</strong><ul>
+<li>Chỉ cần tăng điện dung tụ định thời $C_{2}$ lên gấp $10$ lần (từ $0{,}1\ \mu\text{F}$ lên $1\ \mu\text{F}$). Cách này giữ nguyên hoàn toàn mọi dòng và áp một chiều khi đợi ($V_{E}, I_{C2}, I_{B2}$), trong khi tăng tuyến tính $t_{x} = kR_{5}C_{2}$ lên gấp $10$ lần. (Nếu tăng $R_{5}$ quá lớn, <code>T2</code> có thể thoát khỏi bão hòa).</li>
+<li><em>Từ khóa cần nói:</em> tăng $C_{2}$, giữ nguyên chế độ một chiều, không tăng $R_{5}$ quá giới hạn bão hòa <code>T2</code>.</li>
+</ul>
+</li>
+<li><strong>Điều kiện giữa chu kỳ vào $T$, độ rộng xung ra $t_{x}$ và độ rộng xung kích vào $\tau_{x}$ trong đa hài đợi có ý nghĩa gì?</strong><ul>
+<li>Theo slide, cần $T &gt; t_{x} &gt; \tau_{x}$ để mỗi xung kích tạo đúng một xung ra độc lập ($T &gt; t_{x}$, tránh chia tần) và xung kích phải kết thúc trước khi kết thúc xung ra để không kích lại lần hai hay làm sai lệch độ rộng; tuy nhiên với <code>A8-3</code> không có diode chặn ở <code>IN/A</code>, sườn xuống xung kích cũng có thể cắt sớm <code>T1</code> nếu rơi ngay trước lúc kết thúc $t_{x}$.</li>
+<li><em>Từ khóa cần nói:</em> $T &gt; t_{x} &gt; \tau_{x}$, tránh chia tần, tránh kích đè hoặc cắt sớm do sườn xuống qua $C_{1}$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

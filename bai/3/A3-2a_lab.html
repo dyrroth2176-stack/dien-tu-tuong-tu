@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A3-2a · Lab · Khuếch đại vi sai dùng BJT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="3/A3-2a"><h1>A3-2a · Lab · Khuếch đại vi sai dùng BJT</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#3/A3-2a">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-103 · mảng <code>A3-2</code> (nửa trái, để hở <code>C1–B4</code>) và khối <code>VDC SOURCES</code> · Câu đề cương: Câu 2-Bài 3</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A3-2a_ly_thuyet.html" class="wiki" data-id="bai/3/A3-2a_ly_thuyet">Lý thuyết A3-2a</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A3-2a_bo.png" target="_blank"><img src="hinh/A3-2a_bo.png" alt="Mảng mạch A3-2a trên bo thực nghiệm"></a><figcaption>Mảng mạch A3-2a trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> máy phát tín hiệu, dao động ký hai kênh, hai đồng hồ vạn năng số (DMM/DVM), nguồn DC đối xứng $\pm 12\text{ V}$, dây đo và dây nối mạch.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ cặp chốt <code>C1–B4</code> hoàn toàn hở; hai chốt hồi tiếp <code>J4</code>, <code>J5</code> để trống.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tháo cả hai jumper <code>J1</code>, <code>J2</code> trước khi cấp nguồn; vặn hai núm biến trở trên khối <code>VDC SOURCES</code> (biến trở <code>10k</code> trên ra <code>V1</code>, <code>10K</code> dưới ra <code>V2</code>) hết cỡ về <code>MIN</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Cấp nguồn $+12\text{ V}$, $-12\text{ V}$ và <code>GND</code> vào đúng chốt của mảng <code>A3-2</code> (giữ công tắc nguồn tắt tới khi nối xong dây đo).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất que đo dao động ký nối chốt <code>GND</code> của mảng <code>A3-2</code>; đặt vệt hai kênh trùng vạch giữa màn và kiểm tra hệ số que đo ($1{:}1$ hoặc $1{:}10$) khớp với cài đặt trên máy.</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Khảo sát một chiều DC với trở đuôi $R_{4}$ (mục 2.1.1 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đóng jumper <code>J1</code> (mở <code>J2</code>); kiểm tra <code>C1–B4</code> vẫn hở.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Cắm dây nối <code>V1</code> → <code>A1</code> và <code>V2</code> → <code>A2</code> từ khối <code>VDC SOURCES</code> sang nửa trái <code>A3-2</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối một DVM (thang <code>DCV</code>) giữa <code>C1</code> (que <code>+</code>) và <code>C2</code> (que <code>−</code>) để đọc thế vi sai $V_{OD} = V_{C1} - V_{C2}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Bật nguồn; dùng DMM thứ hai kiểm tra <code>A1</code> và <code>A2</code>, chỉnh hai núm <code>VDC SOURCES</code> để $V_{1} = V_{2} = 0{,}00\text{ V}$ ($V_{ID} = 0\text{ V}$). Ghi thế offset lối ra $V_{OD}(0)$ vào Bảng 1 (hàng $V_{ID} = 0$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Xem dấu $V_{OD}(0)$ để tìm transistor dẫn kém hơn (có collector cao hơn: nếu $V_{OD}(0) &gt; 0$ thì tăng nhẹ <code>V1</code>, nếu $V_{OD}(0) &lt; 0$ thì tăng nhẹ <code>V2</code>) cho tới khi $V_{OD} = 0{,}00\text{ V}$; đo thế tại base vừa chỉnh để ghi thế offset lối vào $V_{OS}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đưa hai núm về $0\text{ V}$; giữ $V_{2} = 0\text{ V}$, tăng dần $V_{1}$ qua $10;\, 20;\, 40;\, 60;\, 100;\, 150;\, 200\text{ mV}$, ghi $V_{OD}$ vào Bảng 1: phải thấy $V_{OD}$ âm dần và bão hòa quanh $-4{,}80\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đưa $V_{1}$ về $0\text{ V}$; giữ $V_{1} = 0\text{ V}$, tăng dần $V_{2}$ qua $10;\, 20;\, 40;\, 60;\, 100;\, 150;\, 200\text{ mV}$, ghi vào Bảng 1: phải thấy $V_{OD}$ dương dần và bão hòa quanh $+4{,}80\text{ V}$.</li>
+</ul>
+<h3>2.2 Đo hệ số khuếch đại vi sai $A_{dm}$ với trở $R_{4}$ (mục 2.1.2 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; tháo dây <code>V1–A1</code>, <code>V2–A2</code> và vôn kế ở <code>C1–C2</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Cắm dây nối <strong><code>IN2–GND</code></strong> để nối đất AC cho <code>A2</code> qua tụ $C_{2}$ (để hở chốt đơn <code>J3</code> — xem Lưu ý mục 7).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đặt máy phát sóng sin $1\text{ kHz}$, $\pm 10\text{ mV}$ ($20{,}0\text{ mV}_{pp}$); kiểm tra chuẩn trên <code>CH1</code> rồi nối máy phát vào <code>IN1</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Chuyển <code>CH1</code> sang <code>C1</code> và <code>CH2</code> sang <code>C2</code>; <strong>bắt buộc đặt cả hai kênh ghép <code>AC</code></strong> để loại thế tĩnh $+9{,}60\text{ V}$. Bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Phải thấy sóng sin trên <code>C1</code> và <code>C2</code> ngược pha nhau $180^{\circ}$, biên độ mỗi kênh khoảng $0{,}930\text{ V}_{pp}$ ($v_{od} = v_{C1} + v_{C2} \approx 1{,}86\text{ V}_{pp}$, $|A_{dm}| \approx 93{,}0$). Ghi số liệu vào Bảng 2, 3.</li>
+</ul>
+<h3>2.3 Đo hệ số triệt đồng pha $A_{cm}$ và $CMRR$ với trở $R_{4}$ (mục 2.1.3 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; <strong>tháo dây nối đất <code>IN2–GND</code></strong> (và kiểm tra <code>J3</code> hở), sau đó cắm dây chập <code>IN1–IN2</code> để đưa cùng tín hiệu đồng pha vào cả hai ngõ.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ <code>CH1</code> tại <code>C1</code>, <code>CH2</code> tại <code>C2</code> ghép <code>AC</code>; bật nguồn và tăng biên độ máy phát lên $v_{ic} = 2{,}00\text{ V}_{pp}$ ($1\text{ kHz}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Phải thấy hai sóng trên <code>C1</code>, <code>C2</code> cùng pha nhau ($0^{\circ}$), biên độ mỗi kênh khoảng $0{,}425\text{ V}_{pp}$. Tính $v_{oc} = (v_{C1} + v_{C2})/2$, $|A_{cm,\text{đơn}}| = v_{oc}/v_{ic}$ và $CMRR_{\text{đơn}} = (|A_{dm}|/2)/|A_{cm,\text{đơn}}|$ vào Bảng 2, 3.</li>
+</ul>
+<h3>2.4 Thay trở $R_{4}$ bằng nguồn dòng <code>T3</code> (mục 2.2 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; tháo <code>J1</code>, cắm đóng <strong><code>J2</code></strong> (giữ <code>C1–B4</code> hở); lặp lại cấu hình vi sai (<code>IN2–GND</code> nối, tháo dây <code>IN1–IN2</code>, máy phát $20{,}0\text{ mV}_{pp}$ vào <code>IN1</code>). Bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Phải thấy sóng <code>C1</code>, <code>C2</code> ngược pha $180^{\circ}$, biên độ mỗi kênh khoảng $0{,}578\text{ V}_{pp}$ ($v_{od} \approx 1{,}16\text{ V}_{pp}$, $|A_{dm}| \approx 57{,}8$). Ghi vào Bảng 2, 3.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; tháo <code>IN2–GND</code>, nối chập <code>IN1–IN2</code>, tăng $v_{ic}$ lên $2{,}00\text{–}4{,}00\text{ V}_{pp}$ và bật nguồn đo đồng pha: biên độ ra sụt xuống gần $0$ (nhỏ hơn hẳn mức $0{,}425\text{ V}_{pp}$ của <code>J1</code>). Ghi số liệu vào Bảng 3.</li>
+</ul>
+<p><img alt="Đặc tuyến truyền đạt DC và dạng sóng vi sai, đồng pha của A3-2a" src="hinh/A3-2a_dac_tuyen.svg" /></p>
+<p><em>Đặc tuyến truyền đạt DC (<code>Bảng A3-B1</code>, <code>A3-B2</code>) và dạng sóng vi sai, đồng pha tính toán của tầng vi sai <code>A3-2</code>.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 ($\pm 12{,}0\text{ V}$, $\beta = 150$, $V_{BE} = 0{,}70\text{ V}$, $V_{A} = 80\text{ V}$, $R_{6} = 5{,}0\text{ k}\Omega$).</p>
+<p><strong>Bảng 1 — Đặc tuyến truyền đạt DC với <code>J1</code> (<code>Bảng A3-B1</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th style="text-align: right;">$V_{1}$ (mV)</th>
+<th style="text-align: right;">$V_{2}$ (mV)</th>
+<th style="text-align: right;">$V_{ID}$ (mV)</th>
+<th style="text-align: right;">$V_{OD}$ dự đoán (V)</th>
+<th>Số đo (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">$0$</td>
+<td style="text-align: right;">$200$</td>
+<td style="text-align: right;">$-200$</td>
+<td style="text-align: right;">$+4{,}80$</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$0$</td>
+<td style="text-align: right;">$150$</td>
+<td style="text-align: right;">$-150$</td>
+<td style="text-align: right;">$+4{,}78$</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$0$</td>
+<td style="text-align: right;">$100$</td>
+<td style="text-align: right;">$-100$</td>
+<td style="text-align: right;">$+4{,}61$</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$0$</td>
+<td style="text-align: right;">$60$</td>
+<td style="text-align: right;">$-60$</td>
+<td style="text-align: right;">$+3{,}95$</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$0$</td>
+<td style="text-align: right;">$40$</td>
+<td style="text-align: right;">$-40$</td>
+<td style="text-align: right;">$+3{,}12$</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$0$</td>
+<td style="text-align: right;">$20$</td>
+<td style="text-align: right;">$-20$</td>
+<td style="text-align: right;">$+1{,}77$</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$0$</td>
+<td style="text-align: right;">$10$</td>
+<td style="text-align: right;">$-10$</td>
+<td style="text-align: right;">$+0{,}92$</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$0$</td>
+<td style="text-align: right;">$0$</td>
+<td style="text-align: right;">$0$</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$10$</td>
+<td style="text-align: right;">$0$</td>
+<td style="text-align: right;">$+10$</td>
+<td style="text-align: right;">$-0{,}92$</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$20$</td>
+<td style="text-align: right;">$0$</td>
+<td style="text-align: right;">$+20$</td>
+<td style="text-align: right;">$-1{,}77$</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$40$</td>
+<td style="text-align: right;">$0$</td>
+<td style="text-align: right;">$+40$</td>
+<td style="text-align: right;">$-3{,}12$</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$60$</td>
+<td style="text-align: right;">$0$</td>
+<td style="text-align: right;">$+60$</td>
+<td style="text-align: right;">$-3{,}95$</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$100$</td>
+<td style="text-align: right;">$0$</td>
+<td style="text-align: right;">$+100$</td>
+<td style="text-align: right;">$-4{,}61$</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$150$</td>
+<td style="text-align: right;">$0$</td>
+<td style="text-align: right;">$+150$</td>
+<td style="text-align: right;">$-4{,}78$</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$200$</td>
+<td style="text-align: right;">$0$</td>
+<td style="text-align: right;">$+200$</td>
+<td style="text-align: right;">$-4{,}80$</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2 — Biên độ sóng AC ở $f = 1\text{ kHz}$</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Dự đoán ($\text{V}_{pp}$)</th>
+<th>Số đo ($\text{V}_{pp}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>J1</code> vi sai một kênh $v_{C1}$ ($v_{id} = 20\text{ mV}_{pp}$)</td>
+<td>$0{,}930$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J1</code> vi sai hai cực $v_{od}$ ($v_{id} = 20\text{ mV}_{pp}$)</td>
+<td>1,86</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J1</code> đồng pha $v_{oc}$ ($v_{ic} = 2{,}00\text{ V}_{pp}$)</td>
+<td>$0{,}425$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J2</code> vi sai một kênh $v_{C1}$ ($v_{id} = 20\text{ mV}_{pp}$)</td>
+<td>$0{,}578$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J2</code> vi sai hai cực $v_{od}$ ($v_{id} = 20\text{ mV}_{pp}$)</td>
+<td>1,16</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 3 — Hệ số khuếch đại và $CMRR$ đơn cực</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Thông số</th>
+<th>Dự đoán (lần)</th>
+<th>Số đo (lần)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>J1</code>: độ lợi vi sai $\lvert A_{dm}\rvert$</td>
+<td>93,0</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J1</code>: độ lợi đồng pha $\lvert A_{cm,\text{đơn}}\rvert$</td>
+<td>$0{,}212$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J1</code>: tỷ số $CMRR_{\text{đơn}}$</td>
+<td>219</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J2</code>: độ lợi vi sai $\lvert A_{dm}\rvert$</td>
+<td>57,8</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J2</code>: độ lợi đồng pha $\lvert A_{cm,\text{đơn}}\rvert$ (cận dưới $r_{o3}$)</td>
+<td>$0{,}0187$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J2</code>: tỷ số $CMRR_{\text{đơn}}$ (cận dưới $r_{o3}$)</td>
+<td>1548</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Với <code>J2</code>, mô hình đầy đủ xét hồi tiếp $R_{5}$ cho $|A_{cm,\text{đơn}}| = 2{,}37 \times 10^{-4}$ ($CMRR_{\text{đơn}} = 1{,}22 \times 10^{5}$); cột trên dùng cận dưới $r_{o3}$ để làm mức đối chiếu trực tiếp khi đo.</em></p>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn ($8$ ô dọc $\times$ $10$ ô ngang)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vào vi sai (<code>IN1</code>)</td>
+<td><code>CH1</code>, <code>AC</code></td>
+<td>$5\text{ mV/div}$, $0{,}2\text{ ms/div}$</td>
+<td>$20{,}0\text{ mV}_{pp}$ chiếm $4{,}00$ ô dọc; $1\text{ ms}$ chiếm $5{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Vào đồng pha (<code>IN1–IN2</code>)</td>
+<td><code>CH1</code>, <code>AC</code></td>
+<td>$0{,}5\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>$2{,}00\text{ V}_{pp}$ chiếm $4{,}00$ ô dọc</td>
+</tr>
+<tr>
+<td>Vi sai <code>J1</code> (<code>C1</code>, <code>C2</code>)</td>
+<td><code>CH1</code>, <code>CH2</code>, <code>AC</code></td>
+<td>$0{,}2\text{ V/div}$</td>
+<td>$0{,}930\text{ V}_{pp}$ chiếm $4{,}65$ ô dọc mỗi kênh, ngược pha $180^{\circ}$</td>
+</tr>
+<tr>
+<td>Vi sai <code>J2</code> (<code>C1</code>, <code>C2</code>)</td>
+<td><code>CH1</code>, <code>CH2</code>, <code>AC</code></td>
+<td>$0{,}2\text{ V/div}$</td>
+<td>$0{,}578\text{ V}_{pp}$ chiếm $2{,}89$ ô dọc mỗi kênh, ngược pha $180^{\circ}$</td>
+</tr>
+<tr>
+<td>Đồng pha <code>J1</code> (<code>C1</code>, <code>C2</code>)</td>
+<td><code>CH1</code>, <code>CH2</code>, <code>AC</code></td>
+<td>$0{,}1\text{ V/div}$</td>
+<td>$0{,}425\text{ V}_{pp}$ chiếm $4{,}25$ ô dọc, cùng pha $0^{\circ}$</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Đo DC mục <code>2.1</code>: đặt DVM đo $V_{OD}$ ở thang <code>20 V DC</code> (hoặc <code>2 V DC</code> quanh $0\text{ V}$); đo $V_{1}, V_{2}$ tại <code>A1, A2</code> bằng thang <code>200 mV DC</code> hoặc <code>2 V DC</code>.</em></p>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mất sạch tín hiệu cả ở <code>IN1</code> lẫn <code>C1</code>, <code>C2</code> khi đo đồng pha</td>
+<td>Quên tháo dây nối đất <code>IN2–GND</code> (hoặc <code>J3–GND</code>) trước khi nối chập <code>IN1–IN2</code></td>
+</tr>
+<tr>
+<td>Vạch sóng bay ra khỏi mép trên màn hình ở mục <code>2.2</code></td>
+<td><code>CH1</code> hoặc <code>CH2</code> đang ghép <code>DC</code> (thế tĩnh $+9{,}60\text{ V}$ / $+10{,}50\text{ V}$) → chuyển sang <code>AC</code></td>
+</tr>
+<tr>
+<td>$V_{OD} = 0\text{ V}$ mãi không đổi, <code>C1</code> và <code>C2</code> đứng ở $+12\text{ V}$</td>
+<td>Chưa cấp nguồn $-12\text{ V}$, hoặc đang mở cả <code>J1</code> và <code>J2</code></td>
+</tr>
+<tr>
+<td>Đóng <code>J2</code> nhưng $CMRR$ lại tụt ngang mức <code>J1</code></td>
+<td>Đang cắm đồng thời cả <code>J1</code> và <code>J2</code> → tháo <code>J1</code></td>
+</tr>
+<tr>
+<td>Không thấy sóng khi đo đồng pha</td>
+<td>Biên độ máy phát vẫn để $20\text{ mV}_{pp}$ → tăng lên $2{,}00\text{–}4{,}00\text{ V}_{pp}$</td>
+</tr>
+<tr>
+<td>Thế tĩnh <code>C1</code> lệch lên $+11{,}3\text{ V}$ và sóng <code>C1</code> nhỏ hơn <code>C2</code></td>
+<td>Quên tháo dây <code>C1–B4</code> → tháo rời hoàn toàn</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt $R_{4}$, hỏng <code>T1–T3</code>, sai cực nguồn): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 2-Bài 3 — khảo sát khuếch đại vi sai trên <code>A3-2</code>.</strong> Cấp $\pm 12\text{ V}$, giữ <code>C1–B4</code>, <code>J4</code>, <code>J5</code> hở. (1) Đo DC (<code>J1</code> đóng): nối <code>V1–A1</code>, <code>V2–A2</code>, đặt vôn kế giữa <code>C1–C2</code>; chỉnh <code>V1 = V2 = 0</code> đọc $V_{OD}(0)$, tăng biến trở phía collector cao hơn để $V_{OD} = 0$ đọc $V_{OS}$, vặn tăng <code>V1</code> hoặc <code>V2</code> để thấy bão hòa quanh $\pm 4{,}80\text{ V}$. (2) Vi sai AC (<code>J1</code> đóng, tháo <code>V1/V2</code>, nối <code>IN2–GND</code>): phát sin $1\text{ kHz}$, $20{,}0\text{ mV}_{pp}$ vào <code>IN1</code>, hai kênh <code>AC</code> tại <code>C1</code>, <code>C2</code> chỉ cho cán bộ sóng ngược pha $180^{\circ}$ ($\approx 0{,}930\text{ V}_{pp}$/kênh, $|A_{dm}| \approx 93{,}0$). (3) Đồng pha &amp; nguồn dòng: tháo <code>IN2–GND</code>, nối <code>IN1–IN2</code>, tăng $v_{ic} = 2{,}00\text{ V}_{pp}$ chỉ sóng cùng pha ($\approx 0{,}425\text{ V}_{pp}$ ở <code>J1</code>); tắt nguồn chuyển <code>J1</code> sang <code>J2</code> cho thấy sóng đồng pha sụt gần $0$.</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li><strong>Chốt đơn <code>J3</code> trên bo <code>A3-2</code>:</strong> Trên mạch in của ảnh bo <code>A3-2</code>, <code>J3</code> là chốt cắm đơn nối trực tiếp về <code>A2</code> (base <code>T2</code>, trước tụ $C_{2}$), còn <code>IN2</code> nằm phía sau tụ $C_{2} = 22\ \mu\text{F}$ và chốt <code>GND</code> nằm ngay dưới <code>J3</code>. Ở bước <code>2.2</code> và <code>2.4</code>, cắm dây <strong><code>IN2–GND</code></strong> để nối đất AC qua $C_{2}$ mà vẫn giữ đối xứng $R_{8} = 1\text{ k}\Omega$ (để trống <code>J3</code>); phải tháo dây này trước khi nối <code>IN1–IN2</code> đo đồng pha.</li>
+<li><strong>Khối <code>VDC SOURCES</code>:</strong> Hai núm vặn trên bo chỉ ghi <code>10k</code> / <code>10K</code> kèm vạch <code>MIN</code>–<code>MAX</code>. Vì tải $R_{1} = R_{8} = 1\text{ k}\Omega$ nén áp ra ở đầu thang, chỉ cần nhích nhẹ từ <code>MIN</code> đã quét hết vùng tuyến tính $\pm 20\text{ mV}$.</li>
+<li>Tài liệu không yêu cầu đo lại đặc tuyến DC cho <code>J2</code> (nếu đo tham chiếu, mức bão hòa là $\pm 2{,}99\text{ V}$); $CMRR$ quy chiếu thống nhất theo lối ra đơn cực.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

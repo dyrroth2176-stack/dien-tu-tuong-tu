@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A2-1 · Khảo sát đặc tuyến I–V của transistor BJT (NPN và PNP)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A2-1</div><h1>A2-1 · Khảo sát đặc tuyến I–V của transistor BJT (NPN và PNP)</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b2/A2-1/ly_thuyet">A2-1 · Khảo sát đặc tuyến I–V của transistor BJT (NPN và PNP)</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-2-1">Câu 1-Bài 2</h4>
+<blockquote>
+<p><strong>Câu 1-Bài 2</strong><br>
+a) Phần thực hành: Khảo sát họ đặc tuyến lối ra của transistor NPN/PNP trong sơ đồ A2-1<br>
+b) Giải thích nguyên lý hoạt động của mạch đo, vai trò các linh kiện trong mạch; cách xác định và điều khiển điểm làm việc tĩnh (Q-Point) và ảnh hưởng của nó lên tín hiệu ra của mạch khuếch đại.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Trước khi cấp nguồn, dùng DMM thang diode kiểm tra các tiếp giáp <code>B–E</code>, <code>B–C</code>, <code>C–E</code> của <code>C1815</code> (NPN) và <code>A1015</code> (PNP).</li>
+<li>Nối nguồn <code>+12V</code>/<code>GND</code> cho nhánh <code>(A)</code> (hoặc <code>-12V</code>/<code>GND</code> cho nhánh <code>(B)</code>), mắc đủ ba đồng hồ <code>uA</code>, <code>mA</code>, <code>V</code> đúng cực tính <code>+</code>/<code>-</code> in trên mặt bo.</li>
+<li>Chỉnh $P_{1}$ cố định lần lượt $I_{B} = 10;\; 20;\; 30;\; 40\text{ }\mu\text{A}$; với mỗi mức $I_{B}$, xoay $P_{2}$ quét $|V_{CE}|$ (đo dày điểm dưới $0{,}5\text{ V}$, thưa hơn từ $1\text{–}10\text{ V}$), ghi vào <code>Bảng A2-B1</code> (hoặc <code>Bảng A2-B2</code>), vẽ đồ thị và tính $\beta = \frac{\Delta I_{C}}{\Delta I_{B}}$.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý mạch đo và vai trò linh kiện:</em> Nhánh $R_{1}$ ($10\text{ k}\Omega$)–$P_{1}$ ($1\text{ k}\Omega$) chia áp từ $\pm 12\text{ V}$ tạo nguồn thế nhỏ $\le 1{,}09\text{ V}$ (lọc bởi $C_{1} = 1\text{ }\mu\text{F}$) cấp dòng base tinh chỉnh qua $R_{2} = 4{,}7\text{ k}\Omega$ và ampe kế $\mu\text{A}$. Nhánh collector gồm $P_{2}$ ($10\text{ k}\Omega$) và $R_{3}$ ($680\text{ }\Omega$) hạn dòng, thay đổi sụt áp trên $P_{2}$ để quét $V_{CE}$ đo bằng vôn kế <code>V</code> trong khi ampe kế $\text{mA}$ đo $I_{C}$.</li>
+<li><em>Cách xác định và điều khiển điểm tĩnh $Q(V_{CEQ}, I_{CQ})$:</em> Điểm $Q$ là giao điểm của <a href="../../Khai%20niem/Diem_lam_viec_duong_tai.html" class="wiki" data-id="Khai niem/Diem_lam_viec_duong_tai">đường tải tĩnh</a> $I_{C} = \frac{V_{CC} - V_{CE}}{R_{C} + R_{E}}$ với đường đặc tuyến ra ứng với $I_{BQ}$. Điều khiển $Q$ bằng hai tham số độc lập: chỉnh mạng thiên áp base (như $P_{1}$) để chọn đường $I_{BQ}$ (dịch $Q$ dọc theo đường tải), và chỉnh điện trở collector (như $P_{2}$) để thay đổi độ dốc đường tải.</li>
+<li><em>Ảnh hưởng lên tín hiệu ra mạch khuếch đại:</em> Trong vùng tích cực, $Q$ nằm chính giữa dải tuyến tính ($V_{CEQ} \approx V_{CC}/2 = 6\text{ V}$) cho biên độ sóng ra không méo cực đại. Nếu $Q$ lệch sang trái gần vùng bão hòa ($V_{CEQ}$ nhỏ), đáy âm sóng ra tại collector bị xén phẳng; nếu $Q$ lệch sang phải gần vùng cắt ($V_{CEQ} \approx V_{CC}$), đỉnh dương sóng ra bị xén phẳng.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao trong vùng bão hòa ($V_{CE} &lt; 0{,}3\text{ V}$), dù vẫn giữ nguyên $I_{B} = 40\text{ }\mu\text{A}$ mà dòng $I_{C}$ lại giảm mạnh thay vì bằng $\beta I_{B}$?</strong><ul>
+<li>Khi $V_{CE}$ giảm xuống dưới $V_{BE} \approx 0{,}65\text{ V}$, điện thế cực Collector thấp hơn cực Base ($V_{BC} = V_{BE} - V_{CE} &gt; 0$) khiến tiếp giáp <code>B–C</code> chuyển sang <strong>phân cực thuận</strong>. Miền Collector phun ngược hạt dẫn về Base triệt tiêu một phần dòng hạt phun từ Emitter, phá vỡ tỉ lệ $I_{C} = \beta I_{B}$ và kéo $I_{C}$ giảm nhanh về $0$ khi $V_{CE} \to 0$.</li>
+<li><em>Từ khóa cần nói:</em> tiếp giáp <code>B–C</code> phân cực thuận, phun ngược hạt dẫn, $I_{C} &lt; \beta I_{B}$.</li>
+</ul>
+</li>
+<li><strong>Vì sao trên bàn đo <code>A2-1</code>, ở mức $I_{B} = 40\text{ }\mu\text{A}$ dù đã vặn $P_{2}$ về $0\text{ }\Omega$ nhưng $V_{CE}$ vẫn không lên tới được $10\text{ V}$?</strong><ul>
+<li>Ngay cả khi $P_{2} = 0\text{ }\Omega$, trong nhánh collector vẫn còn điện trở bảo vệ cố định $R_{3} = 680\text{ }\Omega$. Với $\beta \approx 150$, dòng $I_{C} \approx 6{,}5\text{ mA}$ gây sụt áp $I_{C}R_{3} \approx 4{,}4\text{ V}$ trên $R_{3}$, nên điện áp còn lại đặt lên <code>C–E</code> tối đa chỉ đạt $12 - 4{,}4 = 7{,}6\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> điện trở bảo vệ $R_{3} = 680\text{ }\Omega$, đường tải giới hạn $V_{CE} = 12 - I_{C}R_{3}$.</li>
+</ul>
+</li>
+<li><strong>Tại sao các đường đặc tuyến trong vùng tích cực không nằm ngang tuyệt đối mà hơi nghiêng lên khi $V_{CE}$ tăng?</strong><ul>
+<li>Do <strong>hiệu ứng Early</strong> (điều biến bề rộng miền Base): khi $V_{CE}$ tăng, áp ngược trên tiếp giáp <code>B–C</code> lớn hơn làm vùng nghèo phình rộng, thu hẹp bề rộng hiệu dụng của miền Base. Hạt dẫn vượt qua Base nhanh hơn, ít tái hợp hơn nên $I_{C}$ tăng nhẹ tỉ lệ $(1 + V_{CE}/V_{A})$, tương ứng với điện trở ra hữu hạn $r_{o} \approx V_{A}/I_{C}$.</li>
+<li><em>Từ khóa cần nói:</em> hiệu ứng Early, điều biến bề rộng miền Base, điện áp Early $V_{A}$, điện trở ra $r_{o}$.</li>
+</ul>
+</li>
+<li><strong>Dùng công thức $\beta = \frac{I_{C1} - I_{C2}}{I_{B1} - I_{B2}}$ khác gì với $\beta_{DC} = \frac{I_{C}}{I_{B}}$? Khi nào hai giá trị gần bằng nhau?</strong><ul>
+<li>Công thức $\frac{\Delta I_{C}}{\Delta I_{B}}$ là <strong>hệ số khuếch đại dòng xoay chiều / vi phân ($\beta_{ac}$ hay $h_{fe}$)</strong> đo độ giãn giữa hai đường đặc tuyến, loại bỏ được thành phần dòng rò tối $I_{CE0}$. Trong vùng tích cực ở dải dòng trung bình ($1\text{–}10\text{ mA}$) nơi $I_{CE0} \ll I_{C}$ và $\beta$ biến thiên ít theo dòng, $\beta_{ac} \approx \beta_{DC}$ ($h_{fe} \approx h_{FE}$).</li>
+<li><em>Từ khóa cần nói:</em> $\beta_{ac}$ ($h_{fe}$) và $\beta_{DC}$ ($h_{FE}$), triệt dòng rò $I_{CE0}$.</li>
+</ul>
+</li>
+<li><strong>Nếu tăng $I_{B}$ lên mức cao và vặn $P_{2}$ về nhỏ, tại sao chỉ số $I_{C}$ trên đồng hồ lại nhích tăng chậm dù không đụng vào $P_{1}, P_{2}$?</strong><ul>
+<li>Do công suất tiêu tán $P_{C} = V_{CE}I_{C}$ làm nóng tinh thể bán dẫn BJT. Khi nhiệt độ tiếp giáp tăng, hệ số $\beta$ tăng và điện áp mở $V_{BE}$ giảm khoảng $-2\text{ mV}/^{\circ}\text{C}$ (xem <a href="../../Khai%20niem/Anh_huong_nhiet_do_diode.html" class="wiki" data-id="Khai niem/Anh_huong_nhiet_do_diode">ảnh hưởng nhiệt độ diode</a>), khiến cả $I_{B}$ lẫn $I_{C}$ trôi tăng dần theo thời gian.</li>
+<li><em>Từ khóa cần nói:</em> tự phát nóng $P_{C} = V_{CE}I_{C}$, hệ số nhiệt âm của $V_{BE}$, tăng $\beta$ theo nhiệt độ.</li>
+</ul>
+</li>
+<li><strong>Vì sao đồng hồ vôn kế <code>V</code> trên <code>A2-1</code> được mắc sau ampe kế <code>mA</code> (trực tiếp giữa Collector và <code>GND</code>) thay vì mắc trước ampe kế?</strong><ul>
+<li>Ampe kế số ở thang $\text{mA}$ có điện trở shunt nội cỡ vài $\Omega$ đến chục $\Omega$, gây sụt áp rơi trên ampe kế. Mắc vôn kế sau ampe kế cho phép đo đúng $V_{CE}$ thực tế (đặc biệt quan trọng trong vùng bão hòa $0{,}1\text{–}0{,}3\text{ V}$), trong khi dòng rẽ qua vôn kế $I_{V} = V_{CE}/10\text{ M}\Omega \le 1\text{ }\mu\text{A}$ hoàn toàn không đáng kể so với $I_{C}$ hàng $\text{mA}$.</li>
+<li><em>Từ khóa cần nói:</em> điện trở shunt của ampe kế, sai số vùng bão hòa, nội trở vôn kế $10\text{ M}\Omega$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

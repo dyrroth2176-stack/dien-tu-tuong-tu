@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<script>if (window.top !== window) document.documentElement.className = "nhung";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2SD468 — Transistor lưỡng cực BJT loại NPN khuếch đại công suất tần số thấp — Thư viện Điện tử tương tự</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<header><button id="nut-ben" aria-label="Mở danh mục">☰</button><a class="logo" href="../thu_vien.html">Điện tử tương tự</a>
+<input id="tim" type="search" placeholder="Tìm khái niệm…" autocomplete="off"><div id="ket-qua"></div></header>
+<div class="khung"><aside id="ben"><nav><a class="muc-lon" href="../thu_vien.html">Thư viện</a><details><summary>Khái niệm <span class='dem'>75</span></summary><ul><li><a href="../Khai%20niem/Anh_huong_nhiet_do_diode.html">Ảnh hưởng của nhiệt độ lên diode</a></li><li><a href="../Khai%20niem/BJT_lam_khoa.html">BJT làm khóa chuyển mạch điện tử</a></li><li><a href="../Khai%20niem/Bo_chia_ap.html">Bộ chia áp</a></li><li><a href="../Khai%20niem/Bo_cong.html">Bộ cộng điện áp (Mạch lấy tổng đại số)</a></li><li><a href="../Khai%20niem/Ghep_quang.html">Bộ ghép quang</a></li><li><a href="../Khai%20niem/Bo_logarit_ham_mu.html">Bộ lôgarit và hàm mũ</a></li><li><a href="../Khai%20niem/Bo_so_sanh.html">Bộ so sánh</a></li><li><a href="../Khai%20niem/Bo_tich_phan.html">Bộ tích phân</a></li><li><a href="../Khai%20niem/Bo_tru.html">Bộ trừ điện áp (Mạch khuếch đại hiệu)</a></li><li><a href="../Khai%20niem/Bo_vi_phan.html">Bộ vi phân</a></li><li><a href="../Khai%20niem/Chinh_luu.html">Chỉnh lưu</a></li><li><a href="../Khai%20niem/Cong_huong_LC.html">Cộng hưởng LC</a></li><li><a href="../Khai%20niem/Dac_tuyen_BJT.html">Đặc tuyến BJT</a></li><li><a href="../Khai%20niem/Dap_ung_tan_so.html">Đáp ứng tần số của bộ khuếch đại</a></li><li><a href="../Khai%20niem/Dat_ao.html">Đất ảo</a></li><li><a href="../Khai%20niem/Decibel.html">Decibel</a></li><li><a href="../Khai%20niem/Diem_lam_viec_duong_tai.html">Điểm làm việc và đường tải</a></li><li><a href="../Khai%20niem/Dien_tro_dong.html">Điện trở động của diode</a></li><li><a href="../Khai%20niem/Dieu_bien_AM.html">Điều biên AM</a></li><li><a href="../Khai%20niem/Dieu_khien_pha.html">Điều khiển pha</a></li><li><a href="../Khai%20niem/Dieu_kien_dao_dong.html">Điều kiện dao động</a></li><li><a href="../Khai%20niem/Dieu_tan_FM.html">Điều tần FM</a></li><li><a href="../Khai%20niem/Dinh_luat_Kirchhoff.html">Định luật Kirchhoff</a></li><li><a href="../Khai%20niem/Dinh_luat_Ohm.html">Định luật Ohm</a></li><li><a href="../Khai%20niem/LED.html">Diode phát quang (LED)</a></li><li><a href="../Khai%20niem/FET_lam_khoa.html">FET làm khóa tương tự</a></li><li><a href="../Khai%20niem/Ghep_tang.html">Ghép tầng trong bộ khuếch đại nhiều tầng</a></li><li><a href="../Khai%20niem/CMRR.html">Hệ số nén tín hiệu đồng pha (CMRR)</a></li><li><a href="../Khai%20niem/Hoi_tiep_am.html">Hồi tiếp âm trong mạch khuếch đại</a></li><li><a href="../Khai%20niem/Khuech_dai_CB.html">Khuếch đại Base chung (CB)</a></li><li><a href="../Khai%20niem/Khuech_dai_CC.html">Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</a></li><li><a href="../Khai%20niem/Khuech_dai_dao.html">Khuếch đại đảo dùng KĐTT</a></li><li><a href="../Khai%20niem/Khuech_dai_FET.html">Khuếch đại dùng FET (CS, CD, CG)</a></li><li><a href="../Khai%20niem/Khuech_dai_CE.html">Khuếch đại Emitter chung (CE)</a></li><li><a href="../Khai%20niem/KD_khong_dao_va_lap_lai.html">Khuếch đại không đảo và bộ lặp lại điện thế</a></li><li><a href="../Khai%20niem/KDTT_ly_tuong.html">Khuếch đại thuật toán lý tưởng</a></li><li><a href="../Khai%20niem/Khuech_dai_vi_sai.html">Khuếch đại vi sai dùng BJT</a></li><li><a href="../Khai%20niem/Loc_RC_bac_mot.html">Lọc RC bậc một</a></li><li><a href="../Khai%20niem/Loc_tu_gon_song.html">Lọc tụ gợn sóng</a></li><li><a href="../Khai%20niem/Da_hai_doi.html">Mạch đa hài đợi</a></li><li><a href="../Khai%20niem/Da_hai_BJT.html">Mạch đa hài tự dao động dùng BJT</a></li><li><a href="../Khai%20niem/Da_hai_KDTT.html">Mạch đa hài tự dao động dùng KĐTT</a></li><li><a href="../Khai%20niem/Dao_dong_LC.html">Mạch dao động LC</a></li><li><a href="../Khai%20niem/Dao_dong_RC.html">Mạch dao động RC</a></li><li><a href="../Khai%20niem/Mach_dich_muc.html">Mạch dịch mức</a></li><li><a href="../Khai%20niem/Mach_dieu_bien.html">Mạch điều biên</a></li><li><a href="../Khai%20niem/Mach_han_che_bien_do.html">Mạch hạn chế biên độ</a></li><li><a href="../Khai%20niem/Xung_rang_cua.html">Mạch tạo xung răng cưa</a></li><li><a href="../Khai%20niem/Mach_tuong_duong_Thevenin.html">Mạch tương đương Thevenin</a></li><li><a href="../Khai%20niem/May_phat_ham.html">Máy phát hàm dùng KĐTT</a></li><li><a href="../Khai%20niem/Mo_hinh_gan_dung_diode.html">Mô hình gần đúng diode</a></li><li><a href="../Khai%20niem/Mo_hinh_tin_hieu_nho_BJT.html">Mô hình tín hiệu nhỏ BJT</a></li><li><a href="../Khai%20niem/Nguon_dong_guong_dong.html">Nguồn dòng và gương dòng BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_BJT.html">Nguyên lý BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_xep_chong.html">Nguyên lý xếp chồng</a></li><li><a href="../Khai%20niem/On_ap_Zener.html">Ổn áp dùng diode Zener</a></li><li><a href="../Khai%20niem/Phan_cuc_BJT.html">Phân cực BJT</a></li><li><a href="../Khai%20niem/Phuong_trinh_Shockley.html">Phương trình Shockley</a></li><li><a href="../Khai%20niem/Qua_do_RC.html">Quá độ RC</a></li><li><a href="../Khai%20niem/Sai_so_DC_KDTT.html">Sai số một chiều (DC) của KĐTT: Điện áp lệch và dòng phân cực</a></li><li><a href="../Khai%20niem/Tach_song_duong_bao.html">Tách sóng đường bao</a></li><li><a href="../Khai%20niem/Thach_anh.html">Thạch anh và mạch dao động thạch anh</a></li><li><a href="../Khai%20niem/Thoi_gian_phuc_hoi_nguoc.html">Thời gian phục hồi ngược</a></li><li><a href="../Khai%20niem/Thyristor.html">Thyristor (SCR)</a></li><li><a href="../Khai%20niem/Tich_he_so_dai_thong.html">Tích hệ số khuếch đại – dải thông (GBW)</a></li><li><a href="../Khai%20niem/Tiep_giap_pn.html">Tiếp giáp p-n</a></li><li><a href="../Khai%20niem/Toc_do_bien_thien.html">Tốc độ biến thiên cực đại (Slew Rate)</a></li><li><a href="../Khai%20niem/MOSFET.html">Transistor trường cực cổng cách ly (MOSFET)</a></li><li><a href="../Khai%20niem/JFET.html">Transistor trường tiếp giáp (JFET)</a></li><li><a href="../Khai%20niem/Tri_hieu_dung_va_trung_binh.html">Trị hiệu dụng và giá trị trung bình</a></li><li><a href="../Khai%20niem/Triac.html">Triac</a></li><li><a href="../Khai%20niem/Trigger_Schmitt.html">Trigger Schmitt</a></li><li><a href="../Khai%20niem/Tro_khang_xoay_chieu.html">Trở kháng xoay chiều</a></li><li><a href="../Khai%20niem/Tu_dien_va_cuon_cam.html">Tụ điện và cuộn cảm</a></li><li><a href="../Khai%20niem/IC_555.html">Vi mạch định thời IC 555</a></li></ul></details><details open><summary>Linh kiện <span class='dem'>17</span></summary><ul><li><a href="../Linh%20kien/1N4001.html">1N4001 — Diode chỉnh lưu tiếp mặt Silic công dụng chung</a></li><li><a href="../Linh%20kien/1N4007.html">1N4007 — Diode chỉnh lưu tiếp mặt Silic điện áp ngược cao</a></li><li><a href="../Linh%20kien/1N4148.html">1N4148 — Diode chuyển mạch nhanh tín hiệu nhỏ Silic</a></li><li><a href="../Linh%20kien/2SA1015.html">2SA1015 — Transistor lưỡng cực BJT loại PNP tần số âm tần</a></li><li><a href="../Linh%20kien/2SC1815.html">2SC1815 — Transistor lưỡng cực BJT loại NPN tần số âm tần</a></li><li><a href="../Linh%20kien/2SC535.html">2SC535 — Transistor lưỡng cực BJT loại NPN cao tần VHF</a></li><li><a href="../Linh%20kien/2SC828.html">2SC828 — Transistor lưỡng cực BJT loại NPN tín hiệu nhỏ và chuyển mạch</a></li><li><a href="../Linh%20kien/2SD468.html" class=hien>2SD468 — Transistor lưỡng cực BJT loại NPN khuếch đại công suất tần số thấp</a></li><li><a href="../Linh%20kien/2SK30A.html">2SK30A — Transistor trường tiếp giáp N-JFET tín hiệu nhỏ tạp âm thấp</a></li><li><a href="../Linh%20kien/4N35.html">4N35 — Vi mạch ghép quang LED hồng ngoại – Phototransistor NPN</a></li><li><a href="../Linh%20kien/BS170.html">BS170 — Transistor trường N-MOSFET kênh cảm ứng tín hiệu nhỏ</a></li><li><a href="../Linh%20kien/BT136.html">BT136 — Triac cổng nhạy 4 góc phần tư 4 A</a></li><li><a href="../Linh%20kien/BT151.html">BT151 — Thyristor (SCR) công suất trung bình 12 A</a></li><li><a href="../Linh%20kien/BZX55C8V2.html">BZX55C8V2 — Diode Zener ổn áp 8,2 V – 500 mW</a></li><li><a href="../Linh%20kien/LM311.html">LM311 — Vi mạch so sánh điện áp vi sai chuyên dụng</a></li><li><a href="../Linh%20kien/LM555.html">LM555 — Vi mạch định thời đa năng (Timer 555)</a></li><li><a href="../Linh%20kien/LM741.html">LM741 — Bộ khuếch đại thuật toán đa dụng</a></li></ul></details><a class="muc-lon" href="../index.html#/bai">Bài học</a><ul class="bai"><li><a href="../index.html#/bai/1">Bài 1</a></li><li><a href="../index.html#/bai/2">Bài 2</a></li><li><a href="../index.html#/bai/3">Bài 3</a></li><li><a href="../index.html#/bai/4">Bài 4</a></li><li><a href="../index.html#/bai/5">Bài 5</a></li><li><a href="../index.html#/bai/6">Bài 6</a></li><li><a href="../index.html#/bai/7">Bài 7</a></li><li><a href="../index.html#/bai/8">Bài 8</a></li><li><a href="../index.html#/bai/9">Bài 9</a></li><li><a href="../index.html#/bai/10">Bài 10</a></li></ul></nav></aside><main><article><h1>2SD468 — Transistor lưỡng cực BJT loại NPN khuếch đại công suất tần số thấp</h1>
+<blockquote>
+<p>Dùng ở: Bài 9 (sơ đồ <code>A9-4</code>, transistor <code>T4</code>, in trên bo <code>D468</code>) — tầng khuếch đại dòng công suất trung bình đóng cắt dòng qua cuộn sơ cấp biến áp xung cách ly <code>TF1</code> ($3\text{ mH}$) để truyền chùm xung mồi $1\text{ kHz}$ sang kích mở cực điều khiển Gate của Thyristor công suất.</p>
+</blockquote>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Thông số</th>
+<th>Ký hiệu</th>
+<th>Giá trị</th>
+<th>Điều kiện đo</th>
+<th>Nguồn / Mục datasheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Điện áp đánh thủng Collector–Base cực đại</td>
+<td>$V_{CBO}$</td>
+<td>$25\text{ V}$</td>
+<td>Cực Emitter hở ($I_{E} = 0$)</td>
+<td>Hitachi / Renesas <code>2SD468</code>, <em>Absolute Maximum Ratings</em> (tr. 1)</td>
+</tr>
+<tr>
+<td>Điện áp đánh thủng Collector–Emitter cực đại</td>
+<td>$V_{CEO}$</td>
+<td>$20\text{ V}$</td>
+<td>Cực Base hở ($I_{B} = 0$)</td>
+<td>Hitachi / Renesas <code>2SD468</code>, <em>Absolute Maximum Ratings</em> (tr. 1)</td>
+</tr>
+<tr>
+<td>Điện áp đánh thủng Emitter–Base cực đại</td>
+<td>$V_{EBO}$</td>
+<td>$5\text{ V}$</td>
+<td>Cực Collector hở ($I_{C} = 0$)</td>
+<td>Hitachi / Renesas <code>2SD468</code>, <em>Absolute Maximum Ratings</em> (tr. 1)</td>
+</tr>
+<tr>
+<td>Dòng Collector liên tục cực đại</td>
+<td>$I_{C}$</td>
+<td>$1{,}0\text{ A}$</td>
+<td>Giới hạn tuyệt đối</td>
+<td>Hitachi / Renesas <code>2SD468</code>, <em>Absolute Maximum Ratings</em> (tr. 1)</td>
+</tr>
+<tr>
+<td>Dòng Collector đỉnh cực đại</td>
+<td>$I_{C(\text{peak})}$</td>
+<td>$1{,}5\text{ A}$</td>
+<td>Chế độ xung ngắn</td>
+<td>Hitachi / Renesas <code>2SD468</code>, <em>Absolute Maximum Ratings</em> (tr. 1)</td>
+</tr>
+<tr>
+<td>Công suất tiêu tán Collector cực đại</td>
+<td>$P_{C}$</td>
+<td>$0{,}9\text{ W}$ ($900\text{ mW}$)</td>
+<td>$T_{a} = 25^{\circ}\text{C}$</td>
+<td>Hitachi / Renesas <code>2SD468</code>, <em>Absolute Maximum Ratings</em> (tr. 1)</td>
+</tr>
+<tr>
+<td>Hệ số khuếch đại dòng một chiều</td>
+<td>$h_{FE}$</td>
+<td>$85\text{–}240$ (hạng <code>B</code>: $85\text{–}170$; hạng <code>C</code>: $120\text{–}240$)</td>
+<td>$V_{CE} = 2\text{ V}$, $I_{C} = 0{,}5\text{ A}$, $T_{a} = 25^{\circ}\text{C}$</td>
+<td>Hitachi / Renesas <code>2SD468</code>, <em>Electrical Characteristics</em> (tr. 2)</td>
+</tr>
+<tr>
+<td>Điện áp bão hòa Collector–Emitter</td>
+<td>$V_{CE(\text{sat})}$</td>
+<td>Điển hình $0{,}2\text{ V}$; tối đa $0{,}5\text{ V}$</td>
+<td>$I_{C} = 0{,}8\text{ A}$, $I_{B} = 0{,}08\text{ A}$</td>
+<td>Hitachi / Renesas <code>2SD468</code>, <em>Electrical Characteristics</em> (tr. 2)</td>
+</tr>
+<tr>
+<td>Điện áp Base–Emitter khi dẫn dòng lớn</td>
+<td>$V_{BE}$</td>
+<td>Điển hình $0{,}79\text{ V}$; tối đa $1{,}0\text{ V}$</td>
+<td>$V_{CE} = 2\text{ V}$, $I_{C} = 0{,}5\text{ A}$</td>
+<td>Hitachi / Renesas <code>2SD468</code>, <em>Electrical Characteristics</em> (tr. 2)</td>
+</tr>
+<tr>
+<td>Tần số chuyển tiếp</td>
+<td>$f_{T}$</td>
+<td>Điển hình $190\text{ MHz}$</td>
+<td>$V_{CE} = 2\text{ V}$, $I_{C} = 0{,}5\text{ A}$</td>
+<td>Hitachi / Renesas <code>2SD468</code>, <em>Electrical Characteristics</em> (tr. 2)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Ý nghĩa với bài thí nghiệm</h2>
+<ol>
+<li><strong>Khả năng chịu dòng lớn $I_{C} = 1{,}0\text{ A}$ và duy trì $h_{FE}$ cao ở dòng hàng trăm $\text{mA}$ trên sơ đồ <code>A9-4</code>:</strong>
+   Ở các transistor tín hiệu nhỏ như <a href="2SC828.html" class="wiki" data-id="Linh kien/2SC828">2SC828</a> ($I_{C,\max} = 50\text{ mA}$) hay <a href="2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a> ($I_{C,\max} = 150\text{ mA}$), khi dòng thu vượt vài chục $\text{mA}$, hệ số khuếch đại $h_{FE}$ suy giảm mạnh (hiệu ứng phun mức cao). Ngược lại, <code>2SD468</code> thuộc nhóm tiền khuếch đại công suất (<code>2SD</code> — NPN tần số thấp công suất): ngay tại mức dòng rất lớn $I_{C} = 500\text{ mA}$, $h_{FE}$ của nó vẫn giữ vững $85\text{–}240$, và ở $I_{C} = 800\text{ mA}$ điện áp bão hòa $V_{CE(\text{sat})}$ chỉ $0{,}2\text{ V}$ với khả năng tản nhiệt vỏ cao hơn gấp đôi TO-92 thường ($P_{C} = 900\text{ mW}$). Nhờ vậy, khi <a href="../Khai%20niem/BJT_lam_khoa.html" class="wiki" data-id="Khai niem/BJT_lam_khoa">BJT làm khóa</a> ở vị trí <code>T4</code>, nó bơm những xung dòng sắc, mạnh qua cuộn sơ cấp biến áp xung <code>TF1</code>, cảm ứng sang thứ cấp dòng kích $I_{G}$ dư sức vượt ngưỡng $I_{GT}$ để mồi chắc chắn cho <a href="../Khai%20niem/Thyristor.html" class="wiki" data-id="Khai niem/Thyristor">Thyristor</a> ngay ở đầu mỗi góc mở $\alpha$ trong mạch <a href="../Khai%20niem/Dieu_khien_pha.html" class="wiki" data-id="Khai niem/Dieu_khien_pha">điều khiển pha</a>.</li>
+<li><strong>Vì sao điện áp chịu đựng $V_{CEO} = 20\text{ V}$ của <code>2SD468</code> làm cho diode <a href="1N4007.html" class="wiki" data-id="Linh kien/1N4007">1N4007</a> (<code>D3</code>) trở thành linh kiện sống còn?</strong>
+   Hãy nhìn kỹ con số <strong>$V_{CEO} = 20\text{ V}$</strong> trong bảng giới hạn tuyệt đối của <code>2SD468</code>! Bản mạch <code>A9-4</code> đã cấp nguồn nuôi $+12\text{ V}$, nghĩa là khoảng dự trữ áp từ $+12\text{ V}$ tới ngưỡng đánh thủng $20\text{ V}$ của <code>T4</code> chỉ còn vẻn vẹn <strong>$8\text{ V}$</strong>! Nếu đứt hoặc hở chân diode hoàn năng <code>D3</code> (<code>1N4007</code>) mắc song song cuộn sơ cấp <code>TF1</code>, ngay ở sườn ngắt đầu tiên của xung $1\text{ kHz}$, gai áp tự cảm $L\,\frac{di}{dt}$ của cuộn dây $3\text{ mH}$ sẽ vọt lên hàng chục đến hàng trăm vôn, đánh thủng xuyên qua $V_{CEO} = 20\text{ V}$ của <code>2SD468</code> chỉ trong vài micro-giây. Đây là câu hỏi thực tế rất hay được hỏi khi vấn đáp vai trò từng linh kiện của sơ đồ <code>A9-4</code> (<code>Câu 2-Bài 9</code> Đề cương)!</li>
+</ol>
+<h2>Sơ đồ chân</h2>
+<ul>
+<li><strong>Quy ước ký hiệu Nhật Bản (JEITA/JIS):</strong> Tiền tố <code>2SD</code> chỉ transistor BJT Silic loại <strong>NPN</strong> âm tần / công suất; trên thân linh kiện và trên sơ đồ bo <code>AE-109</code> (<code>A9-4</code>) in rút gọn là <strong><code>D468</code></strong> (kèm hạng <code>B</code> hoặc <code>C</code>, ví dụ <code>D468 C</code>).</li>
+<li><strong>Kiểu đóng vỏ và thứ tự chân (vỏ nhựa </strong>TO-92MOD<strong> — thân trụ bán nguyệt cao hơn vỏ TO-92 thường một chút để tăng diện tích tản nhiệt $0{,}9\text{ W}$, theo datasheet Hitachi / Renesas <code>2SD468</code>):</strong>
+  Nhìn thẳng vào <strong>mặt vát phẳng có in chữ <code>D468</code></strong>, ba chân hướng thẳng xuống dưới, đếm từ <strong>trái sang phải</strong>:<ol>
+<li><strong>Chân 1 (trái):</strong> <strong>Emitter ($\text{E}$)</strong></li>
+<li><strong>Chân 2 (giữa):</strong> <strong>Collector ($\text{C}$)</strong></li>
+<li><strong>Chân 3 (phải):</strong> <strong>Base ($\text{B}$)</strong></li>
+</ol>
+</li>
+<li><strong>Cảnh báo khác thứ tự chân:</strong> Giữ đúng chuẩn chân Nhật Bản <strong><code>E – C – B</code></strong> (giống <code>2SC1815</code> và <code>2SC828</code>), khác thứ tự <code>E – B – C</code> của <code>2N2222A</code> và <code>C – B – E</code> của <code>BC337</code>.</li>
+</ul>
+<h2>Nguồn chính thức</h2>
+<ul>
+<li><strong>Renesas Electronics (kế thừa Hitachi Semiconductor) — Trang sản phẩm chính thức <code>2SD468 / 2SD468C</code>:</strong> <a href="https://www.renesas.com/en/products/discretes/transistors/bipolar-transistors/2sd468c-bipolar-small-signal-transistors" class="ngoai" target="_blank" rel="noopener">https://www.renesas.com/en/products/discretes/transistors/bipolar-transistors/2sd468c-bipolar-small-signal-transistors</a> (truy cập ngày 08/12/2026).</li>
+<li><strong>Renesas Electronics — Datasheet PDF chính hãng <code>2SD468</code>:</strong> <a href="https://www.renesas.com/en/document/dst/2sd468-datasheet" class="ngoai" target="_blank" rel="noopener">https://www.renesas.com/en/document/dst/2sd468-datasheet</a> (truy cập ngày 08/12/2026).</li>
+</ul><section class="nguoc"><h2>Liên quan (5)</h2><ul><li><a href="1N4007.html" class="wiki" data-id="Linh kien/1N4007">1N4007 — Diode chỉnh lưu tiếp mặt Silic điện áp ngược cao</a></li><li><a href="2SC828.html" class="wiki" data-id="Linh kien/2SC828">2SC828 — Transistor lưỡng cực BJT loại NPN tín hiệu nhỏ và chuyển mạch</a></li><li><a href="../bai/9/A9-4_ly_thuyet.html" class="wiki" data-id="bai/9/A9-4_ly_thuyet">A9-4 · Mạch điều khiển đồng bộ Thyristor theo góc pha</a></li><li><a href="../bai/9/2_van_dap.html" class="wiki" data-id="bai/9/2_van_dap">Câu 2-Bài 9 · Vấn đáp · Mạch điều khiển đồng bộ Thyristor theo góc pha</a></li><li><a href="../bai/9/datasheet.html" class="wiki" data-id="bai/9/datasheet">Datasheet linh kiện — Bài 9: Chuyển mạch quang và Thyristor, Triac</a></li></ul></section></article></main></div>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../";</script>
+<script src="../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 3-Bài 5 · Cho sơ đồ mạch A5-2, thực nghiệm mạch khuếch đại đảo và không đảo. Đo hệ số khuếch đại trong các trường hợp cụ thể</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Câu 3-Bài 5 · Vấn đáp</div><h1>Cho sơ đồ mạch A5-2, thực nghiệm mạch khuếch đại đảo và không đảo. Đo hệ số khuếch đại trong các trường hợp cụ thể</h1><ul class="de-cau"><li><b>a)</b> Phần thực hành: cho sơ đồ mạch A5-2, thực nghiệm mạch khuếch đại đảo và không đảo. Đo hệ số khuếch đại trong các trường hợp cụ thể.</li><li><b>b)</b> Giải thích nguyên lý hoạt động của mạch, vai trò các linh kiện trong mạch. Trong hai mạch khuếch đại (đảo, không đảo), mạch khuếch đại nào không phụ thuộc vào trở nguồn tín hiệu?</li><li><b>c)</b> Câu hỏi tùy chọn của cán bộ hỏi thi.</li></ul><p class="mach-cau">Mạch trên bo: <a target="_top" href="../../index.html#b5/A5-2/ly_thuyet">A5-2 · Bộ khuếch đại không đảo và khuếch đại đảo dùng KĐTT</a>. Lý thuyết của mạch xem ở chế độ Lý thuyết.</p></section><article>
+<blockquote>
+<p>Mạch <code>A5-2</code> · <a href="A5-2_ly_thuyet.html" class="wiki" data-id="bai/5/A5-2_ly_thuyet">Lý thuyết A5-2</a> · <a href="A5-2_lab.html" class="wiki" data-id="bai/5/A5-2_lab">Lab A5-2</a></p>
+</blockquote>
+<h2>1. Ý chính</h2>
+<ul>
+<li>Mảng <code>A5-2</code> dùng một <a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a> ($\pm 12\text{ V}$) với $R_{1} = 1{,}0\text{ k}\Omega$ và $4$ nấc hồi tiếp <code>K1</code>–<code>K4</code> ($1{,}0;\; 2{,}0;\; 5{,}1;\; 10\text{ k}\Omega$) để khảo sát hai cấu hình có <a href="../../Khai%20niem/Hoi_tiep_am.html" class="wiki" data-id="Khai niem/Hoi_tiep_am">hồi tiếp âm</a>.</li>
+<li><strong>Khuếch đại không đảo</strong> (<code>J1</code> + <code>J3</code> đóng, <code>J2</code> mở): sóng ra cùng pha với $A_{d} = 1 + R_{f}/R_{1}$ ($+2{,}00;\; +3{,}00;\; +6{,}10;\; +11{,}0$), luôn lớn hơn $A_{t} = R_{f}/R_{1}$ đúng $1$ đơn vị.</li>
+<li><strong>Khuếch đại đảo</strong> (<code>J2</code> đóng, <code>J1</code> + <code>J3</code> mở): chân 2 thành <a href="../../Khai%20niem/Dat_ao.html" class="wiki" data-id="Khai niem/Dat_ao">đất ảo</a> ($v_{-} \approx 0\text{ V}$), sóng ra ngược pha $180^{\circ}$ với $A_{d} = -R_{f}/R_{1}$ ($-1{,}00;\; -2{,}00;\; -5{,}10;\; -10{,}0$).</li>
+<li>Trong hai cấu hình chuẩn, <strong>mạch không đảo không phụ thuộc trở nguồn $R_{s}$</strong> vì $R_{\text{in}}$ cực lớn ($i_{+} \approx 0$); mạch đảo phụ thuộc trực tiếp theo $A_{v} = -\frac{R_{f}}{R_{1} + R_{s}}$.</li>
+<li>Với sóng vuông $10\text{ kHz}$ tại <code>K4</code> ($500\text{ mV}$), sườn xung vát nghiêng $20{,}0\text{–}22{,}0\ \mu\text{s}$ thành hình thang do <a href="../../Khai%20niem/Toc_do_bien_thien.html" class="wiki" data-id="Khai niem/Toc_do_bien_thien">tốc độ biến thiên</a> $SR = 0{,}50\text{ V}/\mu\text{s}$.</li>
+</ul>
+<h2>2. a) Phần thực hành</h2>
+<p>Làm và nói theo thứ tự:</p>
+<ol>
+<li>Cấp nguồn $\pm 12\text{ V}$, nối chung <code>GND</code>. Đặt máy phát sóng vuông $10\text{ kHz}$ vào <code>IN/A</code> và <code>CH1</code>, <code>OUT C</code> vào <code>CH2</code> (cùng ghép <code>DC</code> hoặc <code>AC</code>, tắt nút đảo kênh).</li>
+<li><strong>Khuếch đại không đảo (3.1):</strong> Đóng <code>J1</code> và <code>J3</code> (mở <code>J2</code>), lần lượt đóng từng jumper <code>K1</code>–<code>K4</code>; quét $V_{\text{in}}$ từ $100\text{ mV}$ đến $500\text{ mV}$, chỉ cho cán bộ sóng ra cùng pha với $A_{d} = 1 + R_{f}/R_{1}$ (<code>K2</code> cho $+3{,}00$, <code>K4</code> cho $+11{,}0$).</li>
+<li><strong>Khuếch đại đảo (3.2):</strong> Tắt nguồn, <strong>mở cả <code>J1</code> và <code>J3</code> trước</strong> rồi mới đóng <code>J2</code>, bật nguồn; lặp lại phép đo trên <code>K1</code>–<code>K4</code>, chỉ cho cán bộ sóng ra ngược pha $180^{\circ}$ với $|A_{d}| = R_{f}/R_{1}$ (<code>K2</code> cho $-2{,}00$, <code>K4</code> cho $-10{,}0$).</li>
+<li><strong>Kiểm chứng đất ảo:</strong> Ở nấc <code>K4</code>, đặt que <code>CH2</code> (thang $50\text{ mV/div}$) chạm trực tiếp chân 2 <code>IC1</code> (đầu phải $R_{1}$), chỉ cho cán bộ biên độ chỉ còn $10{,}0\text{–}50{,}0\text{ mV}$ ở $10\text{ kHz}$, nhỏ hơn $V_{\text{out}}$ khoảng $100$ lần.</li>
+</ol>
+<p>Thao tác chi tiết: <a href="A5-2_lab.html" class="wiki" data-id="bai/5/A5-2_lab">Lab A5-2</a> mục 6.</p>
+<h2>3. b) Trả lời mẫu</h2>
+<h3>3.1 Nguyên lý</h3>
+<p>Cả hai cấu hình áp dụng hai quy tắc vàng của <a href="../../Khai%20niem/KDTT_ly_tuong.html" class="wiki" data-id="Khai niem/KDTT_ly_tuong">KĐTT lý tưởng</a>: $v_{-} \approx v_{+}$ và $i_{-} \approx i_{+} \approx 0$. Ở <a href="../../Khai%20niem/KD_khong_dao_va_lap_lai.html" class="wiki" data-id="Khai niem/KD_khong_dao_va_lap_lai">khuếch đại không đảo</a> (<code>J1</code> + <code>J3</code>), tín hiệu vào chân 3 và hồi tiếp chia áp qua $R_{f}$–$R_{1}$ cho $A_{d} = 1 + R_{f}/R_{1}$ cùng pha. Ở <a href="../../Khai%20niem/Khuech_dai_dao.html" class="wiki" data-id="Khai niem/Khuech_dai_dao">khuếch đại đảo</a> (<code>J2</code>), chân 2 thành đất ảo ($0\text{ V}$) nên dòng $v_{\text{in}}/R_{1}$ rẽ hết qua $R_{f}$, cho $A_{d} = -R_{f}/R_{1}$ ngược pha $180^{\circ}$. Cấu hình <strong>không đảo</strong> chuẩn <strong>không phụ thuộc $R_{s}$</strong> vì $R_{\text{in}}$ vô cùng lớn ($i_{+} \approx 0$); mạch đảo có $R_{\text{in}} = R_{1}$ nên $A_{v} = -\frac{R_{f}}{R_{1} + R_{s}}$.</p>
+<h3>3.2 Vai trò linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Vai trò</th>
+<th>Bỏ đi hoặc thay đổi thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IC1</code> (<code>LM741</code>)</td>
+<td>Khuếch đại vi sai vòng hở lớn ($A_{0} = 2 \times 10^{5}$), giữ $v_{-} \approx v_{+}$</td>
+<td>Mất hồi tiếp âm: đầu ra lập tức bão hòa $\pm 10{,}8\text{ V}$</td>
+</tr>
+<tr>
+<td><code>J1</code>, <code>J2</code>, <code>J3</code></td>
+<td>Chọn cấu hình vào không đảo (<code>J1</code> + <code>J3</code>) hoặc đảo (<code>J2</code>)</td>
+<td>Đóng đồng thời <code>J2</code> và <code>J3</code>: ngắn mạch thẳng <code>IN/A</code> xuống <code>GND</code></td>
+</tr>
+<tr>
+<td>$R_{1}$ ($1{,}0\text{ k}\Omega$)</td>
+<td>Điện trở vào (đảo) hoặc nhánh dưới cầu chia hồi tiếp (không đảo)</td>
+<td>Mở <code>J3</code> ở mạch không đảo ($R_{1} \to \infty$): mạch thành bộ lặp lại thế $A_{d} = +1{,}00$</td>
+</tr>
+<tr>
+<td>$R_{2}$ ($1{,}0\text{ k}\Omega$)</td>
+<td>Nối đất cố định chân 3, thoát dòng $I_{B+}$ và bù sai số phân cực</td>
+<td>Hở $R_{2}$ ở mạch đảo: chân 3 lơ lửng khiến đầu ra trôi vào bão hòa</td>
+</tr>
+<tr>
+<td><code>R3</code>–<code>R6</code> (<code>K1</code>–<code>K4</code>)</td>
+<td>Đặt $4$ nấc trở hồi tiếp $R_{f} = 1{,}0;\; 2{,}0;\; 5{,}1;\; 10\text{ k}\Omega$</td>
+<td>Đóng $2$ jumper <code>K</code> cùng lúc: $R_{f}$ mắc song song, độ lợi nhỏ hơn cả <code>K1</code></td>
+</tr>
+<tr>
+<td>$C_{1}$ ($4{,}7\text{ pF}$)</td>
+<td>Bù pha tần số cao ($f_{p} = 3{,}39\text{ MHz}$ tại <code>K4</code>) chống tự kích</td>
+<td>Thay thành $4{,}7\text{ nF}$: $f_{p}$ tụt xuống $3{,}39\text{ kHz}$, làm tròn sóng vuông thành tam giác</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tín hiệu thu được</h3>
+<p>Sóng ra ở <code>K1</code>–<code>K3</code> giữ dạng vuông; tại <code>K4</code> ($500\text{ mV}$) thành hình thang với sườn $22{,}0\ \mu\text{s}$ (không đảo) và $20{,}0\ \mu\text{s}$ (đảo). Bảng $4$ nấc tại $V_{\text{in}} = 500\text{ mV}$:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nấc ($R_{f}$)</th>
+<th>Không đảo ($A_{d}$ / $V_{\text{out}}$)</th>
+<th>Đảo ($A_{d}$ / $\lvert V_{\text{out}}\rvert$)</th>
+<th>$BW_{f}$ (kHz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>K1</code> ($1{,}0\text{ k}\Omega$)</td>
+<td>$+2{,}00$ / $1{,}00\text{ V}$</td>
+<td>$-1{,}00$ / $500\text{ mV}$</td>
+<td>$500$</td>
+</tr>
+<tr>
+<td><code>K2</code> ($2{,}0\text{ k}\Omega$)</td>
+<td>$+3{,}00$ / $1{,}50\text{ V}$</td>
+<td>$-2{,}00$ / $1{,}00\text{ V}$</td>
+<td>$333$</td>
+</tr>
+<tr>
+<td><code>K3</code> ($5{,}1\text{ k}\Omega$)</td>
+<td>$+6{,}10$ / $3{,}05\text{ V}$</td>
+<td>$-5{,}10$ / $2{,}55\text{ V}$</td>
+<td>$164$</td>
+</tr>
+<tr>
+<td><code>K4</code> ($10\text{ k}\Omega$)</td>
+<td>$+11{,}0$ / $5{,}50\text{ V}$</td>
+<td>$-10{,}0$ / $5{,}00\text{ V}$</td>
+<td>$90{,}9$</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Đặc tuyến và dạng sóng tính toán cho mảng A5-2" src="hinh/A5-2_dac_tuyen.svg" /></p>
+<p><em>(Hình (a): sóng vuông $10\text{ kHz}$ tại <code>K4</code>; (b): $\lvert A_{d}\rvert$ so với $A_{t}$; (c): ảnh hưởng $R_{s}$; (d): băng thông <code>K1</code>–<code>K4</code>.)</em></p>
+<h3>3.4 Công thức viết lên giấy</h3>
+<ul>
+<li>$A_{d,\text{KĐ}} = 1 + \dfrac{R_{f}}{R_{1}} = 1 + A_{t}$ — hệ số khuếch đại mạch không đảo ($R_{f} \in \{R_{3}, R_{4}, R_{5}, R_{6}\}$).</li>
+<li>$A_{d,\text{đảo}} = -\dfrac{R_{f}}{R_{1}} = -A_{t}$; khi có trở nguồn $R_{s}$: $A_{v} = -\dfrac{R_{f}}{R_{1} + R_{s}}$ — hệ số khuếch đại mạch đảo.</li>
+<li>$BW_{f} = \dfrac{GBW}{1 + R_{f}/R_{1}}$ ($GBW = 1{,}00\text{ MHz}$) — băng thông vòng kín của cả hai mạch.</li>
+</ul>
+<h2>4. c) Câu hỏi thêm của cán bộ</h2><p class="goi-y">Tự trả lời trước, rồi bấm vào câu hỏi để xem đáp án.</p>
+<details class="hoi"><summary>Tại sao ở mạch không đảo (<code>Bảng A5-B4</code>), $A_{d}$ luôn lệch với $A_{t} = R_{k}/R_{1}$ và sai số giảm dần từ <code>K1</code> tới <code>K4</code>?</summary><div class="dap">
+<p>Mạch không đảo có hệ số lý thuyết $A_{d} = 1 + R_{f}/R_{1} = 1 + A_{t}$, luôn lớn hơn $A_{t}$ đúng $1$ đơn vị. Nếu coi chúng bằng nhau thì sai số tương đối $\frac{A_{d} - A_{t}}{A_{d}} = \frac{1}{1 + A_{t}}$ lần lượt bằng $50{,}0\%$ (<code>K1</code>), $33{,}3\%$ (<code>K2</code>), $16{,}4\%$ (<code>K3</code>) và $9{,}09\%$ (<code>K4</code>), giảm dần khi $R_{f} \gg R_{1}$.</p>
+<p><strong>Từ khóa:</strong> số hạng $+1$, sai số $50{,}0\%$ xuống $9{,}09\%$.</p>
+</div></details><details class="hoi"><summary>Tại sao đo điểm đất ảo <code>I-</code> ở mục 3.2 với sóng vuông $10\text{ kHz}$ tại <code>K4</code> lại thấy biên độ $10{,}0\text{–}50{,}0\text{ mV}$ kèm gai sườn thay vì $0\text{ V}$ tuyệt đối?</summary><div class="dap">
+<p>Ở $10\text{ kHz}$, độ lợi vòng hở của <code>LM741</code> đã giảm từ $2 \times 10^{5}$ xuống $|A| \approx 1\text{ MHz} / 10\text{ kHz} = 100$, nên $|v_{-}| = |v_{\text{out}}|/100$ đạt $10{,}0\text{–}50{,}0\text{ mV}$ cho hài cơ bản (chỉ ở DC mới là $5{,}0\text{–}25{,}0\ \mu\text{V}$). Ngoài ra, trong $20{,}0\ \mu\text{s}$ sườn xung bị chặn bởi $SR$, đầu ra không theo kịp bước nhảy nên nút <code>I-</code> nhô thành gai xung tức thời.</p>
+<p><strong>Từ khóa:</strong> $|A(10\text{ kHz})| \approx 100$, $v_{-} = -v_{\text{out}}/A$, gai sườn Slew Rate.</p>
+</div></details><details class="hoi"><summary>Trên bo <code>A5-2</code> có $R_{2} = 1{,}0\text{ k}\Omega$ hàn cố định từ chân 3 xuống đất — điều này có làm thay đổi kết luận về trở nguồn $R_{s}$ ở Câu 3b không?</summary><div class="dap">
+<p>Xét cấu hình khuếch đại không đảo chuẩn thì chân 3 không có trở rẽ nhỏ xuống đất nên hoàn toàn độc lập với $R_{s}$. Riêng trên bo <code>A5-2</code>, $R_{2} = 1{,}0\text{ k}\Omega$ được hàn cố định để bù dòng phân cực cho chế độ đảo; nếu tính từ sức điện động nguồn có $R_{s} = 50\ \Omega$, $R_{2}$ tạo cầu chia áp $\frac{R_{2}}{R_{2} + R_{s}} = 0{,}952$ (giảm $4{,}76\%$) trước chân 3, còn đo $V_{\text{in}}$ ngay tại chốt <code>IN/A</code> thì $A_{d}$ không đổi.</p>
+<p><strong>Từ khóa:</strong> cấu hình chuẩn không có trở rẽ, $R_{2} = 1{,}0\text{ k}\Omega$ cố định trên bo, chia áp $0{,}952$.</p>
+</div></details><details class="hoi"><summary>Vì sao sóng vuông $10\text{ kHz}$ tại nấc <code>K4</code> ($500\text{ mV}$) lại bị vát nghiêng hai sườn thành hình thang?</summary><div class="dap">
+<p>Tốc độ biến thiên của <code>LM741</code> bị giới hạn ở $SR = 0{,}50\text{ V}/\mu\text{s}$. Ở nấc <code>K4</code> không đảo ($V_{\text{out}} = \pm 5{,}50\text{ V}$, bước nhảy $\Delta V = 11{,}0\text{ V}$), mỗi sườn xung mất $\Delta t_{\text{sườn}} = 11{,}0 / 0{,}50 = 22{,}0\ \mu\text{s}$ trên $50{,}0\ \mu\text{s}$ nửa chu kỳ (còn mạch đảo $\pm 5{,}00\text{ V}$ mất $20{,}0\ \mu\text{s}$), tạo rõ dạng hình thang.</p>
+<p><strong>Từ khóa:</strong> $SR = 0{,}50\text{ V}/\mu\text{s}$, sườn nghiêng $22{,}0\ \mu\text{s}$ / $20{,}0\ \mu\text{s}$.</p>
+</div></details><details class="hoi"><summary>Tính nhẩm độ lợi thực từ sức điện động của mạch đảo nấc <code>K4</code> ($R_{6} = 10\text{ k}\Omega, R_{1} = 1{,}0\text{ k}\Omega$) khi nguồn phát có nội trở $R_{s} = 600\ \Omega$?</summary><div class="dap">
+<p>Vì nút chân 2 là đất ảo $0\text{ V}$, nội trở $R_{s}$ mắc nối tiếp thẳng với $R_{1}$ nên $A_{v} = -\frac{10}{1{,}0 + 0{,}6} = -6{,}25$ (hụt $37{,}5\%$ so với $-10{,}0$). Ngay cả với máy phát thông dụng $R_{s} = 50\ \Omega$, độ lợi cũng sụt xuống $-9{,}52$ (hụt $4{,}76\%$).</p>
+<p><strong>Từ khóa:</strong> $A_{v} = -R_{f}/(R_{1} + R_{s})$, $-6{,}25$ (hụt $37{,}5\%$).</p>
+</div></details><details class="hoi"><summary>Tính nhẩm băng thông $-3\text{ dB}$ của cả hai mạch trên <code>A5-2</code> tại nấc <code>K4</code> ($R_{6} = 10\text{ k}\Omega$) và nấc <code>K1</code> ($R_{3} = 1{,}0\text{ k}\Omega$)?</summary><div class="dap">
+<p>Băng thông chia cho độ lợi nhiễu $G_{n} = 1 + R_{f}/R_{1}$ chứ không chia cho $|A_{v}|$. Với <code>LM741</code> ($GBW = 1{,}00\text{ MHz}$), tại <code>K4</code> ($G_{n} = 11$) cả hai mạch đều có $BW_{f} = 1{,}00\text{ MHz}/11 \approx 90{,}9\text{ kHz}$; tại <code>K1</code> ($G_{n} = 2$) băng thông bằng $500\text{ kHz}$.</p>
+<p><strong>Từ khóa:</strong> độ lợi nhiễu $G_{n} = 1 + R_{f}/R_{1}$, $90{,}9\text{ kHz}$ và $500\text{ kHz}$.</p>
+</div></details><details class="hoi"><summary>Nếu quên đóng jumper <code>J3</code> khi làm mạch không đảo (chỉ đóng <code>J1</code>), hoặc đóng cùng lúc <code>K1</code> và <code>K2</code>, thì $A_{d}$ bằng bao nhiêu?</summary><div class="dap">
+<p>Khi hở <code>J3</code>, đầu trái $R_{1}$ hở mạch ($R_{1} \to \infty$) nên toàn bộ $v_{\text{out}}$ hồi tiếp về chân 2, biến mạch thành bộ lặp lại thế với $A_{d} = +1{,}00$ ở mọi nấc <code>K1</code>–<code>K4</code>. Khi đóng đồng thời <code>K1</code> ($1{,}0\text{ k}\Omega$) và <code>K2</code> ($2{,}0\text{ k}\Omega$), hai trở mắc song song cho $R_{f} = 0{,}667\text{ k}\Omega$, làm độ lợi nhỏ hơn cả <code>K1</code> ($+1{,}67$ hoặc $-0{,}667$).</p>
+<p><strong>Từ khóa:</strong> hở <code>J3</code> thành lặp lại thế $+1{,}00$, đóng kép <code>K</code> giảm $R_{f}$ song song.</p>
+</div></details><details class="hoi"><summary>Quên mở <code>J1</code> khi đóng <code>J2</code> sang mạch đảo (đã mở <code>J3</code>) thì sóng ra có dạng gì?</summary><div class="dap">
+<p>Lúc này cả chân 3 (<code>+</code>) lẫn đầu trái $R_{1}$ cùng nhận tín hiệu $v_{\text{in}}$. Nhờ hồi tiếp âm, ngắn mạch ảo ép $v_{-} = v_{+} = v_{\text{in}}$ nên dòng qua $R_{1}$ và $R_{f}$ đều bằng $0$, khiến lối ra giữ đúng $A_{d} = +1{,}00$ cùng pha ở mọi nấc <code>K1</code>–<code>K4</code>.</p>
+<p><strong>Từ khóa:</strong> $v_{-} = v_{+} = v_{\text{in}}$, $i_{R1} = 0$, $A_{d} = +1{,}00$.</p>
+</div></details><details class="hoi"><summary>Làm sao để vừa đảo pha tín hiệu vừa có trở vào lớn không phụ thuộc $R_{s}$?</summary><div class="dap">
+<p>Không nên tăng $R_{1}$ quá lớn tùy tiện vì kéo theo $R_{f}$ hàng $\text{M}\Omega$ làm tăng nhiễu nhiệt, sai số dòng phân cực $I_{B-}$ và bị điện dung ký sinh bóp băng thông. Giải pháp chuẩn là đặt một <a href="../../Khai%20niem/KD_khong_dao_va_lap_lai.html" class="wiki" data-id="Khai niem/KD_khong_dao_va_lap_lai">bộ lặp lại điện thế</a> làm tầng đệm ngay trước $R_{1}$ của mạch khuếch đại đảo để cách ly hoàn toàn $R_{s}$.</p>
+<p><strong>Từ khóa:</strong> tầng đệm lặp lại thế, tránh tăng $R_{1}, R_{f}$ hàng $\text{M}\Omega$.</p>
+</div></details><details class="hoi"><summary>Bo <code>A5-2</code> không có chốt tròn <code>I-</code> thì đặt que <code>CH2</code> ở đâu và thang đo nào để đo đất ảo ở nấc <code>K4</code>?</summary><div class="dap">
+<p>Chạm đầu que <code>CH2</code> trực tiếp vào <strong>chân 2 của <code>IC1</code></strong> hoặc đầu bên phải điện trở $R_{1}$ (kẹp đất tại chốt <code>GND</code>). Đặt ghép <code>DC</code>, thang nhạy <code>50 mV/div</code>: ở mức vào $500\text{ mV}$, hài cơ bản $10\text{ kHz}$ đỉnh $50{,}0\text{ mV}$ cách vạch giữa $1{,}00$ ô, vẫn còn khoảng trống màn hình cho các gai sườn Slew Rate.</p>
+<p><strong>Từ khóa:</strong> chạm chân 2 <code>IC1</code>, thang <code>50 mV/div</code>, đỉnh $50{,}0\text{ mV}$ tại $500\text{ mV}$.</p>
+</div></details><details class="hoi"><summary>Khi đo mạch đảo mục 3.2, cài đặt dao động ký thế nào để không nhìn nhầm thành cùng pha?</summary><div class="dap">
+<p>Đặt <code>CH1</code> và <code>CH2</code> cùng chế độ ghép (<code>DC</code> hoặc <code>AC</code>), tắt nút đảo kênh (<code>Invert</code>) trên <code>CH2</code>, và chỉnh hai vệt $0\text{ V}$ trùng vạch giữa màn trước khi cấp sóng. Đặt <code>CH1</code> thang <code>0,2 V/div</code>, <code>CH2</code> thang <code>0,5 V/div</code> (<code>K1</code>, <code>K2</code>) hoặc <code>2 V/div</code> (<code>K3</code>, <code>K4</code>), thời gian <code>20 µs/div</code> ($1$ chu kỳ $100\ \mu\text{s}$ chiếm $5{,}00$ ô ngang).</p>
+<p><strong>Từ khóa:</strong> tắt <code>Invert</code> trên <code>CH2</code>, cùng ghép, vệt giữa $0\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Đang đo không đảo chuyển sang đóng <code>J2</code> mà quên tháo <code>J3</code> thì trên màn hình thấy hiện tượng gì?</summary><div class="dap">
+<p>Cả <code>CH1</code> (<code>IN/A</code>) lẫn <code>CH2</code> (<code>OUT C</code>) lập tức tụt về $0\text{ V}$ mất sạch tín hiệu. Vì <code>J2</code> nối <code>IN/A</code> tới đầu trái $R_{1}$ còn <code>J3</code> nối điểm đó thẳng xuống <code>GND</code>, đóng đồng thời <code>J2</code> và <code>J3</code> sẽ làm ngắn mạch trực tiếp máy phát xuống đất.</p>
+<p><strong>Từ khóa:</strong> ngắn mạch <code>IN/A</code> xuống <code>GND</code>, mất tín hiệu cả hai kênh.</p>
+</div></details><details class="hoi"><summary>Nếu tăng biên độ vào lên $1{,}50\text{ V}$ ở nấc <code>K4</code> mạch đảo (nguồn $\pm 12\text{ V}$), đầu ra và chân <code>I-</code> thay đổi thế nào?</summary><div class="dap">
+<p>Đầu ra không lên tới $\pm 15\text{ V}$ mà bị cắt phẳng ở $\pm 10{,}8\text{ V}$, đồng thời nút <code>I-</code> mất tính chất đất ảo. Khi đầu ra ghim ở $-10{,}8\text{ V}$ với đầu vào $+1{,}50\text{ V}$, cặp $R_{1}$–$R_{6}$ chia áp kéo thế chân 2 vọt lên $+0{,}382\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> bão hòa $\pm 10{,}8\text{ V}$, mất đất ảo, $v_{-} = +0{,}382\text{ V}$.</p>
+</div></details><details class="hoi"><summary>So sánh ảnh hưởng của $V_{OS}$ và $CMRR$ giữa hai mạch không đảo và đảo trên cùng nấc <code>K1</code> ($1{,}0\text{ k}\Omega / 1{,}0\text{ k}\Omega$)?</summary><div class="dap">
+<p>Ở cả hai mạch, điện áp lệch $V_{OS}$ đều bị khuếch đại theo độ lợi nhiễu $1 + R_{f}/R_{1} = 2$ lần (không phải $1$ lần ở mạch đảo). Về tín hiệu đồng pha, mạch đảo giữ hai chân ở $0\text{ V}$ nên miễn nhiễm với sai số <code>CMRR</code> của IC, còn mạch không đảo có $v_{cm} \approx v_{\text{in}}$ nên chịu sai số nhỏ do <code>CMRR</code> hữu hạn.</p>
+<p><strong>Từ khóa:</strong> $V_{OS}$ nhân $G_{n} = 2$, mạch đảo miễn nhiễm <code>CMRR</code> ($v_{cm} \approx 0$).</p>
+</div></details><details class="hoi"><summary>Nêu vị trí chân 2, 3, 6 của <code>LM741</code> trên <code>A5-2</code> và giải thích vì sao tài liệu ghi "nối <code>K</code> với <code>K1</code>–<code>K4</code>" nhưng trên bo lại là các jumper?</summary><div class="dap">
+<p>Nhìn từ mặt trên với rãnh khuyết hướng lên, chân 2 (<code>IN−</code>) nối $R_{1}$ và thanh hồi tiếp, chân 3 (<code>IN+</code>) nối <code>J1</code> và $R_{2}$, chân 6 (<code>OUT</code>) nối <code>OUT C</code>, chân 7 là <code>+12V</code> và chân 4 là <code>-12V</code>. Trên bo thực tế <code>A5-2</code>, <code>K1</code>–<code>K4</code> là $4$ jumper 2 chân độc lập nối tiếp sẵn với <code>R3</code>–<code>R6</code>, chỉ cần cắm nắp jumper vào đúng một cặp chân.</p>
+<p><strong>Từ khóa:</strong> chân 2 <code>IN−</code>, chân 3 <code>IN+</code>, chân 6 <code>OUT</code>, <code>K1</code>–<code>K4</code> là jumper 2 chân.</p>
+</div></details><details class="hoi"><summary>Điện trở cố định $R_{2} = 1{,}0\text{ k}\Omega$ bù dòng phân cực $I_{B+}$ khớp chính xác nhất ở nấc nào trong <code>K1</code>–<code>K4</code>, và nếu nối thẳng chân 3 xuống <code>GND</code> ở <code>K4</code> thì $I_{B}$ gây lệch đầu ra bao nhiêu?</summary><div class="dap">
+<p>Trở tương đương nhìn từ chân 2 ở chế độ đảo là $R_{1} \parallel R_{f}$, trải từ $0{,}50\text{ k}\Omega$ (<code>K1</code>) tới $0{,}91\text{ k}\Omega$ (<code>K4</code>), nên $R_{2} = 1{,}0\text{ k}\Omega$ cân bằng sát nhất tại nấc <code>K4</code>. Nếu nối thẳng chân 3 xuống <code>GND</code> (không có $R_{2}$) ở <code>K4</code>, dòng phân cực điển hình $I_{B} \approx 80\text{ nA}$ nhân $0{,}91\text{ k}\Omega$ tạo lệch vào dưới $0{,}1\text{ mV}$ và lệch ra chưa tới $1\text{ mV}$ — nhỏ hơn nhiều so với sai số từ $V_{OS}$.</p>
+<p><strong>Từ khóa:</strong> $R_{1} \parallel R_{f} = 0{,}50\text{–}0{,}91\text{ k}\Omega$, khớp nhất ở <code>K4</code>, $I_{B}$ lệch ra dưới $1\text{ mV}$.</p>
+</div></details><details class="hoi"><summary>Ở nấc <code>K4</code> với sóng vuông $10\text{ kHz}$ biên độ nhỏ $100\text{ mV}$ (chưa chạm ngưỡng $SR$), tại sao hai góc xung ra vẫn hơi bo tròn so với <code>K1</code>?</summary><div class="dap">
+<p>Ở nấc <code>K4</code>, băng thông $-3\text{ dB}$ vòng kín bị bóp xuống còn $BW_{f} = 90{,}9\text{ kHz}$ (trong khi <code>K1</code> rộng tới $500\text{ kHz}$). Tín hiệu cơ bản $10\text{ kHz}$ vẫn qua đủ biên độ, nhưng các hài bậc cao ($90\text{ kHz}, 110\text{ kHz}\dots$) của sóng vuông bị suy giảm bởi $BW_{f}$, làm bo tròn nhẹ hai góc xung ngay cả khi chưa vướng $SR$.</p>
+<p><strong>Từ khóa:</strong> <code>K4</code> $BW_{f} = 90{,}9\text{ kHz}$, cắt hài bậc cao của sóng vuông.</p>
+</div></details><details class="hoi"><summary>Tại sao mạch không đảo <code>K1</code> ($A_{d} = +2{,}00$) và mạch đảo <code>K2</code> ($A_{d} = -2{,}00$) có cùng độ lớn độ lợi $|A_{d}| = 2$, nhưng băng thông $-3\text{ dB}$ của <code>K2</code> ($333\text{ kHz}$) lại hẹp hơn <code>K1</code> ($500\text{ kHz}$)?</summary><div class="dap">
+<p>Băng thông vòng kín phụ thuộc vào hệ số hồi tiếp $\beta$ (tức độ lợi nhiễu $G_{n} = 1 + R_{f}/R_{1}$), không phụ thuộc $|A_{d}|$. Cùng đạt $|A_{d}| = 2$, mạch không đảo <code>K1</code> chỉ cần $R_{f}/R_{1} = 1{,}00 \implies G_{n} = 2$ ($BW_{f} = 500\text{ kHz}$), còn mạch đảo <code>K2</code> phải dùng $R_{f}/R_{1} = 2{,}00 \implies G_{n} = 3$ nên băng thông chỉ còn $333\text{ kHz}$.</p>
+<p><strong>Từ khóa:</strong> độ lợi nhiễu $G_{n} = 1 + R_{f}/R_{1}$, <code>K1</code> không đảo $500\text{ kHz}$ vs <code>K2</code> đảo $333\text{ kHz}$.</p>
+</div></details><h2>5. Lỗi hay gặp khi trả lời</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nói sai</th>
+<th>Nói đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Mạch không đảo trên <code>A5-2</code> dùng <code>K1</code> có $A_{d} = 1{,}00$"</td>
+<td>$A_{d} = 1 + R_{f}/R_{1} = 2{,}00$, luôn lớn hơn $A_{t} = R_{f}/R_{1}$ đúng $1$ đơn vị</td>
+</tr>
+<tr>
+<td>"Mạch đảo có $R_{\text{in}}$ vô cùng lớn như bản thân IC <code>LM741</code>"</td>
+<td>Chân 2 là đất ảo $0\text{ V}$ nên trở vào mạch đảo chỉ bằng $R_{1} = 1{,}0\text{ k}\Omega$, phụ thuộc trực tiếp $R_{s}$</td>
+</tr>
+<tr>
+<td>"Chuyển từ không đảo sang đảo chỉ cần đóng thêm <code>J2</code>"</td>
+<td>Bắt buộc tháo cả <code>J1</code> và <code>J3</code> trước rồi mới đóng <code>J2</code> để không chập máy phát</td>
+</tr>
+<tr>
+<td>"Đo nút đất ảo thấy sóng $10\text{–}50\text{ mV}$ là IC hỏng"</td>
+<td>Ở $10\text{ kHz}$ độ lợi hở giảm còn $\lvert A\rvert \approx 100$ nên $\lvert v_{-}\rvert = \lvert v_{\text{out}}\rvert/100$ đạt cỡ vài chục milivôn kèm gai $SR$</td>
+</tr>
+</tbody>
+</table></div></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

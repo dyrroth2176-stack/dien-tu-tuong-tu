@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A2-2 · Khuếch đại Emitter chung (CE) và hồi tiếp âm</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A2-2</div><h1>A2-2 · Khuếch đại Emitter chung (CE) và hồi tiếp âm</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b2/A2-2/ly_thuyet">A2-2 · Khuếch đại Emitter chung (CE) và hồi tiếp âm</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-2-2">Câu 2-Bài 2</h4>
+<blockquote>
+<p><strong>Câu 2-Bài 2</strong><br>
+a) Phần thực hành: Khảo sát mạch khuếch đại dùng transistor mắc theo kiểu Emitter chung có hồi tiếp âm qua trở R4 trong sơ đồ hình A2-2.<br>
+b) Giải thích nguyên lý hoạt động của mạch, vai trò các linh kiện trong mạch. Cách điều chỉnh điểm làm việc tĩnh  (Q-Point) trong mạch và giải thích ảnh hưởng của nó lên tín hiệu ra của mạch.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp <code>+12V</code>/<code>GND</code> cho <code>A2-2</code>; đóng <strong><code>J1</code> và <code>J5</code></strong>, <strong>để hở <code>J8</code>, <code>J7</code>, <code>J2</code>, <code>J9</code></strong> (giữ nguyên điện trở hồi tiếp $R_{4} = 1\text{ k}\Omega$ trong mạch AC).</li>
+<li>Đặt máy phát sin $1\text{ kHz}, 50\text{ mV}_{pp}$ nối vào <code>IN/A</code> và <code>CH1</code>; nối <code>OUT/C</code> vào <code>CH2</code>.</li>
+<li>Dùng vôn kế kẹp giữa <code>C</code> và <code>E</code> chỉnh $P_{1}, P_{2}$ đặt $Q$ lần lượt ở chính giữa ($V_{CE} \approx 6\text{ V}$), lệch trái ($V_{CE} \to 0\text{ V}$), lệch phải ($V_{CE} \to 12\text{ V}$), đo biên độ $V_{\text{out}}$ và tính $A = V_{\text{out}}/V_{\text{in}}$.</li>
+<li>Tại $Q$ chính giữa, tăng dần $V_{\text{in}}$ để xác định ngưỡng bắt đầu méo xén; nếu được yêu cầu, đo thêm đáp ứng tần số (<code>Bảng A2-B4</code>) và tổng trở vào (<code>Bảng A2-B7</code>).</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý &amp; vai trò linh kiện:</em> Tín hiệu vào qua $C_{1}$ điều khiển $i_{b}$, sinh ra $i_{c} = \beta i_{b}$ qua $P_{2}$ tạo sóng ra ngược pha $180^{\circ}$ sau $C_{3}$. Điện trở $R_{4} = 1\text{ k}\Omega$ không nối tụ thoát vừa tạo hồi tiếp âm DC ổn nhiệt, vừa tạo hồi tiếp âm AC dòng–nối tiếp: $v_{e} = i_{e}R_{4}$ chống lại $v_{b}$, ghìm độ lợi ở $A_{v} \approx -R_{C}/R_{4}$ ổn định, tăng $R_{\text{in}}$ và mở rộng băng thông. $R_{8}, C_{4}$ lọc nguồn; $P_{1}, R_{3}$ tạo cầu chia áp phân cực; $P_{2}$ làm trở gánh collector.</li>
+<li><em>Điều chỉnh $Q$ và ảnh hưởng lên sóng ra:</em> Chỉnh $P_{1}$ thay đổi $I_{BQ}$ (dịch $Q$ dọc đường tải), chỉnh $P_{2}$ thay đổi $R_{C}$ (đổi độ dốc đường tải và $V_{CEQ}$). Đặt $Q$ ở giữa ($V_{CEQ} \approx 6\text{ V}$) cho dải dao động không méo cực đại; lệch trái chạm bão hòa gây xén đáy âm, lệch phải chạm vùng cắt gây xén đỉnh dương.</li>
+</ul>
+</li>
+</ul>
+<h4 id="cau-2-3">Câu 3-Bài 2</h4>
+<blockquote>
+<p><strong>Câu 3-Bài 2</strong><br>
+d) Phần thực hành: Khảo sát mạch khuếch đại dùng transistor mắc theo kiểu Emitter chung không có hồi tiếp âm trong sơ đồ hình A2-2.<br>
+a) Giải thích nguyên lý hoạt động của mạch, vai trò các linh kiện trong mạch. Cách điều chỉnh điểm làm việc tĩnh  (Q-Point) trong mạch và giải thích ảnh hưởng của nó lên tín hiệu ra của mạch.<br>
+b) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<p><em>(Nhãn gốc trong đề cương in nhầm thứ tự <code>d) a) b)</code>, nội dung vẫn tương ứng ba phần thực hành / giải thích / cán bộ hỏi thêm.)</em></p>
+<ul>
+<li><strong>d) Phần thực hành cần làm:</strong><ol>
+<li>Từ cấu hình <code>J1, J5</code> đã thiết lập điểm tĩnh $Q$ ở chính giữa ($V_{CE} \approx 6\text{ V}$), <strong>đóng thêm <code>J8</code></strong> để mắc tụ thoát $C_{2} = 22\text{ }\mu\text{F}$ song song với $R_{4}$ (khử hồi tiếp âm AC, ứng với Kiểu 2; nếu thực hiện theo mục 2.3 dùng <code>J7</code> phải chỉnh lại $P_{1}, P_{2}$ để giữ $V_{CE} \approx 6\text{ V}$).</li>
+<li>Cấp sóng sin $1\text{ kHz}, 50\text{ mV}_{pp}$ (hoặc $20\text{–}30\text{ mV}_{pp}$ nếu sóng ra chạm méo), đo $V_{\text{out}}$ và tính $A_{v}$ khi hở <code>J9</code> (Kiểu 2) và khi đóng <code>J9</code> nối tải $R_{7} = 10\text{ k}\Omega$ (Kiểu 3).</li>
+<li>So sánh độ lợi tăng vọt, tổng trở vào giảm thấp và băng thông hẹp hơn so với trường hợp có hồi tiếp âm ở <code>Câu 2-Bài 2</code>.</li>
+</ol>
+</li>
+<li><strong>a) Giải thích:</strong><ul>
+<li><em>Nguyên lý &amp; vai trò linh kiện:</em> Khi đóng <code>J8</code>, tụ $C_{2} = 22\text{ }\mu\text{F}$ nối tắt cực Emitter xuống đất xoay chiều ($v_{e} = 0$) nhưng vẫn hở mạch với dòng DC, nên độ ổn nhiệt DC của $R_{4}$ còn nguyên trong khi hồi tiếp âm AC bị triệt tiêu. Toàn bộ $v_{b}$ rơi trực tiếp trên tiếp giáp <code>B–E</code>, nâng hệ số khuếch đại lên $A_{v} = -g_{m}(R_{C} \parallel R_{7})$ nhưng làm $R_{\text{in}} = R_{B} \parallel r_{\pi}$ giảm mạnh, dễ méo phi tuyến và giảm $f_{H}$ do hiệu ứng Miller.</li>
+<li><em>Điều chỉnh $Q$ và ảnh hưởng lên sóng ra:</em> Giống <code>Câu 2-Bài 2</code>, chỉnh $P_{1}, P_{2}$ đưa $V_{CEQ} \approx 6\text{ V}$ (cần chỉnh tinh hơn vì $|A_{v}|$ lớn nên chỉ lệch $Q$ nhẹ hoặc tăng $V_{\text{in}}$ quá $50\text{–}60\text{ mV}_{pp}$ là sóng ra lập tức bị xén đáy do bão hòa hoặc xén đỉnh do cắt).</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Khi đóng <code>J8</code> mắc tụ thoát $C_{2} = 22\text{ }\mu\text{F}$ song song $R_{4}$, điểm làm việc tĩnh $Q$ có bị dịch chuyển không? Nếu đóng <code>J7</code> thì sao?</strong><ul>
+<li>Đóng <code>J8</code> <strong>không làm đổi $Q$</strong>, vì ở chế độ một chiều ($\omega = 0$) tụ $C_{2}$ hở mạch tuyệt đối nên toàn bộ $I_{EQ}$ vẫn chảy qua $R_{4} = 1\text{ k}\Omega$. Ngược lại, đóng <code>J7</code> nối tắt thẳng chân Emitter xuống <code>GND</code> sẽ loại bỏ $R_{4}$ cả về DC lẫn AC, làm $I_{C}$ tăng đột biến và đẩy <code>T1</code> sang vùng bão hòa nếu không chỉnh lại $P_{1}, P_{2}$.</li>
+<li><em>Từ khóa cần nói:</em> tụ $C_{2}$ hở mạch DC / nối tắt AC, <code>J7</code> nối tắt cả DC lẫn AC, giữ nguyên ổn nhiệt DC.</li>
+</ul>
+</li>
+<li><strong>Tại sao cùng là hồi tiếp âm nhưng hồi tiếp 1 qua $R_{4}$ (Kiểu 5) làm tăng $R_{\text{in}}$, còn hồi tiếp 2 qua $R_{2}$ (Kiểu 6) lại làm giảm $R_{\text{in}}$?</strong><ul>
+<li>Điện trở $R_{4}$ tạo hồi tiếp <strong>dòng–nối tiếp</strong> (trừ áp nối tiếp trong vòng vào, giảm dòng $i_{b}$ nên $R_{\text{in}}$ tăng thành $R_{B} \parallel [r_{\pi} + (\beta + 1)R_{4}]$). Ngược lại, $R_{2}$ từ Collector về Base là hồi tiếp <strong>áp–song song</strong> (trừ dòng song song tại nút Base): chênh áp lớn $v_{b} - v_{c} = (1 + |A_{v}|)v_{b}$ rút thêm dòng qua $R_{2}$, tương đương một trở nhỏ $R_{2}/(1+|A_{v}|)$ mắc song song cửa vào làm $R_{\text{in}}$ tụt mạnh.</li>
+<li><em>Từ khóa cần nói:</em> nối tiếp tăng $R_{\text{in}}$, song song giảm $R_{\text{in}}$, hiệu ứng Miller điện trở $R_{2}/(1+|A_{v}|)$.</li>
+</ul>
+</li>
+<li><strong>Ở <code>Bảng A2-B7</code>, tại sao Kiểu 7 có cả $R_{2}$ (làm giảm $R_{\text{in}}$) mà tổng trở vào dự đoán vẫn lớn gấp hơn $3$ lần Kiểu 4?</strong><ul>
+<li>Ở Kiểu 7, sự có mặt của $R_{4}$ đã hạ $|A_{v7}|$ từ $174$ xuống chỉ còn $2{,}84$, nên điện trở Miller của $R_{2}$ không còn là $588\text{ }\Omega$ mà tăng lên tới $R_{2}/(1 + 2{,}84) \approx 26{,}0\text{ k}\Omega$. Khi đó nhánh $R_{\text{in},b} \approx 154\text{ k}\Omega$ song song với $R_{3} = 10\text{ k}\Omega$ và $26\text{ k}\Omega$ vẫn cho $R_{\text{in},7} = 6{,}90\text{ k}\Omega \gg R_{\text{in},4} = 1{,}96\text{ k}\Omega$.</li>
+<li><em>Từ khóa cần nói:</em> $|A_{v7}|$ nhỏ làm $R_{2,\text{Miller}}$ lớn ($\approx 26\text{ k}\Omega$), tác dụng tăng $R_{\text{in}}$ của $R_{4}$ thắng áp đảo.</li>
+</ul>
+</li>
+<li><strong>Vì sao khi đo <code>Bảng A2-B4</code> (Kiểu 1, không có tụ thoát $C_{2}$) ở $100\text{ Hz}$ biên độ hầu như chưa giảm, trong khi ở Kiểu 4 (có tụ thoát $C_{2}$) biên độ ở $100\text{ Hz}$ lại tụt mạnh hơn $4$ lần?</strong><ul>
+<li>Ở Kiểu 1 chỉ có tụ ghép $C_{1} = 22\text{ }\mu\text{F}$ nhìn thấy tổng trở lớn $R_{\text{in},1} \approx 7{,}7\text{ k}\Omega$, nên tần số cắt dưới chỉ $f_{L1} \approx 0{,}93\text{ Hz} \ll 100\text{ Hz}$. Ở Kiểu 4 có tụ thoát $C_{2} = 22\text{ }\mu\text{F}$ nhìn vào chân Emitter có điện trở động nhỏ $r_{e} \approx 17\text{ }\Omega$, đẩy cực cắt dưới lên tới $f_{L4} \approx 430\text{ Hz} &gt; 100\text{ Hz}$.</li>
+<li><em>Từ khóa cần nói:</em> $R_{\text{eq},E} \approx r_{e} \approx 17\text{ }\Omega$ nhỏ, cực $f_{LE} \approx 430\text{ Hz}$ thống trị dải thấp.</li>
+</ul>
+</li>
+<li><strong>Tại sao trong mục 2.1 tài liệu yêu cầu đóng <code>J1, J5</code> rồi vặn $P_{2}$ để dịch $Q$ sang trái/phải, nhưng đồng thời biên độ sóng ra ở Kiểu 1 cũng thay đổi ngay cả khi chưa bị xén?</strong><ul>
+<li>Vì $P_{2}$ chính là điện trở tải collector $R_{C}$, còn hệ số khuếch đại ở Kiểu 1 là $A_{v1} \approx -R_{C}/R_{4}$. Khi tăng $P_{2}$ để kéo $Q$ sang trái ($V_{CEQ}$ giảm), $R_{C}$ lớn lên làm $|A_{v1}|$ tăng theo; ngược lại giảm $P_{2}$ để đưa $Q$ sang phải ($V_{CEQ}$ tăng) thì $R_{C}$ nhỏ đi làm $|A_{v1}|$ giảm theo.</li>
+<li><em>Từ khóa cần nói:</em> $P_{2}$ đóng hai vai trò vừa đặt đường tải $Q$ vừa quyết định độ lợi $-R_{C}/R_{4}$.</li>
+</ul>
+</li>
+<li><strong>Vì sao mục 2.3.1 dùng sóng vuông thay vì sóng sin để khảo sát ảnh hưởng của hồi tiếp âm?</strong><ul>
+<li>Sóng vuông chứa vô số hài bậc lẻ ở tần số cao và có hai mức biên độ phẳng, nên chỉ cần nhìn một hình xung trên dao động ký là phát hiện ngay đồng thời ba hiện tượng: độ lợi vòng hở quá lớn gây xén đỉnh, băng thông hẹp làm tù sườn xung (tăng thời gian lên), và méo pha tần số thấp làm nghiêng nóc xung. Khi có hồi tiếp âm, xung vuông lập tức phẳng nóc và sắc sườn hơn rõ rệt.</li>
+<li><em>Từ khóa cần nói:</em> phổ hài bậc cao của sóng vuông, thời gian lên liên hệ với $f_{H}$, độ nghiêng nóc liên hệ với $f_{L}$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

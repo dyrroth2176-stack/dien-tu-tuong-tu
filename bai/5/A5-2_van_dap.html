@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A5-2 · Bộ khuếch đại không đảo và khuếch đại đảo dùng KĐTT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A5-2</div><h1>A5-2 · Bộ khuếch đại không đảo và khuếch đại đảo dùng KĐTT</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b5/A5-2/ly_thuyet">A5-2 · Bộ khuếch đại không đảo và khuếch đại đảo dùng KĐTT</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-5-3">Câu 3-Bài 5</h4>
+<blockquote>
+<p><strong>Câu 3-Bài 5:</strong><br>
+a) Phần thực hành: cho sơ đồ mạch A5-2, thực nghiệm mạch khuếch đại đảo và không đảo. Đo hệ số khuếch đại trong các trường hợp cụ thể.<br>
+b) Giải thích nguyên lý hoạt động của mạch, vai trò các linh kiện trong mạch. Trong hai mạch khuếch đại (đảo, không đảo), mạch khuếch đại nào không phụ thuộc vào trở nguồn tín hiệu?<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp nguồn $\pm 12\text{ V}$ cho <code>A5-2</code>; đặt máy phát sóng vuông $10\text{ kHz}$, nối vào <code>IN A</code> và <code>CH1</code>, nối <code>OUT C</code> vào <code>CH2</code>.</li>
+<li><strong>Khuếch đại không đảo:</strong> Đóng <code>J1</code>, <code>J3</code> (mở <code>J2</code>); lần lượt đóng từng jumper <code>K1</code>–<code>K4</code>, quét $V_{\text{in}}$ từ $100\text{ mV}$ tới $500\text{ mV}$, đo $V_{\text{out}}$ (cùng pha) và tính $A_{d} = V_{\text{out}}/V_{\text{in}}$ (<code>Bảng A5-B4</code>).</li>
+<li><strong>Khuếch đại đảo:</strong> Tháo <code>J1</code>, <code>J3</code>, đóng <code>J2</code>; lặp lại đo trên 4 nấc <code>K1</code>–<code>K4</code> (ngược pha $180^{\circ}$), đo thêm $V_{\text{in}-}$ tại chân 2 <code>IC1</code> để kiểm chứng đất ảo (<code>Bảng A5-B5</code>).</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý:</em> Cả hai mạch đều dùng hồi tiếp âm qua $R_{f}$ (<code>R3</code>–<code>R6</code>) để thiết lập ngắn mạch ảo $v_{-} \approx v_{+}$ và $i_{-} \approx i_{+} \approx 0$ (mục 3): mạch không đảo chia áp $v_{\text{out}}$ về chân 2 qua $R_{f}$–$R_{1}$ nên $A_{v} = 1 + \frac{R_{f}}{R_{1}}$; mạch đảo ghim chân 2 làm đất ảo ($v_{-} \approx 0\text{ V}$) khiến dòng $v_{\text{in}}/R_{1}$ rẽ toàn bộ sang $R_{f}$ nên $A_{v} = -\frac{R_{f}}{R_{1}}$.</li>
+<li><em>Vai trò linh kiện:</em> <code>IC1</code> (<code>LM741</code>) khuếch đại vi sai vòng hở lớn; <code>J1</code>, <code>J2</code>, <code>J3</code> chuyển cấu hình không đảo/đảo; $R_{1} = 1\text{ k}\Omega$ là điện trở vào (đảo) hoặc nhánh dưới cầu chia hồi tiếp (không đảo); $R_{2} = 1\text{ k}\Omega$ bù dòng phân cực và tạo đường thoát DC chân 3; <code>R3</code>–<code>R6</code> (<code>K1</code>–<code>K4</code>) đặt 4 nấc độ lợi; $C_{1} = 4{,}7\text{ pF}$ bù pha chống tự kích tần số cao.</li>
+<li><em>Mạch không phụ thuộc trở nguồn tín hiệu $R_{s}$:</em> Là <strong>mạch khuếch đại không đảo</strong> (xét cấu hình chuẩn). Vì nguồn nối thẳng vào chân <code>+</code> có tổng trở vào $R_{\text{in}} = R_{D}(1 + \beta A_{0})$ rất lớn ($i_{+} \approx 0$), sụt áp $i_{+}R_{s} \approx 0$ nên $A_{v} = 1 + R_{f}/R_{1}$ độc lập với $R_{s}$. Ngược lại, mạch khuếch đại đảo có $R_{\text{in}} = R_{1}$ nên $R_{s}$ cộng trực tiếp vào mẫu số: $A_{v} = -\frac{R_{f}}{R_{1} + R_{s}}$.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Trên mặt bo <code>A5-2</code> có điện trở $R_{2} = 1\text{ k}\Omega$ hàn cố định từ chân 3 xuống đất — nó có làm thay đổi kết luận về trở nguồn ở Câu 3b không?</strong><ul>
+<li>Xét sơ đồ khuếch đại không đảo lý thuyết, chân <code>+</code> không có trở rẽ nhỏ xuống đất nên hoàn toàn không phụ thuộc $R_{s}$. Riêng trên bo thực hành <code>A5-2</code>, nhà thiết kế hàn cố định $R_{2} = 1\text{ k}\Omega$ để bù dòng phân cực cho chế độ đảo mà không thêm jumper ngắt; do đó nếu đo từ sức điện động nguồn có nội trở $R_{s} = 50\text{ }\Omega$, chính $R_{2}$ trên bo vẫn tạo cầu chia áp $\frac{R_{2}}{R_{2}+R_{s}} = 0{,}952$ (sụt $4{,}76\%$) ngay trước chân 3.</li>
+<li><em>Từ khóa cần nói:</em> sơ đồ chuẩn không có trở rẽ nhỏ, $R_{2} = 1\text{ k}\Omega$ bù dòng phân cực cố định trên bo, tải song song $R_{2}$.</li>
+</ul>
+</li>
+<li><strong>Tại sao mạch khuếch đại đảo nấc <code>K1</code> ($A_{v} = -1$) chỉ có băng thông $500\text{ kHz}$, hẹp bằng một nửa bộ lặp lại thế ($A_{v} = +1$, băng thông $1\text{ MHz}$)?</strong><ul>
+<li>Băng thông của KĐTT có bù cực trội không chia cho $|A_{v}|$, mà chia cho <strong>độ lợi nhiễu</strong> $G_{n} = \frac{1}{\beta} = 1 + \frac{R_{f}}{R_{1}}$. Với bộ lặp lại thế ($\beta = 1$), $G_{n} = 1 \implies BW_{f} = 1\text{ MHz}$; còn với mạch đảo $R_{3} = R_{1} = 1\text{ k}\Omega$, cặp $R_{3}$–$R_{1}$ chia đôi điện áp hồi tiếp về chân 2 ($\beta = \frac{1}{2} \implies G_{n} = 2$), kéo $BW_{f}$ xuống còn $\frac{1\text{ MHz}}{2} = 500\text{ kHz}$.</li>
+<li><em>Từ khóa cần nói:</em> độ lợi nhiễu $G_{n} = 1 + R_{f}/R_{1}$, hệ số hồi tiếp $\beta = 1/2$, bảo toàn $GBW$.</li>
+</ul>
+</li>
+<li><strong>Vì sao khi đo nút đất ảo <code>I-</code> ở mục 3.2 với sóng vuông $10\text{ kHz}$ tại <code>K4</code> lại thấy một sóng nhỏ biên độ vài chục milivôn kèm gai xung ở hai cạnh?</strong><ul>
+<li>Có hai nguyên nhân vật lý: thứ nhất, ở $10\text{ kHz}$ độ lợi vòng hở của <code>LM741</code> đã giảm từ $2 \times 10^{5}$ xuống $|A| \approx \frac{1\text{ MHz}}{10\text{ kHz}} = 100$, nên $|v_{-}| = \frac{|v_{\text{out}}|}{100}$ đạt $10\text{–}50\text{ mV}$; thứ hai, trong $20\text{ }\mu\text{s}$ sườn xung bị chặn bởi $SR = 0{,}5\text{ V}/\mu\text{s}$, đầu ra không đuổi kịp tín hiệu vào nên nút <code>I-</code> tạm thời nhô thành gai xung rời khỏi $0\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> $|A(10\text{ kHz})| \approx 100$, $v_{-} = -v_{\text{out}}/A$, mất đất ảo tức thời khi chạm Slew Rate.</li>
+</ul>
+</li>
+<li><strong>Muốn vừa đảo pha tín hiệu, vừa có tổng trở vào cực lớn không phụ thuộc $R_{s}$, cần làm thế nào?</strong><ul>
+<li>Không thể tăng $R_{1}$ quá lớn tùy tiện (vì kéo theo $R_{f}$ hàng $\text{M}\Omega$ làm tăng nhiễu nhiệt, sai số $I_{B-}$ và bị điện dung ký sinh bóp băng thông). Cách chuẩn là đặt một <a href="../../Khai%20niem/KD_khong_dao_va_lap_lai.html" class="wiki" data-id="Khai niem/KD_khong_dao_va_lap_lai">bộ lặp lại điện thế</a> làm tầng đệm ngay trước mạch khuếch đại đảo: tầng đệm cách ly hoàn toàn $R_{s}$ rồi cấp nguồn trở kháng gần $0\text{ }\Omega$ cho $R_{1}$.</li>
+<li><em>Từ khóa cần nói:</em> tầng đệm lặp lại thế, tránh nâng $R_{1}, R_{f}$ quá lớn, cách ly $R_{s}$.</li>
+</ul>
+</li>
+<li><strong>Tụ $C_{1} = 4{,}7\text{ pF}$ song song với các điện trở hồi tiếp có làm giảm biên độ sóng $10\text{ kHz}$ không? Nếu thay nhầm thành $4{,}7\text{ nF}$ thì sao?</strong><ul>
+<li>Với $C_{1} = 4{,}7\text{ pF}$, ngay ở trở lớn nhất $R_{6} = 10\text{ k}\Omega$ dung kháng tại $10\text{ kHz}$ là $3{,}39\text{ M}\Omega \gg 10\text{ k}\Omega$ ($f_{p} = 3{,}39\text{ MHz}$), hoàn toàn không suy hao ở $10\text{ kHz}$. Nếu thay nhầm thành $4{,}7\text{ nF}$ (gấp $1\,000$ lần), tần số cắt tụt xuống $f_{p} = 3{,}39\text{ kHz} &lt; 10\text{ kHz}$, mạch trở thành mạch lọc thông thấp (tiệm cận <a href="../../Khai%20niem/Bo_tich_phan.html" class="wiki" data-id="Khai niem/Bo_tich_phan">bộ tích phân</a>) làm sóng vuông $10\text{ kHz}$ biến thành tam giác biên độ nhỏ.</li>
+<li><em>Từ khóa cần nói:</em> cực bù $f_{p} = 1/(2\pi R_{f}C_{1}) = 3{,}39\text{ MHz}$, chống tự kích, tụ lớn biến thành lọc thông thấp.</li>
+</ul>
+</li>
+<li><strong>Vì sao điện áp lệch tĩnh $V_{OS}$ ở mạch khuếch đại đảo <code>K1</code> ($A_{v} = -1$) vẫn bị khuếch đại lên $2$ lần ở đầu ra chứ không phải $1$ lần?</strong><ul>
+<li>Theo phân tích trong <a href="../../Khai%20niem/Sai_so_DC_KDTT.html" class="wiki" data-id="Khai niem/Sai_so_DC_KDTT">sai số DC của KĐTT</a>, nguồn $V_{OS}$ nằm nối tiếp ở đầu vào lõi KĐTT nên dù dùng mạch đảo hay không đảo, khi tắt tín hiệu ($v_{\text{in}} = 0$) mạch nhìn từ $V_{OS}$ luôn là mạch không đảo có độ lợi $1 + R_{f}/R_{1}$; ở <code>K1</code> ($R_{3} = R_{1}$) độ lợi với $V_{OS}$ là $1 + 1 = 2$ lần.</li>
+<li><em>Từ khóa cần nói:</em> $V_{OS}$ khuếch đại theo độ lợi nhiễu $1 + R_{f}/R_{1}$, khác với $|A_{v}| = R_{f}/R_{1}$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A4-3 · Khóa tương tự song song dùng JFET</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A4-3</div><h1>A4-3 · Khóa tương tự song song dùng JFET</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b4/A4-3/ly_thuyet">A4-3 · Khóa tương tự song song dùng JFET</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-4-3">Câu 3-Bài 4</h4>
+<blockquote>
+<p><strong>Câu 3- Bài 4</strong><br>
+a) Phần thực hành: khảo sát mạch khóa nối tiếp (A4-2) hoặc song song (A4-3) sử dụng JFET<br>
+b) Giải thích nguyên lý hoạt động của mạch, vai trò các linh kiện trong mạch và tín hiệu lối ra.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<p><em>(Phần này trình bày nhánh </em><em>khóa song song <code>A4-3</code></em><em>; xem nhánh nối tiếp tại trang <a href="A4-2_ly_thuyet.html" class="wiki" data-id="bai/4/A4-2_ly_thuyet">A4-2 · Khóa tương tự nối tiếp dùng JFET</a>.)</em></p>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp $+4\text{ V}$ từ nguồn DC điều chỉnh vào <code>IN A</code>, cấp xung vuông $1\text{ kHz}$, biên độ $5\text{ V}$ vào <code>CTRL</code>; nối <code>CH1</code> vào <code>IN A</code> (và so pha với <code>CTRL</code>), <code>CH2</code> vào <code>OUTC</code>, đặt ghép <code>DC</code>. Vẽ dạng sóng ra theo <code>CTRL</code>.</li>
+<li>Thay đổi $V_{\text{in}}$ qua 6 mức $0{,}5;\; 1;\; 2;\; 3;\; 4;\; 5\text{ V}$, đo biên độ xung ra ghi vào Bảng <code>A4-B6</code>.</li>
+<li>Nối đất <code>IN A</code>, đo biên độ gai sóng đế truyền qua tại <code>OUTC</code>.</li>
+<li>Thay nguồn DC bằng nguồn AC <code>~9V</code> (<code>~0V</code> nối <code>GND</code>), quan sát và vẽ dạng sóng băm theo <code>CTRL</code> và $v_{\text{in}}$.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý:</em> Khi <code>CTRL</code> âm kéo $V_{GS} &lt; V_{P}$, <code>T1</code> ngắt (khóa mở), tín hiệu truyền qua $R_{1}$ ra <code>OUTC</code> với biên độ gần bằng $V_{\text{in}}$. Khi <code>CTRL</code> dương (<code>D1</code> khóa, $V_{GS} \approx 0$), <code>T1</code> dẫn với điện trở $r_{\text{on}} \ll R_{1}$ (khóa đóng), rẽ phần lớn dòng xuống đất nên $V_{\text{out}}$ tụt xuống mức nhỏ $V_{\text{in}}\frac{r_{\text{on}}}{R_{1} + r_{\text{on}}}$.</li>
+<li><em>Vai trò linh kiện:</em> $R_{1} = 6{,}8\text{ k}\Omega$ vừa hạn dòng vừa tạo bộ chia áp với $r_{\text{on}}$; <code>T1</code> (<code>2SK30A</code>) làm công tắc rẽ nhánh xuống <code>GND</code>; <code>D1</code> (<code>1N4148</code>) dẫn xung âm và chặn xung dương <code>CTRL</code>; $C_{1} = 0{,}1\text{ }\mu\text{F}$ tăng tốc sườn đóng mở; <code>D2</code> bảo vệ cực cổng.</li>
+<li><em>Tín hiệu lối ra:</em> Với DC vào là xung vuông ngược pha <code>CTRL</code> có biên độ $\Delta V_{\text{out}} \approx 0{,}936\,V_{\text{in}}$ (mức thấp dương nhỏ cỡ $5{,}8\%\,V_{\text{in}}$); khi nối đất <code>IN A</code> xuất hiện gai điện dung ngắn ở các sườn chuyển mạch; với AC <code>~9V</code> bán kỳ dương băm sạch, bán kỳ âm méo do vượt ngưỡng khóa của $V_{G}$.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao trên <code>A4-3</code> chọn $R_{1} = 6{,}8\text{ k}\Omega$ lớn hơn gấp 3 lần $R_{1} = 2{,}2\text{ k}\Omega$ của <code>A4-2</code>?</strong><ul>
+<li>Ở khóa song song, tỉ số rò lúc khóa đóng là $\frac{r_{\text{on}}}{R_{1} + r_{\text{on}}}$. Nếu giữ $R_{1} = 2{,}2\text{ k}\Omega$ thì với $r_{\text{on}} = 417\text{ }\Omega$, mức thấp vẫn còn tới $15{,}9\%\,V_{\text{in}}$ (chỉ tắt kém). Tăng $R_{1}$ lên $6{,}8\text{ k}\Omega$ kéo mức dư giảm xuống còn $5{,}8\%\,V_{\text{in}}$, trong khi suy hao ở trạng thái mở trên tải $1\text{ M}\Omega$ vẫn dưới $0{,}7\%$.</li>
+<li><em>Từ khóa cần nói:</em> tỉ số chia áp $r_{\text{on}}/(R_{1} + r_{\text{on}})$, cải thiện độ tắt, đánh đổi với trở tải $R_{\text{osc}}$.</li>
+</ul>
+</li>
+<li><strong>Nếu thay <code>T1</code> (<code>2SK30A</code>, $r_{\text{on}} \approx 417\text{ }\Omega$) bằng MOSFET <code>BS170</code> ($r_{\text{on}} \approx 1{,}8\text{ }\Omega$ ở $V_{GS} = 10\text{ V}$) thì khóa song song có tốt hơn cho tín hiệu AC <code>~9V</code> không?</strong><ul>
+<li>Với tín hiệu <strong>DC dương</strong>, <code>BS170</code> kéo mức thấp xuống sát $0\text{ V}$ (tỉ số dư chỉ $0{,}026\%$, tốt hơn hàng trăm lần). Nhưng với tín hiệu <strong>AC hai cực tính</strong>, <code>BS170</code> có <strong>diode ký sinh thân–máng</strong> hướng từ <code>S</code> (<code>GND</code>) lên <code>D</code> (<code>OUTC</code>): ở toàn bộ bán kỳ âm ($v_{\text{in}} &lt; -0{,}7\text{ V}$), diode thân luôn dẫn thuận và kẹp cứng lối ra ở $-0{,}7\text{ V}$ bất kể tín hiệu điều khiển cổng!</li>
+<li><em>Từ khóa cần nói:</em> $r_{\text{on}}$ nhỏ ở DC dương, diode ký sinh thân–máng của <code>BS170</code>, kẹp mất bán kỳ âm.</li>
+</ul>
+</li>
+<li><strong>Làm sao biết biên độ tối đa của tín hiệu DC dương mà <code>A4-3</code> vẫn đóng tắt được với $r_{\text{on}}$ gần không đổi?</strong><ul>
+<li>Khi khóa đóng, dòng qua $R_{1}$ không được tiến gần $I_{DSS}$ ($3{,}0\text{ mA}$), nếu không <code>T1</code> rời khỏi vùng ohmic sang vùng bão hòa (dòng bị giới hạn ở $I_{DSS}$ và $V_{\text{out,thấp}}$ tăng vọt thành $V_{\text{in}} - I_{DSS}R_{1}$). Với $R_{1} = 6{,}8\text{ k}\Omega$ và $I_{DSS} = 3{,}0\text{ mA}$, ngưỡng bão hòa khoảng $V_{\text{in}} \approx I_{DSS}R_{1} + |V_{P}| \approx 22{,}9\text{ V}$, nên dải $0{,}5\text{–}5\text{ V}$ nằm sâu trong vùng ohmic.</li>
+<li><em>Từ khóa cần nói:</em> giới hạn dòng $I_{DSS}$, thoát khỏi vùng ohmic sang bão hòa, $I_{\max} = V_{\text{in}}/R_{1} \ll I_{DSS}$.</li>
+</ul>
+</li>
+<li><strong>So sánh nguyên nhân và hình dạng "sóng đế truyền qua" khi nối đất <code>IN A</code> giữa <code>A4-3</code> và <code>A4-2</code>?</strong><ul>
+<li>Trên <code>A4-3</code>, không có đường điện trở nối cổng sang đầu ra nên khi <code>IN A = 0</code> chỉ xuất hiện <strong>các gai nhọn hẹp</strong> (cỡ vài chục nanôgiây đến dưới một micrôgiây) ở đúng hai sườn xung <code>CTRL</code> do điện dung $C_{gd}$ xả qua $R_{1} = 6{,}8\text{ k}\Omega$. Trái lại, trên <code>A4-2</code> khi đóng <code>J1</code>, điện trở $R_{2} = 10\text{ k}\Omega$ nối trực tiếp <code>G</code> với <code>OUT C</code> tạo thêm một <strong>bậc áp vuông âm kéo dài suốt nửa chu kỳ khóa mở</strong>.</li>
+<li><em>Từ khóa cần nói:</em> gai điện dung $C_{gd}$ ở sườn xung (<code>A4-3</code>) vs bậc phân áp $R_{2}$–$R_{3}$ (<code>A4-2</code>).</li>
+</ul>
+</li>
+<li><strong>Nếu tăng tần số xung điều khiển <code>CTRL</code> từ $1\text{ kHz}$ lên $500\text{ kHz}$ trên <code>A4-3</code>, dạng sóng ra thay đổi thế nào?</strong><ul>
+<li>Khi chu kỳ xung giảm còn $2\text{ }\mu\text{s}$, các gai điện dung truyền qua $C_{gd}$ và thời gian nạp xả điện dung nút ra ($R_{1} \cdot C_{\text{tải}} \approx 6{,}8\text{ k}\Omega \times 100\text{ pF} = 0{,}68\text{ }\mu\text{s}$) chiếm phần lớn bề rộng nửa chu kỳ ($1\text{ }\mu\text{s}$), làm sườn lên của xung ra cong tròn mạnh và không kịp vươn tới $V_{\text{in}}$ trước khi <code>T1</code> đóng lại.</li>
+<li><em>Từ khóa cần nói:</em> hằng số thời gian $R_{1}C_{\text{tải}} \approx 0{,}68\text{ }\mu\text{s}$, tròn sườn lên (khóa mở), gai truyền qua chiếm lớn chu kỳ.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

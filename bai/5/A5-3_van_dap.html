@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A5-3 · Bộ lấy tổng đại số và bộ khuếch đại hiệu</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A5-3</div><h1>A5-3 · Bộ lấy tổng đại số và bộ khuếch đại hiệu</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b5/A5-3/ly_thuyet">A5-3 · Bộ lấy tổng đại số và bộ khuếch đại hiệu</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-5-4">Câu 4-Bài 5</h4>
+<blockquote>
+<p><strong>Câu 4-Bài 5:</strong><br>
+a) Phần thực hành: cho sơ đồ mạch A5-3, Thiết kế mạch tổng và hiệu.<br>
+b) Viết biểu thức ở lối ra theo điện áp vào, giải thích các linh kiện trong mạch.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp nguồn $\pm 12\text{ V}$ và nối chung <code>GND</code> cho mảng <code>A5-3</code>.</li>
+<li><strong>Thiết kế mạch tổng (mục 4):</strong> Mở <code>J1</code> (nối đất chân <code>+</code> qua $R_{8}$). Nối <code>E</code> (<code>P1</code>) hoặc <code>F</code> (<code>P3</code>) lần lượt với <code>H</code> ($R_{5}$), <code>I</code> ($R_{6}$), <code>K</code> ($R_{7}$) để cộng đại số với kênh cố định <code>U2</code> (<code>P2</code> qua $R_{4}$); chỉnh điện áp các biến trở sau khi đã cắm dây và đo $V_{o}$ tại <code>OUT C</code> (<code>Bảng A5-B6</code>, <code>A5-B7</code>). Nối <code>G</code>–<code>I</code> cấp xung vuông $1\text{ kHz}$ cộng với <code>P2</code>, quan sát trên dao động ký chế độ <code>DC</code> (<code>Bảng A5-B8</code>).</li>
+<li><strong>Thiết kế mạch hiệu (mục 5):</strong> Tháo hết dây ở <code>H</code>, <code>I</code>, <code>K</code>; đóng <code>J1</code> đưa $V_{\text{in}3}$ (<code>P3</code>) vào chân <code>+</code> và giữ $V_{\text{in}2}$ (<code>P2</code>) qua $R_{4}$ vào chân <code>-</code>; đặt cố định <code>P2</code> ($-1{,}0\text{ V}$ hoặc $-1{,}5\text{ V}$), quét <code>P3</code> từ $-1\text{ V}$ đến $-4\text{ V}$ và đo $U_{o}$ tại <code>OUT C</code> (<code>Bảng A5-B9</code>, <code>A5-B10</code>).</li>
+</ol>
+</li>
+<li><strong>b) Biểu thức lối ra và vai trò linh kiện:</strong><ul>
+<li><em>Mạch tổng (mục 4, <code>J1</code> mở):</em> $V_{o} = -\left(\frac{R_{9}}{R_{4}}\,V_{\text{in}2} + \frac{R_{9}}{R_{j}}\,V_{\text{in}k}\right)$ với $R_{j} \in \{R_{5}, R_{6}, R_{7}\}$ và $V_{\text{in}k}$ là $V_{\text{in}1}$, $V_{\text{in}3}$ hoặc sóng vào <code>IN A</code>.</li>
+<li><em>Mạch hiệu trên bo <code>A5-3</code> (mục 5, <code>J1</code> đóng):</em> $V_{o} = V_{\text{in}3}\frac{R_{4}+R_{9}}{R_{4}} - V_{\text{in}2}\frac{R_{9}}{R_{4}} = 6{,}10\,V_{\text{in}3} - 5{,}10\,V_{\text{in}2}$. <em>(Mở rộng: mạch hiệu cầu cân bằng lý tưởng có thêm cầu chia áp $R_{a}$–$R_{b}$ thỏa $\frac{R_{b}}{R_{a}} = \frac{R_{9}}{R_{4}}$ ở chân <code>+</code> cho $V_{o} = \frac{R_{9}}{R_{4}}(V_{\text{in}3} - V_{\text{in}2})$).</em></li>
+<li><em>Vai trò linh kiện:</em> <code>P1</code>+$R_{1}$, <code>P2</code>+$R_{2}$, <code>P3</code>+$R_{3}$ tạo ba nguồn áp DC (1 dương, 2 âm); $R_{4} = 1\text{ k}\Omega$ là trở vào cố định của <code>P2</code>; $R_{5}, R_{6}, R_{7}$ (<code>H, I, K</code>) chọn trọng số kênh thứ hai của bộ cộng; $R_{9} = 5{,}1\text{ k}\Omega$ là điện trở hồi tiếp âm; $C_{1} = 4{,}7\text{ pF}$ bù pha chống tự kích; $R_{8} = 5{,}1\text{ k}\Omega$ tạo đường đất DC và bù dòng phân cực chân <code>+</code>; <code>J1</code> đóng mạch đưa $V_{\text{in}3}$ vào chân <code>+</code> ở chế độ hiệu.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Làm thế nào cải tạo sơ đồ mục 5 trên bo <code>A5-3</code> thành bộ khuếch đại hiệu cân bằng triệt sạch tín hiệu đồng pha ($V_{o} = 0$ khi $V_{\text{in}3} = V_{\text{in}2}$)?</strong><ul>
+<li>Mở <code>J1</code> và mắc thêm một điện trở $R_{x} = 1{,}0\text{ k}\Omega$ nối tiếp giữa chốt <code>F</code> (<code>U3</code>) với chân 3 (<code>+</code>) của <code>IC1</code>. Khi đó $R_{x} = 1{,}0\text{ k}\Omega$ và $R_{8} = 5{,}1\text{ k}\Omega$ tạo cầu chia áp tỷ số $\frac{5{,}1}{1{,}0 + 5{,}1} = \frac{5{,}1}{6{,}1}$ cân bằng đúng với $\frac{R_{9}}{R_{4}} = 5{,}1$, cho $V_{o} = 5{,}10\,(V_{\text{in}3} - V_{\text{in}2})$ và triệt tiêu hoàn toàn thành phần đồng pha.</li>
+<li><em>Từ khóa cần nói:</em> cầu điện trở cân bằng $\frac{R_{8}}{R_{x}} = \frac{R_{9}}{R_{4}}$, chèn trở $1\text{ k}\Omega$ nối tiếp trước $R_{8}$.</li>
+</ul>
+</li>
+<li><strong>Vì sao trong thực tế người ta ưu tiên bộ cộng đảo dùng KĐTT hơn bộ cộng không đảo hoặc chụm điện trở thụ động?</strong><ul>
+<li>Ở bộ cộng đảo, nút chân 2 là đất ảo ($0\text{ V}$) nên các kênh đầu vào cách ly hoàn toàn khỏi nhau: rút hở hay đổi trọng số một kênh không làm thay đổi hệ số khuếch đại các kênh còn lại. Ngược lại, ở bộ cộng thụ động hay bộ cộng không đảo, tổng dẫn $G_{\Sigma} = \sum 1/R_{k}$ nằm chung dưới mẫu số nên bật/tắt một kênh lập tức làm nhảy độ lợi toàn bộ các kênh khác.</li>
+<li><em>Từ khóa cần nói:</em> cách ly kênh nhờ đất ảo, không xuyên âm, mẫu số tổng dẫn $G_{\Sigma}$.</li>
+</ul>
+</li>
+<li><strong>Khi đo <code>Bảng A5-B9</code> (mục 5.1), vì sao mỗi khi vặn <code>P3</code> sang mức mới lại nên kiểm tra lại điện áp $V_{\text{in}2}$ tại <code>U2</code> dù không chạm vào <code>P2</code>?</strong><ul>
+<li>Ở mạch hiệu, chân 2 không còn là đất ảo $0\text{ V}$ mà luôn bằng $v_{-} = v_{+} = V_{\text{in}3}$. Khi vặn <code>P3</code> từ $-1\text{ V}$ xuống $-4\text{ V}$, điện thế đầu phải của $R_{4}$ hạ theo từ $-1\text{ V}$ xuống $-4\text{ V}$, làm thay đổi dòng chảy qua $R_{4}$ và kéo lệch nhẹ điện áp tại con chạy <code>U2</code> của biến trở <code>P2</code> (vốn có nội trở Thevenin cỡ $1\text{ k}\Omega$).</li>
+<li><em>Từ khóa cần nói:</em> $v_{-} = V_{\text{in}3} \neq 0\text{ V}$, mất đất ảo $0\text{ V}$, nội trở Thevenin của <code>P2</code>.</li>
+</ul>
+</li>
+<li><strong>Dùng 4 điện trở sai số $\pm 5\%$ lắp bộ trừ cân bằng $A_{d} = 1$ trên <code>LM741</code> ($CMRR_{\text{IC}} = 90\text{ dB}$) thì <code>CMRR</code> thực của mạch còn bao nhiêu? Giải pháp nâng cao <code>CMRR</code> là gì?</strong><ul>
+<li>Theo phân tích trong <a href="../../Khai%20niem/CMRR.html" class="wiki" data-id="Khai niem/CMRR">CMRR</a>, tổ hợp dung sai xấu nhất $\delta = 5\%$ hạ $CMRR$ xuống trần $\frac{1 + A_{d}}{4\delta} = \frac{2}{0{,}20} = 10{,}0$ lần ($20{,}0\text{ dB}$), dù bản thân IC đạt $90\text{ dB}$. Để vừa có $R_{\text{in}}$ rất cao, đối xứng hai cửa vừa giữ $CMRR &gt; 80\text{ dB}$, phải dùng <strong>bộ khuếch đại công cụ (đo lường) 3 KĐTT</strong> với điện trở khắc laser đồng nhất trên cùng đế chip.</li>
+<li><em>Từ khóa cần nói:</em> công thức $(1+A_{d})/(4\delta)$, dung sai điện trở phá hủy <code>CMRR</code>, khuếch đại công cụ 3 KĐTT.</li>
+</ul>
+</li>
+<li><strong>Trong mục 4.2 (<code>Bảng A5-B8</code>), có thể giữ nguyên kết nối nhưng đổi $V_{\text{in}2}$ từ âm sang dương được không?</strong><ul>
+<li>Trên bo <code>A5-3</code>, biến trở <code>P2</code> nối giữa <code>GND</code> và <code>-12V</code> nên chỉ tạo được điện áp âm, đẩy thế nền đầu ra lên phía dương ($V_{\text{nền}} = -5{,}10\,V_{\text{in}2} &gt; 0$). Muốn dịch nền xung vuông xuống phía âm, cần giữ $P_{2} = 0\text{ V}$ và nối thêm nguồn dương <code>E</code> (<code>P1</code>) vào một trong các chốt <code>H</code> hoặc <code>K</code> (song song với <code>G</code>–<code>I</code>).</li>
+<li><em>Từ khóa cần nói:</em> cực tính nguồn <code>P2</code> âm, đảo dấu của bộ cộng đảo, dùng <code>P1</code> qua <code>H</code>/<code>K</code> để dịch nền âm.</li>
+</ul>
+</li>
+<li><strong>Vì sao băng thông của bộ cộng đảo bị thu hẹp mạnh hơn khi ghép nhiều kênh đầu vào có trọng số lớn?</strong><ul>
+<li>Băng thông bị khống chế bởi độ lợi nhiễu $G_{n} = 1 + \frac{R_{9}}{R_{4} \parallel R_{j}} = 1 + \frac{R_{9}}{R_{4}} + \frac{R_{9}}{R_{j}}$. Chẳng hạn khi nối <code>E</code>–<code>H</code> ($R_{4} = R_{5} = 1\text{ k}\Omega$), $G_{n} = 1 + 5{,}1 + 5{,}1 = 11{,}2$, nên băng thông $-3\text{ dB}$ của <code>LM741</code> thu hẹp còn $\frac{1{,}00\text{ MHz}}{11{,}2} \approx 89{,}3\text{ kHz}$ (trong khi khi nối <code>G</code>–<code>I</code> ở mục 4.2, $G_{n} = 1 + 5{,}1 + 2{,}55 = 8{,}65 \implies BW_{f} \approx 116\text{ kHz}$).</li>
+<li><em>Từ khóa cần nói:</em> độ lợi nhiễu $G_{n} = 1 + \sum R_{f}/R_{k}$, bảo toàn $GBW$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

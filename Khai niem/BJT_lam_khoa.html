@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<script>if (window.top !== window) document.documentElement.className = "nhung";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BJT làm khóa chuyển mạch điện tử — Thư viện Điện tử tương tự</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<header><button id="nut-ben" aria-label="Mở danh mục">☰</button><a class="logo" href="../thu_vien.html">Điện tử tương tự</a>
+<input id="tim" type="search" placeholder="Tìm khái niệm…" autocomplete="off"><div id="ket-qua"></div></header>
+<div class="khung"><aside id="ben"><nav><a class="muc-lon" href="../thu_vien.html">Thư viện</a><details open><summary>Khái niệm <span class='dem'>75</span></summary><ul><li><a href="../Khai%20niem/Anh_huong_nhiet_do_diode.html">Ảnh hưởng của nhiệt độ lên diode</a></li><li><a href="../Khai%20niem/BJT_lam_khoa.html" class=hien>BJT làm khóa chuyển mạch điện tử</a></li><li><a href="../Khai%20niem/Bo_chia_ap.html">Bộ chia áp</a></li><li><a href="../Khai%20niem/Bo_cong.html">Bộ cộng điện áp (Mạch lấy tổng đại số)</a></li><li><a href="../Khai%20niem/Ghep_quang.html">Bộ ghép quang</a></li><li><a href="../Khai%20niem/Bo_logarit_ham_mu.html">Bộ lôgarit và hàm mũ</a></li><li><a href="../Khai%20niem/Bo_so_sanh.html">Bộ so sánh</a></li><li><a href="../Khai%20niem/Bo_tich_phan.html">Bộ tích phân</a></li><li><a href="../Khai%20niem/Bo_tru.html">Bộ trừ điện áp (Mạch khuếch đại hiệu)</a></li><li><a href="../Khai%20niem/Bo_vi_phan.html">Bộ vi phân</a></li><li><a href="../Khai%20niem/Chinh_luu.html">Chỉnh lưu</a></li><li><a href="../Khai%20niem/Cong_huong_LC.html">Cộng hưởng LC</a></li><li><a href="../Khai%20niem/Dac_tuyen_BJT.html">Đặc tuyến BJT</a></li><li><a href="../Khai%20niem/Dap_ung_tan_so.html">Đáp ứng tần số của bộ khuếch đại</a></li><li><a href="../Khai%20niem/Dat_ao.html">Đất ảo</a></li><li><a href="../Khai%20niem/Decibel.html">Decibel</a></li><li><a href="../Khai%20niem/Diem_lam_viec_duong_tai.html">Điểm làm việc và đường tải</a></li><li><a href="../Khai%20niem/Dien_tro_dong.html">Điện trở động của diode</a></li><li><a href="../Khai%20niem/Dieu_bien_AM.html">Điều biên AM</a></li><li><a href="../Khai%20niem/Dieu_khien_pha.html">Điều khiển pha</a></li><li><a href="../Khai%20niem/Dieu_kien_dao_dong.html">Điều kiện dao động</a></li><li><a href="../Khai%20niem/Dieu_tan_FM.html">Điều tần FM</a></li><li><a href="../Khai%20niem/Dinh_luat_Kirchhoff.html">Định luật Kirchhoff</a></li><li><a href="../Khai%20niem/Dinh_luat_Ohm.html">Định luật Ohm</a></li><li><a href="../Khai%20niem/LED.html">Diode phát quang (LED)</a></li><li><a href="../Khai%20niem/FET_lam_khoa.html">FET làm khóa tương tự</a></li><li><a href="../Khai%20niem/Ghep_tang.html">Ghép tầng trong bộ khuếch đại nhiều tầng</a></li><li><a href="../Khai%20niem/CMRR.html">Hệ số nén tín hiệu đồng pha (CMRR)</a></li><li><a href="../Khai%20niem/Hoi_tiep_am.html">Hồi tiếp âm trong mạch khuếch đại</a></li><li><a href="../Khai%20niem/Khuech_dai_CB.html">Khuếch đại Base chung (CB)</a></li><li><a href="../Khai%20niem/Khuech_dai_CC.html">Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</a></li><li><a href="../Khai%20niem/Khuech_dai_dao.html">Khuếch đại đảo dùng KĐTT</a></li><li><a href="../Khai%20niem/Khuech_dai_FET.html">Khuếch đại dùng FET (CS, CD, CG)</a></li><li><a href="../Khai%20niem/Khuech_dai_CE.html">Khuếch đại Emitter chung (CE)</a></li><li><a href="../Khai%20niem/KD_khong_dao_va_lap_lai.html">Khuếch đại không đảo và bộ lặp lại điện thế</a></li><li><a href="../Khai%20niem/KDTT_ly_tuong.html">Khuếch đại thuật toán lý tưởng</a></li><li><a href="../Khai%20niem/Khuech_dai_vi_sai.html">Khuếch đại vi sai dùng BJT</a></li><li><a href="../Khai%20niem/Loc_RC_bac_mot.html">Lọc RC bậc một</a></li><li><a href="../Khai%20niem/Loc_tu_gon_song.html">Lọc tụ gợn sóng</a></li><li><a href="../Khai%20niem/Da_hai_doi.html">Mạch đa hài đợi</a></li><li><a href="../Khai%20niem/Da_hai_BJT.html">Mạch đa hài tự dao động dùng BJT</a></li><li><a href="../Khai%20niem/Da_hai_KDTT.html">Mạch đa hài tự dao động dùng KĐTT</a></li><li><a href="../Khai%20niem/Dao_dong_LC.html">Mạch dao động LC</a></li><li><a href="../Khai%20niem/Dao_dong_RC.html">Mạch dao động RC</a></li><li><a href="../Khai%20niem/Mach_dich_muc.html">Mạch dịch mức</a></li><li><a href="../Khai%20niem/Mach_dieu_bien.html">Mạch điều biên</a></li><li><a href="../Khai%20niem/Mach_han_che_bien_do.html">Mạch hạn chế biên độ</a></li><li><a href="../Khai%20niem/Xung_rang_cua.html">Mạch tạo xung răng cưa</a></li><li><a href="../Khai%20niem/Mach_tuong_duong_Thevenin.html">Mạch tương đương Thevenin</a></li><li><a href="../Khai%20niem/May_phat_ham.html">Máy phát hàm dùng KĐTT</a></li><li><a href="../Khai%20niem/Mo_hinh_gan_dung_diode.html">Mô hình gần đúng diode</a></li><li><a href="../Khai%20niem/Mo_hinh_tin_hieu_nho_BJT.html">Mô hình tín hiệu nhỏ BJT</a></li><li><a href="../Khai%20niem/Nguon_dong_guong_dong.html">Nguồn dòng và gương dòng BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_BJT.html">Nguyên lý BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_xep_chong.html">Nguyên lý xếp chồng</a></li><li><a href="../Khai%20niem/On_ap_Zener.html">Ổn áp dùng diode Zener</a></li><li><a href="../Khai%20niem/Phan_cuc_BJT.html">Phân cực BJT</a></li><li><a href="../Khai%20niem/Phuong_trinh_Shockley.html">Phương trình Shockley</a></li><li><a href="../Khai%20niem/Qua_do_RC.html">Quá độ RC</a></li><li><a href="../Khai%20niem/Sai_so_DC_KDTT.html">Sai số một chiều (DC) của KĐTT: Điện áp lệch và dòng phân cực</a></li><li><a href="../Khai%20niem/Tach_song_duong_bao.html">Tách sóng đường bao</a></li><li><a href="../Khai%20niem/Thach_anh.html">Thạch anh và mạch dao động thạch anh</a></li><li><a href="../Khai%20niem/Thoi_gian_phuc_hoi_nguoc.html">Thời gian phục hồi ngược</a></li><li><a href="../Khai%20niem/Thyristor.html">Thyristor (SCR)</a></li><li><a href="../Khai%20niem/Tich_he_so_dai_thong.html">Tích hệ số khuếch đại – dải thông (GBW)</a></li><li><a href="../Khai%20niem/Tiep_giap_pn.html">Tiếp giáp p-n</a></li><li><a href="../Khai%20niem/Toc_do_bien_thien.html">Tốc độ biến thiên cực đại (Slew Rate)</a></li><li><a href="../Khai%20niem/MOSFET.html">Transistor trường cực cổng cách ly (MOSFET)</a></li><li><a href="../Khai%20niem/JFET.html">Transistor trường tiếp giáp (JFET)</a></li><li><a href="../Khai%20niem/Tri_hieu_dung_va_trung_binh.html">Trị hiệu dụng và giá trị trung bình</a></li><li><a href="../Khai%20niem/Triac.html">Triac</a></li><li><a href="../Khai%20niem/Trigger_Schmitt.html">Trigger Schmitt</a></li><li><a href="../Khai%20niem/Tro_khang_xoay_chieu.html">Trở kháng xoay chiều</a></li><li><a href="../Khai%20niem/Tu_dien_va_cuon_cam.html">Tụ điện và cuộn cảm</a></li><li><a href="../Khai%20niem/IC_555.html">Vi mạch định thời IC 555</a></li></ul></details><details><summary>Linh kiện <span class='dem'>17</span></summary><ul><li><a href="../Linh%20kien/1N4001.html">1N4001 — Diode chỉnh lưu tiếp mặt Silic công dụng chung</a></li><li><a href="../Linh%20kien/1N4007.html">1N4007 — Diode chỉnh lưu tiếp mặt Silic điện áp ngược cao</a></li><li><a href="../Linh%20kien/1N4148.html">1N4148 — Diode chuyển mạch nhanh tín hiệu nhỏ Silic</a></li><li><a href="../Linh%20kien/2SA1015.html">2SA1015 — Transistor lưỡng cực BJT loại PNP tần số âm tần</a></li><li><a href="../Linh%20kien/2SC1815.html">2SC1815 — Transistor lưỡng cực BJT loại NPN tần số âm tần</a></li><li><a href="../Linh%20kien/2SC535.html">2SC535 — Transistor lưỡng cực BJT loại NPN cao tần VHF</a></li><li><a href="../Linh%20kien/2SC828.html">2SC828 — Transistor lưỡng cực BJT loại NPN tín hiệu nhỏ và chuyển mạch</a></li><li><a href="../Linh%20kien/2SD468.html">2SD468 — Transistor lưỡng cực BJT loại NPN khuếch đại công suất tần số thấp</a></li><li><a href="../Linh%20kien/2SK30A.html">2SK30A — Transistor trường tiếp giáp N-JFET tín hiệu nhỏ tạp âm thấp</a></li><li><a href="../Linh%20kien/4N35.html">4N35 — Vi mạch ghép quang LED hồng ngoại – Phototransistor NPN</a></li><li><a href="../Linh%20kien/BS170.html">BS170 — Transistor trường N-MOSFET kênh cảm ứng tín hiệu nhỏ</a></li><li><a href="../Linh%20kien/BT136.html">BT136 — Triac cổng nhạy 4 góc phần tư 4 A</a></li><li><a href="../Linh%20kien/BT151.html">BT151 — Thyristor (SCR) công suất trung bình 12 A</a></li><li><a href="../Linh%20kien/BZX55C8V2.html">BZX55C8V2 — Diode Zener ổn áp 8,2 V – 500 mW</a></li><li><a href="../Linh%20kien/LM311.html">LM311 — Vi mạch so sánh điện áp vi sai chuyên dụng</a></li><li><a href="../Linh%20kien/LM555.html">LM555 — Vi mạch định thời đa năng (Timer 555)</a></li><li><a href="../Linh%20kien/LM741.html">LM741 — Bộ khuếch đại thuật toán đa dụng</a></li></ul></details><a class="muc-lon" href="../index.html#/bai">Bài học</a><ul class="bai"><li><a href="../index.html#/bai/1">Bài 1</a></li><li><a href="../index.html#/bai/2">Bài 2</a></li><li><a href="../index.html#/bai/3">Bài 3</a></li><li><a href="../index.html#/bai/4">Bài 4</a></li><li><a href="../index.html#/bai/5">Bài 5</a></li><li><a href="../index.html#/bai/6">Bài 6</a></li><li><a href="../index.html#/bai/7">Bài 7</a></li><li><a href="../index.html#/bai/8">Bài 8</a></li><li><a href="../index.html#/bai/9">Bài 9</a></li><li><a href="../index.html#/bai/10">Bài 10</a></li></ul></nav></aside><main><article><h1>BJT làm khóa chuyển mạch điện tử</h1>
+<blockquote>
+<p>Khi làm việc ở chế độ <strong>khóa chuyển mạch</strong> (switching mode), transistor BJT không đứng yên ở vùng tích cực giữa đường tải như trong mạch khuếch đại tương tự, mà chỉ nhảy dứt khoát giữa hai trạng thái biên đối lập: <strong>vùng cắt</strong> (khóa mở, dòng bằng $0$, áp ra bằng $V_{CC}$) và <strong>vùng bão hòa sâu</strong> (khóa đóng, áp rơi trên khóa chỉ còn $V_{CE,\text{sat}} \approx 0{,}1\text{–}0{,}2\text{ V}$). Chế độ này giúp công suất tỏa nhiệt trên bản thân BJT ở cả hai trạng thái đều cực nhỏ, là nền tảng để điều khiển các tải công suất (<a href="LED.html" class="wiki" data-id="Khai niem/LED">LED</a>, rơ-le, động cơ) và tạo xung vuông trong toàn bộ các mạch <a href="Da_hai_BJT.html" class="wiki" data-id="Khai niem/Da_hai_BJT">đa hài BJT</a> (<code>A8-1</code>), <a href="Da_hai_doi.html" class="wiki" data-id="Khai niem/Da_hai_doi">đa hài đợi</a> (<code>A8-3</code>) cùng mạch khóa xả tụ tạo <a href="Xung_rang_cua.html" class="wiki" data-id="Khai niem/Xung_rang_cua">xung răng cưa</a> (<code>A8-5</code>) ở Bài 8 (bo <code>AE-108</code>).</p>
+</blockquote>
+<div class="math-khoi">$$
+\boxed{\;\text{Cắt: } I_{B} = 0 \implies V_{\text{out}} = V_{CC}; \qquad \text{Bão hòa: } I_{B} \ge k_{\text{bh}}\,\frac{I_{C,\text{sat}}}{\beta_{\min}} \;\; (k_{\text{bh}} \approx 2\text{–}5) \implies V_{\text{out}} = V_{CE,\text{sat}} \approx 0{,}2\text{ V}\;}
+$$</div>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu</th>
+<th>Ý nghĩa</th>
+<th>Đơn vị</th>
+<th>Giá trị gặp trong bài</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$V_{CE,\text{sat}}$</td>
+<td>Điện áp rơi giữa C và E khi BJT dẫn bão hòa sâu (khóa đóng)</td>
+<td>$\text{V}$</td>
+<td><code>C1815</code>: điển hình $0{,}1\text{–}0{,}2\text{ V}$ (tối đa $0{,}25\text{ V}$)</td>
+</tr>
+<tr>
+<td>$V_{BE,\text{sat}}$</td>
+<td>Điện áp thuận giữa B và E khi dẫn bão hòa</td>
+<td>$\text{V}$</td>
+<td>Khoảng $0{,}70\text{–}0{,}80\text{ V}$</td>
+</tr>
+<tr>
+<td>$I_{C,\text{sat}}$</td>
+<td>Dòng tải cực đại khi khóa đóng, do nguồn $V_{CC}$ và tải $R_{C}$ quyết định</td>
+<td>$\text{mA}$</td>
+<td>Trên <code>A8-1</code> (<code>R1 = 1 kΩ</code>, $+12\text{ V}$): $11{,}8\text{ mA}$</td>
+</tr>
+<tr>
+<td>$\beta_{\min}$</td>
+<td>Hệ số khuếch đại dòng một chiều tối thiểu bảo đảm theo datasheet</td>
+<td>lần</td>
+<td><code>2SC1815</code>: $\beta_{\min} \approx 70\text{–}120$ (tùy phân nhóm O/Y/GR)</td>
+</tr>
+<tr>
+<td>$k_{\text{bh}}$</td>
+<td>Hệ số bão hòa thừa (overdrive factor) đảm bảo đóng khóa dứt khoát</td>
+<td>lần</td>
+<td>Thiết kế chuẩn chọn $k_{\text{bh}} = 2\text{–}5$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>1. Hình dung vật lý</h2>
+<p>Hãy so sánh một chiếc van nước dùng theo hai cách hoàn toàn khác nhau:</p>
+<ul>
+<li><strong>Trong mạch khuếch đại tuyến tính (Bài 2, 3):</strong> Bạn vặn van mở lửng lơ một nửa để điều tiết dòng nước mịn màng theo tay vặn ($V_{CE} \approx \frac{1}{2}V_{CC} = 6\text{ V}$). Vì nước vừa chảy mạnh ($I_{C}$ lớn) lại vừa bị bóp nghẹt qua khe van hẹp ($V_{CE}$ lớn), lực ma sát sinh nhiệt ngay trên thân van rất lớn ($P_{T} = I_{C}V_{CE}$ cực đại ở chính giữa đường tải!).</li>
+<li><strong>Trong mạch khóa chuyển mạch (Bài 8 &amp; điện tử số):</strong> Bạn chỉ dùng đúng hai tư thế kịch kim!<ol>
+<li><strong>Khóa MỞ (vùng cắt):</strong> Vặn khóa chặt $100\%$ — áp lực nước ép lên van cao hết cỡ ($V_{CE} = V_{CC} = 12\text{ V}$), nhưng không một giọt nước nào lọt qua ($I_{C} = 0$) nên công suất hao phí trên van bằng $0 \times 12 = 0\text{ W}$!</li>
+<li><strong>Khóa ĐÓNG (vùng bão hòa sâu):</strong> Vặn mở toang cánh van hết cỡ (thậm chí xoay dư thêm vài vòng an toàn — đó chính là <strong>hệ số bão hòa thừa $k_{\text{bh}}$</strong>!) để cánh van không còn cản dòng nữa. Lúc này lưu lượng nước chảy bao nhiêu là do ống tải $R_{C}$ bên ngoài quyết định ($I_{C,\text{sat}} \approx V_{CC}/R_{C}$), còn độ sụt áp qua thân van mở toang chỉ còn vỏn vẹn $V_{CE,\text{sat}} \approx 0{,}1\text{–}0{,}2\text{ V}$, nên nhiệt tỏa trên van cũng cực nhỏ!</li>
+</ol>
+</li>
+</ul>
+<h2>2. Thiết lập</h2>
+<p><strong>Bước 1 — Hai điểm làm việc biên trên đường tải một chiều.</strong>
+Xét tầng khóa BJT NPN cơ bản kiểu cực phát chung: emitter nối đất, tải $R_{C}$ mắc giữa $+V_{CC}$ và collector (lối ra $V_{\text{out}} = V_{CE}$), tín hiệu điều khiển $V_{\text{in}}$ đưa qua điện trở hạn dòng $R_{B}$ vào cực base. Áp dụng <a href="Dinh_luat_Kirchhoff.html" class="wiki" data-id="Khai niem/Dinh_luat_Kirchhoff">định luật Kirchhoff</a> cho vòng tải ra, phương trình <a href="Diem_lam_viec_duong_tai.html" class="wiki" data-id="Khai niem/Diem_lam_viec_duong_tai">điểm làm việc và đường tải</a> luôn là $V_{CE} = V_{CC} - I_{C}R_{C}$:</p>
+<ol>
+<li><strong>Trạng thái NGẮT (vùng cắt — Cut-off):</strong> Khi $V_{\text{in}} &lt; 0{,}5\text{ V}$ (điển hình $V_{\text{in}} = 0\text{ V}$, hoặc bị tụ phóng áp âm xuống tới $-V_{CC}$ như trong mạch đa hài Bài 8), cả hai <a href="Tiep_giap_pn.html" class="wiki" data-id="Khai niem/Tiep_giap_pn">tiếp giáp p-n</a> B–E và B–C đều không dẫn thuận:</li>
+</ol>
+<div class="math-khoi">$$
+I_{B} = 0 \quad\implies\quad I_{C} = I_{CEO} \approx 0 \quad\implies\quad V_{\text{out}} = V_{CE} = V_{CC} \tag{1}
+$$</div>
+<ol start="2">
+<li><strong>Trạng thái DẪN BÃO HÒA (khóa đóng — Hard Saturation):</strong> Khi $V_{\text{in}} &gt; V_{BE,\text{sat}}$ bơm dòng $I_{B}$ đủ lớn làm $I_{C}$ tăng lên chạm đáy đường tải, điện thế collector tụt xuống thấp hơn cả điện thế cực base ($V_{C} \approx 0{,}2\text{ V} &lt; V_{B} \approx 0{,}7\text{ V}$), khiến <strong>cả hai tiếp giáp B–E lẫn B–C đều phân cực thuận</strong>! Điện áp khóa ghim cứng tại $V_{CE,\text{sat}} \approx 0{,}1\text{–}0{,}2\text{ V}$, và dòng qua tải bị trần mạch ngoài chặn lại theo <a href="Dinh_luat_Ohm.html" class="wiki" data-id="Khai niem/Dinh_luat_Ohm">định luật Ohm</a>:</li>
+</ol>
+<div class="math-khoi">$$
+V_{\text{out}} = V_{CE,\text{sat}} \approx 0{,}2\text{ V}, \qquad I_{C,\text{sat}} = \frac{V_{CC} - V_{CE,\text{sat}}}{R_{C}} \tag{2}
+$$</div>
+<p><em>(Cảnh báo sống còn: trong vùng bão hòa, đẳng thức tuyến tính $I_{C} = \beta I_{B}$ </em><em>đã hết hiệu lực</em><em>! Bạn có bơm tăng $I_{B}$ gấp đôi nữa thì $I_{C}$ cũng không thể vượt quá $I_{C,\text{sat}}$ ở (2); lúc này tỉ số cưỡng bức $\beta_{\text{forced}} = \frac{I_{C,\text{sat}}}{I_{B}}$ luôn nhỏ hơn $\beta$ tuyến tính của transistor).</em></p>
+<p><strong>Bước 2 — Thiết lập điều kiện ép bão hòa chắc chắn với hệ số bão hòa thừa $k_{\text{bh}}$.</strong>
+Để BJT vừa chạm mép biên bão hòa, dòng base tối thiểu lý thuyết là $I_{B,\text{biên}} = \frac{I_{C,\text{sat}}}{\beta}$. Tuy nhiên trong thực tế sản xuất, hệ số $\beta$ của BJT cùng mã phân tán rất rộng (ví dụ <code>2SC1815</code> trải từ $70$ tới $700$), lại suy giảm khi dòng tải lớn hoặc khi trời lạnh. Nếu chọn $R_{B}$ sát mép biên, gặp con BJT có $\beta$ thấp mạch sẽ bị "treo" lơ lửng ở vùng tích cực ($V_{CE} \approx 3\text{–}6\text{ V}$), vừa làm tải không đủ áp hoạt động vừa đốt nóng cháy BJT!
+Quy trình thiết kế chuẩn công nghiệp bắt buộc lấy giá trị <strong>$\beta_{\min}$</strong> nhỏ nhất trong datasheet và nhân thêm <strong>hệ số bão hòa thừa</strong> $k_{\text{bh}} \in [2;\,5]$:</p>
+<div class="math-khoi">$$
+I_{B} = \frac{V_{\text{in}} - V_{BE,\text{sat}}}{R_{B}} \ge k_{\text{bh}}\,\frac{I_{C,\text{sat}}}{\beta_{\min}} \quad\implies\quad R_{B} \le \frac{\beta_{\min}\,\bigl(V_{\text{in}} - V_{BE,\text{sat}}\bigr)}{k_{\text{bh}}\,I_{C,\text{sat}}} \tag{3}
+$$</div>
+<h2>Đường đi của dòng điện</h2>
+<p>Khi khóa BJT NPN ở trạng thái <strong>ĐÓNG</strong> ($V_{\text{in}}$ ở mức cao dương): tồn tại hai dòng điện một chiều cùng đổ về cực emitter để thoát xuống đất chung (<code>GND</code>):</p>
+<ol>
+<li><strong>Dòng điều khiển công suất nhỏ ($I_{B}$):</strong> Xuất phát từ nguồn tín hiệu điều khiển $V_{\text{in}}$ (chẳng hạn chân vi điều khiển hoặc nhánh điện trở định thiên <code>R3 = 22 kΩ</code> trên <code>A8-1</code>), đi qua điện trở hạn dòng base $R_{B}$ vào cực base, vượt qua tiếp giáp thuận B–E ($0{,}7\text{ V}$) xuống đất.</li>
+<li><strong>Dòng tải công suất lớn ($I_{C,\text{sat}}$):</strong> Xuất phát từ nguồn nuôi tải $+V_{CC}$ (có thể khác mức áp với $V_{\text{in}}$, ví dụ logic $3{,}3\text{ V}$ đóng cắt tải nguồn $+12\text{ V}$ hoặc $+24\text{ V}$!), chảy qua tải (LED kèm trở hạn dòng, cuộn hút rơ-le, hoặc trở gánh <code>R1 = 1 kΩ</code> trên <code>A8-1</code>) đi vào cực collector, xuyên thẳng qua transistor đang bão hòa (chỉ mất $0{,}2\text{ V}$) ra cực emitter xuống đất. Tổng dòng thoát xuống chân emitter là $I_{E} = I_{C,\text{sat}} + I_{B}$.</li>
+</ol>
+<h2>3. Đọc hiểu</h2>
+<h3>Ứng dụng điều khiển tải thực tế và vai trò trong các mạch xung Bài 8 (<code>AE-108</code>)</h3>
+<ol>
+<li>
+<p><strong>Điều khiển LED và tải cảm kháng (rơ-le, van từ, động cơ DC — bắt buộc có diode dập xung ngược!):</strong></p>
+<ul>
+<li>Với tải LED: mắc nối tiếp LED và điện trở hạn dòng $R_{\text{LED}} = \frac{V_{CC} - V_{F,\text{LED}} - V_{CE,\text{sat}}}{I_{\text{LED}}}$ ở nhánh collector phía trên cực C của NPN (<strong>khóa phía thấp / low-side switch</strong>, emitter nối thẳng đất để áp điều khiển $V_{\text{in}}$ chỉ cần $\ge 1\text{ V}$ là đóng bão hòa dễ dàng).</li>
+<li>Với tải cuộn dây rơ-le (có độ tự cảm lớn $L$): khi đang đóng khóa, dòng $I_{C,\text{sat}}$ tích lũy năng lượng từ trường $\frac{1}{2}LI_{C,\text{sat}}^{2}$ trong lõi sắt. Khoảnh khắc $V_{\text{in}}$ ngắt về $0\text{ V}$ làm BJT khóa đột ngột ($di_{L}/dt \to -\infty$), theo định luật cảm ứng điện từ trên <a href="Tu_dien_va_cuon_cam.html" class="wiki" data-id="Khai niem/Tu_dien_va_cuon_cam">tụ điện và cuộn cảm</a> ($v_{L} = L\frac{di_{L}}{dt}$), cuộn dây lập tức đảo cực tính bơm vọt điện thế tại cực collector lên <strong>hàng trăm vôn dương</strong>, đánh thủng chết tức khắc tiếp giáp C–E (<code>C1815</code> chịu tối đa $V_{CEO} = 50\text{ V}$)! Do đó, <strong>luôn luôn phải mắc một diode dập xung ngược (flyback diode, như <code>1N4007</code> hoặc <code>1N4148</code>) song song ngược chiều với cuộn dây rơ-le</strong> (cathode nối $+V_{CC}$, anode nối collector BJT): bình thường diode phân cực ngược không dẫn; ngay khi BJT ngắt, dòng tự cảm của cuộn dây lập tức khép vòng tuần hoàn êm ái qua diode, kẹp chặt đỉnh áp collector ở mức an toàn $V_{CC} + 0{,}7\text{ V} = 12{,}7\text{ V}$!</li>
+</ul>
+</li>
+<li>
+<p><strong>Trái tim chuyển mạch của các sơ đồ phát xung Bài 8 (bo <code>AE-108</code>, <code>Câu 1, 2, 3-Bài 8</code> Đề cương):</strong></p>
+<ul>
+<li><strong>Mạch đa hài tự dao động <code>A8-1</code> (<code>BJT BASED MULTIVIBRATOR</code>):</strong> Hai khóa <code>T1, T2</code> (<code>C1815</code>, tải <code>R1 = R2 = 1 kΩ</code>, trở base <code>R3 = R4 = 22 kΩ</code>) ghép chéo qua hai cặp tụ (<code>10 nF</code>, <code>0,1 μF</code>, <code>1 μF</code>). Ở mọi thời điểm luôn có một con <strong>dẫn bão hòa</strong> ($V_{C} \approx 0{,}2\text{ V}$) và con kia bị tụ dội áp âm đẩy sâu vào <strong>vùng cắt</strong> ($V_{B}$ nhảy xuống $\approx -11{,}3\text{ V}$, nên $V_{C} = +12\text{ V}$), tạo ra hai chuỗi xung vuông ngược pha biên độ gần bằng $12\text{ V}$ tại <code>OUT1</code> và <code>OUT2</code>.</li>
+<li><strong>Mạch đa hài đợi <code>A8-3</code> (<code>BJT BASED ONE-SHOT</code>):</strong> Ở trạng thái đợi bền ban đầu, <code>R5 = 22 kΩ</code> nối <code>+12 V</code> bơm dòng giữ <code>T2</code> luôn <strong>mở bão hòa</strong> (<code>OUT2</code> ở mức thấp $\approx 0{,}2\text{ V}$), còn biến trở <code>P1</code> chỉnh cho <code>T1</code> <strong>cấm (cắt)</strong> hoàn toàn. Khi có một xung kích dương đủ lớn vào <code>IN/A</code> đánh mở <code>T1</code> sang bão hòa, sườn tụt áp tại collector <code>T1</code> truyền qua tụ <code>C2 = 0,1 μF</code> khóa tắt <code>T2</code> trong đúng khoảng thời gian định chuẩn $\tau \approx R_{5}C_{2}\ln 2 \approx 0{,}693\,R_{5}C_{2}$ (xem <a href="Qua_do_RC.html" class="wiki" data-id="Khai niem/Qua_do_RC">quá độ RC</a>) trước khi bật trả về trạng thái đợi.</li>
+<li><strong>Mạch tạo xung răng cưa <code>A8-5</code> (<code>RAMP FORMING CIRCUIT</code>):</strong> Transistor <code>T1</code> (<code>C1815</code>, trở base <code>R1 = 10 kΩ</code>) đóng vai trò <strong>khóa xả tụ</strong> mắc song song trực tiếp với tụ <code>C1 = 10 nF</code>. Bình thường <code>T1</code> dẫn bão hòa kẹp chết điện áp tụ ở $V_{\text{out}} = V_{CE,\text{sat}} \approx 0{,}15\text{ V}$; trong khoảng thời gian xung vuông âm đưa vào khóa tắt <code>T1</code>, <a href="Nguon_dong_guong_dong.html" class="wiki" data-id="Khai niem/Nguon_dong_guong_dong">nguồn dòng</a> PNP <code>T2</code> (<code>A1015</code>) mới được tự do nạp dòng thẳng đều vào <code>C1</code> vẽ đường dốc đi lên; vừa hết xung âm, <code>T1</code> đóng bão hòa trở lại xả sạch điện tích <code>C1</code> về sát $0\text{ V}$ để tạo sườn hồi quy dốc đứng!</li>
+</ul>
+</li>
+</ol>
+<h2>4. Phạm vi / giới hạn</h2>
+<ol>
+<li><strong>Quán tính tích trữ điện tích khi bão hòa quá sâu (thời gian trễ lưu trữ $t_{s}$):</strong> Tại sao không chọn $k_{\text{bh}} = 50$ cho "thật chắc ăn"? Vì khi BJT rơi vào bão hòa sâu, cả hai tiếp giáp B–E và B–C đều phun hạt dẫn ồ ạt làm miền base bị ngập đầy điện tích hạt thiểu số dư thừa (tương tự cơ chế <a href="Thoi_gian_phuc_hoi_nguoc.html" class="wiki" data-id="Khai niem/Thoi_gian_phuc_hoi_nguoc">thời gian phục hồi ngược</a> của diode tiếp giáp). Lúc tín hiệu điều khiển ngắt về $0\text{ V}$, BJT <strong>chưa thể tắt ngay</strong> mà vẫn tiếp tục dẫn nguyên dòng $I_{C,\text{sat}}$ suốt khoảng thời gian lưu trữ $t_{s}$ (storage time, cỡ vài trăm $\text{ns}$ đến vài $\mu\text{s}$) cho tới khi quét sạch kho điện tích dư ở miền base! Chính hiện tượng quán tính này giải thích nhận xét quan trọng ở trang 112 slide Bài 8: <em>"ở tần số cao hơn $10\text{ kHz}$ do ảnh hưởng quán tính của transistor làm xấu các thông số của xung vuông"</em>. (Để tăng tốc khóa BJT, người ta mắc một tụ nhỏ vài chục $\text{pF}$ song song với $R_{B}$ gọi là <em>tụ tăng tốc</em> để rút ngược điện tích base lúc ngắt, hoặc kẹp một diode Schottky giữa B và C không cho BJT lún sâu vào bão hòa, hoặc chuyển sang dùng <a href="FET_lam_khoa.html" class="wiki" data-id="Khai niem/FET_lam_khoa">FET làm khóa</a> không có tích trữ hạt thiểu số).</li>
+<li><strong>Giới hạn đánh thủng ngược tiếp giáp Base–Emitter ($V_{EBO} \approx 5\text{–}6\text{ V}$):</strong> Hầu hết sinh viên chỉ để ý điện áp chịu đựng $V_{CEO} = 50\text{ V}$ mà quên rằng tiếp giáp B–E của <code>2SC1815</code> khi phân cực ngược bị đánh thủng Zener chỉ ở mức <strong>$-5\text{ V}$</strong>! Trong mạch đa hài <code>A8-1</code> cấp nguồn $+12\text{ V}$, ngay sau thời điểm lật trạng thái, tụ ghép dội một xung âm lý thuyết tới $-11{,}3\text{ V}$ vào cực base của transistor bị khóa — trên thực tế ở nguồn $12\text{ V}$ tiếp giáp B–E có thể thoáng chạm ngưỡng đánh thủng Zener ngược làm chu kỳ thực đo hơi ngắn hơn công thức lý thuyết $0{,}693\,RC$ một chút!</li>
+</ol>
+<h2>5. Ví dụ số</h2>
+<p><strong>Ví dụ 1 — Kiểm chứng thiết kế bão hòa của khóa BJT trên mảng đa hài <code>A8-1</code> (bo <code>AE-108</code>, Bài 8).</strong>
+Ở bước thực hành đầu tiên trên mảng <code>A8-1</code> (trang 119 slide Bài 8: cấp nguồn $+12\text{ V}$, chưa cắm các jumper tụ <code>J1</code>–<code>J6</code>), mỗi nhánh <code>T1</code> và <code>T2</code> (<code>C1815</code>) có trở gánh collector <code>R1 = R2 = 1,0 kΩ</code> nối <code>+12 V</code> và trở định thiên base <code>R3 = R4 = 22 kΩ</code> nối <code>+12 V</code>. Lấy $V_{CE,\text{sat}} = 0{,}20\text{ V}$, $V_{BE,\text{sat}} = 0{,}70\text{ V}$ và $\beta_{\min} = 100$:</p>
+<ul>
+<li>Theo (2), dòng tải cực đại khi transistor bão hòa là:</li>
+</ul>
+<div class="math-khoi">$$
+I_{C,\text{sat}} = \frac{12 - 0{,}20}{1{,}0\text{ k}\Omega} = 11{,}8\text{ mA}
+$$</div>
+<ul>
+<li>Dòng base tối thiểu cần thiết để chạm ranh giới bão hòa là $I_{B,\min} = \frac{11{,}8\text{ mA}}{100} = 0{,}118\text{ mA} = 118\text{ }\mu\text{A}$.</li>
+<li>Dòng base thực tế do điện trở <code>R3 = 22 kΩ</code> cấp vào cực base là:</li>
+</ul>
+<div class="math-khoi">$$
+I_{B} = \frac{12 - 0{,}70}{22\text{ k}\Omega} \approx 0{,}5136\text{ mA} \approx 514\text{ }\mu\text{A} \implies k_{\text{bh}} = \frac{I_{B}}{I_{B,\min}} = \frac{0{,}5136}{0{,}118} \approx 4{,}35
+$$</div>
+<ul>
+<li>Hệ số bão hòa thừa $k_{\text{bh}} = 4{,}35$ nằm trọn trong vùng thiết kế vàng $2\text{–}5$, chứng minh ở chế độ tĩnh cả <code>T1</code> và <code>T2</code> trên <code>A8-1</code> đều mở bão hòa cứng với $V_{C1} = V_{C2} \approx 0{,}2\text{ V}$ (sụt thế đo trên <code>R1, R2</code> đạt $\approx 11{,}8\text{ V}$ đúng như hướng dẫn kiểm tra trang 119!).</li>
+<li>Công suất tỏa nhiệt trên mỗi BJT khi đóng bão hòa chỉ là $P_{\text{on}} = I_{C,\text{sat}}V_{CE,\text{sat}} + I_{B}V_{BE,\text{sat}} = 11{,}8 \times 0{,}20 + 0{,}5136 \times 0{,}70 \approx 2{,}72\text{ mW}$ (nhỏ hơn gấp $13{,}2$ lần so với mức $36{,}0\text{ mW}$ nếu BJT đứng ở điểm giữa vùng tích cực $V_{CE} = 6\text{ V}, I_{C} = 6\text{ mA}$!).</li>
+</ul>
+<p><strong>Ví dụ 2 — Thiết kế mạch khóa BJT điều khiển rơ-le $12\text{ V}$ từ cổng logic $3{,}3\text{ V}$.</strong>
+Cần dùng <code>C1815</code> ($\beta_{\min} = 70$, $V_{BE,\text{sat}} = 0{,}75\text{ V}$, $V_{CE,\text{sat}} = 0{,}20\text{ V}$) đóng cắt cuộn dây rơ-le $12\text{ V}$ có điện trở thuần $R_{\text{relay}} = 240\text{ }\Omega$ bằng chân vi điều khiển xuất mức cao $V_{\text{in}} = 3{,}3\text{ V}$, chọn hệ số bão hòa thừa $k_{\text{bh}} = 3$:</p>
+<ul>
+<li>Dòng hút rơ-le khi đóng khóa: $I_{C,\text{sat}} = \frac{12 - 0{,}20}{240\text{ }\Omega} \approx 49{,}17\text{ mA}$ (an toàn dưới mức $I_{C,\max} = 150\text{ mA}$ của <code>C1815</code>).</li>
+<li>Dòng kích base yêu cầu theo (3): $I_{B} = 3 \times \frac{49{,}17}{70} \approx 2{,}107\text{ mA}$.</li>
+<li>Giá trị tối đa cho phép của điện trở hạn dòng base là:</li>
+</ul>
+<div class="math-khoi">$$
+R_{B,\max} = \frac{3{,}3 - 0{,}75}{2{,}107\text{ mA}} \approx 1{,}210\text{ k}\Omega
+$$</div>
+<p>Ta chọn điện trở chuẩn nhỏ hơn gần nhất là $R_{B} = 1{,}2\text{ k}\Omega$ (hoặc $1{,}0\text{ k}\Omega$), đồng thời bắt buộc mắc một diode <code>1N4007</code> song song ngược hai đầu cuộn dây rơ-le để dập xung tự cảm khi ngắt khóa.</p>
+<h2>6. Sai lầm thường gặp</h2>
+<ul>
+<li><strong>Áp dụng công thức $I_{C} = \beta I_{B}$ cho transistor đang bão hòa:</strong> Trong bài kiểm tra hoặc vấn đáp Bài 8, trên mảng <code>A8-1</code> đã tính được $I_{B} = 0{,}514\text{ mA}$, nếu bạn nhân $\beta = 150$ ra $I_{C} = 77{,}1\text{ mA}$ rồi suy ra $V_{C} = 12 - 77{,}1 \times 1 = -65{,}1\text{ V}$ là sai trầm trọng! Với nguồn đơn $+12\text{ V}$ và điện trở thuần, điện thế collector của NPN không bao giờ tụt xuống dưới $V_{CE,\text{sat}} \approx 0{,}1\text{–}0{,}2\text{ V}$; hễ $I_{C,\text{giả định}} = \beta I_{B} &gt; \frac{V_{CC} - 0{,}2}{R_{C}}$ thì BJT đã bão hòa và phải lấy $I_{C} = I_{C,\text{sat}}$.</li>
+<li><strong>Mắc tải ở cực emitter (kiểu lặp emitter) khi dùng mức áp thấp $3{,}3\text{ V}$ điều khiển tải $12\text{ V}$:</strong> Nếu bạn đặt tải rơ-le $12\text{ V}$ dưới chân emitter của NPN (collector nối $+12\text{ V}$) còn cực base đưa áp $3{,}3\text{ V}$ vào, điện thế trên tải không bao giờ vượt quá $V_{E} = V_{\text{in}} - 0{,}7 = 2{,}6\text{ V}$ — rơ-le $12\text{ V}$ không thể hút và $9{,}4\text{ V}$ còn lại đổ hết lên thân BJT đốt nóng BJT! Luôn mắc tải phía trên cực collector đối với khóa NPN (emitter nối đất).</li>
+<li><strong>Quên điện trở hạn dòng cực base $R_{B}$ (nối thẳng áp logic $3{,}3\text{ V} / 5\text{ V}$ vào chân Base):</strong> Tiếp giáp B–E nối đất chính là một con diode thuận; nếu không có $R_{B}$ hạn dòng, nguồn áp $5\text{ V}$ bơm dòng ngắn mạch hàng trăm $\text{mA}$ đánh cháy đứt tiếp giáp B–E ngay lập tức!</li>
+<li><strong>Mắc ngược chiều diode bảo vệ cuộn dây rơ-le:</strong> Nếu sơ ý hàn diode dập xung theo chiều thuận từ $+12\text{ V}$ xuống collector, ngay lần đầu tiên BJT đóng khóa, diode sẽ nối tắt thẳng nguồn $+12\text{ V}$ xuyên qua BJT xuống đất không qua cuộn rơ-le, làm nổ tung cả diode lẫn transistor!</li>
+</ul><section class="nguoc"><h2>Liên quan (13)</h2><ul><li><a href="../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815 — Transistor lưỡng cực BJT loại NPN tần số âm tần</a></li><li><a href="../Linh%20kien/2SC828.html" class="wiki" data-id="Linh kien/2SC828">2SC828 — Transistor lưỡng cực BJT loại NPN tín hiệu nhỏ và chuyển mạch</a></li><li><a href="../Linh%20kien/2SD468.html" class="wiki" data-id="Linh kien/2SD468">2SD468 — Transistor lưỡng cực BJT loại NPN khuếch đại công suất tần số thấp</a></li><li><a href="../bai/6/A6-3_ly_thuyet.html" class="wiki" data-id="bai/6/A6-3_ly_thuyet">A6-3 · Bộ so sánh điện áp dùng KĐTT và vi mạch LM311</a></li><li><a href="../bai/8/A8-1_ly_thuyet.html" class="wiki" data-id="bai/8/A8-1_ly_thuyet">A8-1 · Mạch đa hài tự dao động dùng BJT</a></li><li><a href="../bai/8/A8-5_ly_thuyet.html" class="wiki" data-id="bai/8/A8-5_ly_thuyet">A8-5 · Mạch tạo xung răng cưa</a></li><li><a href="../bai/9/A9-4_ly_thuyet.html" class="wiki" data-id="bai/9/A9-4_ly_thuyet">A9-4 · Mạch điều khiển đồng bộ Thyristor theo góc pha</a></li><li><a href="Bo_so_sanh.html" class="wiki" data-id="Khai niem/Bo_so_sanh">Bộ so sánh</a></li><li><a href="../bai/8/1_van_dap.html" class="wiki" data-id="bai/8/1_van_dap">Câu 1-Bài 8 · Vấn đáp · Đa hài tự dao động dùng BJT</a></li><li><a href="../bai/8/3_van_dap.html" class="wiki" data-id="bai/8/3_van_dap">Câu 3-Bài 8 · Vấn đáp · Mạch tạo xung răng cưa</a></li><li><a href="Dac_tuyen_BJT.html" class="wiki" data-id="Khai niem/Dac_tuyen_BJT">Đặc tuyến BJT</a></li><li><a href="Da_hai_BJT.html" class="wiki" data-id="Khai niem/Da_hai_BJT">Mạch đa hài tự dao động dùng BJT</a></li><li><a href="Thoi_gian_phuc_hoi_nguoc.html" class="wiki" data-id="Khai niem/Thoi_gian_phuc_hoi_nguoc">Thời gian phục hồi ngược</a></li></ul></section></article></main></div>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../";</script>
+<script src="../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A2-4 · Khuếch đại Base chung (CB)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A2-4</div><h1>A2-4 · Khuếch đại Base chung (CB)</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b2/A2-4/ly_thuyet">A2-4 · Khuếch đại Base chung (CB)</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<p>Không có câu đề cương riêng; liên quan trực tiếp tới phần (b) của <code>Câu 4-Bài 2</code> (so sánh đặc điểm và ứng dụng ba sơ đồ CE, CB, CC — xem chi tiết bảng đối chiếu tại trang <a href="A2-3_ly_thuyet.html" class="wiki" data-id="bai/2/A2-3_ly_thuyet">A2-3 · Khuếch đại Collector chung</a>).</p>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Cùng lấy tín hiệu ra tại cực Collector như tầng CE (<code>A2-2</code>), vì sao sóng ra của tầng CB (<code>A2-4</code>) lại ĐỒNG PHA ($0^{\circ}$) với sóng vào?</strong><ul>
+<li>Ở tầng CB, cực Base giữ cố định ở $0\text{ V}$ nên khi tín hiệu vào tăng dương tại Emitter ($v_{e} &gt; 0$), hiệu thế tiếp giáp $v_{be} = 0 - v_{e} = -v_{e}$ giảm đi (đảo dấu lần $1$), làm dòng $i_{C}$ giảm. Dòng $i_{C}$ giảm khiến sụt áp $i_{C}R_{C}$ nhỏ đi, đẩy điện thế Collector $v_{C} = V_{CC} - i_{C}R_{C}$ tăng dương lên (đảo dấu lần $2$). Hai lần đảo dấu triệt tiêu nhau tạo nên $A_{v} &gt; 0$ (đồng pha $0^{\circ}$).</li>
+<li><em>Từ khóa cần nói:</em> $v_{be} = -v_{e}$, $i_{C}$ giảm làm $v_{C} = V_{CC} - i_{C}R_{C}$ tăng, hai lần đảo dấu.</li>
+</ul>
+</li>
+<li><strong>Vì sao trong đo <code>Bảng A2-B9</code> khó đọc chính xác $\alpha = 0{,}995$ nếu chỉ dùng hai đồng hồ <code>mA</code> có độ phân giải $0{,}01\text{ mA}$?</strong><ul>
+<li>Giữa $I_{E1} = 1{,}00\text{ mA}$ và $I_{E2} = 1{,}50\text{ mA}$, lượng biến thiên dòng base chỉ là $\Delta I_{B} = \Delta I_{E} - \Delta I_{C} = 0{,}50 \times (1 - 0{,}995) = 2{,}5\text{ }\mu\text{A} = 0{,}0025\text{ mA}$ — nhỏ hơn cả một bước nhảy cuối cùng ($0{,}01\text{ mA}$) của đồng hồ thang $20\text{ mA}$. Do đó sai số lượng tử và lệch chuẩn hiệu chỉnh giữa hai đồng hồ dễ làm số đọc $I_{C}$ bằng (hoặc thậm chí lớn hơn một chữ số so với) $I_{E}$, chỉ khẳng định được định tính $I_{C} \approx I_{E}$ ($\alpha \approx 1$).</li>
+<li><em>Từ khóa cần nói:</em> $\Delta I_{B} = 2{,}5\text{ }\mu\text{A}$ nhỏ hơn độ phân giải đồng hồ $\text{mA}$, sai số chênh lệch giữa hai DMM.</li>
+</ul>
+</li>
+<li><strong>Tại sao tầng CB không bị hiệu ứng điện dung Miller và vì sao lại là cấu hình chủ lực ở dải cao tần RF?</strong><ul>
+<li>Trong tầng CB, cực Base nối đất nằm chắn giữa cực vào Emitter và cực ra Collector: tụ tiếp giáp $C_{\pi}$ chỉ nối từ Emitter xuống đất và tụ $C_{\mu}$ chỉ nối từ Collector xuống đất, không có tụ nào nối bắc cầu ngược pha giữa lối ra và lối vào nên <strong>không xảy ra nhân bội điện dung Miller</strong>. Nhờ vậy tầng CB duy trì được tần số cắt trên tiến gần giới hạn $f_{T}$ của transistor, vượt xa tầng CE.</li>
+<li><em>Từ khóa cần nói:</em> cực Base nối đất làm màn chắn, không có cầu $C_{\mu}$ giữa vào và ra, triệt hiệu ứng Miller.</li>
+</ul>
+</li>
+<li><strong>Trên bo <code>A2-4</code>, nếu không có điện trở $R_{2} = 220\text{ }\Omega$ mà đưa thẳng máy phát $50\text{ }\Omega$ vào chân Emitter thì có lợi hay hại?</strong><ul>
+<li>Về độ lợi riêng trên transistor ($A_{v,E} = +232$), bỏ $R_{2}$ giúp độ lợi tăng vọt, nhưng lại gây hai nhược điểm nặng khi thí nghiệm: (i) $R_{\text{in},E} = r_{e} \approx 13\text{ }\Omega$ nhỏ hơn nội trở máy phát $50\text{ }\Omega$, làm sụt mất $79{,}5\%$ áp nguồn ngay tại lối vào; và (ii) tiếp giáp <code>B–E</code> mang đặc tính hàm mũ cực nhạy nên sóng vào $50\text{ mV}_{pp}$ đặt trực tiếp lên <code>B–E</code> sẽ vượt xa giới hạn tín hiệu nhỏ ($v_{be} \ll V_{T} = 25{,}85\text{ mV}$) gây méo phi tuyến nặng.</li>
+<li><em>Từ khóa cần nói:</em> sụt áp $79{,}5\%$ trên nội trở máy phát, vượt giới hạn tín hiệu nhỏ $v_{be} \ll V_{T}$, vai trò tuyến tính hóa của $R_{2}$.</li>
+</ul>
+</li>
+<li><strong>Tầng CB có tổng trở vào quá nhỏ, tầng CE lại bị Miller ở tần số cao — kỹ sư ghép hai tầng này thế nào để lấy ưu điểm của cả hai?</strong><ul>
+<li>Ghép thành cấu trúc <strong>Cascode</strong> (tầng CE đứng dưới đẩy dòng thẳng vào chân Emitter của tầng CB đứng trên): tầng CE giữ tổng trở vào trung bình–cao tại cực Base nhưng có tải tại Collector chính là $r_{e}$ nhỏ của tầng CB nên độ lợi tầng dưới chỉ bằng $-1$ (triệt tiêu nhân bội Miller), còn toàn bộ độ lợi áp lớn $+g_{m}R_{C}$ được tạo ra ở lối ra Collector của tầng CB không bị Miller.</li>
+<li><em>Từ khóa cần nói:</em> mạch Cascode (CE + CB), tải $r_{e}$ giữ $|A_{v1}| \approx 1$ triệt Miller, giữ nguyên tổng độ lợi $g_{m}R_{C}$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

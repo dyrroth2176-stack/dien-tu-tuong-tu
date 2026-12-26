@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A10-2 · Bộ điều biên AM dùng transistor</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A10-2</div><h1>A10-2 · Bộ điều biên AM dùng transistor</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b10/A10-2/ly_thuyet">A10-2 · Bộ điều biên AM dùng transistor</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-10-2">Câu 2-Bài 10</h4>
+<blockquote>
+<p><strong>Câu 2-Bài 10:</strong><br>
+a) Phần thực hành: Khảo sát mạch điều biên trong sơ đồ A10-2 và giải điều biên trong sơ đồ A10-3<br>
+b) Giải thích nguyên lý hoạt động của từng sơ đồ và vai trò các linh kiện trong sơ đồ.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li><strong>Điều biên trên <code>A10-2</code>:</strong> Cấp nguồn $+12\text{ V}$ cho <code>A10-2</code>. Đặt máy phát HF phát sóng sin $600\text{ mV}_{pp}$ vào <code>CARRIER FREQUENCY</code> – <code>GND</code>, nối <code>CH2</code> (que <code>10X</code>, chế độ <code>AC</code>) vào <code>AM OUT</code>, dò tần số HF tìm đúng đỉnh cộng hưởng $f_{0}$ (biên độ ra cực đại không méo). Giữ HF tại $f_{0}$, cấp sóng sin LF $1\text{ kHz}$, $20\text{ mV}_{pp}$ vào <code>TONE SIGNAL</code> và <code>CH1</code> (đồng bộ theo <code>CH1</code>). Chỉnh biên độ HF, LF để nhận sóng AM đẹp, đo $A, B$ tính $m$.</li>
+<li><strong>Giải điều biên phối hợp trên <a href="A10-3_ly_thuyet.html" class="wiki" data-id="bai/10/A10-3_ly_thuyet">A10-3</a>:</strong> Giữ nguyên mạch <code>A10-2</code>, nối dây từ <code>AM OUT</code> của <code>A10-2</code> tới <code>AM SIGNAL IN</code> của <code>A10-3</code> và nối chung <code>GND</code>. Chuyển <code>CH2</code> sang <code>SIGNAL OUT</code> của <code>A10-3</code> để quan sát tín hiệu âm tần khôi phục, đối chiếu với tín hiệu LF gốc ở <code>CH1</code>.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý <code>A10-2</code>:</em> <code>T1</code> (<code>C1815</code>) được phân cực tĩnh bởi $R_{1}$–$R_{2}$ tại $V_{BB} \approx 0{,}488\text{ V}$ ngay sát ngưỡng dẫn, với emitter nối thẳng <code>GND</code>. Sóng mang cao tần cảm ứng qua <code>TF1</code> (với chân dưới $L_{2}$ nối đất cao tần qua $C_{2} = 0{,}01\ \mu\text{F}$) cộng với tín hiệu âm tần từ <code>TONE</code> qua $C_{1} = 10\ \mu\text{F}$ (không bị $C_{2}$ thoát xuống đất) đặt vào base <code>T1</code>. Đặc tuyến truyền đạt phi tuyến của <code>T1</code> biến đổi biên độ xung dòng collector theo tín hiệu âm tần; khung cộng hưởng $C_{3} \parallel L_{3}$ ở collector lọc riêng cụm tần số $f_{c}, f_{c} \pm f_{m}$ và biến áp <code>TF2</code> đưa sóng AM ra <code>AM OUT</code>.</li>
+<li><em>Vai trò linh kiện <code>A10-2</code>:</em> <code>TF1</code> ghép sóng mang cao tần; $C_{1} = 10\ \mu\text{F}$ ghép âm tần và chặn DC; $R_{1} = 33\text{ k}\Omega$ và $R_{2} = 1{,}4\text{ k}\Omega$ phân áp đặt điểm tĩnh $V_{BB}$; $C_{2} = 0{,}01\ \mu\text{F}$ nối đất cao tần cho chân dưới $L_{2}$ mà giữ nguyên âm tần; <code>R1*</code> ($10\text{ k}\Omega$, trên bo trang 166) hạn dòng đỉnh vào base <code>T1</code>; <code>T1</code> (<code>C1815</code>) trộn tần phi tuyến kiêm khuếch đại; $C_{3} = 470\text{ pF}$ và <code>TF2</code> lọc cộng hưởng lấy sóng AM ra <code>AM OUT</code>.</li>
+<li><em>Nguyên lý và vai trò linh kiện <code>A10-3</code> (chi tiết tại <a href="A10-3_ly_thuyet.html" class="wiki" data-id="bai/10/A10-3_ly_thuyet">A10-3</a>):</em> Biến áp điểm giữa <code>TF1</code> cấp hai nửa sóng ngược pha cho hai diode <code>D1, D2</code> (<code>1N4148</code>) chỉnh lưu toàn sóng chung cathode về <code>GND</code>, tạo điện áp đường bao cực tính âm tại điểm giữa ra <code>SIGNAL OUT</code>. Mắt lọc $R_{1} = 33\text{ k}\Omega \parallel C_{1} = 470\text{ pF}$ ($\tau = 15{,}51\ \mu\text{s}$) lọc sạch gợn cao tần $2f_{c}$ trong khi xả đủ nhanh theo đường bao âm tần $f_{m}$.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao trong bài <code>A10-1</code> dùng biên độ âm tần $1\text{ V}_{pp}$ nhưng sang <code>A10-2</code> chỉ đặt $20\text{ mV}_{pp}$?</strong><ul>
+<li>Thứ nhất, <code>T1</code> có độ khuếch đại điện áp và độ dốc hàm mũ $g_{m} = I_{C}/V_{T}$ lớn hơn nhiều diode thụ động; thứ hai, trên <code>A10-2</code> cực emitter của <code>T1</code> nối thẳng xuống <code>GND</code> (không có điện trở hồi tiếp âm emitter $R_{E}$ làm phẳng đặc tuyến), nên chỉ cần $\pm 10\text{ mV}$ tại base đã biến thiên mạnh dòng collector. Đặt $1\text{ V}_{pp}$ vào <code>A10-2</code> sẽ đẩy <code>T1</code> cắt ngưng và bão hòa ngay lập tức.</li>
+<li><em>Từ khóa cần nói:</em> emitter nối thẳng <code>GND</code>, không hồi tiếp âm $R_{E}$, độ hỗ dẫn lớn, tránh quá điều chế.</li>
+</ul>
+</li>
+<li><strong>Tại sao phải mắc cụm $R_{2} = 1{,}4\text{ k}\Omega \parallel C_{2} = 0{,}01\ \mu\text{F}$ ở đầu dưới cuộn thứ cấp $L_{2}$ mà không nối thẳng $L_{2}$ xuống đất?</strong><ul>
+<li>Nếu nối thẳng đầu dưới $L_{2}$ xuống đất, điểm làm việc một chiều tại base bị ghim về $0\text{ V}$ khiến <code>T1</code> khóa cứng ở sóng mang $600\text{ mV}_{pp}$, đồng thời tín hiệu âm tần từ <code>TONE</code> cũng bị nối tắt xuống đất không vào được base. Cụm $R_{2} \parallel C_{2}$ giải quyết cùng lúc ba việc: giữ điện thế DC $0{,}488\text{ V}$ qua $R_{2}$, giữ tín hiệu âm tần $1\text{ kHz}$ đi vào base vì $|X_{C2}| \gg R_{2}$, và nối tắt cao tần $500\text{ kHz}$ xuống đất vì $|X_{C2}| \ll R_{2}$.</li>
+<li><em>Từ khóa cần nói:</em> giữ thế tĩnh $V_{BB}$, không thoát âm tần ($|X_{C2}| \approx 15{,}9\text{ k}\Omega$), nối tắt cao tần ($|X_{C2}| \approx 31{,}8\ \Omega$).</li>
+</ul>
+</li>
+<li><strong>So sánh ưu nhược điểm của bộ điều biên dùng transistor <code>A10-2</code> với bộ điều biên dùng diode <code>A10-1</code>?</strong><ul>
+<li><code>A10-1</code> thụ động, không cần nguồn nuôi và cấu tạo đơn giản, nhưng tín hiệu ra bị suy hao nên biên độ nhỏ (khó trực tiếp vượt ngưỡng diode tách sóng nếu nguồn HF yếu). <code>A10-2</code> cần nguồn $+12\text{ V}$, nhưng <code>T1</code> vừa trộn phi tuyến vừa khuếch đại công suất và ngăn phản xạ từ tải ra nguồn nhờ cách ly collector–base, cho sóng AM biên độ lớn, lái tốt mạch tách sóng <code>A10-3</code>.</li>
+<li><em>Từ khóa cần nói:</em> thụ động suy hao so với tích cực có khuếch đại, cách ly vào–ra, đủ biên độ lái <code>A10-3</code>.</li>
+</ul>
+</li>
+<li><strong>Sơ đồ <code>A10-2</code> là điều chế base; khác biệt cơ bản của nó so với điều chế collector trong lý thuyết (Hình 10.5) là gì?</strong><ul>
+<li>Trong điều chế base (<code>A10-2</code>), tín hiệu điều chế và sóng mang cùng đưa vào mạch base công suất nhỏ nên chỉ cần nguồn âm tần công suất bé ($20\text{ mV}_{pp}$), nhưng điểm làm việc dịch trên vùng cong phi tuyến dễ sinh méo hài nếu biên độ tin tức lớn; còn điều chế collector thay đổi trực tiếp điện áp nguồn collector theo tín hiệu tin tức ở chế độ C quá áp nên tuyến tính và hiệu suất công suất cao hơn, nhưng đòi hỏi tầng khuếch đại âm tần công suất lớn để điều biến dòng nguồn collector.</li>
+<li><em>Từ khóa cần nói:</em> công suất tín hiệu điều chế nhỏ, điều chế cực điều khiển so với điều biến nguồn collector, độ tuyến tính và hiệu suất.</li>
+</ul>
+</li>
+<li><strong>Làm thế nào trên bàn thí nghiệm kiểm tra nhanh xem khung cộng hưởng $L_{3}$–$C_{3}$ đã chỉnh đúng tần số sóng mang chưa?</strong><ul>
+<li>Ngắt tạm tín hiệu <code>TONE</code> (hoặc vặn biên độ LF về $0$), chỉnh tần số máy phát HF sao cho biên độ sóng sin tại <code>AM OUT</code> đạt cực đại tuyệt đối trong khi giữ biên độ máy phát HF cố định không đổi; khi bật lại <code>TONE</code>, đường bao trên và dưới phải uốn lượn đối xứng đều đặn hai phía.</li>
+<li><em>Từ khóa cần nói:</em> ngắt LF, tìm cực đại đỉnh cộng hưởng theo tần số HF, kiểm tra đối xứng đường bao.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

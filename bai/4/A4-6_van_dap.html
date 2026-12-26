@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A4-6 · Khuếch đại MOSFET cực cổng chung (CG)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A4-6</div><h1>A4-6 · Khuếch đại MOSFET cực cổng chung (CG)</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b4/A4-6/ly_thuyet">A4-6 · Khuếch đại MOSFET cực cổng chung (CG)</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<p>Không có câu đề cương riêng; liên quan trực tiếp tới phần (b) của <strong>Câu 4-Bài 4</strong> (xem toàn văn đề và bảng so sánh chi tiết ba cấu hình CS, CD, CG tại trang <a href="A4-5_ly_thuyet.html" class="wiki" data-id="bai/4/A4-5_ly_thuyet">A4-5 · Khuếch đại MOSFET cực máng chung</a>). Ý cốt lõi cần nắm về cấu hình CG (<code>A4-6</code>) khi trả lời Câu 4b-Bài 4:</p>
+<ul>
+<li><strong>Đặc điểm chính:</strong> Khuếch đại điện áp lớn hơn $1$ và <strong>cùng pha</strong> ($A_{v} = +g_{m}R_{D}$); hệ số khuếch đại dòng gần bằng $1$ ($A_{i} \approx 1$); <strong>tổng trở vào nhỏ</strong> ($R_{\text{in}} = R_{S} \parallel \frac{1}{g_{m}} \approx 135\text{ }\Omega$); tổng trở ra trung bình đến lớn ($\approx R_{D} = 1{,}2\text{ k}\Omega$); băng thông cao tần rộng do không bị hiệu ứng Miller.</li>
+<li><strong>Ứng dụng:</strong> Khuếch đại tín hiệu cao tần (RF/VHF), phối hợp trở kháng trực tiếp với cáp đồng trục $50\text{–}75\text{ }\Omega$, và ghép nối tiếp phía trên tầng CS để tạo tầng khuếch đại cascode vừa có trở vào lớn vừa có băng thông rộng.</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao mọi người thường nói "MOSFET có tổng trở vào vô cùng lớn", nhưng trên mạch <code>A4-6</code> tổng trở vào lại chỉ khoảng $135\text{ }\Omega$?</strong><ul>
+<li>Tổng trở vào vô cùng lớn chỉ đúng khi đưa tín hiệu vào <strong>cực cổng <code>G</code></strong> (cấu hình <a href="A4-4_ly_thuyet.html" class="wiki" data-id="bai/4/A4-4_ly_thuyet">CS <code>A4-4</code></a> và <a href="A4-5_ly_thuyet.html" class="wiki" data-id="bai/4/A4-5_ly_thuyet">CD <code>A4-5</code></a>). Trên <code>A4-6</code>, cực cổng đã bị nối đất xoay chiều qua $C_{2}$, còn tín hiệu bơm thẳng vào <strong>cực nguồn <code>S</code></strong> — tức phải trực tiếp kéo dòng kênh dẫn $i_{d} = -g_{m}v_{s}$ — nên nguồn tín hiệu nhìn thấy điện trở động $1/g_{m} \approx 352\text{ }\Omega$ mắc song song $R_{8} = 220\text{ }\Omega$, tổng cộng chỉ còn $135\text{ }\Omega$.</li>
+<li><em>Từ khóa cần nói:</em> tín hiệu vào cực nguồn <code>S</code>, trở động $1/g_{m}$ song song $R_{8}$, phân biệt với vào cực cổng <code>G</code>.</li>
+</ul>
+</li>
+<li><strong>Tại sao cùng dùng tụ ghép vào $C_{1} = 1\text{ }\mu\text{F}$ như <code>A4-4</code> và <code>A4-5</code>, nhưng trên <code>A4-6</code> đo ở $1\text{ kHz}$ độ lợi lại bị sụt tới $35\%$?</strong><ul>
+<li>Tần số cắt dưới $f_{L} = \frac{1}{2\pi R_{\text{in}}C_{1}}$ tỉ lệ nghịch với tổng trở vào. Trên <code>A4-4</code> và <code>A4-5</code>, $R_{\text{in}} = 166\text{ k}\Omega$ nên $f_{L} = 0{,}96\text{ Hz} \ll 1\text{ kHz}$; còn trên <code>A4-6</code>, $R_{\text{in}}$ tụt xuống $135\text{ }\Omega$ đẩy $f_{L}$ vọt lên $1{,}18\text{ kHz}$ (cao hơn cả tần số $1\text{ kHz}$), khiến dung kháng $X_{C1} = 159\text{ }\Omega$ ăn mất $35\%$ biên độ trước khi vào cực nguồn. Muốn đo đúng $A_{v0}$, cần nâng tần số lên $10\text{ kHz}$ (hoặc tăng $C_{1}$ lên $22\text{–}47\text{ }\mu\text{F}$).</li>
+<li><em>Từ khóa cần nói:</em> $f_{L} = 1/(2\pi R_{\text{in}}C_{1}) = 1{,}18\text{ kHz}$, $X_{C1} = 159\text{ }\Omega$ ở $1\text{ kHz}$, nâng tần số lên $10\text{ kHz}$.</li>
+</ul>
+</li>
+<li><strong>Trên <code>A4-6</code>, vì sao tầng CG không bị hiệu ứng Miller ở tần số cao như tầng CS <code>A4-4</code>?</strong><ul>
+<li>Trong tầng CS đảo pha, điện dung ký sinh $C_{gd}$ bắc cầu trực tiếp giữa đầu vào (<code>G</code>) và đầu ra đảo pha (<code>D</code>), nên dòng nạp qua $C_{gd}$ tỉ lệ với $(1 + |A_{v}|)$ lần điện áp vào. Trong tầng CG, cực cổng nối đất xoay chiều chắn giữa cực nguồn (<code>S</code>, đầu vào) và cực máng (<code>D</code>, đầu ra), tách $C_{gs}$ về hoàn toàn phía vào và $C_{gd}$ về hoàn toàn phía ra (không có tụ hồi tiếp bắc cầu giữa vào và ra).</li>
+<li><em>Từ khóa cần nói:</em> cực cổng nối đất làm màn chắn AC, không có tụ nối giữa <code>S</code> và <code>D</code>, triệt hiệu ứng Miller.</li>
+</ul>
+</li>
+<li><strong>Trong Bảng <code>A4-B10</code> khi tăng $V_{\text{in}}$ lên $2\text{–}5\text{ V}$, tại sao nửa dương bị xén sớm hơn nhiều so với nửa âm?</strong><ul>
+<li>Tại điểm tĩnh $Q$, điện thế cực máng $V_{DQ} = 10{,}79\text{ V}$ nằm sát nguồn $+12\text{ V}$ (dư địa tăng dương chỉ $1{,}21\text{ V}$, tương ứng $v_{s} = +0{,}71\text{ V}$ là <code>BS170</code> tắt dòng), trong khi dư địa giảm âm xuống vùng ohmic lớn gấp nhiều lần (trên $10\text{ V}$). Vì vậy chỉ cần $V_{\text{in}} &gt; 0{,}71\text{ V}$ là đỉnh dương đã bị xén phẳng ở $+12\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> điểm tĩnh $V_{DQ} = 10{,}79\text{ V}$ lệch gần $+12\text{ V}$, $V_{OV} = 0{,}71\text{ V}$, xén cắt dòng nửa dương.</li>
+</ul>
+</li>
+<li><strong>Ký hiệu <code>A/D</code> và <code>C/D</code> trong bước nối dây dao động ký của mục 4.3 có nghĩa là gì?</strong><ul>
+<li>Trên mặt bo <code>A4-6</code>, chốt vào ghi <code>IN A</code>, chốt ra ghi <code>OUT C</code>, còn chốt đất góc dưới bên phải ghi <code>D</code> (nối liền thanh <code>GND</code>). Vì vậy <code>A/D</code> chỉ phép đo điện áp giữa chốt <code>A</code> và đất <code>D</code> (kênh 1), còn <code>C/D</code> chỉ phép đo giữa chốt <code>C</code> và đất <code>D</code> (kênh 2).</li>
+<li><em>Từ khóa cần nói:</em> chốt <code>D</code> là thanh <code>GND</code>, đo <code>A</code> so với <code>D</code> và <code>C</code> so với <code>D</code>.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

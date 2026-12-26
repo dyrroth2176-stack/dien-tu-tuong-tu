@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 3-Bài 1 · Khảo mạch chỉnh lưu toàn sóng dùng 2 diode</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Câu 3-Bài 1 · Vấn đáp</div><h1>Khảo mạch chỉnh lưu toàn sóng dùng 2 diode</h1><ul class="de-cau"><li><b>a)</b> Phần thực hành: Khảo mạch chỉnh lưu toàn sóng dùng 2 diode trong sơ đồ A1-2.</li><li><b>b)</b> Giải thích nguyên lý hoạt động của mạch, vai trò các linh kiện trong mạch và các tín hiệu thu được với các tải điện trở; điện dung; điện trở và điện dung</li><li><b>c)</b> Câu hỏi tùy chọn của cán bộ hỏi thi.</li></ul><p class="mach-cau">Mạch trên bo: <a target="_top" href="../../index.html#b1/A1-2/ly_thuyet">A1-2 · Mạch chỉnh lưu và lọc gợn sóng</a>. Lý thuyết của mạch xem ở chế độ Lý thuyết.</p></section><article>
+<blockquote>
+<p>Mạch <code>A1-2</code> · <a href="A1-2_ly_thuyet.html" class="wiki" data-id="bai/1/A1-2_ly_thuyet">Lý thuyết A1-2</a> · <a href="A1-2_lab.html" class="wiki" data-id="bai/1/A1-2_lab">Lab A1-2</a></p>
+</blockquote>
+<h2>1. Ý chính</h2>
+<ul>
+<li>Mạch dùng biến áp có điểm giữa <code>C</code> (<code>0VAC</code> nối <code>GND</code>) và hai diode <code>D1, D2</code> biến đổi cả hai nửa chu kỳ nguồn <code>9VAC</code> ($50\text{ Hz}$, $V_{m} \approx 12{,}73\text{ V}$) thành chuỗi vòm dương cùng chiều tần số gợn $f_{\text{gợn}} = 100\text{ Hz}$ ($T_{\text{gợn}} = 10{,}0\text{ ms}$).</li>
+<li>Mỗi nửa chu kỳ dòng chỉ qua $1$ diode nên đỉnh ra đạt $V_{\text{đỉnh}} = 12{,}03\text{ V}$ (chỉ sụt $0{,}70\text{ V}$), nhưng diode khóa phải chịu áp ngược tới $\text{PIV} = 24{,}76\text{ V}$ ($\approx 2V_{m}$).</li>
+<li><strong>Tải điện trở (<code>J1</code>, $R_{1} = 3{,}3\text{ k}\Omega$):</strong> chuỗi vòm dương chạm $0\text{ V}$ giữa các nhịp, mức trung bình $V_{\text{DC}} = 7{,}41\text{ V}$.</li>
+<li><strong>Tải điện dung (<code>J3</code>, $C_{1} = 22\ \mu\text{F}$):</strong> tụ nạp lên đỉnh ở phần tư chu kỳ đầu rồi không có đường xả, đầu ra là đường thẳng DC nằm ngang tại $12{,}03\text{ V}$.</li>
+<li><strong>Tải $R \parallel C$ (<code>J1 + J3</code>):</strong> tụ nạp sát đỉnh và xả chậm qua $R_{1}$ ($\tau = 72{,}6\text{ ms}$), cho sóng răng cưa $V_{\text{DC}} = 11{,}20\text{ V}$, độ gợn $V_{r,pp} = 1{,}66\text{ V}$ ($\gamma = 14{,}8\%$).</li>
+</ul>
+<h2>2. a) Phần thực hành</h2>
+<p>Làm và nói theo thứ tự:</p>
+<ol>
+<li>Tắt nguồn xoay chiều, mở hết jumper khối trên (<code>J1</code>–<code>J4</code>), kẹp đất hai kênh vào <code>GND</code> cụm trên; nối nguồn <code>~9V, ~0V, ~9V</code> ($50\text{ Hz}$) lần lượt vào <code>A, C, B</code>.</li>
+<li>Nối <code>A</code> vào <code>CH1</code>, <code>OUT</code> cụm trên vào <code>CH2</code>; đặt cả hai kênh ghép <code>DC</code>, thang $5\text{ V/div}$ và $5\text{ ms/div}$, chỉnh vệt hai kênh trùng vạch $0\text{ V}$, rồi bật nguồn.</li>
+<li><strong>Tải điện trở:</strong> đóng duy nhất <code>J1</code> ($R_{1} = 3{,}3\text{ k}\Omega$) — trên <code>CH2</code> thấy hai vòm dương $100\text{ Hz}$ ($T_{\text{gợn}} = 10{,}0\text{ ms}$), đỉnh $+12{,}03\text{ V}$, $V_{\text{DC}} \approx 7{,}41\text{ V}$.</li>
+<li><strong>Tải điện dung:</strong> mở <code>J1</code>, đóng duy nhất <code>J3</code> ($C_{1} = 22\ \mu\text{F}$) — thấy đường thẳng DC nằm ngang tại $+12{,}03\text{ V}$.</li>
+<li><strong>Tải $R \parallel C$:</strong> đóng đồng thời <code>J1 + J3</code> — thấy sóng răng cưa $100\text{ Hz}$ quanh $V_{\text{DC}} \approx 11{,}20\text{ V}$, $V_{r,pp} \approx 1{,}66\text{ V}$ ($\gamma \approx 14{,}8\%$; chuyển <code>CH2</code> sang <code>AC</code> thang $0{,}5\text{ V/div}$ để đọc rõ gợn).</li>
+</ol>
+<p>Thao tác chi tiết: <a href="A1-2_lab.html" class="wiki" data-id="bai/1/A1-2_lab">Lab A1-2</a> mục 6.</p>
+<h2>3. b) Trả lời mẫu</h2>
+<h3>3.1 Nguyên lý</h3>
+<p>Cuộn thứ cấp có điểm giữa <code>C</code> nối <code>GND</code> tạo tại <code>A</code> và <code>B</code> hai điện áp ngược pha $180^{\circ}$ (<a href="../../Khai%20niem/Chinh_luu.html" class="wiki" data-id="Khai niem/Chinh_luu">Chỉnh lưu</a>). Khi <code>A</code> dương hơn <code>C</code> ($v_{A} &gt; 0{,}70\text{ V}$), <code>D1</code> dẫn và <code>D2</code> khóa, đưa dòng đi <code>A</code> $\to$ <code>D1</code> $\to$ <code>OUT</code> qua tải về <code>GND</code>. Nửa chu kỳ sau khi <code>B</code> dương hơn <code>C</code>, <code>D2</code> dẫn và <code>D1</code> khóa, dòng đi <code>B</code> $\to$ <code>D2</code> $\to$ <code>OUT</code> qua tải vẫn chảy cùng chiều về <code>GND</code>. Mỗi nửa chu kỳ dòng chỉ qua $1$ diode nên đỉnh đạt $V_{m} - 0{,}70\text{ V}$ ở tần số gợn $100\text{ Hz}$. Khi ghép tụ <code>C1</code>, tụ nạp gần đỉnh rồi xả chậm qua $R_{1}$ suốt $10{,}0\text{ ms}$ lúc cả hai diode khóa (<a href="../../Khai%20niem/Loc_tu_gon_song.html" class="wiki" data-id="Khai niem/Loc_tu_gon_song">lọc tụ gợn sóng</a>).</p>
+<h3>3.2 Vai trò linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Vai trò</th>
+<th>Bỏ đi hoặc thay đổi thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Biến áp <code>A–C–B</code></td>
+<td>Tạo hai điện áp <code>9VAC</code> ngược pha quanh mốc đất chung <code>C</code> (<code>0VAC</code>)</td>
+<td>Hở dây <code>C</code>: mất đường hồi dòng từ <code>GND</code> về biến áp, áp ra gần $0\text{ V}$</td>
+</tr>
+<tr>
+<td><code>D1</code>, <code>D2</code> (Si chỉnh lưu)</td>
+<td>Luân phiên chỉnh lưu hai nửa chu kỳ ngược pha vào thanh chung <code>OUT</code></td>
+<td>Đứt một diode: mạch thành nửa sóng $50\text{ Hz}$, độ gợn tăng gấp đôi lên $3{,}31\text{ V}$</td>
+</tr>
+<tr>
+<td>$R_{1} = 3{,}3\text{ k}\Omega$ (<code>J1</code>)</td>
+<td>Điện trở tải tiêu thụ dòng và tạo đường xả cho tụ lọc</td>
+<td>Mở <code>J1</code> (chỉ để <code>J3</code>): tụ không xả được, đầu ra phẳng lì tại đỉnh; đổi sang <code>J2</code> ($100\ \Omega$): gợn tăng vọt</td>
+</tr>
+<tr>
+<td>$C_{1} = 22\ \mu\text{F}$ (<code>J3</code>)</td>
+<td>Tụ hóa tích trữ năng lượng san phẳng gợn sóng khi hai diode khóa</td>
+<td>Mở <code>J3</code>: sóng nhấp nhô chạm $0\text{ V}$; đóng thêm <code>J4</code> ($C_{2} = 100\ \mu\text{F}$): gợn giảm mạnh</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tín hiệu thu được</h3>
+<p>Với nguồn <code>9VAC</code> ($50\text{ Hz}$, $V_{m} \approx 12{,}73\text{ V}$), chu kỳ gợn $T_{\text{gợn}} = 10{,}0\text{ ms}$ ($100\text{ Hz}$):</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tải (<code>J1</code>, <code>J3</code>)</th>
+<th>Dạng sóng trên <code>OUT</code></th>
+<th>$V_{\text{đỉnh}}$ (V)</th>
+<th>$V_{r,pp}$ (V)</th>
+<th>$V_{\text{DC}}$ (V)</th>
+<th>$\gamma$ (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trở (<code>J1</code>)</td>
+<td>Vòm dương chạm $0\text{ V}$</td>
+<td>$12{,}03$</td>
+<td>$12{,}03$</td>
+<td>$7{,}41$</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Tụ (<code>J3</code>)</td>
+<td>Đường thẳng DC phẳng</td>
+<td>$12{,}03$</td>
+<td>$\approx 0$</td>
+<td>$12{,}03$</td>
+<td>$\approx 0\%$</td>
+</tr>
+<tr>
+<td>$R \parallel C$ (<code>J1 + J3</code>)</td>
+<td>Răng cưa quanh mức DC</td>
+<td>$12{,}03$</td>
+<td>$1{,}66$</td>
+<td>$11{,}20$</td>
+<td>$14{,}8\%$</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Dạng sóng chỉnh lưu toàn sóng trên A1-2" src="hinh/A1-2_dang_song.svg" /></p>
+<h3>3.4 Công thức viết lên giấy</h3>
+<ul>
+<li>$V_{\text{đỉnh}} = V_{m} - V_{D,\text{on}}$, $V_{\text{DC}} = \dfrac{2}{\pi}\!\left[V_{m}\cos\theta_{0} - V_{D,\text{on}}\!\left(\dfrac{\pi}{2} - \theta_{0}\right)\right] \approx \dfrac{2V_{m}}{\pi} - V_{D,\text{on}}$ (tải thuần trở, $\theta_{0} = \arcsin\frac{V_{D,\text{on}}}{V_{m}}$).</li>
+<li>$V_{r,pp} \approx \dfrac{V_{\text{đỉnh}}}{f_{\text{gợn}}R_{L}C}$ với $f_{\text{gợn}} = 2f$: biên độ gợn sóng đỉnh-đỉnh khi $R_{L}C \gg T_{\text{gợn}}$.</li>
+<li>$V_{\text{DC,lọc}} \approx V_{\text{đỉnh}} - \dfrac{V_{r,pp}}{2}$, $\gamma\% = \dfrac{V_{r,pp}}{V_{\text{DC,lọc}}} \times 100\%$: mức một chiều và tỷ lệ gợn khi có tụ lọc.</li>
+</ul>
+<h2>4. c) Câu hỏi thêm của cán bộ</h2><p class="goi-y">Tự trả lời trước, rồi bấm vào câu hỏi để xem đáp án.</p>
+<details class="hoi"><summary>Vì sao ở tải thuần điện dung (<code>J3</code>, mở <code>J1, J2</code>) thì sóng ra là đường thẳng DC phẳng chứ không nhấp nhô hay bằng $0\text{ V}$?</summary><div class="dap">
+<p>Ở phần tư chu kỳ dương đầu tiên, diode nạp tụ $C_{1}$ lên mức đỉnh $+12{,}03\text{ V}$. Sau đỉnh đó, cả <code>D1</code> và <code>D2</code> đều bị áp trên tụ giữ phân cực ngược và khóa kín, còn điện trở tải nối đất đã ngắt nên tụ không có đường xả (que đo $1\text{ M}\Omega$ tạo $\tau \ge 22\text{ s}$), giữ vạch DC phẳng lì tại $+12{,}03\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> không có đường xả, $R_{L} \to \infty$, giữ phẳng $+12{,}03\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Vì sao nhãn nguồn ghi <code>9VAC</code> nhưng đỉnh sóng vào trên <code>CH1</code> lại đạt $\approx 12{,}73\text{ V}$ (đầu ra $+12{,}03\text{ V}$)?</summary><div class="dap">
+<p>Thông số <code>9VAC</code> trên biến áp là giá trị hiệu dụng $V_{\text{rms}} = 9{,}0\text{ V}$, còn dao động ký đo điện áp tức thời có biên độ đỉnh $V_{m} = V_{\text{rms}}\sqrt{2} \approx 12{,}73\text{ V}$. Đi qua một diode Si sụt $V_{D,\text{on}} = 0{,}70\text{ V}$ nên đỉnh ra còn $12{,}03\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> trị hiệu dụng $V_{\text{rms}}$, nhân $\sqrt{2}$, sụt áp $0{,}70\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Tính nhanh $\tau$, độ gợn $V_{r,pp}$, mức $V_{\text{DC}}$ và tỷ lệ gợn $\gamma$ cho cấu hình <code>J1 + J3</code> ($3{,}3\text{ k}\Omega \parallel 22\ \mu\text{F}$)?</summary><div class="dap">
+<p>Hằng số thời gian xả là $\tau = R_{1}C_{1} = 3{,}3\text{ k}\Omega \times 22\ \mu\text{F} = 72{,}6\text{ ms}$, lớn gấp $7{,}26$ lần chu kỳ gợn $T_{\text{gợn}} = 10{,}0\text{ ms}$ ($f_{\text{gợn}} = 100\text{ Hz}$). Suy ra $V_{r,pp} \approx 12{,}03 / 7{,}26 = 1{,}66\text{ V}$, mức trung bình $V_{\text{DC}} \approx 12{,}03 - 1{,}66/2 = 11{,}20\text{ V}$ và tỷ lệ gợn $\gamma \approx (1{,}66 / 11{,}20) \times 100\% = 14{,}8\%$.</p>
+<p><strong>Từ khóa:</strong> $f_{\text{gợn}} = 100\text{ Hz}$, $\tau = 72{,}6\text{ ms}$, $V_{r,pp} = 1{,}66\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Chỉnh lưu toàn sóng 2 diode khác chỉnh lưu nửa sóng thế nào khi mắc cùng tải $R_{1}$ và tụ $C_{1}$?</summary><div class="dap">
+<p>Toàn sóng biến cả hai bán kỳ thành xung dương nên tần số gợn tăng gấp đôi ($f_{\text{gợn}} = 2f = 100\text{ Hz}$), làm thời gian tụ xả giữa hai đỉnh nạp rút ngắn một nửa. Vì thế khi giữ nguyên $R_{1}$, $C_{1}$ và nguồn $50\text{ Hz}$, độ gợn $V_{r,pp}$ giảm đi một nửa (từ $3{,}31\text{ V}$ xuống $1{,}66\text{ V}$), còn trị trung bình khi chưa có tụ tăng gấp đôi.</p>
+<p><strong>Từ khóa:</strong> $f_{\text{gợn}} = 2f$, thời gian xả giảm nửa, $V_{r,pp}$ giảm nửa.</p>
+</div></details><details class="hoi"><summary>Vì sao điện áp ngược cực đại $\text{PIV}$ trên mỗi diode của sơ đồ 2 diode điểm giữa lại bằng $2V_{m} - V_{D,\text{on}} \approx 24{,}76\text{ V}$?</summary><div class="dap">
+<p>Tại đỉnh dương nửa cuộn trên ($v_{A} = +12{,}73\text{ V}$), <code>D1</code> dẫn và ghim cathode chung <code>OUT</code> ở mức $+12{,}03\text{ V}$. Cùng thời điểm đó, đầu dưới <code>B</code> ngược pha đang xuống âm sâu nhất $-12{,}73\text{ V}$ so với <code>C = GND</code>, nên hiệu thế ngược đặt hai đầu <code>D2</code> đang khóa bằng $12{,}03 - (-12{,}73) = 24{,}76\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> ngược pha $180^{\circ}$, $V_{K2} = +12{,}03\text{ V}$, $V_{A2} = -12{,}73\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Khi chuyển từ <code>J1</code> sang <code>J2</code> ($R_{2} = 100\ \Omega$) với tụ <code>J3</code>, hoặc đóng thêm <code>J4</code> ($C_{2} = 100\ \mu\text{F}$), độ gợn và góc cắt $\theta$ đổi ra sao?</summary><div class="dap">
+<p>Thay $R_{1} = 3{,}3\text{ k}\Omega$ bằng $R_{2} = 100\ \Omega$ làm dòng xả tăng $33$ lần nên tỷ lệ gợn tăng vọt, tụ tụt áp sâu hơn làm diode mở sớm hơn (góc cắt $\theta$ giảm mạnh). Đóng thêm <code>J4</code> tăng tổng điện dung lên $122\ \mu\text{F}$ (gấp $5{,}55$ lần) làm độ gợn giảm mạnh và đẩy góc cắt $\theta$ tăng tiến sát $90^{\circ}$.</p>
+<p><strong>Từ khóa:</strong> tải nặng giảm $\theta$ tăng gợn, ghép thêm $C_{2}$ tăng $\theta$ giảm gợn.</p>
+</div></details><details class="hoi"><summary>Làm sao dùng dao động ký để đọc chính xác cả $V_{\text{DC}} = 11{,}20\text{ V}$ lẫn biên độ gợn $V_{r,pp}$ nhỏ khi lọc tụ?</summary><div class="dap">
+<p>Trước hết đặt hai kênh ghép <code>DC</code> ở thang $5\text{ V/div}$, $5\text{ ms/div}$ để đọc đỉnh $+12{,}03\text{ V}$, chu kỳ gợn $10{,}0\text{ ms}$ ($2{,}00$ ô ngang) và mức $V_{\text{DC}}$. Sau đó giữ nguyên mạch và chuyển <code>CH2</code> sang ghép <code>AC</code> để chặn nền DC, hạ thang dọc xuống $0{,}5\text{ V/div}$ (hoặc $20\text{ mV/div}$ khi gợn cỡ vài chục mV) nhằm phóng đại riêng phần răng cưa đọc chính xác $V_{r,pp}$.</p>
+<p><strong>Từ khóa:</strong> đo <code>DC</code> trước lấy $V_{\text{DC}}$, chuyển <code>AC</code> phóng đại $V_{r,pp}$.</p>
+</div></details><details class="hoi"><summary>Cách nhận diện cực <code>D1, D2</code> và các tụ hóa <code>C1, C2</code> trên bo <code>A1-2</code>, cùng nguy cơ nếu lắp ngược cực tụ hóa?</summary><div class="dap">
+<p>Diode chỉnh lưu họ <a href="../../Linh%20kien/1N4001.html" class="wiki" data-id="Linh kien/1N4001">1N4001</a> / <a href="../../Linh%20kien/1N4007.html" class="wiki" data-id="Linh kien/1N4007">1N4007</a> vỏ đen DO-41 có vòng sơn bạc ở đầu Cathode nối hướng về thanh <code>OUT</code> ($V_{RRM} \ge 50\text{ V}$ chịu tốt $\text{PIV} = 24{,}76\text{ V}$, dòng $I_{F(AV)} = 1\text{ A}$). Cực <code>+</code> của tụ hóa <code>C1, C2</code> nối lên phía jumper <code>J3, J4</code> (<code>OUT</code>) và cực <code>−</code> nối <code>GND</code>; nếu lắp ngược cực tụ hóa vào nguồn DC, lớp oxit điện môi bị phá hủy làm dòng rò tăng vọt, sinh khí gây phồng hoặc nổ tụ.</p>
+<p><strong>Từ khóa:</strong> DO-41 vạch bạc Cathode, $V_{RRM} \ge 50\text{ V}$, tụ hóa cực <code>+</code> về <code>OUT</code>, nổ tụ.</p>
+</div></details><details class="hoi"><summary>Đang đo toàn sóng <code>J1 + J3</code> mà trên <code>CH2</code> thấy chu kỳ gợn giãn thành $20{,}0\text{ ms}$ ($50\text{ Hz}$) và độ gợn vọt lên $3{,}31\text{ V}$ — nguyên nhân gì?</summary><div class="dap">
+<p>Mạch đã mất một nửa số vòm và thoái hóa thành chỉnh lưu nửa sóng $50\text{ Hz}$, khiến thời gian tụ xả tăng gấp đôi nên độ gợn $V_{r,pp}$ tăng gấp đôi từ $1{,}66\text{ V}$ lên $3{,}31\text{ V}$. Cần kiểm tra lại dây cắm nguồn ở chốt <code>A</code> hoặc <code>B</code> xem có bị lỏng không, hoặc một trong hai diode <code>D1</code>/<code>D2</code> bị đứt hở mạch.</p>
+<p><strong>Từ khóa:</strong> mất một bán kỳ, lỏng dây <code>A</code>/<code>B</code> hoặc đứt diode, $V_{r,pp} = 3{,}31\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Nếu quên nối dây điểm giữa <code>C</code> (<code>0VAC</code>) hoặc đặt nhầm <code>CH2</code> ở chế độ ghép <code>AC</code> thì màn hình hiển thị thế nào?</summary><div class="dap">
+<p>Quên nối chốt <code>C</code> làm mạch mất đường hồi dòng từ <code>GND</code> về điểm giữa cuộn thứ cấp biến áp, nên điện áp ra trên <code>OUT</code> gần bằng $0\text{ V}$ hoặc chỉ có nhiễu trôi nổi. Để nhầm <code>CH2</code> ở ghép <code>AC</code> khiến tụ đầu vào máy hiện sóng chặn $V_{\text{DC}}$, làm toàn bộ sóng bị kéo xuống nằm đối xứng quanh vạch $0\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> hở điểm giữa <code>C</code> mất dòng hồi, ghép <code>AC</code> mất mốc $0\text{ V}$.</p>
+</div></details><details class="hoi"><summary>So sánh mạch toàn sóng 2 diode điểm giữa (<code>J1</code>) với mạch cầu 4 diode (<code>K1</code>) ngay trên bo <code>A1-2</code>?</summary><div class="dap">
+<p>Mạch 2 diode chỉ sụt qua $1$ diode nên đỉnh ra cao hơn $0{,}70\text{ V}$ ($12{,}03\text{ V}$ so với $11{,}33\text{ V}$) và điểm giữa <code>C</code> nối sẵn <code>GND</code>, dùng chung đất với dao động ký an toàn hơn ở bài thực hành. Đổi lại mạch cầu không cần biến áp điểm giữa cồng kềnh và mỗi diode chỉ chịu $\text{PIV} = 12{,}03\text{ V}$, bằng một nửa sơ đồ 2 diode.</p>
+<p><strong>Từ khóa:</strong> sụt $1\,V_{D}$ so với $2\,V_{D}$, biến áp điểm giữa, $\text{PIV}$ gấp đôi.</p>
+</div></details><details class="hoi"><summary>Vì sao không thể tăng tụ lọc $C$ thật lớn tùy ý để ép độ gợn sóng tiến về $0\text{ V}$?</summary><div class="dap">
+<p>Tăng $C$ quá lớn làm góc dẫn $\Delta\theta = 90^{\circ} - \theta$ co hẹp sát đỉnh sóng, buộc toàn bộ điện tích tải dùng trong $10{,}0\text{ ms}$ phải nạp bù trong tích tắc. Dòng nạp đỉnh $i_{D,\text{peak}}$ vì vậy tăng vọt gấp hàng chục lần dòng tải (có thể vượt $I_{FSM} = 30\text{ A}$ khi khởi động lúc tụ rỗng), làm nóng hỏng diode và bẹp đỉnh áp biến áp.</p>
+<p><strong>Từ khóa:</strong> góc dẫn co hẹp, xung dòng $i_{D,\text{peak}}$, giới hạn $I_{FSM}$.</p>
+</div></details><details class="hoi"><summary>Vì sao đỉnh sóng thực tế của nguồn <code>9VAC</code> thường cao hơn giá trị bảng $12{,}03\text{ V}$ khoảng $5\text{–}10\%$?</summary><div class="dap">
+<p>Giá trị $12{,}03\text{ V}$ tính theo danh định $9{,}0\text{ V}_{\text{rms}}$ chuẩn, còn biến áp thực tế khi mang tải nhẹ thường có điện áp không tải cao hơn danh định $5\text{–}10\%$ và dao động theo lưới điện. Vì vậy luôn đọc trước biên độ đỉnh $V_{m}$ thực tế tại chốt <code>A</code> trên <code>CH1</code> rồi mới đối chiếu số liệu trên <code>CH2</code>.</p>
+<p><strong>Từ khóa:</strong> áp biến áp không tải cao hơn $5\text{–}10\%$, kiểm $V_{m}$ trên <code>CH1</code>.</p>
+</div></details><details class="hoi"><summary>Phân biệt góc mở ngưỡng $\theta_{0}$ (tải thuần trở <code>J1</code>) và góc cắt $\theta$ (khi đã mắc tụ lọc <code>J1 + J3</code>)?</summary><div class="dap">
+<p>Ở tải thuần trở, điện áp tải về $0\text{ V}$ giữa các nửa chu kỳ nên diode dẫn sớm ngay khi nguồn vượt $0{,}70\text{ V}$, tạo góc mở $\theta_{0}$ nhỏ sát $0^{\circ}$. Khi có tụ lọc, tụ giữ áp ở mức cao gần $12{,}03\text{ V}$ làm hai diode khóa suốt phần lớn chu kỳ và chỉ mở muộn sát đỉnh tại góc cắt $\theta \gg \theta_{0}$.</p>
+<p><strong>Từ khóa:</strong> góc mở $\theta_{0}$ gần $0^{\circ}$, tụ giữ áp cao đẩy $\theta$ sát đỉnh.</p>
+</div></details><details class="hoi"><summary>Vì sao không thể nối tắt chốt <code>A</code> với <code>B</code> rồi cấp chung một nguồn sin từ máy phát để làm chỉnh lưu toàn sóng 2 diode?</summary><div class="dap">
+<p>Nếu <code>A</code> và <code>B</code> cùng pha quanh điểm giữa <code>C = GND</code>, ở nửa chu kỳ dương cả <code>D1</code> và <code>D2</code> cùng dẫn đồng thời, còn ở nửa chu kỳ âm cả hai cùng khóa hoàn toàn, khiến mạch thoái hóa thành chỉnh lưu nửa sóng $50\text{ Hz}$. Bắt buộc phải dùng biến áp điểm giữa tạo hai điện áp ngược pha $180^{\circ}$ tại <code>A</code> và <code>B</code> thì hai diode mới luân phiên dẫn ở hai bán kỳ.</p>
+<p><strong>Từ khóa:</strong> bắt buộc ngược pha $180^{\circ}$, cùng pha thành nửa sóng $50\text{ Hz}$.</p>
+</div></details><details class="hoi"><summary>Nếu hai nửa cuộn thứ cấp biến áp điểm giữa không cân bằng (biên độ <code>A</code> khác <code>B</code>), dạng sóng tại <code>OUT</code> biến đổi thế nào?</summary><div class="dap">
+<p>Ở tải thuần trở (<code>J1</code>), chuỗi vòm dương vẫn có $100$ đỉnh mỗi giây nhưng xuất hiện các vòm cao – thấp xen kẽ với chu kỳ lặp lại $20{,}0\text{ ms}$ ($50\text{ Hz}$). Khi đóng thêm tụ lọc (<code>J1 + J3</code>), tụ gần như chỉ nạp bổ sung tại các đỉnh cao hơn, khiến mạch mất đối xứng toàn sóng và độ gợn $V_{r,pp}$ tăng lên tiệm cận mức nửa sóng.</p>
+<p><strong>Từ khóa:</strong> vòm cao – thấp xen kẽ, chu kỳ lặp $20{,}0\text{ ms}$, tăng độ gợn.</p>
+</div></details><h2>5. Lỗi hay gặp khi trả lời</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nói sai</th>
+<th>Nói đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Nguồn <code>9VAC</code> có biên độ đỉnh bằng $9\text{ V}$"</td>
+<td>$9\text{ V}$ là trị hiệu dụng; biên độ đỉnh là $9\sqrt{2} \approx 12{,}73\text{ V}$</td>
+</tr>
+<tr>
+<td>"Chỉ đóng <code>J3</code> (tải thuần dung) thì áp ra bằng $0\text{ V}$ hoặc vẫn nhấp nhô"</td>
+<td>Tụ nạp lên đỉnh rồi không có đường xả nên đầu ra phẳng lì tại $+12{,}03\text{ V}$</td>
+</tr>
+<tr>
+<td>"Tính $V_{r,pp}$ toàn sóng dùng $f_{\text{gợn}} = 50\text{ Hz}$"</td>
+<td>Chỉnh lưu toàn sóng có hai đỉnh mỗi chu kỳ nên $f_{\text{gợn}} = 2f = 100\text{ Hz}$</td>
+</tr>
+<tr>
+<td>"Áp ngược cực đại trên mỗi diode là $V_{m} \approx 12{,}73\text{ V}$"</td>
+<td>Ở sơ đồ 2 diode điểm giữa, mỗi diode chịu $\text{PIV} = 2V_{m} - V_{D,\text{on}} \approx 24{,}76\text{ V}$</td>
+</tr>
+<tr>
+<td>"Ghép <code>AC</code> trên <code>CH2</code> để đọc cả $V_{\text{DC}}$ và $V_{r,pp}$"</td>
+<td>Phải ghép <code>DC</code> đọc đỉnh và $V_{\text{DC}}$; chỉ chuyển <code>AC</code> khi phóng đại riêng $V_{r,pp}$</td>
+</tr>
+</tbody>
+</table></div></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

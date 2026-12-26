@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A4-3 · Lab · Khóa tương tự song song dùng JFET</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="4/A4-3"><h1>A4-3 · Lab · Khóa tương tự song song dùng JFET</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#4/A4-3">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-104 · mảng <code>A4-3</code> · Câu đề cương: Câu 3-Bài 4 (nhánh song song)</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A4-3_ly_thuyet.html" class="wiki" data-id="bai/4/A4-3_ly_thuyet">Lý thuyết A4-3</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A4-3_bo.png" target="_blank"><img src="hinh/A4-3_bo.png" alt="Mảng mạch A4-3 trên bo thực nghiệm"></a><figcaption>Mảng mạch A4-3 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC điều chỉnh $0 \dots +15\text{ V}$, nguồn xoay chiều <code>~9V</code> (<code>AC SOURCE</code>), máy phát tín hiệu, dao động ký hai kênh, dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nguồn DC điều chỉnh $0 \dots +15\text{ V}$ vặn về $0\text{ V}$ rồi mới nối vào chốt <code>IN A</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất của dao động ký và chốt <code>~0V</code> (ở bước AC) nối chốt <code>GND</code> (hoặc <code>D</code>) của mảng <code>A4-3</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> ghép <code>DC</code>; khi chưa có tín hiệu, vệt hai kênh đặt trùng vạch giữa màn (vạch $0\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hệ số que đo cài trên máy khớp với que đang dùng ($1{:}1$ hoặc $1{:}10$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát: xung vuông, $f = 1\text{ kHz}$, biên độ $5\text{ V}$ ($\pm 5\text{ V}$).</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Chỉnh nguồn DC điều chỉnh lên $+4{,}0\text{ V}$ rồi nối vào <code>IN A</code>; nối máy phát ($1\text{ kHz}$, $\pm 5\text{ V}$) vào chốt <code>CTRL</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối <code>CH1</code> vào <code>CTRL</code>, <code>CH2</code> vào chốt <code>OUTC</code> (nhãn in liền không dấu cách); đặt cả hai kênh ghép <code>DC</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Quan sát xung vuông tại <code>OUTC</code>: phải thấy sóng ra <strong>ngược pha với <code>CTRL</code></strong>, mức cao khoảng $+3{,}97\text{ V}$ khi <code>CTRL</code> âm và mức thấp dương khoảng $+0{,}231\text{ V}$ khi <code>CTRL</code> dương.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Chuyển <code>CH1</code> sang <code>IN A</code>; thay đổi $V_{\text{in}}$ lần lượt $0{,}5$; $1$; $2$; $3$; $4$; $5\text{ V}$; đo mức cao $V_{\text{out,cao}}$, mức thấp $V_{\text{out,thấp}}$ và biên độ $\Delta V_{\text{out}}$ tại <code>OUTC</code>, ghi vào Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Đo sóng đế truyền qua:</strong> tắt nguồn, tháo nguồn DC khỏi <code>IN A</code> và nối tắt <code>IN A</code> xuống <code>GND</code> (giữ nguyên xung <code>CTRL</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Bật nguồn, tăng độ nhạy <code>CH2</code> lên $0{,}2\text{–}0{,}5\text{ V/div}$: phải thấy chỉ có các gai nhọn ngắn ở hai sườn chuyển mạch <code>CTRL</code> (không có bậc áp vuông kéo dài).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Thử tín hiệu xoay chiều AC:</strong> tắt nguồn, tháo dây nối đất khỏi <code>IN A</code>, nối nguồn <code>~9V</code> ($50\text{ Hz}$, <code>~0V</code> nối <code>GND</code>) vào <code>IN A</code>; bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đặt <code>CH2</code> thang $5\text{ V/div}$: phải thấy bán kỳ dương bị băm gọn thành xung $1\text{ kHz}$ tới bao hình $+12{,}64\text{ V}$, còn bán kỳ âm bị cắt ngắn và méo mạnh khi $v_{\text{in}} &lt; -1{,}80\text{ V}$.</li>
+</ul>
+<p><img alt="Dạng sóng đóng cắt và quan hệ biên độ Bảng A4-B6 trên A4-3" src="hinh/A4-3_dang_song.svg" /></p>
+<p><em>Dạng sóng xung ra ngược pha <code>CTRL</code> tại $+4{,}0\text{ V}$ (a) và các mức điện áp theo $V_{\text{in}}$ Bảng <code>A4-B6</code> (b).</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 ($I_{DSS} = 3{,}00\text{ mA}$, $V_{P} = -2{,}50\text{ V} \implies r_{\text{on}} = 417\ \Omega$, $R_{\text{osc}} = 1{,}00\text{ M}\Omega$).</p>
+<p><strong>Bảng 1 — Đóng cắt tín hiệu một chiều DC theo $V_{\text{in}}$ (Bảng <code>A4-B6</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{\text{in}}$ (V)</th>
+<th>$V_{\text{out,cao}}$ dự đoán (V)</th>
+<th>Số đo (V)</th>
+<th>$V_{\text{out,thấp}}$ dự đoán (V)</th>
+<th>Số đo (V)</th>
+<th>Biên độ $\Delta V_{\text{out}}$ dự đoán (V)</th>
+<th>Số đo (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0{,}5$</td>
+<td>$0{,}497$</td>
+<td></td>
+<td>$0{,}029$</td>
+<td></td>
+<td>$0{,}468$</td>
+<td></td>
+</tr>
+<tr>
+<td>$1{,}0$</td>
+<td>$0{,}993$</td>
+<td></td>
+<td>$0{,}058$</td>
+<td></td>
+<td>$0{,}936$</td>
+<td></td>
+</tr>
+<tr>
+<td>$2{,}0$</td>
+<td>1,99</td>
+<td></td>
+<td>$0{,}115$</td>
+<td></td>
+<td>1,87</td>
+<td></td>
+</tr>
+<tr>
+<td>$3{,}0$</td>
+<td>2,98</td>
+<td></td>
+<td>$0{,}173$</td>
+<td></td>
+<td>2,81</td>
+<td></td>
+</tr>
+<tr>
+<td>$4{,}0$</td>
+<td>3,97</td>
+<td></td>
+<td>$0{,}231$</td>
+<td></td>
+<td>3,74</td>
+<td></td>
+</tr>
+<tr>
+<td>$5{,}0$</td>
+<td>4,97</td>
+<td></td>
+<td>$0{,}289$</td>
+<td></td>
+<td>4,68</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xung <code>CTRL</code> ($\pm 5\text{ V}$)</td>
+<td><code>CH1</code>, <code>DC</code></td>
+<td>$2\text{ V/div}$, $0{,}5\text{ ms/div}$</td>
+<td>Đỉnh $\pm 2{,}50$ ô; chu kỳ $1\text{ ms}$ chiếm $2{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Xung ra DC ($V_{\text{in}} = 4\text{ V}$)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$2\text{ V/div}$, $0{,}5\text{ ms/div}$</td>
+<td>Mức cao $+3{,}97\text{ V}$ ở $+1{,}99$ ô; mức thấp $+0{,}231\text{ V}$ ở $+0{,}116$ ô</td>
+</tr>
+<tr>
+<td>Xung ra DC ($V_{\text{in}} = 5\text{ V}$)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$2\text{ V/div}$, $0{,}5\text{ ms/div}$</td>
+<td>Mức cao $+4{,}97\text{ V}$ ở $+2{,}49$ ô; mức thấp $+0{,}289\text{ V}$ ở $+0{,}145$ ô</td>
+</tr>
+<tr>
+<td>Sóng băm AC <code>~9V</code></td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$, $5\text{ ms/div}$</td>
+<td>Bao hình dương $+12{,}64\text{ V}$ ở $+2{,}53$ ô; một chu kỳ $20\text{ ms}$ chiếm $4{,}00$ ô ngang</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đọc mức cao, mức thấp bằng con trỏ đo điện áp nếu máy có; không có thì đếm ô từ vạch giữa $0\text{ V}$ nhân với thang V/div.</p>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OUTC</code> giữ phẳng bằng $V_{\text{in}}$ ($4{,}0\text{ V}$), không có xung</td>
+<td>Đã nối máy phát vào <code>CTRL</code> chưa; máy phát đã bật ngõ ra chưa</td>
+</tr>
+<tr>
+<td><code>OUTC</code> nằm lì ở mức thấp ($\approx 0{,}23\text{ V}$ ở $4\text{ V}$)</td>
+<td>Máy phát đang xuất xung đơn cực dương $0\text{–}5\text{ V}$ (không xuống âm mở <code>T1</code>) → đổi sang $\pm 5\text{ V}$; hoặc <code>D2</code> dẫn kẹp $V_{G} \approx -0{,}7\text{ V}$</td>
+</tr>
+<tr>
+<td>Biên độ $\Delta V_{\text{out}}$ đúng nhưng xung cân đối quanh $0\text{ V}$</td>
+<td><code>CH2</code> đang ghép <code>AC</code> (mất mức thấp dương $+0{,}23\text{ V}$) → chuyển <code>CH2</code> sang <code>DC</code></td>
+</tr>
+<tr>
+<td>Không quan sát thấy gai truyền qua khi nối đất <code>IN A</code></td>
+<td>Tăng độ nhạy <code>CH2</code> lên $0{,}2\text{ V/div}$ và đặt trigger theo sườn xung <code>CTRL</code></td>
+</tr>
+<tr>
+<td>Sóng ra băm $1\text{ kHz}$ bị bết khi đo AC <code>~9V</code></td>
+<td>Giảm thang thời gian từ <code>5 ms/div</code> về <code>0,5 ms/div</code> để tách từng xung $1\text{ kHz}$</td>
+</tr>
+<tr>
+<td>Biên độ trên màn lớn hoặc nhỏ gấp $10$ lần</td>
+<td>Hệ số que đo cài trên máy khác que đang dùng ($1{:}1$ hoặc $1{:}10$)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt/chập $R_{1}$, hở <code>T1</code>, chiều <code>D2</code>): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 3-Bài 4 — khóa song song dùng JFET trên <code>A4-3</code>.</strong> Cấp $+4\text{ V}$ vào <code>IN A</code>, xung vuông $1\text{ kHz}$, $\pm 5\text{ V}$ vào <code>CTRL</code>; nối <code>CH1</code> ở <code>CTRL</code> (sau đó sang <code>IN A</code>), <code>CH2</code> ở <code>OUTC</code>, cả hai ghép <code>DC</code>. Chỉ cho cán bộ thấy xung vuông ra ngược pha <code>CTRL</code>, mức cao khoảng $+3{,}97\text{ V}$ (khóa mở khi <code>CTRL</code> âm) và mức thấp dư khoảng $+0{,}23\text{ V}$ (khóa đóng khi <code>CTRL</code> dương, chia áp $r_{\text{on}}$ và $R_{1}$). Nối đất <code>IN A</code> chỉ gai điện dung ngắn ở sườn xung, rồi nối <code>~9V</code> vào <code>IN A</code> chỉ sóng sin được băm $1\text{ kHz}$. (Nhánh nối tiếp xem trang <a href="A4-2_lab.html" class="wiki" data-id="bai/4/A4-2_lab">Lab A4-2</a>.)</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Trên mặt bo <code>A4-3</code>, nhãn chốt ra viết liền là <code>OUTC</code> (không có dấu cách như <code>OUT C</code> ở các mảng khác).</li>
+<li>Tài liệu không ghi rõ xung <code>CTRL</code> là $\pm 5\text{ V}$ hay $0\text{–}5\text{ V}$; phiếu dùng $\pm 5\text{ V}$ để kéo $V_{G} \approx -4{,}30\text{ V} &lt; V_{P}$ qua <code>D1</code>. Nếu <code>D2</code> trên bo thực tế hàn đúng chiều cathode hướng lên <code>G</code> như hình in, cực cổng bị ghim ở $-0{,}7\text{ V}$ — cần kiểm tra vạch đen trên thân <code>D2</code>.</li>
+<li>Với mẫu <code>2SK30A</code> nhóm <code>GR</code> ($I_{DSS} = 4{,}00\text{ mA}$, $r_{\text{on}} = 312{,}5\ \Omega$), tại $V_{\text{in}} = 4\text{ V}$ mức thấp giảm còn $0{,}176\text{ V}$ và biên độ đạt $3{,}80\text{ V}$.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

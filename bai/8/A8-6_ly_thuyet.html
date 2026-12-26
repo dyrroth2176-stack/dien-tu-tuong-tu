@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A8-6 · Máy phát hàm dùng KĐTT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A8-6 · Máy phát hàm dùng KĐTT</h1>
+<blockquote>
+<p>Bo AE-108 · mảng <code>A8-6</code> · Câu đề cương: Câu 4-Bài 8</p>
+<p>Mảng mạch <code>A8-6</code> (<code>OP AMP FUNCTION GENERATOR</code>) là máy phát tạo hàm xung vuông – tam giác khép kín ba tầng <a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a> dùng nguồn đối xứng <code>±12V</code>. Vòng dao động nối tiếp gồm Trigger Schmitt đảo <code>IC1</code>, tầng khuếch đại đảo đặt biên độ <code>IC2</code> (xuất xung vuông tại chốt <code>01</code>) và bộ tích phân đảo <code>IC3</code> (xuất xung tam giác tại chốt <code>02</code> hồi tiếp về <code>IC1</code>), cho phép điều chỉnh biên độ bằng biến trở <code>P1</code> (<code>AMP</code>) và điều chỉnh tần số bằng biến trở <code>P2</code> (<code>FREQ</code>).</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A8-6_bo.png" target="_blank"><img src="hinh/A8-6_bo.png" alt="Mảng mạch A8-6 trên bo thực nghiệm"></a><figcaption>Mảng mạch A8-6 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 8).</figcaption></figure>
+<p>Mảng <code>A8-6</code> gồm ba khối mắc thành vòng hồi tiếp kín: Trigger Schmitt đảo và cầu điều chỉnh biên độ (<code>IC1</code>, <code>R1</code>, <code>P1</code>, <code>R2</code>), tầng khuếch đại đảo xuất xung vuông (<code>IC2</code>, <code>R3</code>, <code>R4</code>, <code>R5</code>, <code>01</code>) và bộ tích phân xuất xung tam giác (<code>IC3</code>, <code>P2</code>, <code>R6</code>, <code>R7</code>, <code>C1</code>, <code>02</code>).</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A8-6" src="hinh/A8-6_so_do.svg" /></p>
+<h3>1.2 Sơ đồ khối</h3>
+<p><img alt="Sơ đồ khối A8-6" src="hinh/A8-6_khoi.svg" /></p>
+<h3>1.3 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+12V</code></td>
+<td>Chốt nguồn trên trái</td>
+<td>Chân <code>7</code> (<code>V+</code>) của <code>IC1</code> và nối tiếp sang chân <code>7</code> của <code>IC2</code> (<code>IC3</code> dùng ký hiệu nguồn <code>+12V</code> riêng tại chân <code>7</code>)</td>
+</tr>
+<tr>
+<td><code>-12V</code></td>
+<td>Chốt nguồn dưới trái</td>
+<td>Đường nguồn âm dưới sang chân <code>4</code> (<code>V−</code>) của <code>IC3</code> (<code>IC1</code> và <code>IC2</code> dùng ký hiệu <code>-12V</code> riêng tại chân <code>4</code>)</td>
+</tr>
+<tr>
+<td><code>GND</code></td>
+<td>Chốt đất dưới giữa</td>
+<td>Thanh đất chung nối đầu dưới <code>R2</code> (<code>2K</code>), đầu dưới <code>R4</code> (<code>10K</code>) và đầu dưới <code>R7</code> (<code>10K</code>)</td>
+</tr>
+<tr>
+<td><code>IC1</code> (<code>LM741</code>), <code>R1</code> (<code>2K</code>), <code>P1</code> (<code>10K</code>, <code>AMP</code>), <code>R2</code> (<code>2K</code>)</td>
+<td>Cầu điều chỉnh biên độ &amp; hồi tiếp dương</td>
+<td>Chân <code>2</code> (<code>−</code>) <code>IC1</code> nhận đường hồi tiếp từ chốt <code>02</code>; chân <code>6</code> <code>IC1</code> nối đầu trên <code>R1</code> $\to$ đầu trên <code>P1</code> $\to$ đầu dưới <code>P1</code> $\to$ <code>R2</code> $\to$ <code>GND</code>; con chạy <code>P1</code> nối đồng thời vào chân <code>3</code> (<code>+</code>) <code>IC1</code> và đầu trái <code>R3</code> (<code>10K</code>)</td>
+</tr>
+<tr>
+<td><code>IC2</code> (<code>LM741</code>), <code>R3</code> (<code>10K</code>), <code>R4</code> (<code>10K</code>), <code>R5</code> (<code>22K</code>), <code>01</code></td>
+<td>Tầng khuếch đại đảo xuất xung vuông</td>
+<td>Chân <code>2</code> (<code>−</code>) <code>IC2</code> nối đầu phải <code>R3</code> và đầu trái <code>R5</code>; chân <code>3</code> (<code>+</code>) <code>IC2</code> nối qua <code>R4</code> (<code>10K</code>) xuống <code>GND</code>; chân <code>6</code> <code>IC2</code> nối đầu phải <code>R5</code>, chốt ra <strong><code>01</code></strong> và đầu trên <code>P2</code></td>
+</tr>
+<tr>
+<td><code>P2</code> (<code>10K</code>, <code>FREQ</code>), <code>R6</code> (<code>4K7</code>), <code>IC3</code> (<code>LM741</code>), <code>R7</code> (<code>10K</code>), <code>C1</code> (<code>0.47uF</code>), <code>02</code></td>
+<td>Bộ tích phân đảo xuất xung tam giác</td>
+<td>Đầu trên và con chạy <code>P2</code> nối chập với chốt <code>01</code>; đầu dưới <code>P2</code> nối nối tiếp <code>R6</code> (<code>4K7</code>) $\to$ chân <code>2</code> (<code>−</code>) <code>IC3</code>; chân <code>3</code> (<code>+</code>) <code>IC3</code> nối qua <code>R7</code> (<code>10K</code>) xuống <code>GND</code>; tụ <code>C1</code> (<code>0.47uF</code>) nối giữa chân <code>2</code> và chân <code>6</code> <code>IC3</code>; chân <code>6</code> <code>IC3</code> ra chốt <strong><code>02</code></strong> và chạy đường dây phía trên quay về chân <code>2</code> (<code>−</code>) <code>IC1</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3>1.4 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IC1</code>, <code>IC2</code>, <code>IC3</code></td>
+<td><a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a></td>
+<td>Ba KĐTT nguồn <code>±12V</code> tạo mạch so sánh trễ, khuếch đại đảo và tích phân</td>
+<td>Bão hòa đối xứng $\pm 11{,}0\text{ V}$; tầng số dưới $250\text{ Hz}$ nhỏ hơn rất nhiều so với giới hạn tốc độ biến thiên $\text{SR} = 0{,}5\text{ V}/\mu\text{s}$</td>
+</tr>
+<tr>
+<td>$R_{1}, R_{2}$, <code>P1</code> (<code>AMP</code>)</td>
+<td>$2\text{ k}\Omega$, $2\text{ k}\Omega$, $0\text{–}10\text{ k}\Omega$</td>
+<td>Cầu chia áp đồng thời chỉnh ngưỡng lật <code>IC1</code> và biên độ đầu vào <code>IC2</code></td>
+<td>Giới hạn tỷ số $\alpha_{\text{eff}}$ trong $[0{,}1220;\, 0{,}7317]$ để bảo đảm dao động không tắt và quét từ vùng tuyến tính sang vùng bão hòa của <code>IC2</code></td>
+</tr>
+<tr>
+<td>$R_{3}, R_{5}$</td>
+<td>$10\text{ k}\Omega$, $22\text{ k}\Omega$</td>
+<td>Đặt hệ số khuếch đại đảo $A_{v2} = -2{,}20$ cho <code>IC2</code></td>
+<td>Biến tín hiệu vuông biên độ nhỏ từ con chạy <code>P1</code> thành xung vuông biên độ lớn ở <code>01</code> và đảo pha giữ đúng chiều hồi tiếp cho vòng kín</td>
+</tr>
+<tr>
+<td>$R_{4}, R_{7}$</td>
+<td>$10\text{ k}\Omega$</td>
+<td>Điện trở cân bằng dòng thiên áp ngõ vào ở chân <code>3</code> (<code>+</code>) <code>IC2</code>, <code>IC3</code></td>
+<td>Giảm sai lệch điện áp do dòng phân cực ngõ vào <code>LM741</code> (trên <code>IC3</code>, $10\text{ k}\Omega$ nằm ngay giữa dải trở tích phân $4{,}7\text{–}14{,}7\text{ k}\Omega$)</td>
+</tr>
+<tr>
+<td><code>P2</code> (<code>FREQ</code>), $R_{6}$</td>
+<td>$0\text{–}10\text{ k}\Omega$, $4{,}7\text{ k}\Omega$</td>
+<td>Điện trở tích phân thay đổi tần số phát</td>
+<td>$R_{6}$ chặn ngắn mạch chân <code>2</code> <code>IC3</code> với <code>01</code> khi $P_{2} = 0$, tạo dải $R \in [4{,}70;\, 14{,}70]\text{ k}\Omega$ (tỷ số tần số $\approx 3{,}13$ lần)</td>
+</tr>
+<tr>
+<td>$C_{1}$</td>
+<td>$0{,}47\ \mu\text{F}$</td>
+<td>Tụ tích phân khép hồi tiếp âm cho <code>IC3</code></td>
+<td>Phối hợp với $R = 4{,}7\text{–}14{,}7\text{ k}\Omega$ đặt tần số trong dải âm tần dễ quan sát từ $79{,}6\text{ Hz}$ tới $249{,}0\text{ Hz}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<ol>
+<li><strong>Cấp nguồn đối xứng <code>+12V</code>, <code>-12V</code>, <code>GND</code>:</strong> Nối đúng ba cọc nguồn trước khi bật máy; xoay hai biến trở <code>P1</code> (<code>AMP</code>) và <code>P2</code> (<code>FREQ</code>) về vị trí <strong>giữa</strong> làm điểm chuẩn ban đầu. <em>Lý do:</em> Mạch tự kích dao động không cần máy phát ngoài, đặt vị trí giữa giúp cả sóng vuông <code>01</code> và sóng tam giác <code>02</code> đều nằm trong vùng tuyến tính rõ đẹp.</li>
+<li><strong>Đấu dao động ký hai kênh chế độ <code>DC</code>:</strong> Nối <code>CH1</code> với chốt <code>01</code> (sóng vuông) và <code>CH2</code> với chốt <code>02</code> (sóng tam giác). <em>Lý do:</em> Kiểm tra độ đối xứng quanh $0\text{ V}$ và quan hệ pha giữa hai ngõ ra (đỉnh dương/âm của tam giác <code>02</code> trùng khít với cạnh chuyển trạng thái của vuông <code>01</code>).</li>
+<li><strong>Thực hiện hai phép khảo sát theo </strong><code>Bảng A8-B3</code><strong>:</strong> Giữ <code>P2</code> ở giữa rồi lần lượt vặn <code>P1</code> qua <code>giữa → min → max</code> (lưu ý hiện tượng cắt đỉnh bão hòa của <code>01</code> và sụt tần số khi <code>P1</code> lên cực đại); sau đó đưa <code>P1</code> về giữa và vặn <code>P2</code> qua <code>min → max</code> để kiểm tra tần số biến thiên tuyến tính theo nghịch đảo tổng trở <code>R6 + P2</code>.</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Cơ sở lý thuyết vòng phát xung vuông – tam giác được trình bày chi tiết trong <a href="../../Khai%20niem/May_phat_ham.html" class="wiki" data-id="Khai niem/May_phat_ham">Máy phát hàm</a>, kết hợp <a href="../../Khai%20niem/Trigger_Schmitt.html" class="wiki" data-id="Khai niem/Trigger_Schmitt">Trigger Schmitt</a>, <a href="../../Khai%20niem/Khuech_dai_dao.html" class="wiki" data-id="Khai niem/Khuech_dai_dao">Khuếch đại đảo</a>, <a href="../../Khai%20niem/Bo_tich_phan.html" class="wiki" data-id="Khai niem/Bo_tich_phan">Bộ tích phân</a> và nguyên lý <a href="../../Khai%20niem/Dat_ao.html" class="wiki" data-id="Khai niem/Dat_ao">đất ảo</a>.</p>
+<ul>
+<li><strong>Hệ số phân áp hiệu dụng $\alpha_{\text{eff}}(x)$ có xét tải đất ảo của <code>IC2</code>:</strong><ul>
+<li>Trên bo <code>A8-6</code>, con chạy <code>P1</code> vừa nối tới chân <code>3</code> (<code>+</code>) trở kháng cao của <code>IC1</code>, vừa nối tới điện trở $R_{3} = 10\text{ k}\Omega$ đi vào nút đất ảo tại chân <code>2</code> (<code>−</code>) của <code>IC2</code>.</li>
+<li>Gọi $x \in [0;\, 1]$ là vị trí tương đối của con chạy <code>P1</code> kể từ phía dưới ($R_{2}$) lên phía trên ($R_{1}$). Nhánh dưới thực tế là đoạn $(R_{2} + xP_{1})$ mắc song song với $R_{3}$, nên hệ số phân áp từ chân <code>6</code> <code>IC1</code> ($\pm V_{\text{sat}}$) tới con chạy <code>P1</code> là:
+<div class="math-khoi">$$\alpha_{\text{eff}}(x) = \frac{(R_{2} + xP_{1}) \parallel R_{3}}{R_{1} + (1 - x)P_{1} + \bigl[(R_{2} + xP_{1}) \parallel R_{3}\bigr]} \in [0{,}1220;\, 0{,}7317].$$</div></li>
+</ul>
+</li>
+<li><strong>Chu trình chuyển mạch vòng kín <code>IC1 → IC2 → IC3 → IC1</code>:</strong><ol>
+<li>Giả sử <code>IC1</code> đang bão hòa ở $+V_{\text{sat}} \approx +11{,}0\text{ V}$. Khi đó con chạy <code>P1</code> ở mức $+\alpha_{\text{eff}}V_{\text{sat}}$, đặt ngưỡng lật trên cho Trigger Schmitt đảo <code>IC1</code> là $+V_{m}(02) = +\alpha_{\text{eff}}V_{\text{sat}}$.</li>
+<li>Tầng khuếch đại đảo <code>IC2</code> nhân tín hiệu tại con chạy <code>P1</code> với độ lợi $A_{v2} = -R_{5}/R_{3} = -2{,}20$, đưa ngõ ra xung vuông <code>01</code> xuống mức âm:
+ <div class="math-khoi">$$V_{01} = -\min\!\bigl(2{,}20\,\alpha_{\text{eff}}V_{\text{sat}},\; V_{\text{sat}}\bigr).$$</div></li>
+<li>Bộ tích phân đảo <code>IC3</code> ($R = R_{6} + P_{2}$, $C_{1} = 0{,}47\ \mu\text{F}$) tích phân mức âm ở <code>01</code> khiến ngõ ra sóng tam giác <code>02</code> <strong>tăng thẳng tuyến tính lên trên</strong> với tốc độ $|V_{01}|/(RC_{1})$.</li>
+<li>Ngay khi sóng tam giác <code>02</code> chạm ngưỡng $+V_{m}(02)$ tại chân <code>2</code> (<code>−</code>) <code>IC1</code>, <code>IC1</code> lập tức lật sang $-V_{\text{sat}}$, kéo <code>01</code> nhảy vọt lên mức dương $+|V_{01}|$ và đảo chiều <code>IC3</code> tích phân đi xuống tới ngưỡng $-V_{m}(02)$, khép kín chu kỳ đối xứng:
+ <div class="math-khoi">$$t_{x} = \frac{\Delta V_{02}}{d v_{02}/dt} = \frac{2\,V_{m}(02)\,R\,C_{1}}{|V_{01}|}, \qquad f = \frac{1}{2\,t_{x}} = \frac{|V_{01}|}{4\,V_{m}(02)\,R\,C_{1}}.$$</div></li>
+</ol>
+</li>
+<li><strong>Giải thích nguyên nhân chỉnh <code>AMP</code> (<code>P1</code>) làm đổi tần số khi <code>IC2</code> bão hòa:</strong><ul>
+<li><strong>Trong vùng tuyến tính ($\alpha_{\text{eff}} \le 1/2{,}20 = 0{,}4545$, tức $x \le 0{,}649$):</strong> <code>IC2</code> chưa bão hòa nên $|V_{01}| = 2{,}20\,V_{m}(02)$. Thay vào công thức trên, biến $\alpha_{\text{eff}}$ <strong>triệt tiêu hoàn toàn</strong>:
+<div class="math-khoi">$$t_{x} = \frac{R\,C_{1}}{1{,}10} \approx 0{,}909\,R\,C_{1}, \qquad f = \frac{0{,}550}{R\,C_{1}}.$$</div>
+Vì thế khi chỉnh <code>P1</code> từ <code>min</code> tới <code>giữa</code>, biên độ cả hai sóng <code>01</code> và <code>02</code> thay đổi tỷ lệ thuận nhưng <strong>tần số giữ nguyên $120{,}6\text{ Hz}$</strong>.</li>
+<li><strong>Khi <code>IC2</code> rơi vào bão hòa ($\alpha_{\text{eff}} &gt; 0{,}4545$, tức $x &gt; 0{,}649$):</strong> Biên độ sóng vuông <code>01</code> bị ghim cứng tại giới hạn nguồn $|V_{01}| = V_{\text{sat}} = 11{,}0\text{ V}$, không tăng thêm được nữa; trong khi ngưỡng lật $V_{m}(02) = \alpha_{\text{eff}}V_{\text{sat}}$ từ <code>IC1</code> vẫn tiếp tục tăng tới $8{,}05\text{ V}$ ở <code>P1 max</code>. Bộ tích phân <code>IC3</code> phải chạy cùng tốc độ dốc bão hòa nhưng trên hành trình dài hơn ($t_{x} = 2\alpha_{\text{eff}}RC_{1}$), khiến <strong>tần số bị sụt mạnh từ $120{,}6\text{ Hz}$ xuống $74{,}9\text{ Hz}$</strong> khi xoay <code>P1</code> tới <code>max</code>.</li>
+</ul>
+</li>
+</ul>
+<p><img alt="Dạng sóng tính toán cho mạch A8-6" src="hinh/A8-6_dang_song.svg" /></p>
+<p><em>Hình 1. Dạng sóng tính toán trên mảng <code>A8-6</code>: (a)–(b) Chế độ chuẩn <code>P1 giữa, P2 giữa</code> ($f = 120{,}6\text{ Hz}$, tuyến tính với $|V_{01}| = 8{,}96\text{ V}$ và $V_{m}(02) = 4{,}07\text{ V}$); (c) Vùng bão hòa <code>P1 max, P2 giữa</code>: <code>01</code> bị cắt ngọn ở $\pm 11{,}0\text{ V}$, biên độ tam giác tăng lên $8{,}05\text{ V}$ kéo tụt tần số còn $74{,}9\text{ Hz}$; (d) Đường đặc tuyến phụ thuộc của biên độ và tần số vào vị trí <code>P1</code> (<code>AMP</code>) và <code>P2</code> (<code>FREQ</code>).</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> Nguồn $\pm 12{,}0\text{ V}$, các chip <code>LM741</code> có điện áp bão hòa $V_{\text{sat}} = \pm 11{,}0\text{ V}$; vị trí biến trở <code>giữa</code> tương ứng $x = 0{,}5$ ($5\text{ k}\Omega$), <code>min</code> ứng $0\ \Omega$, <code>max</code> ứng $10\text{ k}\Omega$ (xem thêm Mục 8 về quy ước chiều vặn <code>P2</code>).</p>
+<p>Bảng dưới giải đầy đủ $5$ hàng thực nghiệm của <strong><code>Bảng A8-B3</code></strong>:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Vị trí <code>P1</code> (<code>AMP</code>), <code>P2</code> (<code>FREQ</code>)</th>
+<th>$\alpha_{\text{eff}}$</th>
+<th>Biên độ vuông <code>01</code>: $\lvert V_{01}\rvert$ ($V_{pp}$)</th>
+<th>Biên độ tam giác <code>02</code>: $V_{m}(02)$ ($V_{pp}$)</th>
+<th>Nửa chu kỳ $t_{x}$</th>
+<th>Tần số $f$</th>
+<th>Chế độ <code>IC2</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P1</code> giữa, <code>P2</code> giữa ($R = 9{,}70\text{ k}\Omega$)</td>
+<td>$0{,}3704$</td>
+<td>$8{,}96\text{ V}$ ($17{,}9\text{ V}_{pp}$)</td>
+<td>$4{,}07\text{ V}$ ($8{,}15\text{ V}_{pp}$)</td>
+<td>$4{,}14\text{ ms}$</td>
+<td><strong>$120{,}6\text{ Hz}$</strong></td>
+<td>Tuyến tính</td>
+</tr>
+<tr>
+<td><code>P1</code> min, <code>P2</code> giữa ($R = 9{,}70\text{ k}\Omega$)</td>
+<td>$0{,}1220$</td>
+<td>$2{,}95\text{ V}$ ($5{,}90\text{ V}_{pp}$)</td>
+<td>$1{,}34\text{ V}$ ($2{,}68\text{ V}_{pp}$)</td>
+<td>$4{,}14\text{ ms}$</td>
+<td><strong>$120{,}6\text{ Hz}$</strong></td>
+<td>Tuyến tính</td>
+</tr>
+<tr>
+<td><code>P1</code> max, <code>P2</code> giữa ($R = 9{,}70\text{ k}\Omega$)</td>
+<td>$0{,}7317$</td>
+<td>$11{,}0\text{ V}$ ($22{,}0\text{ V}_{pp}$)</td>
+<td>$8{,}05\text{ V}$ ($16{,}1\text{ V}_{pp}$)</td>
+<td>$6{,}67\text{ ms}$</td>
+<td><strong>$74{,}9\text{ Hz}$</strong></td>
+<td><strong>Bão hòa</strong></td>
+</tr>
+<tr>
+<td><code>P1</code> giữa, <code>P2</code> min ($R = 4{,}70\text{ k}\Omega$)</td>
+<td>$0{,}3704$</td>
+<td>$8{,}96\text{ V}$ ($17{,}9\text{ V}_{pp}$)</td>
+<td>$4{,}07\text{ V}$ ($8{,}15\text{ V}_{pp}$)</td>
+<td>$2{,}01\text{ ms}$</td>
+<td><strong>$249{,}0\text{ Hz}$</strong></td>
+<td>Tuyến tính</td>
+</tr>
+<tr>
+<td><code>P1</code> giữa, <code>P2</code> max ($R = 14{,}70\text{ k}\Omega$)</td>
+<td>$0{,}3704$</td>
+<td>$8{,}96\text{ V}$ ($17{,}9\text{ V}_{pp}$)</td>
+<td>$4{,}07\text{ V}$ ($8{,}15\text{ V}_{pp}$)</td>
+<td>$6{,}28\text{ ms}$</td>
+<td><strong>$79{,}6\text{ Hz}$</strong></td>
+<td>Tuyến tính</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên dao động ký (<code>01</code>, <code>02</code>)</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đứt hở đường hồi tiếp từ <code>02</code> quay về chân <code>2</code> (<code>−</code>) <code>IC1</code></td>
+<td><code>01</code> và <code>02</code> đều đứng im kẹt sát ngưỡng bão hòa $\pm 11\text{ V}$</td>
+<td>Vòng dao động bị hở, <code>IC1</code> không nhận được tín hiệu tam giác vượt ngưỡng để lật trạng thái</td>
+</tr>
+<tr>
+<td>Chập hoặc bỏ qua điện trở $R_{6} = 4{,}7\text{ k}\Omega$ và vặn <code>P2</code> về $0\ \Omega$</td>
+<td>Sóng tam giác <code>02</code> biến dạng méo đỉnh hoặc tầng ra <code>IC2</code> quá tải sụt biên độ</td>
+<td>Ngõ ra <code>01</code> nối trực tiếp vào đất ảo chân <code>2</code> <code>IC3</code> làm dòng ra <code>IC2</code> bị hạn dòng bảo vệ</td>
+</tr>
+<tr>
+<td>Đứt hở tụ tích phân $C_{1} = 0{,}47\ \mu\text{F}$</td>
+<td><code>02</code> không còn là tam giác mà nhảy bão hòa $\pm 11\text{ V}$ theo <code>01</code> (hoặc nhiễu tự kích)</td>
+<td><code>IC3</code> mất hồi tiếp âm tích phân, trở thành bộ so sánh vòng hở</td>
+</tr>
+<tr>
+<td>Lắp ngược chiều <code>R3</code> ($10\text{ k}\Omega$) và <code>R5</code> ($22\text{ k}\Omega$) làm $A_{v2} = -0{,}455$</td>
+<td>Biên độ <code>01</code> nhỏ hơn cả biên độ <code>02</code>; tần số đo vẫn ổn định nhưng biên độ <code>01</code> thấp ($&lt; 4{,}5\text{ V}$)</td>
+<td>Hệ số $|A_{v2}|$ giảm gần $5$ lần khiến xung vuông nhỏ đi $5$ lần và kéo dài thời gian tích phân lên tương ứng</td>
+</tr>
+<tr>
+<td>Mất một bên nguồn (ví dụ tụt nguồn <code>-12V</code>)</td>
+<td>Sóng bị lệch hẳn lên nửa dương, kẹt một mức hoặc mất dao động</td>
+<td>Tầng KĐTT mất nửa âm của dải dao động đối xứng quanh $0\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 6 (<code>trang 14</code>):</strong> <em>"Khảo sát biến thiên biên độ và tần số theo hai chiết áp <code>P1 (AMP)</code> và <code>P2 (FREQ)</code> để điền <code>Bảng A8-B3</code>; giải thích tác dụng các linh kiện và lý do chỉnh <code>AMP</code> có lúc làm đổi tần số."</em><ul>
+<li><strong>Trả lời:</strong> Xem <code>Bảng A8-B3</code> ở Mục 4. Trong vùng tuyến tính ($\alpha_{\text{eff}} \le 0{,}4545$), <code>AMP</code> thay đổi tỷ lệ đồng thời cả biên độ sóng vuông <code>01</code> và tam giác <code>02</code> nên tần số giữ nguyên $120{,}6\text{ Hz}$; khi vặn <code>AMP</code> quá vị trí $x = 0{,}649$ lên <code>max</code>, <code>IC2</code> bão hòa bị cắt đỉnh ở $\pm 11{,}0\text{ V}$ trong khi ngưỡng tam giác vẫn tăng tới $8{,}05\text{ V}$, khiến tần số sụt từ $120{,}6\text{ Hz}$ xuống còn $74{,}9\text{ Hz}$. Trong khi đó <code>P2 (FREQ)</code> chỉ làm thay đổi tổng trở tích phân $R = R_{6} + P_{2}$ từ $4{,}70\text{ k}\Omega$ tới $14{,}70\text{ k}\Omega$ nên quét tần số từ $249{,}0\text{ Hz}$ xuống $79{,}6\text{ Hz}$ mà hầu như không làm thay đổi biên độ.</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3><p class="sang-van-dap">Mạch này dùng cho <a target="_top" href="../../index.html#b8/c4/van_dap">Câu 4-Bài 8</a>. Đề và phần trả lời xem ở chế độ Vấn đáp.</p><h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao trong vùng tuyến tính khi chỉnh chiết áp <code>AMP</code> (<code>P1</code>), biên độ cả sóng vuông và tam giác thay đổi nhưng tần số hầu như không đổi — còn vặn lên sát cực đại lại làm sụt tần số?</strong><ul>
+<li>Trong vùng tuyến tính ($\alpha_{\text{eff}} \le 0{,}4545$), cả biên độ tam giác $V_{m}(02)$ lẫn biên độ vuông $|V_{01}| = 2{,}20\,V_{m}(02)$ cùng tăng giảm theo một tỷ lệ chung, nên thời gian quét từ $-V_{m}$ lên $+V_{m}$ rút gọn mất $\alpha_{\text{eff}}$ ($f = 0{,}550/(RC_{1})$ không đổi). Khi <code>P1</code> vượt $x &gt; 0{,}649$, <code>IC2</code> bị cắt đỉnh bão hòa ở $\pm 11{,}0\text{ V}$ nên tốc độ tích phân dừng tăng trong khi $V_{m}(02)$ tiếp tục tăng lên $8{,}05\text{ V}$, khiến tần số giảm mạnh xuống $74{,}9\text{ Hz}$.</li>
+<li><em>Từ khóa cần nói:</em> triệt tiêu tỷ lệ biên độ trong vùng tuyến tính, <code>IC2</code> bão hòa tại $\alpha_{\text{eff}} &gt; 0{,}4545$, <code>01</code> ghim $\pm 11\text{ V}$ nên tần số tụt.</li>
+</ul>
+</li>
+<li><strong>Tại sao mạch phải lắp thêm tầng khuếch đại đảo <code>IC2</code> giữa <code>IC1</code> và <code>IC3</code> chứ không nối thẳng con chạy <code>P1</code> vào bộ tích phân <code>IC3</code>?</strong><ul>
+<li>Thứ nhất, <code>IC1</code> là Trigger Schmitt đảo và <code>IC3</code> là bộ tích phân đảo — nếu nối thẳng hai tầng thì tổng đảo dấu là chẵn ($+1$), tạo hồi tiếp dương ở DC thay vì hồi tiếp âm tự kích dao động nên mạch bị kẹt cứng; phải có <code>IC2</code> đảo pha một lần nữa để vòng kín có 3 lần đảo dấu (lẻ). Thứ hai, <code>IC2</code> cách ly tải tích phân <code>R6+P2</code> khỏi cầu chia áp <code>P1</code> và giữ dạng sóng vuông tại <code>01</code> có trở kháng ra thấp.</li>
+<li><em>Từ khóa cần nói:</em> tổng 3 lần đảo dấu khép vòng hồi tiếp âm đúng pha, tách cầu <code>P1</code> khỏi trở tích phân, xuất sóng vuông <code>01</code>.</li>
+</ul>
+</li>
+<li><strong>Ở chân <code>3</code> (<code>+</code>) của <code>IC2</code> và <code>IC3</code>, điện trở <code>R4 = 10 kΩ</code> và <code>R7 = 10 kΩ</code> có bắt buộc phải có để mạch dao động không? Nếu nối thẳng chân <code>3</code> xuống đất thì sao?</strong><ul>
+<li>Nối thẳng chân <code>3</code> của <code>IC2</code>, <code>IC3</code> xuống <code>GND</code> mạch vẫn dao động được vì tín hiệu xoay chiều vẫn qua đất chuẩn $0\text{ V}$. Tuy nhiên <code>R4</code> và <code>R7</code> giữ nhiệm vụ cân bằng trở kháng hai ngõ vào cho <code>LM741</code> nhằm triệt tiêu điện áp lệch (offset) sinh ra bởi dòng thiên áp ngõ vào, giúp sóng vuông <code>01</code> và tam giác <code>02</code> đối xứng đẹp quanh $0\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> bù dòng thiên áp ngõ vào (<code>input bias current</code>), giảm trôi offset DC quanh $0\text{ V}$.</li>
+</ul>
+</li>
+<li><strong>Trong biểu thức $\alpha_{\text{eff}}$, vì sao không thể lấy trực tiếp $(R_{2} + xP_{1})/(R_{1}+P_{1}+R_{2})$ mà phải ghép thêm song song $R_{3} = 10\text{ k}\Omega$?</strong><ul>
+<li>Vì chân <code>2</code> (<code>−</code>) của <code>IC2</code> đang ở trạng thái <strong>đất ảo</strong> ($v_{-} = 0\text{ V}$) nhờ hồi tiếp âm <code>R5</code>. Do đó đầu phải của $R_{3} = 10\text{ k}\Omega$ thực chất đang ghim về $0\text{ V}$, khiến $R_{3}$ mắc song song trực tiếp với đoạn trở dưới $(R_{2} + xP_{1})$ của cầu chia áp <code>P1</code>.</li>
+<li><em>Từ khóa cần nói:</em> đất ảo ở chân <code>2</code> <code>IC2</code>, $R_{3} = 10\text{ k}\Omega$ mắc song song xuống đất ảo.</li>
+</ul>
+</li>
+<li><strong>Muốn mở rộng máy phát hàm <code>A8-6</code> tạo thêm sóng sin (tổng hợp đủ vuông – tam giác – sin) thì cần thêm khâu gì sau chốt <code>02</code>?</strong><ul>
+<li>Đưa sóng tam giác <code>02</code> qua một mạch <strong>uốn cong phi tuyến diode – điện trở</strong> (hoặc tầng vi sai dùng cặp BJT bão hòa mềm $\tanh$) để làm tròn hai đỉnh nhọn của tam giác thành đường sin độ méo hài thấp ($\text{THD} \sim 1\text{–}2\%$), vì lọc thông thấp bậc một sẽ làm biến thiên mạnh biên độ mỗi khi vặn nút <code>FREQ</code>.</li>
+<li><em>Từ khóa cần nói:</em> mạch tạo dạng sóng phi tuyến diode–trở hoặc cặp vi sai $\tanh$ làm tròn đỉnh tam giác, giữ biên độ ổn định khi quét tần số.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Quy ước chiều vặn <code>MIN</code> / <code>MAX</code> của chiết áp <code>P1</code> (<code>AMP</code>) và <code>P2</code> (<code>FREQ</code>):</strong> Trên ảnh bo <code>A8-6</code> chỉ ghi nhãn <code>AMP</code> (<code>P1</code>) và <code>FREQ</code> (<code>P2</code>) mà không ghi chữ <code>MIN</code>/<code>MAX</code> cạnh hai đầu cuộn trở. Khi đo thực tế trên panel bo AE-108, nếu vặn núm theo nhãn <code>MAX</code>/<code>MIN</code> mà kết quả tăng giảm ngược với giả thiết bảng trên (chẳng hạn vị trí <code>FREQ MAX</code> trên hộp thực tế lại nối về $P_{2} = 0$ cho tần số cao nhất $249{,}0\text{ Hz}$, còn <code>FREQ MIN</code> cho $79{,}6\text{ Hz}$), sinh viên giữ nguyên hai giá trị biên này nhưng hoán đổi hai hàng <code>P2 min</code> và <code>P2 max</code> cho đúng chiều tăng/giảm tần số ghi trên mặt máy.</li>
+<li><strong>Nhận biết chính xác vùng bão hòa trong <code>Bảng A8-B3</code>:</strong> Khi vặn tăng <code>P1</code> (<code>AMP</code>) quá $65\%$ hành trình, hãy quan sát kỹ biên độ xung vuông <code>01</code> không còn tăng thêm khi qua $\pm 11\text{ V}$ đồng thời chu kỳ đo trên <code>CH1</code>/<code>CH2</code> giãn chậm lại rõ rệt — đây là hiện tượng đặc trưng của tầng <code>IC2</code> do thiết kế $R_{5}/R_{3} = 2{,}20$ chứ không phải hỏng mạch.</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 8</h2><ul><li><a href="A8-1.html" class="wiki" data-id="bai/8/A8-1_ly_thuyet">A8-1 · Mạch đa hài tự dao động dùng BJT</a></li><li><a href="A8-2.html" class="wiki" data-id="bai/8/A8-2_ly_thuyet">A8-2 · Mạch đa hài tự dao động dùng KĐTT (nguồn đơn)</a></li><li><a href="A8-3.html" class="wiki" data-id="bai/8/A8-3_ly_thuyet">A8-3 · Mạch đa hài đợi dùng BJT</a></li><li><a href="A8-4.html" class="wiki" data-id="bai/8/A8-4_ly_thuyet">A8-4 · Mạch đa hài đợi dùng KĐTT</a></li><li><a href="A8-5.html" class="wiki" data-id="bai/8/A8-5_ly_thuyet">A8-5 · Mạch tạo xung răng cưa</a></li><li><strong class="hien-mach">A8-6 · Máy phát hàm dùng KĐTT</strong></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

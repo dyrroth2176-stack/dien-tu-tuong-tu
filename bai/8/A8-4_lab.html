@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A8-4 · Lab · Mạch đa hài đợi dùng KĐTT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="8/A8-4"><h1>A8-4 · Lab · Mạch đa hài đợi dùng KĐTT</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#8/A8-4">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-108 · mảng <code>A8-4</code></p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A8-4_ly_thuyet.html" class="wiki" data-id="bai/8/A8-4_ly_thuyet">Lý thuyết A8-4</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A8-4_bo.png" target="_blank"><img src="hinh/A8-4_bo.png" alt="Mảng mạch A8-4 trên bo thực nghiệm"></a><figcaption>Mảng mạch A8-4 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC đối xứng $\pm 12\text{ V}$, đồng hồ vạn năng số, máy phát tín hiệu, dao động ký hai kênh có que đo $1{:}10$, dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Kiểm tra đúng cực $+12\text{ V}$, $-12\text{ V}$ và <code>GND</code> của mảng <code>A8-4</code>. Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Jumper <code>J1</code> mở; vặn biến trở <code>P1</code> về cực tiểu (<code>MIN</code>, nối tắt <code>P1</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất nguồn, máy phát và mass hai que đo dao động ký nối chung chốt <code>GND</code> của mảng <code>A8-4</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> đặt chế độ ghép <code>DC</code>; khi chưa nối tín hiệu, đặt vệt hai kênh trùng vạch giữa màn ($0\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Gạt nấc que đo sang $1{:}10$ ($10\text{ M}\Omega$) và cài hệ số khớp trên dao động ký (tránh tải $1\text{ M}\Omega$ làm ngắn $t_{x}$ tại chân <code>3</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát (chưa nối vào <code>IN/A</code>): xung vuông, $f = 1\text{ kHz}$, biên độ đặt ở cực tiểu.</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Đo tĩnh và cấu hình <code>P1 min, C3</code> (mục 4 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ <code>J1</code> mở ($C = C_{3} = 3{,}3\text{ nF}$), <code>P1</code> ở <code>MIN</code>, cấp nguồn $\pm 12\text{ V}$ và <code>GND</code> cho <code>A8-4</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Dùng đồng hồ số đo thế tĩnh tại chốt <code>E</code> và chốt <code>OUT</code> (<code>C</code>), ghi <code>V(E)</code> vào hàng 1 Bảng 1; phải thấy $V(E) \approx +0{,}750\text{ V}$ và $V_{o}(C) \approx +11{,}0\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối <code>CH1</code> vào <code>IN/A</code>, <code>CH2</code> vào <code>OUT</code> (ghép <code>DC</code>, $5\text{ V/div}$); nối máy phát xung vuông $1\text{ kHz}$ vào <code>IN/A</code> và vặn tăng dần biên độ cho tới khi <code>OUT</code> xuất hiện xung cực tính âm $V_{o}(C) \approx -11{,}0\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Ghi $V_{\text{in}}(A)$ lúc chuyển trạng thái, độ rộng xung âm $t_{x}$ và $V_{o}(C)$ vào hàng 1 Bảng 1; phải thấy $V_{\text{in}}(A) \approx 0{,}750\text{ V}$ và $t_{x} \approx 0{,}241\text{ ms}$ (hoặc $0{,}202\text{ ms}$ nếu tầng vào <code>IC1</code> ghim chân <code>3</code> quanh $-12\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> (Tùy chọn đối chiếu) Giữ <code>CH1</code> tại <code>IN/A</code>, lần lượt kẹp <code>CH2</code> sang chốt phụ sau $C_{1}$ (chân <code>2</code>) và chân <code>3</code> (<code>+</code>, giữ que $1{:}10$); phải thấy gai vi phân $\tau = 33{,}0\ \mu\text{s}$ tại chân <code>2</code> vượt $+0{,}750\text{ V}$ và chân <code>3</code> nhảy âm rồi hồi phục về $0\text{ V}$.</li>
+</ul>
+<h3>2.2 Tăng độ rộng xung với <code>P1 max</code> và <code>J1</code> (mục 4 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Vặn <code>P1</code> lên cực đại (<code>MAX</code>, $100\text{ k}\Omega$); giảm biên độ máy phát về $0\text{ V}$ rồi tăng dần lại tới khi <code>OUT</code> lật xuống $-11{,}0\text{ V}$, ghi hàng 2 Bảng 1 (<code>P1 max, C3</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Quan sát ở $1\text{ kHz}$ ($T = 1{,}00\text{ ms} &lt; t_{x} = 1{,}36\text{ ms}$): phải thấy xung âm giãn rộng khoảng $1{,}36\text{ ms}$ (kẹp: $1{,}14\text{ ms}$) và mạch <strong>chia đôi tần số còn $500\text{ Hz}$</strong> (muốn kích $1{:}1$, giảm tần số máy phát xuống $100\text{ Hz}$ với xung hẹp).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; giữ <code>P1</code> ở <code>MAX</code>, đóng <code>J1</code> ($C = C_{2} \parallel C_{3} = 13{,}3\text{ nF}$), bật nguồn. Hạ máy phát xuống $100\text{ Hz}$ (xung hẹp $&lt; 1\text{ ms}$ hoặc biên độ $1{,}0\text{–}1{,}5\text{ V}$), đo hàng 3 Bảng 1 (<code>P1 max, C2 // C3</code>); phải thấy $t_{x} \approx 5{,}46\text{ ms}$ (kẹp: $4{,}58\text{ ms}$; nếu vẫn giữ $1\text{ kHz}$ thì mạch chia tần còn $\approx 167\text{ Hz}$).</li>
+</ul>
+<p><img alt="Dạng sóng tính toán cho mạch A8-4" src="hinh/A8-4_dang_song.svg" /></p>
+<p><em>Dạng sóng tính toán cho mảng <code>A8-4</code>: (a) <code>P1 min, C3</code> ở $1\text{ kHz}$ (bám $1{:}1$); (b) <code>P1 max, C3</code> ở $1\text{ kHz}$ (chia đôi tần số); (c) <code>P1 max, C2 // C3</code> ở $100\text{ Hz}$; (d) độ rộng $t_{x}$ theo <code>P1</code> và <code>J1</code>.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 ($V_{CC} = \pm 12{,}0\text{ V}$, $V_{\text{sat}} = \pm 11{,}0\text{ V}$, $V_{E} = +0{,}750\text{ V}$, hệ số $\ln(22/0{,}75) = 3{,}379$). Nếu chân <code>3</code> bị ghim quanh $-12{,}0\text{ V}$, độ rộng $t_{x}$ lần lượt còn $0{,}202;\; 1{,}14;\; 4{,}58\text{ ms}$.</p>
+<p><strong>Bảng 1 — Kết quả <code>Bảng A8-B2</code></strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Chế độ</th>
+<th>$V_{\text{in}}(A)$ ngưỡng (V)</th>
+<th>Số đo $V_{\text{in}}$ (V)</th>
+<th>$V(E)$ dự đoán (V)</th>
+<th>Số đo $V(E)$ (V)</th>
+<th>$t_{x}$ dự đoán (ms)</th>
+<th>Số đo $t_{x}$ (ms)</th>
+<th>$V_{o}(C)$ dự đoán (V)</th>
+<th>Số đo $V_{o}(C)$ (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P1 min</code>, <code>C3</code> (<code>J1</code> mở)</td>
+<td>0,750</td>
+<td></td>
+<td>0,750</td>
+<td></td>
+<td>0,241</td>
+<td></td>
+<td>-11,0</td>
+<td></td>
+</tr>
+<tr>
+<td><code>P1 max</code>, <code>C3</code> (<code>J1</code> mở)</td>
+<td>0,750</td>
+<td></td>
+<td>0,750</td>
+<td></td>
+<td>1,36</td>
+<td></td>
+<td>-11,0</td>
+<td></td>
+</tr>
+<tr>
+<td><code>P1 max</code>, <code>C2 // C3</code> (<code>J1</code> đóng)</td>
+<td>0,750</td>
+<td></td>
+<td>0,750</td>
+<td></td>
+<td>5,46</td>
+<td></td>
+<td>-11,0</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ngõ ra <code>OUT</code> (<code>C</code>)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$</td>
+<td>Mức đợi $+11{,}0\text{ V}$ ở $+2{,}20$ ô; xung âm $-11{,}0\text{ V}$ ở $-2{,}20$ ô ($22{,}0\text{ V}_{pp} = 4{,}40$ ô dọc); cạnh đảo $\text{SR} \approx 44\ \mu\text{s}$</td>
+</tr>
+<tr>
+<td>Ngưỡng <code>E</code> và vào <code>IN/A</code></td>
+<td><code>CH1</code>, <code>CH2</code>, <code>DC</code></td>
+<td>$1\text{ V/div}$</td>
+<td>$V(E) = +0{,}750\text{ V}$ ở $+0{,}75$ ô; xung kích $1{,}50\text{ V}$ ở $+1{,}50$ ô</td>
+</tr>
+<tr>
+<td>Quét ngang <code>P1 min, C3</code></td>
+<td><code>CH1</code>, <code>CH2</code></td>
+<td>$0{,}1\text{ ms/div}$</td>
+<td>$t_{x} = 0{,}241\text{ ms}$ chiếm $2{,}41$ ô (kẹp: $2{,}02$ ô); cạnh đảo $44\ \mu\text{s}$ chiếm $0{,}44$ ô; chu kỳ $1\text{ kHz}$ chiếm $10{,}0$ ô</td>
+</tr>
+<tr>
+<td>Quét ngang <code>P1 max, C3</code></td>
+<td><code>CH1</code>, <code>CH2</code></td>
+<td>$0{,}5\text{ ms/div}$</td>
+<td>$t_{x} = 1{,}36\text{ ms}$ chiếm $2{,}72$ ô (kẹp: $2{,}28$ ô); chu kỳ chia đôi $2{,}00\text{ ms}$ chiếm $4{,}00$ ô</td>
+</tr>
+<tr>
+<td>Quét ngang <code>P1 max, C2 // C3</code></td>
+<td><code>CH1</code>, <code>CH2</code></td>
+<td>$2\text{ ms/div}$</td>
+<td>$t_{x} = 5{,}46\text{ ms}$ chiếm $2{,}73$ ô (kẹp: $2{,}29$ ô); chu kỳ kích $100\text{ Hz}$ ($10{,}0\text{ ms}$) chiếm $5{,}00$ ô</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OUT</code> đứng im ở $+11{,}0\text{ V}$, không có xung âm</td>
+<td>Biên độ máy phát có lớn hơn $0{,}75\text{ V}$ chưa; đã cấp đủ cả $+12\text{ V}$ và $-12\text{ V}$ chưa</td>
+</tr>
+<tr>
+<td>Tần số <code>OUT</code> ở <code>P1 max, C3</code> chỉ bằng nửa tần số máy phát ($500\text{ Hz}$)</td>
+<td>Bình thường ở $1\text{ kHz}$ vì $t_{x} = 1{,}36\text{ ms} &gt; 1{,}00\text{ ms}$ nên mạch chia tần</td>
+</tr>
+<tr>
+<td>Đóng <code>J1</code> nhưng $t_{x}$ vẫn quanh $1{,}36\text{ ms}$</td>
+<td>Jumper <code>J1</code> chưa đóng chặt hoặc mất tiếp xúc → kiểm tra lại nắp <code>J1</code></td>
+</tr>
+<tr>
+<td>Ở hàng 3 dùng sóng vuông $100\text{ Hz}$ ($50\%$), xung bị ngắt sớm tại $5{,}00\text{ ms}$</td>
+<td>Sườn xuống xung kích tạo gai âm qua $C_{1}$ → dùng xung kích hẹp ($&lt; 1\text{ ms}$) hoặc biên độ vào $1{,}0\text{–}1{,}5\text{ V}$</td>
+</tr>
+<tr>
+<td>Kẹp que đo vào chân <code>3</code> làm $t_{x}$ giảm mạnh</td>
+<td>Que đo đang ở nấc $1{:}1$ ($1\text{ M}\Omega$) → gạt sang $1{:}10$ ($10\text{ M}\Omega$)</td>
+</tr>
+<tr>
+<td>Sóng ra có sườn xuống/lên nghiêng nhẹ ($\approx 44\ \mu\text{s}$)</td>
+<td>Bình thường do tốc độ biến thiên $\text{SR} = 0{,}5\text{ V}/\mu\text{s}$ của <code>LM741</code> trên biên độ $22\text{ V}$</td>
+</tr>
+<tr>
+<td>Khi đo chân <code>3</code> bằng $1\text{ V/div}$, vệt nhảy mất khỏi màn</td>
+<td>Bước nhảy tại chân <code>3</code> tới $-12\text{ V}$ đến $-21\text{ V}$ → chuyển thang dọc <code>CH2</code> lên $5\text{ V/div}$ hoặc $10\text{ V/div}$</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt $C_{1}$, chập $R_{3}$, đứt $R_{2}$): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p>Mạch không có câu đề cương riêng; thường được hỏi kèm để so sánh với đa hài đợi BJT (<code>Câu 2-Bài 8</code> trên <code>A8-3</code>). Khi được yêu cầu trình diễn: cấp $\pm 12\text{ V}$, mở <code>J1</code>, vặn <code>P1</code> về <code>MIN</code>, cấp xung vuông $1\text{ kHz}$ vào <code>IN/A</code> và tăng dần qua $+0{,}75\text{ V}$ để chỉ xung ra tại <code>OUT</code> lật âm về $-11{,}0\text{ V}$ với độ rộng $t_{x} \approx 0{,}241\text{ ms}$ (chỉ rõ vì sao xung âm do kích vào chân <code>2</code> đảo), rồi vặn <code>P1</code> lên <code>MAX</code> để chỉ hiện tượng chia đôi tần số còn $500\text{ Hz}$ khi $t_{x} &gt; T$.</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Trong tài liệu thực hành, hàng đầu của <code>Bảng A8-B2</code> in thiếu chữ <code>min</code> (<code>P1  C3</code>) và dòng dưới viết tắt tên bảng thành <code>bảng A8-2</code>; ba hàng đúng là <code>P1 min, C3</code>, <code>P1 max, C3</code> và <code>P1 max, C2 // C3</code>.</li>
+<li>Cực tính xung ra là âm (<code>+11,0 V → -11,0 V</code>) vì xung kích dương đi vào chân <code>2</code> (<code>−</code>) của <code>LM741</code>.</li>
+<li>Bước nhảy âm lý tưởng ở chân <code>3</code> xuống $-21{,}25\text{ V}$ thường bị tầng vào <code>LM741</code> ghim quanh $-12\text{ V}$, nên số đo $t_{x}$ thực tế có thể nằm trong khoảng $0{,}202\text{–}0{,}241\text{ ms}$ (hàng 1), $1{,}14\text{–}1{,}36\text{ ms}$ (hàng 2) và $4{,}58\text{–}5{,}46\text{ ms}$ (hàng 3).</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

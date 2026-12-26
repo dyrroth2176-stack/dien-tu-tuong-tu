@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2-3 · Lab · Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="2/A2-3"><h1>A2-3 · Lab · Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#2/A2-3">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-102 · mảng <code>A2-3</code> · Câu đề cương: Câu 4-Bài 2</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A2-3_ly_thuyet.html" class="wiki" data-id="bai/2/A2-3_ly_thuyet">Lý thuyết A2-3</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A2-3_bo.png" target="_blank"><img src="hinh/A2-3_bo.png" alt="Mảng mạch A2-3 trên bo thực nghiệm"></a><figcaption>Mảng mạch A2-3 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC $+12\text{ V}$, $2$ đồng hồ vạn năng hiện số (DMM thang $\mu\text{A}$ và $\text{mA}$ DC), máy phát tín hiệu, dao động ký hai kênh (que đo <code>10X</code>), dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tháo toàn bộ jumper <code>J1, J2, J3</code>; mỗi lần đo chỉ đóng đúng $1$ jumper.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Biến trở $P_{1}$ ($20\text{ k}\Omega$) vặn về <code>MIN</code> trước khi bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất của máy phát và dao động ký nối chốt <code>GND</code> của mảng <code>A2-3</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đồng hồ <code>uA</code> đặt thang $\mu\text{A}$ DC (<code>+</code> phía $R_{2}$, <code>-</code> phía Base); đồng hồ <code>mA</code> đặt thang $\text{mA}$ DC (<code>+</code> phía <code>E1</code>/<code>OUT1</code>, <code>-</code> phía thanh jumper).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code> và <code>CH2</code> cùng đặt ghép <code>AC</code>, chỉnh vệt hai kênh về vạch giữa màn khi chưa cấp tín hiệu, hệ số que đo khớp với que đang dùng.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát (ở bước đo AC): sóng sin, $f = 1\text{ kHz}$, $V_{\text{in}} = 500\text{ mV}_{pp}$ kiểm trên <code>CH1</code> sau khi nối vào <code>IN</code>.</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Đo hệ số khuếch đại dòng DC (mục 3 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Cấp <code>+12V</code> và <code>GND</code> cho <code>A2-3</code>; nối hai đồng hồ <code>uA</code> và <code>mA</code> đúng dấu <code>+</code>/<code>-</code> in trên bo.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đóng <code>J2</code> ($R_{5} = 100\ \Omega$, hở <code>J1, J3</code>). Bật nguồn, vặn $P_{1}$ đặt $I_{B1} = 10{,}0\ \mu\text{A}$, phải thấy $I_{E1} \approx 2{,}01\text{ mA}$; tăng lên $I_{B2} = 20{,}0\ \mu\text{A}$, phải thấy $I_{E2} \approx 4{,}02\text{ mA}$. Ghi vào Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn, tháo <code>J2</code>; lặp lại hai mức $I_{B1} = 10{,}0\ \mu\text{A}$ và $I_{B2} = 20{,}0\ \mu\text{A}$ cho <code>J1</code> ($R_{4} = 1\text{ k}\Omega$) rồi <code>J3</code> ($R_{6} = 51\ \Omega$). Tính $A(I) = \frac{I_{E2} - I_{E1}}{I_{B2} - I_{B1}}$ (dự đoán $201$) và ghi vào Bảng 1.</li>
+</ul>
+<h3>2.2 Đo hệ số khuếch đại điện áp AC (mục 3 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ hai đồng hồ <code>uA</code>, <code>mA</code> mắc kín mạch; chỉnh $P_{1}$ chốt $I_{B} = 10{,}0\ \mu\text{A}$ ($I_{E1} \approx 2{,}01\text{ mA}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối máy phát (sin $1\text{ kHz}, 500\text{ mV}_{pp}$) vào chốt <code>IN</code> và <code>CH1</code>; nối chốt <code>OUT1</code> vào <code>CH2</code> (ghép <code>AC</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn, đóng <code>J1</code> ($R_{4} = 1\text{ k}\Omega$), bật nguồn và chỉnh lại $P_{1}$ giữ đúng $I_{B} = 10{,}0\ \mu\text{A}$. Phải thấy sóng ra tại <code>OUT1</code> <strong>đồng pha $0^{\circ}$</strong>, sin sạch đạt $493{,}7\text{ mV}_{pp}$ ($A_{v} = 0{,}987$). Ghi vào Bảng 2.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn, chuyển sang <code>J2</code> ($R_{5} = 100\ \Omega$), bật nguồn và chỉnh lại $P_{1}$ giữ $I_{B} = 10{,}0\ \mu\text{A}$: phải thấy sóng ra đạt $443{,}0\text{ mV}_{pp}$ ($A_{v} = 0{,}886$), chớm bẹt nhẹ đáy quanh $-201\text{ mV}$. Ghi vào Bảng 2.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn, chuyển sang <code>J3</code> ($R_{6} = 51\ \Omega$), bật nguồn và chỉnh lại $P_{1}$ giữ $I_{B} = 10{,}0\ \mu\text{A}$: phải thấy đỉnh dương tròn $+200\text{ mV}$ ($A_{v} = 0{,}799$, tương đương $399{,}3\text{ mV}_{pp}$ nếu không xén) nhưng đáy âm bị xén phẳng rõ ở $-102{,}5\text{ mV}$. Ghi vào Bảng 2.</li>
+</ul>
+<p><img alt="Dạng sóng đồng pha và đặc tuyến theo RE của mảng A2-3" src="hinh/A2-3_dac_tuyen.svg" /></p>
+<p><em>Dạng sóng ra đồng pha $0^{\circ}$ (xén đáy ở <code>J3</code>) và đặc tuyến $A_{v}, R_{\text{in}}$ theo $R_{E}$ trên mảng <code>A2-3</code>.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị lý tưởng lấy từ Lý thuyết mục 4 ($\beta = 200$, $V_{T} = 25{,}85\text{ mV}$).</p>
+<p><strong>Bảng 1 — Hệ số khuếch đại dòng DC (<code>Bảng A2-B8</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Jumper ($R_{E}$)</th>
+<th style="text-align: right;">$I_{E1}$ ở $10\ \mu\text{A}$ (mA)</th>
+<th>Số đo (mA)</th>
+<th style="text-align: right;">$I_{E2}$ ở $20\ \mu\text{A}$ (mA)</th>
+<th>Số đo (mA)</th>
+<th style="text-align: right;">$A(I)$ lý tưởng</th>
+<th>Số đo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>J2</code> ($R_{5} = 100\ \Omega$)</td>
+<td style="text-align: right;">2,01</td>
+<td></td>
+<td style="text-align: right;">4,02</td>
+<td></td>
+<td style="text-align: right;">201</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J1</code> ($R_{4} = 1\text{ k}\Omega$)</td>
+<td style="text-align: right;">2,01</td>
+<td></td>
+<td style="text-align: right;">4,02</td>
+<td></td>
+<td style="text-align: right;">201</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J3</code> ($R_{6} = 51\ \Omega$)</td>
+<td style="text-align: right;">2,01</td>
+<td></td>
+<td style="text-align: right;">4,02</td>
+<td></td>
+<td style="text-align: right;">201</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2 — Khuếch đại điện áp AC ($I_{B} = 10{,}0\ \mu\text{A}$, sin $1\text{ kHz}, V_{\text{in}} = 500\text{ mV}_{pp}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Jumper ($R_{E}$)</th>
+<th style="text-align: right;">$V_{\text{out}}$ tuyến tính ($\text{mV}_{pp}$)</th>
+<th>Số đo ($\text{mV}_{pp}$)</th>
+<th style="text-align: right;">$A_{v}$ lý tưởng</th>
+<th>Số đo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>J1</code> ($R_{4} = 1\text{ k}\Omega$)</td>
+<td style="text-align: right;">493,7</td>
+<td></td>
+<td style="text-align: right;">$0{,}987$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J2</code> ($R_{5} = 100\ \Omega$)</td>
+<td style="text-align: right;">443,0</td>
+<td></td>
+<td style="text-align: right;">$0{,}886$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J3</code> ($R_{6} = 51\ \Omega$)</td>
+<td style="text-align: right;">399,3</td>
+<td></td>
+<td style="text-align: right;">$0{,}799$</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Ở <code>J3</code> (xén đáy tại $-102{,}5\text{ mV}$), xác định biên độ tuyến tính bằng hai lần nửa đỉnh dương ($2 \times 199{,}7 \approx 399{,}3\text{ mV}_{pp}$).</em></p>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$ AC)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng vào</td>
+<td><code>CH1</code>, <code>AC</code></td>
+<td>$100\text{ mV/div}$, $0{,}2\text{ ms/div}$</td>
+<td>$500\text{ mV}_{pp}$ chiếm $5{,}00$ ô dọc; chu kỳ $1\text{ ms}$ chiếm $5{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Sóng ra (<code>J1</code>)</td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>$100\text{ mV/div}$, $0{,}2\text{ ms/div}$</td>
+<td>$493{,}7\text{ mV}_{pp}$ chiếm $4{,}94$ ô dọc, đồng pha $0^{\circ}$ với <code>CH1</code></td>
+</tr>
+<tr>
+<td>Sóng ra (<code>J2</code>)</td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>$100\text{ mV/div}$, $0{,}2\text{ ms/div}$</td>
+<td>$443{,}0\text{ mV}_{pp}$ chiếm $4{,}43$ ô dọc, đáy âm chớm bẹt</td>
+</tr>
+<tr>
+<td>Sóng ra (<code>J3</code>)</td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>$100\text{ mV/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Nửa đỉnh dương $+199{,}7\text{ mV}$ cao $2{,}00$ ô trên; đáy âm xén phẳng ở $-102{,}5\text{ mV}$ sâu $1{,}03$ ô dưới</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hai DMM đặt thang $\mu\text{A}$ DC (đọc $10{,}0\text{–}20{,}0\ \mu\text{A}$) và thang $\text{mA}$ DC (đọc $2{,}01\text{–}4{,}02\text{ mA}$).</p>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$I_{B} = 0$, $I_{E} = 0$, không có sóng sin ra</td>
+<td>Đã đóng $1$ jumper (<code>J1</code>, <code>J2</code> hoặc <code>J3</code>) chưa; đồng hồ <code>uA</code> và <code>mA</code> có bị hở mạch/đứt cầu chì không; $P_{1}$ đang ở <code>MIN</code> không</td>
+</tr>
+<tr>
+<td>Vệt <code>CH2</code> nhảy vọt lên khỏi đỉnh màn hình khi đóng <code>J1</code></td>
+<td><code>CH2</code> đang ghép <code>DC</code> (do <code>OUT1</code> mang thế tĩnh $V_{EQ} \approx +2{,}01\text{ V}$) → gạt <code>CH2</code> sang <code>AC</code></td>
+</tr>
+<tr>
+<td>Đáy âm bị xén mất hẳn ngay cả ở <code>J1</code></td>
+<td>$I_{B}$ chỉnh quá nhỏ ($&lt; 2\ \mu\text{A}$) → vặn $P_{1}$ tăng lên đúng $10{,}0\ \mu\text{A}$</td>
+</tr>
+<tr>
+<td>Sóng ra ở <code>J3</code> hoặc <code>J2</code> sụt sâu hơn dự đoán</td>
+<td>Đang đóng đồng thời $2$ hoặc cả $3$ jumper → tháo bớt chỉ giữ $1$ jumper</td>
+</tr>
+<tr>
+<td>Đồng hồ <code>uA</code> hoặc <code>mA</code> hiện dấu trừ <code>-</code></td>
+<td>Cắm ngược cực <code>+</code>/<code>-</code> của DMM so với ký hiệu in trên bo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (mất thiên áp khi tháo đồng hồ <code>uA</code>, chập tụ $C_{2}$): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 4-Bài 2 — khuếch đại Collector chung (CC).</strong> Cấp <code>+12V</code>/<code>GND</code>, mắc đồng hồ <code>uA</code> và <code>mA</code> đúng cực tính. Đóng lần lượt <code>J2</code> ($100\ \Omega$), <code>J1</code> ($1\text{ k}\Omega$), <code>J3</code> ($51\ \Omega$): mỗi lần chỉnh $P_{1}$ tại $I_{B1} = 10\ \mu\text{A}$ và $I_{B2} = 20\ \mu\text{A}$ để chỉ cho cán bộ $I_{E} \approx 2{,}01\text{ mA}$ và $4{,}02\text{ mA}$, cho thấy $A(I) \approx 201$ hầu như không đổi theo tải. Chốt $I_{B} = 10\ \mu\text{A}$, cấp sin <code>1 kHz, 500 mVpp</code> vào <code>IN</code> (<code>CH1</code>), đo <code>OUT1</code> (<code>CH2</code> ghép <code>AC</code>): chỉ rõ sóng ra <strong>đồng pha $0^{\circ}$</strong>, $A_{v} &lt; 1$ (<code>0,987</code> ở <code>J1</code> giảm về <code>0,799</code> ở <code>J3</code>), và đáy âm xén phẳng quanh $-102{,}5\text{ mV}$ ở <code>J3</code>. Trả lời phần so sánh CE, CB, CC xem bảng tổng hợp ở <a href="A2-3_ly_thuyet.html" class="wiki" data-id="bai/2/A2-3_ly_thuyet">Lý thuyết A2-3</a>.</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Chốt <code>OUT1</code> lấy ở nút <code>E1</code> <strong>trước</strong> ampe kế <code>mA</code>, nên nội trở shunt của đồng hồ <code>mA</code> cộng nối tiếp vào $R_{E}$ làm $A_{v}$ ở <code>J3</code> ($51\ \Omega$) có thể nhỉnh hơn giá trị tính ở mục 3; tương tự nội trở đồng hồ <code>uA</code> cộng nối tiếp với $R_{2} = 4{,}7\text{ k}\Omega$.</li>
+<li>Tài liệu ghi "biên độ $500\text{ mV}$" không nêu rõ đỉnh hay đỉnh-đỉnh; phiếu này đặt $500\text{ mV}_{pp}$ (biên độ đỉnh $250\text{ mV}$) theo Lý thuyết mục 4.</li>
+<li>Hệ số $h_{FE}$ của <code>C1815</code> phân bố trong khoảng $70\text{–}700$ (bảng mục 3 dùng giá trị $\beta = 200$).</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

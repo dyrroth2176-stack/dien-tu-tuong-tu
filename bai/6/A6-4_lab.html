@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A6-4 · Lab · Mạch Trigger Schmitt dùng KĐTT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="6/A6-4"><h1>A6-4 · Lab · Mạch Trigger Schmitt dùng KĐTT</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#6/A6-4">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-106 · mảng <code>A6-4</code> · Câu đề cương: Câu 1-Bài 6</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A6-4_ly_thuyet.html" class="wiki" data-id="bai/6/A6-4_ly_thuyet">Lý thuyết A6-4</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A6-4_bo.png" target="_blank"><img src="hinh/A6-4_bo.png" alt="Mảng mạch A6-4 trên bo thực nghiệm"></a><figcaption>Mảng mạch A6-4 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC đối xứng $\pm 12\text{ V}$, máy phát tín hiệu (sóng sin), dao động ký hai kênh, đồng hồ vạn năng hiện số (vôn kế DC), dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Kiểm tra đúng cực nguồn $+12\text{ V}$, $-12\text{ V}$, <code>GND</code> trước khi nối đúng mảng <strong><code>A6-4</code></strong> (tài liệu trang 10 in nhầm <code>A6 - 6</code>). Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Mảng <code>A6-4</code> không có jumper; diode <code>D1</code> (<code>1N4148</code>) hàn cố định từ chốt <code>U</code> sang chốt <code>E</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất nguồn, máy phát, vôn kế và dao động ký nối chung chốt <code>GND</code> của mảng <code>A6-4</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> đặt ghép <strong><code>DC</code></strong>; khi chưa có tín hiệu, chỉnh vệt hai kênh trùng vạch giữa màn ($0\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hệ số que đo cài trên máy khớp que đang dùng ($1{:}1$ hoặc $1{:}10$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát (để biên độ nhỏ trước): sóng sin, $f = 1{,}00\text{ kHz}$, <code>DC Offset = 0,00 V</code>, đặt ban đầu $1{,}0\text{ V}_{\text{pp}}$ ($0{,}50\text{ V}$ đỉnh) kiểm trực tiếp trên <code>CH1</code> sau khi nối vào <code>IN A</code>.</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối máy phát vào <code>IN A</code> và <code>CH1</code>; nối <code>OUT C</code> (tài liệu ghi nhầm <code>OUT/C1</code>) vào <code>CH2</code> (<code>5 V/div</code>, <code>DC</code>); nối vôn kế DC vào chốt <code>U</code>–<code>GND</code>; bật nguồn $\pm 12\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Với biên độ sin $1{,}0\text{ V}_{\text{pp}}$, kiểm tra <code>OUT C</code> đứng yên ở mức bão hòa dương $+10{,}8\text{ V}$ (tài liệu ghi $\approx +11\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Đặt <code>P1</code> mức thứ nhất (<code>Bảng A6-B5</code>, $V_{U0} = +3{,}00\text{ V}$):</strong> dùng vôn kế chỉnh <code>P1</code> tới khoảng $+2{,}61\text{ V}$ có tải tại <code>U</code> (ứng với thế hở mạch $V_{U0} = +3{,}00\text{ V}$ khi <code>OUT C = +10,8 V</code>; nếu vặn tới đọc đúng $+3{,}00\text{ V}$ có tải, <code>P1</code> tiến sát <code>MAX</code> làm ngưỡng tăng nhẹ).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Tăng biên độ (<code>Vin tăng</code>):</strong> vặn tăng chậm biên độ sóng sin trên <code>CH1</code> tới khi <code>OUT C</code> vừa bật phát xung vuông $21{,}6\text{ V}_{\text{pp}}$ ($\approx 22\text{ V}_{\text{pp}}$); đọc đỉnh $V_{\text{in}}(A)$ trên <code>CH1</code> ($\approx +1{,}96\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Dời <code>CH2</code> sang chốt <code>E</code> (<code>1 V/div</code>, <code>DC</code>) đọc mức trên $V_{E}^{(+)}$ ($\approx +1{,}96\text{ V}$) và ghi hàng <code>Vin tăng</code> vào Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Trong lúc mạch còn đang dao động xuất xung đều, đọc ngay mức thấp của sóng vuông tại chốt <code>E</code> trên <code>CH2</code> ($V_{E}^{(-)} \approx -1{,}29\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Giảm biên độ (<code>Vin giảm</code>):</strong> trả <code>CH2</code> về <code>OUT C</code>, vặn giảm chậm biên độ sin tới khi xung tắt hẳn và <code>OUT C</code> kẹt lại ở $+10{,}8\text{ V}$; ghi $V_{\text{in}}(A)$ lúc mất xung ($\approx +1{,}96\text{ V}$ với sin đối xứng), $V_{E}^{(-)}$ và $V_{o}(C)$ vào hàng <code>Vin giảm</code> của Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Đặt <code>P1</code> mức thứ hai (<code>Bảng A6-B6</code>, $V_{U0} = +2{,}00\text{ V}$):</strong> trả máy phát về $1{,}0\text{ V}_{\text{pp}}$ (<code>OUT C = +10,8 V</code>), chỉnh <code>P1</code> để vôn kế tại <code>U</code> đọc $+2{,}00\text{ V}$ (ở mức này <code>D1</code> khóa nên giá trị có tải bằng đúng $V_{U0} = +2{,}00\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Lặp lại các bước tăng và giảm biên độ sin để đọc $V_{\text{in}}(A)$, $V_{E}^{(+)} \approx +1{,}89\text{ V}$, $V_{E}^{(-)} \approx -1{,}45\text{ V}$ và $V_{o}(C)$, ghi vào Bảng 2.</li>
+</ul>
+<p><img alt="Đặc tuyến và giản đồ xung cho mảng A6-4" src="hinh/A6-4_dac_tuyen.svg" /></p>
+<p><em>Đặc tuyến vòng trễ bất đối xứng và giản đồ xung trên mảng <code>A6-4</code>: (a, b) Bảng <code>A6-B6</code> ($+2\text{ V}$) và <code>A6-B5</code> ($+3\text{ V}$); (c) giản đồ xung tại $V_{m} = 3\text{ V}$; (d) trường hợp $V_{m} &lt; V_{UTP}$ không tạo xung.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 ($V_{\text{sat}} = \pm 10{,}8\text{ V}$, $V_{D1} = 0{,}65\text{ V}$, có xét nội trở Thevenin của <code>P1</code>); cột công thức slide dùng $V_{o} = \pm 11{,}0\text{ V}$, $V_{D1} = 0{,}70\text{ V}$, bỏ qua nội trở <code>P1</code>.</p>
+<p><strong>Bảng 1 — Trigger Schmitt ở mức $V_{U0} = +3{,}00\text{ V}$ (<code>Bảng A6-B5</code>, <code>U</code> có tải $+2{,}61\text{ V}$ khi <code>OUT C</code> Cao)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Chế độ</th>
+<th>$V_{\text{in}}(A)$ đỉnh dự đoán (V)</th>
+<th>Số đo $V_{\text{in}}(A)$ (V)</th>
+<th>$V_{E}$ dự đoán (V)</th>
+<th>Số đo $V_{E}$ (V)</th>
+<th>$V_{E(\text{tính})}$ slide (V)</th>
+<th>$V_{o}(C)$ dự đoán (V)</th>
+<th>Số đo $V_{o}(C)$ (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Vin tăng</code> (xuất xung $\text{V}_{\text{pp}}$)</td>
+<td>+1,96</td>
+<td></td>
+<td>+1,96</td>
+<td></td>
+<td>$+1{,}93$</td>
+<td>21,6</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Vin giảm</code> (mất xung, DC)</td>
+<td>+1,96</td>
+<td></td>
+<td>-1,29</td>
+<td></td>
+<td>$+0{,}37$</td>
+<td>+10,8</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2 — Trigger Schmitt ở mức $V_{U0} = +2{,}00\text{ V}$ (<code>Bảng A6-B6</code>, <code>U</code> có tải $+2{,}00\text{ V}$ khi <code>OUT C</code> Cao)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Chế độ</th>
+<th>$V_{\text{in}}(A)$ đỉnh dự đoán (V)</th>
+<th>Số đo $V_{\text{in}}(A)$ (V)</th>
+<th>$V_{E}$ dự đoán (V)</th>
+<th>Số đo $V_{E}$ (V)</th>
+<th>$V_{E(\text{tính})}$ slide (V)</th>
+<th>$V_{o}(C)$ dự đoán (V)</th>
+<th>Số đo $V_{o}(C)$ (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Vin tăng</code> (xuất xung $\text{V}_{\text{pp}}$)</td>
+<td>+1,89</td>
+<td></td>
+<td>+1,89</td>
+<td></td>
+<td>$+1{,}93$</td>
+<td>21,6</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Vin giảm</code> (mất xung, DC)</td>
+<td>+1,89</td>
+<td></td>
+<td>-1,45</td>
+<td></td>
+<td>$-0{,}63$</td>
+<td>+10,8</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Đối chiếu giá trị hở mạch và có tải tại chốt <code>U</code> (khi chỉnh <code>P1</code>):</strong></p>
+<ul>
+<li>Mức $V_{U0} = +2{,}00\text{ V}$ (<code>Bảng A6-B6</code>): <code>U</code> có tải đạt $+2{,}00\text{ V}$ khi <code>OUT C = +10,8 V</code> (<code>D1</code> khóa) và tụt xuống $-0{,}80\text{ V}$ khi <code>OUT C = -10,8 V</code>.</li>
+<li>Mức $V_{U0} = +3{,}00\text{ V}$ (<code>Bảng A6-B5</code>): <code>U</code> có tải đạt $+2{,}61\text{ V}$ khi <code>OUT C = +10,8 V</code> (<code>D1</code> dẫn nhẹ) và tụt xuống $-0{,}64\text{ V}$ khi <code>OUT C = -10,8 V</code>.</li>
+<li>Nếu chỉnh <code>P1</code> khi đang có tải tới gần <code>MAX</code> ($V_{U0} = +5{,}66\text{ V}$, <code>U</code> đọc $+3{,}06\text{ V}$ lúc <code>OUT C = +10,8 V</code>), hai ngưỡng dịch lên $+2{,}41\text{ V}$ và $-0{,}74\text{ V}$.</li>
+</ul>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng vào <code>IN A</code> tại ngưỡng</td>
+<td><code>CH1</code>, <code>DC</code></td>
+<td>$1\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td><code>A6-B5</code>: đỉnh $\pm 1{,}96$ ô ($3{,}92$ ô dọc); <code>A6-B6</code>: $\pm 1{,}89$ ô ($3{,}79$ ô dọc); chu kỳ $1\text{ ms}$ là $5{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Sóng ra <code>OUT C</code></td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Xung vuông $\pm 10{,}8\text{ V}$ cách vạch giữa $\pm 2{,}16$ ô ($4{,}32$ ô dọc); khi mất xung kẹt phẳng ở $+2{,}16$ ô</td>
+</tr>
+<tr>
+<td>Ngưỡng tại chốt <code>E</code></td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$1\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td><code>A6-B5</code>: mức trên $+1{,}96$ ô, mức dưới $-1{,}29$ ô (trễ $3{,}25$ ô); <code>A6-B6</code>: $+1{,}89$ ô và $-1{,}45$ ô (trễ $3{,}34$ ô)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dùng vôn kế DC (thang <code>20 V</code>) đo điện áp tại chốt <code>U</code> khi chỉnh <code>P1</code> và kiểm tra mức kẹt DC của <code>OUT C</code>.</p>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OUT C</code> luôn kẹt ở $+10{,}8\text{ V}$ dù màn hình máy phát đặt quá $2\text{ V}$</td>
+<td>Đọc $V_{\text{in}}(A)$ trực tiếp trên <code>CH1</code>; kiểm tra dây <code>GND</code>, nguồn $\pm 12\text{ V}$ và vị trí <code>P1</code> (không vặn sát <code>MAX</code>)</td>
+</tr>
+<tr>
+<td>Vặn <code>P1</code> hết cỡ tới <code>MAX</code> mà <code>U</code> chỉ lên $\approx +3{,}06\text{ V}$</td>
+<td>Bình thường: khi <code>OUT C = +10,8 V</code>, <code>D1</code> dẫn nhẹ tải nút <code>U</code> xuống $+2{,}61\text{ V}$ (ở $V_{U0} = +3{,}00\text{ V}$) và $+3{,}06\text{ V}$ (ở <code>MAX</code>)</td>
+</tr>
+<tr>
+<td><code>E</code> mức thấp đọc trên <code>CH2</code> khoảng $-1{,}3\text{ V}$ thay vì $+0{,}37\text{ V}$ (<code>Bảng A6-B5</code>)</td>
+<td>Bình thường: nội trở Thevenin của <code>P1</code> ($4{,}97\text{ k}\Omega$) kéo <code>U</code> tụt về $-0{,}64\text{ V}$ khi <code>OUT C = -10,8 V</code></td>
+</tr>
+<tr>
+<td>Giảm biên độ thấy mất xung ngay ở $+1{,}9\text{ V}$ thay vì $-1{,}29\text{ V}$</td>
+<td>Bình thường với sin đối xứng; đọc $V_{E}^{(-)}$ ở mức thấp của chốt <code>E</code> lúc mạch đang có xung</td>
+</tr>
+<tr>
+<td>Dạng sóng <code>OUT C</code> hoặc <code>E</code> bị dịch đối xứng quanh $0\text{ V}$</td>
+<td><code>CH2</code> đang ghép <code>AC</code> → chuyển về ghép <strong><code>DC</code></strong></td>
+</tr>
+<tr>
+<td>Biên độ trên màn sai gấp $10$ lần</td>
+<td>Hệ số que đo cài trên máy khác que đang dùng ($1{:}1$ hoặc $1{:}10$)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt hoặc ngược chiều <code>D1</code>, đứt $R_{5}$, nối tắt $R_{4}$): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 1-Bài 6 — khảo sát mạch Trigger Schmitt.</strong> Cấp nguồn $\pm 12\text{ V}$, nối chung <code>GND</code> cho <code>A6-4</code>; nối sin $1\text{ kHz}$ ($1\text{ V}_{\text{pp}}$) vào <code>IN A</code> và <code>CH1</code>, nối <code>OUT C</code> vào <code>CH2</code> (<code>DC</code>). Đặt <code>P1</code> ứng với $V_{U0} = +3{,}00\text{ V}$ (sau đó $+2{,}00\text{ V}$); tăng chậm biên độ sin tới khi <code>OUT C</code> lật phát xung vuông $21{,}6\text{ V}_{\text{pp}}$ (đọc đỉnh $V_{\text{in}}(A) \approx +1{,}96\text{ V}$ hoặc $+1{,}89\text{ V}$ trên <code>CH1</code>), dời <code>CH2</code> sang <code>E</code> chỉ cho cán bộ hai ngưỡng bất đối xứng ($+1{,}96\text{ V} / -1{,}29\text{ V}$ và $+1{,}89\text{ V} / -1{,}45\text{ V}$); giảm biên độ tới khi xung tắt kẹt ở $+10{,}8\text{ V}$ và nêu điều kiện có xung ($v_{\text{in},\max} &gt; V_{UTP}$ và $v_{\text{in},\min} &lt; V_{LTP}$).</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li><strong>Lỗi đánh máy trong tài liệu mục 6:</strong> Trang 10 in nhầm mã bo thành <code>A6 - 6</code> và tên chốt ra thành <code>OUT/C1</code> — trên bo đúng là <code>A6-4</code> và <code>OUT C</code>.</li>
+<li><strong>Hở mạch vs có tải trên <code>P1</code> (<code>U</code>):</strong> Do <code>D1</code> nối thẳng từ <code>U</code> sang <code>E</code> với $R_{Th,U} \approx 5\text{ k}\Omega \gg R_{Th,E} = 0{,}825\text{ k}\Omega$, khi đặt $V_{U0} = +2{,}00\text{ V}$ thì <code>D1</code> khóa lúc <code>OUT C = +10,8 V</code>, còn khi đặt $V_{U0} = +3{,}00\text{ V}$ thì áp tại <code>U</code> đã tụt xuống $+2{,}61\text{ V}$ khi có tải.</li>
+<li>Luôn đọc $V_{\text{in}}(A)$ trên <code>CH1</code> vì trở vào $R_{1} = 10\text{ k}\Omega$ gấp $200$ lần tải $50\ \Omega$, làm điện áp thực tại <code>IN A</code> gấp đôi màn hình máy phát.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

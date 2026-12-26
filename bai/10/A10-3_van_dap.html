@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A10-3 · Mạch giải điều chế biên độ (tách sóng đường bao toàn sóng)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A10-3</div><h1>A10-3 · Mạch giải điều chế biên độ (tách sóng đường bao toàn sóng)</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b10/A10-3/ly_thuyet">A10-3 · Mạch giải điều chế biên độ (tách sóng đường bao toàn sóng)</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<p>Không có câu đề cương riêng; mạch phối hợp bắt buộc trong Câu 1-Bài 10 (<a href="A10-1_ly_thuyet.html" class="wiki" data-id="bai/10/A10-1_ly_thuyet">A10-1 · Bộ điều biên AM dùng diode</a>) và Câu 2-Bài 10 (<a href="A10-2_ly_thuyet.html" class="wiki" data-id="bai/10/A10-2_ly_thuyet">A10-2 · Bộ điều biên AM dùng transistor</a>).</p>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Giải thích ý nghĩa vật lý của hai vế trong bất đẳng thức chọn $RC$: $\frac{1}{f_{c}} \ll RC \ll \frac{1}{f_{m}}$?</strong><ul>
+<li>Vế trái $RC \gg 1/f_{c}$ (với toàn sóng là $1/(2f_{c})$) buộc hằng số thời gian xả phải dài hơn nhiều chu kỳ sóng mang để tụ không kịp xả tụt giữa hai đỉnh cao tần, nhờ đó lọc phẳng gợn $2f_{c}$. Vế phải $RC \ll 1/f_{m}$ buộc tụ phải xả đủ nhanh trong một chu kỳ âm tần để điện áp tụ bám kịp tốc độ đi xuống của đường bao mà không gây méo cắt đường chéo.</li>
+<li><em>Từ khóa cần nói:</em> lọc gợn sóng mang $2f_{c}$, bám sát đường bao $f_{m}$, méo cắt đường chéo.</li>
+</ul>
+</li>
+<li><strong>Vì sao với bo <code>A10-3</code> ($R_{1} = 33\text{ k}\Omega, C_{1} = 470\text{ pF}$), khi ghép với <code>A10-2</code> thì dùng được $m$ lớn tới $0{,}99$, còn nếu tăng $f_{m}$ lên $20\text{ kHz}$ thì lại bị méo ở $m = 0{,}80$?</strong><ul>
+<li>Với $m = 0{,}80$, điều kiện không cắt chéo đòi hỏi $f_{m} \le \frac{\sqrt{1 - m^{2}}}{2\pi m R_{1}C_{1}} \approx 7{,}70\text{ kHz}$. Tại $f_{m} = 1\text{ kHz}$ mạch dư dả tới $m = 0{,}995$, nhưng khi tăng $f_{m}$ lên $20\text{ kHz}$ vượt quá $7{,}70\text{ kHz}$, tốc độ giảm của đường bao gấp đôi khả năng xả của $R_{1}C_{1}$ nên méo cắt đường chéo xuất hiện ngay.</li>
+<li><em>Từ khóa cần nói:</em> công thức $\tau_{\max} = \frac{\sqrt{1 - m^{2}}}{m\omega_{m}}$, $f_{m,\max} = 7{,}70\text{ kHz}$, tốc độ giảm đường bao.</li>
+</ul>
+</li>
+<li><strong>Tại sao sơ đồ <code>A10-3</code> nối cả hai cathode về <code>GND</code> và lấy <code>SIGNAL OUT</code> từ điểm giữa thứ cấp <code>TF1</code> thay vì nối điểm giữa xuống <code>GND</code> như hình lý thuyết?</strong><ul>
+<li>Hai cách nối hoàn toàn tương đương về nguyên lý chỉnh lưu toàn sóng và hằng số lọc $R_{1}C_{1}$, chỉ hoán đổi điểm chọn gốc $0\text{ V}$. Khi nối hai cathode chung vào vỏ/đất <code>GND</code>, ngõ ra tại điểm giữa cho điện áp âm tỷ lệ với đường bao (thuận tiện trong các mạch thu cổ điển tạo áp điều khiển tự động AGC âm, và khi chuyển dao động ký sang chế độ <code>AC</code> vẫn thu được sóng âm tần bình thường).</li>
+<li><em>Từ khóa cần nói:</em> hoán đổi điểm tham chiếu đất, đường bao cực tính âm, đảo pha $180^{\circ}$ thành phần AC.</li>
+</ul>
+</li>
+<li><strong>Mạch tách sóng đường bao <code>A10-3</code> có giải điều chế được tín hiệu AM triệt sóng mang (DSB-SC) không? Vì sao?</strong><ul>
+<li>Không. Tín hiệu DSB-SC có dạng $v_{m}(t)\cos(\omega_{c}t)$ đổi pha $180^{\circ}$ mỗi lần $v_{m}(t)$ đi qua $0$; mạch tách sóng đường bao bằng diode chỉ lấy biên độ tuyệt đối $|v_{m}(t)|$ nên cho ra tần số gấp đôi $2f_{m}$ bị biến dạng hoàn toàn. Muốn giải điều chế DSB-SC bắt buộc phải dùng bộ tách sóng đồng bộ (mạch nhân với sóng mang nội đồng pha).</li>
+<li><em>Từ khóa cần nói:</em> DSB-SC đảo pha tại điểm $0$, diode tách trị tuyệt đối $|v_{m}|$, cần tách sóng đồng bộ.</li>
+</ul>
+</li>
+<li><strong>Nếu muốn giảm sụt áp ngưỡng $0{,}7\text{ V}$ của diode silic khi tách sóng tín hiệu yếu hơn mà vẫn dùng cấu trúc <code>A10-3</code>, có thể thay đổi linh kiện nào?</strong><ul>
+<li>Có thể thay cặp diode silic <code>1N4148</code> ($V_{D,\text{on}} \approx 0{,}6\text{–}0{,}7\text{ V}$) bằng diode Schottky cao tần (ví dụ <code>1N5711</code>, <code>BAT85</code>) hoặc diode tiếp điểm Germanium (<code>1N34A</code>) vốn có ngưỡng mở chỉ $0{,}25\text{–}0{,}35\text{ V}$ và điện dung nhỏ.</li>
+<li><em>Từ khóa cần nói:</em> ngưỡng mở thuận $V_{D,\text{on}}$, diode Schottky / Germanium, vùng tách sóng tín hiệu lớn.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

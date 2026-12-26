@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A1-3 · Quá trình chuyển trạng thái của diode</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A1-3 · Quá trình chuyển trạng thái của diode</h1>
+<blockquote>
+<p>Bo AE-101 · mảng <code>A1-3</code> · Không có câu đề cương riêng (bổ trợ câu hỏi phụ về giới hạn tần số của diode)</p>
+<p>Mảng mạch <code>A1-3</code> so sánh trực tiếp tốc độ đóng–cắt ở tần số cao ($50\text{ Hz}$ đến $500\text{ kHz}$) giữa hai loại diode silic: diode chỉnh lưu tiếp mặt <code>1N4001</code> (<code>D1</code>) và diode xung chuyển mạch nhanh <code>1N4148</code> (<code>D2</code>). Thực nghiệm minh họa rõ vai trò quyết định của <a href="../../Khai%20niem/Thoi_gian_phuc_hoi_nguoc.html" class="wiki" data-id="Khai niem/Thoi_gian_phuc_hoi_nguoc">thời gian phục hồi ngược</a> $t_{rr}$ và điện dung tiếp giáp $C_{J}$ khi chọn linh kiện cho mạch nguồn công nghiệp so với mạch xung và tách sóng cao tần.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A1-3_bo.png" target="_blank"><img src="hinh/A1-3_bo.png" alt="Mảng mạch A1-3 trên bo thực nghiệm"></a><figcaption>Mảng mạch A1-3 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 1).</figcaption></figure>
+<p>Mảng <code>A1-3</code> là mạch chỉnh lưu nửa sóng tốc độ cao cực kỳ tối giản: hai lối vào <code>A1</code> (qua <code>D1</code>) và <code>A2</code> (qua <code>D2</code>) nối chung cathode tới nút ra <code>OUT</code>, tải là điện trở $R_{1} = 1\text{ k}\Omega$ nối xuống <code>GND</code> (không có jumper).</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A1-3" src="hinh/A1-3_so_do.svg" /></p>
+<h3>1.2 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt / jumper</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chốt <code>A1</code></td>
+<td>Ngõ vào nhánh 1</td>
+<td>Anode <code>D1</code> (<code>1N4001</code>)</td>
+</tr>
+<tr>
+<td><code>D1</code> (<code>1N4001</code>)</td>
+<td>Anode / Cathode</td>
+<td>Anode (đầu chấm tròn) nối chốt <code>A1</code>; cathode (đầu vuông có vạch) nối nút chung tới <code>OUT</code> và đầu trên <code>R1</code></td>
+</tr>
+<tr>
+<td>Chốt <code>A2</code></td>
+<td>Ngõ vào nhánh 2</td>
+<td>Anode <code>D2</code> (<code>1N4148</code>)</td>
+</tr>
+<tr>
+<td><code>D2</code> (<code>1N4148</code>)</td>
+<td>Anode / Cathode</td>
+<td>Anode (đầu chấm tròn) nối chốt <code>A2</code>; cathode (đầu vuông có vạch) nối nút chung tới <code>OUT</code> và đầu trên <code>R1</code></td>
+</tr>
+<tr>
+<td>Chốt <code>OUT</code></td>
+<td>Ngõ ra chung</td>
+<td>Nối cathode <code>D1</code>, cathode <code>D2</code> và đầu trên <code>R1</code></td>
+</tr>
+<tr>
+<td><code>R1</code> (<code>1K</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trên nối nút chung <code>OUT</code> (cathode <code>D1, D2</code>); đầu dưới nối thanh <code>GND</code></td>
+</tr>
+<tr>
+<td>Chốt <code>GND</code> (hai chốt trái, phải)</td>
+<td>Thanh đất chung</td>
+<td>Nối thanh đất dưới cùng (có 1 ký hiệu đất) và đầu dưới <code>R1</code></td>
+</tr>
+<tr>
+<td>Jumper</td>
+<td>—</td>
+<td>Không có jumper trên mảng mạch <code>A1-3</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Trong ảnh bo toàn bộ module AE-101, ngay bên phải khung <code>A1-3</code> có một khung hẹp riêng chứa hai chốt <code>GND</code> dùng chung của toàn bo; hai chốt này nằm ngoài khung <code>A1-3</code> và không thuộc sơ đồ <code>A1-3</code>.</p>
+</blockquote>
+<h3>1.3 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>D1</code></td>
+<td><a href="../../Linh%20kien/1N4001.html" class="wiki" data-id="Linh kien/1N4001">1N4001</a> (tiếp mặt Si)</td>
+<td>Đối tượng khảo sát 1 — diode chỉnh lưu công suất tần số thấp</td>
+<td>Diện tích tiếp giáp lớn ($I_{F} = 1\text{ A}$), điện dung lớp nghèo lớn ($C_{J} \approx 15\text{–}30\text{ pF}$) và $t_{rr}$ chậm (cỡ vài $\mu\text{s}$ đến $30\text{ }\mu\text{s}$), làm lộ rõ hiện tượng lọt xung ngược từ $50\text{ kHz}$</td>
+</tr>
+<tr>
+<td><code>D2</code></td>
+<td><a href="../../Linh%20kien/1N4148.html" class="wiki" data-id="Linh kien/1N4148">1N4148</a> (xung / tiếp điểm Si)</td>
+<td>Đối tượng khảo sát 2 — diode chuyển mạch nhanh</td>
+<td>Tiếp giáp cực nhỏ pha tạp tâm tái hợp ($C_{J} &lt; 4\text{ pF}$, $t_{rr} \le 4\text{ ns}$, nhanh gấp $\sim 1000$ lần <code>1N4001</code>), vẫn chỉnh lưu sắc nét tại $500\text{ kHz}$</td>
+</tr>
+<tr>
+<td>$R_{1}$</td>
+<td>$1\text{ k}\Omega$</td>
+<td>Điện trở tải biến dòng qua diode thành điện áp quan sát trên dao động ký ($v_{\text{out}} = i_{D}R_{1}$)</td>
+<td>Đủ nhỏ để điện dung ký sinh của que đo ($\sim 15\text{ pF} \Rightarrow \tau_{\text{que}} \approx 15\text{ ns}$) không làm trễ dạng sóng ở $500\text{ kHz}$, đồng thời hạn dòng thuận và dòng quét ngược ở mức vài $\text{mA}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<ol>
+<li><strong>Thiết lập máy phát tín hiệu:</strong> Chế độ <strong>xung vuông</strong>, tần số quét lần lượt qua $4$ mốc: $50\text{ Hz}$, $500\text{ Hz}$, $50\text{ kHz}$, $500\text{ kHz}$. Về biên độ: tài liệu ghi giữ không đổi $500\text{ mV}$ (xem thêm mục 4 và mục 8 về sự khác nhau giữa biên độ $500\text{ mV}$ và biên độ lớn hơn ngưỡng $0{,}7\text{ V}$). <em>Lý do:</em> Sườn nhảy dựng đứng của xung vuông tạo điều kiện đảo cực tức thời để bộc lộ quá trình quá độ khóa của diode.</li>
+<li><strong>Thiết lập dao động ký:</strong> Nối chung <code>GND</code>, đặt cả hai kênh ở chế độ ghép <code>DC</code> (ưu tiên que đo <code>1:10</code> để giảm điện dung ký sinh que đo từ $\sim 100\text{ pF}$ xuống $\sim 15\text{ pF}$ ở $500\text{ kHz}$). <em>Lý do:</em> Giữ nguyên vị trí vạch $0\text{ V}$ để phân biệt rõ phần tín hiệu dương và phần gai xung âm lọt ngược.</li>
+<li><strong>Đo nhánh <code>1N4001</code> (mục 3.1):</strong> Nối máy phát vào chốt <code>A1</code> và <code>CH1</code>; nối <code>OUT</code> vào <code>CH2</code> (để hở chốt <code>A2</code>). Tại từng mốc tần số ($50\text{ Hz}, 500\text{ Hz}, 50\text{ kHz}, 500\text{ kHz}$), chỉnh thang thời gian và đồng bộ hai kênh, vẽ chồng hai dạng sóng trên cùng hệ tọa độ.</li>
+<li><strong>Đo nhánh <code>1N4148</code> (mục 3.2):</strong> Rút dây máy phát và <code>CH1</code> từ <code>A1</code> chuyển sang <code>A2</code> (để hở <code>A1</code>), giữ nguyên <code>CH2</code> ở <code>OUT</code>. Lặp lại phép đo trên cả $4$ mốc tần số và so sánh trực tiếp với <code>1N4001</code>.</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Cơ chế vật lý về điện tích hạt dẫn thiểu số tích trữ $Q_{s} = \tau_{p}I_{F}$, thời gian lưu trữ $t_{s} = \tau_{p}\ln(1 + I_{F}/I_{R})$, thời gian suy giảm $t_{f}$ và hiệu ứng xuyên điện dung lớp nghèo $C_{J}$ đã được thiết lập đầy đủ trong <a href="../../Khai%20niem/Thoi_gian_phuc_hoi_nguoc.html" class="wiki" data-id="Khai niem/Thoi_gian_phuc_hoi_nguoc">Thời gian phục hồi ngược</a>. Áp dụng trên bo <code>A1-3</code>:</p>
+<ul>
+<li><strong>Nửa chu kỳ dương (xung vuông ở mức cao $+V_{m} &gt; 0{,}7\text{ V}$):</strong> Dòng thuận $I_{F} = (V_{m} - V_{D,\text{on}})/R_{1}$ chảy từ <code>A1</code> (hoặc <code>A2</code>) qua diode tới <code>OUT</code> rồi qua $R_{1} = 1\text{ k}\Omega$ xuống <code>GND</code>, tạo mức áp dương phẳng ở <code>OUT</code> và tích lũy điện tích thiểu số $Q_{s}$ trong tiếp giáp.</li>
+<li><strong>Đầu nửa chu kỳ âm ($0 &lt; t &lt; t_{rr}$, ngay khi xung vào nhảy xuống $-V_{m}$):</strong> Trong thời gian lưu trữ $t_{s}$, điện áp trên tiếp giáp vẫn bị neo ở $+V_{D,\text{on}}$ nên diode dẫn ngược như khóa đóng. Dòng quét ngược $I_{R} = (V_{m} + V_{D,\text{on}})/R_{1}$ chảy từ <code>GND</code> ngược lên qua $R_{1}$, đi ngược từ cathode sang anode về máy phát, tạo <strong>thềm xung âm sâu tại <code>OUT</code></strong>. Sau $t_{s}$, dòng ngược tắt dần về $0$ trong khoảng $t_{f}$.</li>
+<li><strong>Chế độ biên độ nhỏ ($V_{m} = 500\text{ mV} &lt; V_{\text{ON}}$):</strong> Tiếp giáp chưa mở thuận mạnh ($I_{F}$ rất nhỏ), nên diode tác động chủ yếu như điện dung lớp nghèo $C_{J}$ nối tiếp với $R_{1}$ tạo khâu vi phân thông cao có hằng số $\tau_{J} = R_{1}C_{J}$, cho xung gai nhọn lọt qua <code>OUT</code> tại mỗi sườn lên và sườn xuống.</li>
+</ul>
+<p><img alt="Dạng sóng phục hồi ngược tính toán trên mạch A1-3" src="hinh/A1-3_dang_song.svg" /></p>
+<p><em>Hình 1. Dạng sóng tính toán trên mảng <code>A1-3</code> ($R_{1} = 1\text{ k}\Omega$, xung vuông $\pm 5{,}0\text{ V}$, giả thiết <code>1N4001</code> có $\tau_{p} = 5{,}0\ \mu\text{s} \Rightarrow t_{s} = 2{,}81\ \mu\text{s}, t_{rr} = 4{,}00\ \mu\text{s}$ và <code>1N4148</code> có $t_{rr} = 4{,}0\text{ ns}$): (a) Tại $50\text{ kHz}$ ($T/2 = 10\ \mu\text{s}$), <code>1N4001</code> (đỏ) xuất hiện thềm xung âm sâu $-5{,}7\text{ V}$ chiếm $40\%$ bán kỳ âm; (b) Tại $500\text{ kHz}$ ($T/2 = 1{,}0\ \mu\text{s} &lt; t_{s}$), <code>1N4001</code> lọt ngược suốt $100\%$ bán kỳ âm trong khi <code>1N4148</code> (xanh dương) vẫn cắt sắc nét.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> $R_{1} = 1{,}0\text{ k}\Omega$; bỏ qua nội trở $50\text{ }\Omega$ của máy phát; $V_{D,\text{on}} = 0{,}70\text{ V}$. Thông số minh họa lấy khớp với thư viện: <code>1N4001</code> có $\tau_{p} = 5{,}0\ \mu\text{s}$, $t_{f} = 1{,}19\ \mu\text{s}$ ($t_{rr} \approx 4{,}00\ \mu\text{s}$), $C_{J1} = 25\text{ pF}$; <code>1N4148</code> có $t_{rr} = 4{,}0\text{ ns}$, $C_{J2} = 2{,}0\text{ pF}$.</p>
+<h3>4.1 Chế độ chuyển mạch đầy đủ (xung vuông $\pm 5{,}0\text{ V}$: $I_{F} = 4{,}30\text{ mA}$, $I_{R} = 5{,}70\text{ mA}$, $t_{s} = 2{,}81\ \mu\text{s}$)</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tần số $f$</th>
+<th>Nửa chu kỳ $T/2$</th>
+<th>Tỷ lệ méo $t_{rr}/(T/2)$ — <code>1N4001</code></th>
+<th>Dự đoán dạng sóng <code>1N4001</code></th>
+<th>Tỷ lệ méo $t_{rr}/(T/2)$ — <code>1N4148</code></th>
+<th>Dự đoán dạng sóng <code>1N4148</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$50\text{ Hz}$</td>
+<td>$10\,000\ \mu\text{s}$</td>
+<td>$0{,}04\%$</td>
+<td>Vuông dương $+4{,}30\text{ V}$, bán kỳ âm phẳng $0\text{ V}$</td>
+<td>$4{,}0 \times 10^{-5}\%$</td>
+<td>Vuông dương $+4{,}30\text{ V}$, cắt sạch</td>
+</tr>
+<tr>
+<td>$500\text{ Hz}$</td>
+<td>$1\,000\ \mu\text{s}$</td>
+<td>$0{,}40\%$</td>
+<td>Gần lý tưởng (gai âm quá mảnh để thấy)</td>
+<td>$4{,}0 \times 10^{-4}\%$</td>
+<td>Vuông dương $+4{,}30\text{ V}$, cắt sạch</td>
+</tr>
+<tr>
+<td>$50\text{ kHz}$</td>
+<td>$10{,}0\ \mu\text{s}$</td>
+<td>$40{,}0\%$</td>
+<td><strong>Méo rõ:</strong> thềm âm $-5{,}70\text{ V}$ dài $2{,}81\ \mu\text{s}$ rồi tắt dần</td>
+<td>$0{,}04\%$</td>
+<td>Vuông dương $+4{,}30\text{ V}$, cắt sạch</td>
+</tr>
+<tr>
+<td>$500\text{ kHz}$</td>
+<td>$1{,}00\ \mu\text{s}$</td>
+<td>$&gt;100\%$ ($t_{s} &gt; T/2$)</td>
+<td><strong>Mất chỉnh lưu:</strong> xung âm lọt trọn bán kỳ âm</td>
+<td>$0{,}40\%$</td>
+<td>Vẫn chỉnh lưu rõ, chỉ có gai mảnh cỡ $4\text{ ns}$</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2 Chế độ biên độ nhỏ dưới ngưỡng mở (xung vuông biên độ bước $\Delta V = 0{,}50\text{ V}$, xuyên điện dung $C_{J}$)</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Thông số xuyên điện dung</th>
+<th><code>1N4001</code> ($C_{J1} \approx 25\text{ pF}$)</th>
+<th><code>1N4148</code> ($C_{J2} \approx 2{,}0\text{ pF}$)</th>
+<th>Tỷ số <code>1N4001</code> / <code>1N4148</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hằng số thời gian gai $\tau_{J} = R_{1}C_{J}$</td>
+<td>$25{,}0\text{ ns}$</td>
+<td>$2{,}0\text{ ns}$</td>
+<td>$12{,}5$ lần</td>
+</tr>
+<tr>
+<td>Điện tích xung lọt qua $\Delta Q = C_{J}\Delta V$</td>
+<td>$12{,}5\text{ pC}$</td>
+<td>$1{,}0\text{ pC}$</td>
+<td>$12{,}5$ lần</td>
+</tr>
+<tr>
+<td>Tần số cắt thông cao $f_{c} = \frac{1}{2\pi R_{1}C_{J}}$</td>
+<td>$6{,}37\text{ MHz}$</td>
+<td>$79{,}6\text{ MHz}$</td>
+<td>Thấp hơn $12{,}5$ lần</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên dao động ký (<code>CH2</code>)</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đặt chế độ que đo <code>1:1</code> (điện dung cáp $\sim 100\text{ pF}$) thay vì <code>1:10</code> khi đo <code>1N4148</code> ở $500\text{ kHz}$</td>
+<td>Sườn lên và sườn xuống của <code>1N4148</code> bị bo tròn mạnh với hằng số $\tau \approx 1\text{ k}\Omega \times 100\text{ pF} = 100\text{ ns}$</td>
+<td>Tụ ký sinh của dây đo song song với $R_{1}$ làm chậm mạch ngoài, che lấp tốc độ thực $4\text{ ns}$ của <code>1N4148</code></td>
+</tr>
+<tr>
+<td>Để máy phát ở sóng sin thay vì sóng vuông</td>
+<td>Ở $50\text{ kHz}$, phần lọt ngược tại <code>1N4001</code> nhỏ hơn hẳn và không có thềm phẳng âm rõ nét</td>
+<td>Điện áp giảm chậm về $0$ nên phần lớn hạt thiểu số kịp tự tái hợp trước khi nguồn đảo cực âm</td>
+</tr>
+<tr>
+<td>Để nguyên dây tín hiệu ở <code>A1</code> đồng thời nối thêm vào <code>A2</code></td>
+<td>Tín hiệu ra ở $50\text{–}500\text{ kHz}$ luôn bị méo nặng như của <code>1N4001</code></td>
+<td>Hai diode mắc song song; dòng phục hồi ngược lớn từ <code>1N4001</code> vẫn chảy qua $R_{1}$ dù <code>1N4148</code> đã khóa</td>
+</tr>
+<tr>
+<td>Đặt máy phát ở biên độ nhỏ $500\text{ mV}_{pp}$ ($\pm 0{,}25\text{ V}$)</td>
+<td>Ở $50\text{ Hz}$ và $500\text{ Hz}$ lối ra gần như bằng $0\text{ V}$; lên $50\text{–}500\text{ kHz}$ chỉ thấy gai vi phân nhỏ</td>
+<td>Đỉnh dương $+0{,}25\text{ V}$ thấp xa ngưỡng mở $0{,}7\text{ V}$ của diode Si nên không có dòng thuận $I_{F}$, chỉ còn dòng xuyên $C_{J}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 3.1 (<code>1N4001</code>):</strong> <em>"Nhận xét có sự thay đổi dạng sóng lối ra so với lối vào khi tăng tần số? Thay đổi thông số gì? Từ tần số nào xuất hiện sự khác biệt?"</em><ul>
+<li><strong>Trả lời:</strong> Ở $50\text{ Hz}$ và $500\text{ Hz}$, <code>1N4001</code> chỉnh lưu sạch. Từ mốc <strong>$50\text{ kHz}$</strong> trở lên, ngay đầu nửa chu kỳ âm xuất hiện xung âm lọt ngược rõ rệt (làm tăng độ rộng phần dẫn và hạ trị trung bình DC); tới <strong>$500\text{ kHz}$</strong>, bán kỳ âm ngắn hơn thời gian phục hồi ngược $t_{rr}$ nên xung âm lọt gần như trọn vẹn và diode mất tác dụng chỉnh lưu.</li>
+</ul>
+</li>
+<li><strong>Mục 3.2 (<code>1N4148</code>):</strong> <em>"Có sự khác nhau khi tần số tăng không? So sánh với <code>1N4001</code>, giải thích và xác định lĩnh vực ứng dụng của mỗi loại diode?"</em><ul>
+<li><strong>Trả lời:</strong> Với <code>1N4148</code>, dạng sóng ra gần như không thay đổi trên toàn dải từ $50\text{ Hz}$ đến $500\text{ kHz}$ vì tiếp giáp diện tích nhỏ, điện dung $C_{J} &lt; 4\text{ pF}$ và thời gian phục hồi ngược $t_{rr} \le 4\text{ ns}$ (nhỏ hơn <code>1N4001</code> hàng trăm đến hàng nghìn lần). <strong>Ứng dụng:</strong> <code>1N4001</code> (tiếp mặt, dòng lớn $1\text{ A}$, $t_{rr}$ chậm) chuyên dùng chỉnh lưu nguồn tần số lưới $50/60\text{ Hz}$; <code>1N4148</code> (tiếp điểm / chuyển mạch nhanh, dòng nhỏ $\le 200\text{ mA}$) dùng cho mạch xung số, ghim mức tốc độ cao và <a href="../../Khai%20niem/Tach_song_duong_bao.html" class="wiki" data-id="Khai niem/Tach_song_duong_bao">tách sóng đường bao</a> cao tần AM/RF.</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<p>Không có câu đề cương riêng cho mảng <code>A1-3</code>; kiến thức này thường được cán bộ hỏi trong phần (c) của Bài 1 (so sánh chọn diode <code>1N4007</code> với <code>1N4148</code>) và Bài 10 (vì sao mạch tách sóng AM <code>A10-3</code> bắt buộc dùng <code>1N4148</code> thay vì <code>1N4007</code>).</p>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao trong mạch tách sóng AM <code>A10-3</code> ở Bài 10 lại dùng <code>1N4148</code> chứ không dùng <code>1N4007</code> dù <code>1N4007</code> chịu áp và dòng lớn hơn nhiều?</strong><ul>
+<li>Sóng mang AM ở Bài 10 có tần số vài trăm kilohertz ($T/2 \approx 1\ \mu\text{s}$). Ở tần số này, <code>1N4007</code> có $t_{rr}$ cỡ vài micro giây sẽ dẫn ngược suốt nửa chu kỳ âm và không chỉnh lưu được đường bao, trong khi <code>1N4148</code> có $t_{rr} \le 4\text{ ns}$ và $C_{J} &lt; 4\text{ pF}$ tách sóng sạch mà không gây suy hao cao tần.</li>
+<li><em>Từ khóa cần nói:</em> $t_{rr} \le 4\text{ ns}$ so với vài $\mu\text{s}$, $C_{J}$ nhỏ, sóng mang hàng trăm $\text{kHz}$.</li>
+</ul>
+</li>
+<li><strong>Nếu giữ nguyên <code>1N4001</code> nhưng tăng biên độ xung vuông dương lớn hơn (tăng $I_{F}$) trong khi giữ nguyên mức âm (giữ nguyên $I_{R}$), thời gian lưu trữ $t_{s}$ tăng hay giảm?</strong><ul>
+<li>Theo $t_{s} = \tau_{p}\ln(1 + I_{F}/I_{R})$, tăng dòng thuận $I_{F}$ làm tích trữ nhiều hạt dẫn thiểu số $Q_{s} = \tau_{p}I_{F}$ hơn trong tiếp giáp; nếu dòng hút ngược $I_{R}$ không đổi thì cần thời gian lâu hơn để quét sạch đám hạt dư này, nên <strong>$t_{s}$ tăng lên</strong>.</li>
+<li><em>Từ khóa cần nói:</em> $Q_{s} = \tau_{p}I_{F}$, công thức $t_{s} = \tau_{p}\ln(1 + I_{F}/I_{R})$, tăng $I_{F}/I_{R}$.</li>
+</ul>
+</li>
+<li><strong>Ở mạch <code>A1-3</code>, vì sao thềm xung âm lúc đầu ($0 &lt; t &lt; t_{s}$) có biên độ $-5{,}7\text{ V}$, lớn hơn cả biên độ nguồn $-5{,}0\text{ V}$?</strong><ul>
+<li>Trong thời gian lưu trữ $t_{s}$, lớp tiếp giáp vẫn đầy hạt thiểu số nên duy trì điện áp nội tại $v_{D} \approx +0{,}7\text{ V}$ (anode dương hơn cathode). Theo <a href="../../Khai%20niem/Dinh_luat_Kirchhoff.html" class="wiki" data-id="Khai niem/Dinh_luat_Kirchhoff">định luật Kirchhoff</a>, điện áp trên tải $R_{1}$ tại <code>OUT</code> là $v_{\text{out}} = v_{\text{in}} - v_{D} = -5{,}0 - 0{,}7 = -5{,}7\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> điện áp tiếp giáp neo ở $+0{,}7\text{ V}$, KVL $v_{\text{out}} = -V_{R} - V_{D,\text{on}}$.</li>
+</ul>
+</li>
+<li><strong>Diode nào khắc phục triệt để thời gian lưu trữ $t_{s}$ ngay cả ở dòng lớn như nguồn xung SMPS?</strong><ul>
+<li><strong>Diode Schottky</strong> (tiếp giáp kim loại – bán dẫn loại $n$). Do dẫn điện hoàn toàn bằng hạt dẫn đa số (điện tử), không có hiện tượng phun và tích trữ hạt thiểu số nên $Q_{s} = 0 \implies t_{s} = 0$, chuyển mạch nhanh cỡ sub-nanosecond kèm sụt áp thuận thấp ($0{,}25\text{–}0{,}4\text{ V}$).</li>
+<li><em>Từ khóa cần nói:</em> diode Schottky, hạt dẫn đa số, không tích trữ hạt thiểu số, $t_{s} = 0$.</li>
+</ul>
+</li>
+<li><strong>Điện dung khuếch tán $C_{D}$ và điện dung lớp nghèo $C_{J}$ khác nhau thế nào về trạng thái phân cực?</strong><ul>
+<li>Điện dung lớp nghèo $C_{J}$ xuất hiện do bề rộng vùng nghèo thay đổi theo điện áp, chi phối khi diode <strong>phân cực ngược</strong> (giảm dần khi áp ngược tăng). Điện dung khuếch tán $C_{D}$ xuất hiện do sự tích trữ hạt dẫn thiểu số $Q_{s} = \tau_{p}I_{F}$, chỉ lớn khi diode <strong>phân cực thuận</strong> và tỉ lệ thuận trực tiếp với dòng $I_{F}$.</li>
+<li><em>Từ khóa cần nói:</em> $C_{J}$ chi phối khi ngược, $C_{D}$ chi phối khi thuận và tỉ lệ với $I_{F}$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Biên độ $500\text{ mV}$ trong tài liệu hướng dẫn:</strong> Với biên độ đỉnh $500\text{ mV}$ (thấp hơn ngưỡng mở $0{,}7\text{ V}$ của diode Si), dòng thuận $I_{F}$ rất nhỏ nên ở $50\text{–}500\text{ kHz}$ hiện tượng quan sát được chủ yếu là xung gai vi phân xuyên qua điện dung lớp nghèo $C_{J}$ (bảng 4.2). Để quan sát trọn vẹn thềm phẳng âm của thời gian phục hồi ngược $t_{rr}$ như phân tích ở bảng 4.1, cần tăng biên độ xung vuông vượt hẳn ngưỡng mở (ví dụ $\pm 2\text{ V}$ đến $\pm 5\text{ V}$).</li>
+<li><strong>Thông số $t_{rr}$ của <code>1N4001</code>:</strong> Datasheet hãng thường không cam kết giá trị $t_{rr}$ tối đa cho dòng chỉnh lưu lưới <code>1N4001</code> (vì không thiết kế cho chuyển mạch cao tần); giá trị điển hình $\sim 2\text{–}30\text{ }\mu\text{s}$ thay đổi tùy lô sản xuất và tỷ số $I_{F}/I_{R}$, nên giá trị $4{,}0\ \mu\text{s}$ ở mục 4 là mức minh họa tiêu biểu để dự đoán xu hướng theo tần số.</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 1</h2><ul><li><a href="A1-1.html" class="wiki" data-id="bai/1/A1-1_ly_thuyet">A1-1 · Khảo sát đặc tuyến I–V của các loại diode</a></li><li><a href="A1-2.html" class="wiki" data-id="bai/1/A1-2_ly_thuyet">A1-2 · Mạch chỉnh lưu và lọc gợn sóng</a></li><li><strong class="hien-mach">A1-3 · Quá trình chuyển trạng thái của diode</strong></li><li><a href="A1-4.html" class="wiki" data-id="bai/1/A1-4_ly_thuyet">A1-4 · Hạn chế biên độ và dịch mức dùng diode</a></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

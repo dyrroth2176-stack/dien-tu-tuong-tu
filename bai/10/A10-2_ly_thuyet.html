@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A10-2 · Bộ điều biên AM dùng transistor</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A10-2 · Bộ điều biên AM dùng transistor</h1>
+<blockquote>
+<p>Bo AE-110 · mảng <code>A10-2</code> · Câu đề cương: Câu 2-Bài 10 (phối hợp <a href="A10-3_ly_thuyet.html" class="wiki" data-id="bai/10/A10-3_ly_thuyet">A10-3</a>)</p>
+<p>Mảng mạch <code>A10-2</code> thực hiện <a href="../../Khai%20niem/Dieu_bien_AM.html" class="wiki" data-id="Khai niem/Dieu_bien_AM">điều biên AM</a> kiểu <strong>điều chế cực base</strong> bằng transistor NPN <code>T1</code> (<code>2SC1815</code>) cấp nguồn $+12\text{ V}$. Nhờ sử dụng transistor vừa làm phần tử trộn phi tuyến vừa khuếch đại tín hiệu, <code>A10-2</code> chỉ cần biên độ âm tần vào cỡ $20\text{ mV}_{pp}$ đã tạo ra sóng AM biên độ lớn tại <code>AM OUT</code>, đủ mạnh để cấp trực tiếp cho mạch tách sóng đường bao <a href="A10-3_ly_thuyet.html" class="wiki" data-id="bai/10/A10-3_ly_thuyet">A10-3</a> trong các bộ phát vô tuyến công suất nhỏ.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A10-2_bo.png" target="_blank"><img src="hinh/A10-2_bo.png" alt="Mảng mạch A10-2 trên bo thực nghiệm"></a><figcaption>Mảng mạch A10-2 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 10).</figcaption></figure>
+<p>Mảng <code>A10-2</code> gồm bốn khối chức năng: biến áp ghép sóng mang (<code>TF1</code>), nhánh đưa tín hiệu âm tần kết hợp mạch chọn lọc tần số và phân cực base ($C_{1}, R_{1}, R_{2}, C_{2}$), tầng trộn–khuếch đại emitter nối đất <code>T1</code> (<code>C1815</code>), và khung cộng hưởng collector nối biến áp ra ($C_{3} \parallel \text{TF2}$).</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A10-2" src="hinh/A10-2_so_do.svg" /></p>
+<h3>1.2 Sơ đồ khối</h3>
+<p><img alt="Sơ đồ khối A10-2" src="hinh/A10-2_khoi.svg" /></p>
+<h3>1.3 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt / jumper</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chốt <code>+12V</code></td>
+<td>Nguồn nuôi dương</td>
+<td>Thanh nguồn trên cùng tới đầu trên $R_{1}$ ($33\text{ k}\Omega$), đầu trên tụ $C_{3}$ ($470\text{ pF}$) và đầu trên sơ cấp $L_{3}$ (<code>TF2</code>)</td>
+</tr>
+<tr>
+<td>Chốt <code>CARRIER FREQUENCY</code></td>
+<td>Ngõ vào sóng mang cao tần</td>
+<td>Đầu trên cuộn sơ cấp (trái) của <code>TF1</code></td>
+</tr>
+<tr>
+<td>Chốt <code>GND</code> (dưới sơ cấp <code>TF1</code>)</td>
+<td>Đất ngõ vào sóng mang</td>
+<td>Đầu dưới cuộn sơ cấp (trái) của <code>TF1</code></td>
+</tr>
+<tr>
+<td><code>TF1</code></td>
+<td>Sơ cấp (<code>L1</code>) / thứ cấp (<code>L2</code>)</td>
+<td>Sơ cấp nối <code>CARRIER FREQUENCY</code> – <code>GND</code>; đầu trên thứ cấp $L_{2}$ vượt qua dây $R_{1}$ ($33\text{ k}\Omega$) nối vào trở <code>R1 10K</code> (trên ảnh bo trang 166) tới base <code>T1</code>; đầu dưới thứ cấp $L_{2}$ nối nút chung với đầu dưới $R_{1}$ ($33\text{ k}\Omega$), đầu phải $C_{1}$, đầu trên $R_{2}$ và đầu trên $C_{2}$</td>
+</tr>
+<tr>
+<td>$R_{1}$ ($33\text{ k}\Omega$, phía trên)</td>
+<td>Trên / dưới</td>
+<td>Đầu trên nối thanh <code>+12V</code>; đầu dưới vượt không nối dây ra trên <code>TF1</code> rồi nối vào đầu dưới thứ cấp $L_{2}$ và nút giữa $C_{1}$–$R_{2}$–$C_{2}$</td>
+</tr>
+<tr>
+<td><code>R1</code> (<code>10K</code>, giữa — nhãn in trùng)</td>
+<td>Trên / dưới</td>
+<td>Đầu trên nối đầu trên thứ cấp $L_{2}$ (<code>TF1</code>); đầu dưới nối cực <code>B</code> của <code>T1</code> <em>(trên ảnh bo trang 166 có điện trở này, còn sơ đồ nguyên lý trang 167 lược bỏ)</em></td>
+</tr>
+<tr>
+<td>Chốt <code>TONE SIGNAL</code></td>
+<td>Ngõ vào âm tần</td>
+<td>Đầu trái tụ $C_{1}$ ($10\ \mu\text{F}$)</td>
+</tr>
+<tr>
+<td>$C_{1}$ ($10\ \mu\text{F}$)</td>
+<td>Hai cực (không in <code>+</code>/<code>−</code> trên bo)</td>
+<td>Đầu trái nối <code>TONE SIGNAL</code>; đầu phải nối vào nút đầu dưới thứ cấp $L_{2}$ (<code>TF1</code>) cùng đầu dưới $R_{1}$ ($33\text{ k}\Omega$), đầu trên $R_{2}$ và đầu trên $C_{2}$</td>
+</tr>
+<tr>
+<td>$R_{2}$ ($1{,}4\text{ k}\Omega$)</td>
+<td>Trên / dưới</td>
+<td>Đầu trên nối nút đầu dưới thứ cấp $L_{2}$ (<code>TF1</code>) và $C_{1}$; đầu dưới nối thanh đất <code>GND</code> đáy mạch</td>
+</tr>
+<tr>
+<td>$C_{2}$ ($0{,}01\ \mu\text{F}$)</td>
+<td>Trên / dưới</td>
+<td>Mắc song song trực tiếp với $R_{2}$ từ nút đầu dưới thứ cấp $L_{2}$ xuống thanh đất <code>GND</code> đáy mạch</td>
+</tr>
+<tr>
+<td><code>T1</code> (<code>C1815</code>, NPN)</td>
+<td><code>B</code> / <code>C</code> / <code>E</code></td>
+<td><code>B</code> nhận tín hiệu từ <code>R1 10K</code> (theo ảnh bo trang 166) hoặc trực tiếp đầu trên $L_{2}$ (trang 167); <strong><code>E</code> nối thẳng trực tiếp xuống chốt <code>GND</code> và thanh đất đáy mạch</strong>; <code>C</code> nối đầu dưới $C_{3}$ và đầu dưới sơ cấp $L_{3}$ (<code>TF2</code>)</td>
+</tr>
+<tr>
+<td>$C_{3}$ ($470\text{ pF}$)</td>
+<td>Trên / dưới</td>
+<td>Đầu trên nối thanh <code>+12V</code>; đầu dưới nối cực <code>C</code> của <code>T1</code> và đầu dưới sơ cấp $L_{3}$ (<code>TF2</code>)</td>
+</tr>
+<tr>
+<td><code>TF2</code></td>
+<td>Sơ cấp (<code>L3</code>) / thứ cấp (<code>L4</code>)</td>
+<td>Sơ cấp mắc song song $C_{3}$ giữa <code>+12V</code> và collector <code>T1</code>; thứ cấp có đầu trên nối <code>AM OUT</code>, đầu dưới nối chốt <code>GND</code> góc dưới-phải</td>
+</tr>
+<tr>
+<td>Chốt <code>AM OUT</code></td>
+<td>Ngõ ra sóng điều biên</td>
+<td>Đầu trên cuộn thứ cấp (phải) của <code>TF2</code></td>
+</tr>
+<tr>
+<td>Các chốt <code>GND</code> (dưới <code>TONE</code>, dưới <code>T1</code>, dưới <code>TF2</code>)</td>
+<td>Đất chung</td>
+<td>Thanh đất đáy mạch nối đầu dưới $R_{2}$, $C_{2}$, emitter <code>T1</code> và đầu dưới thứ cấp <code>TF2</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý quan trọng khi đối chiếu ảnh bo và sơ đồ nguyên lý:</strong></p>
+<ol>
+<li>Trên cả ảnh bo (<code>trang 166</code>) lẫn sơ đồ nguyên lý (<code>trang 167</code>), cụm $R_{2} = 1{,}4\text{ k}\Omega \parallel C_{2} = 0{,}01\ \mu\text{F}$ nằm ở <strong>đầu dưới cuộn thứ cấp $L_{2}$ của <code>TF1</code> (nhánh phân cực base)</strong> cùng tín hiệu <code>TONE SIGNAL</code> qua $C_{1} = 10\ \mu\text{F}$, còn <strong>cực emitter của <code>T1</code> (<code>C1815</code>) nối thẳng xuống <code>GND</code></strong> (không có điện trở hồi tiếp emitter).</li>
+<li>Trên ảnh mặt bo <code>trang 166</code> có hai điện trở cùng in trùng ký hiệu <strong><code>R1</code></strong>: trở phía trên nối từ <code>+12V</code> là <strong><code>R1 33K</code></strong>, và trở thứ hai nối nối tiếp từ đầu trên $L_{2}$ vào base <code>T1</code> cũng in <strong><code>R1 10K</code></strong>; trong khi sơ đồ nguyên lý ở <code>trang 167</code> chỉ vẽ một điện trở <code>R1 33K</code> (nối thẳng đầu trên $L_{2}$ vào base <code>T1</code>). Giá trị điện cảm của <code>TF1</code> và <code>TF2</code> không in trên bo.</li>
+</ol>
+</blockquote>
+<h3>1.4 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code></td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a> (NPN)</td>
+<td>Phần tử phi tuyến điều chế cực base kết hợp khuếch đại tín hiệu</td>
+<td>BJT NPN đa dụng có $f_{T} \ge 80\text{ MHz}$ đáp ứng tốt sóng mang vài trăm $\text{kHz}$, độ hỗ dẫn lớn khi emitter nối đất</td>
+</tr>
+<tr>
+<td>$R_{1}$ (trên), $R_{2}$</td>
+<td>$33\text{ k}\Omega$, $1{,}4\text{ k}\Omega$</td>
+<td>Cầu <a href="../../Khai%20niem/Bo_chia_ap.html" class="wiki" data-id="Khai niem/Bo_chia_ap">phân chia áp</a> đặt điện áp phân cực tĩnh một chiều cho base <code>T1</code></td>
+<td>Đặt điện thế nghỉ tại nút chân $L_{2}$ bằng $V_{BB} = 12 \times \frac{1{,}4}{33 + 1{,}4} \approx 0{,}488\text{ V}$, giữ <code>T1</code> ở ngưỡng chớm dẫn (vùng cong hàm mũ phi tuyến mạnh) để chỉ cần sóng mang $600\text{ mV}_{pp}$ và âm tần $20\text{ mV}_{pp}$ đã điều chế hiệu quả mà không tiêu thụ dòng tĩnh lớn</td>
+</tr>
+<tr>
+<td><code>R1*</code> (giữa, ảnh bo trang 166)</td>
+<td>$10\text{ k}\Omega$</td>
+<td>Điện trở nối tiếp vào base <code>T1</code> (có trên mặt bo trang 166, lược bỏ trên trang 167)</td>
+<td>Hạn dòng đỉnh nạp vào tiếp giáp <code>B–E</code> khi tín hiệu cao tần lớn và giảm tải của trở vào base lên cuộn thứ cấp <code>TF1</code></td>
+</tr>
+<tr>
+<td>$C_{1}$</td>
+<td>$10\ \mu\text{F}$</td>
+<td>Tụ ghép xoay chiều đưa tín hiệu <code>TONE SIGNAL</code> vào nhánh base</td>
+<td>Tại $f_{m} = 1\text{ kHz}$, $|X_{C1}| \approx 15{,}9\ \Omega \ll R_{2} = 1{,}4\text{ k}\Omega$ nên truyền trọn âm tần mà vẫn chặn được phân áp một chiều $V_{BB}$ rò ra máy phát LF</td>
+</tr>
+<tr>
+<td>$C_{2}$</td>
+<td>$0{,}01\ \mu\text{F}$</td>
+<td>Tụ thoát cao tần tại đầu dưới cuộn thứ cấp $L_{2}$ của <code>TF1</code></td>
+<td>Có tần số góc $f_{\text{góc}} = \frac{1}{2\pi R_{2}C_{2}} \approx 11{,}4\text{ kHz}$: ở âm tần $1\text{ kHz}$, $|X_{C2}| \approx 15{,}9\text{ k}\Omega \gg R_{2}$ (không thoát mất âm tần); ở cao tần $500\text{ kHz}$, $|X_{C2}| \approx 31{,}8\ \Omega \ll R_{2}$ (nối tắt chân dưới $L_{2}$ xuống đất cao tần)</td>
+</tr>
+<tr>
+<td><code>TF1</code></td>
+<td>Biến áp cao tần</td>
+<td>Ghép sóng mang <code>CARRIER FREQUENCY</code> nối tiếp với điện áp âm tần vào base <code>T1</code></td>
+<td>Cuộn thứ cấp $L_{2}$ có cảm kháng nhỏ ở $1\text{ kHz}$ cho âm tần đi thẳng qua, nhưng cảm ứng đầy đủ sóng mang cao tần lên cực base</td>
+</tr>
+<tr>
+<td>$C_{3}$, <code>TF2</code></td>
+<td>$470\text{ pF}$, biến áp ra</td>
+<td>Khung <a href="../../Khai%20niem/Cong_huong_LC.html" class="wiki" data-id="Khai niem/Cong_huong_LC">cộng hưởng LC</a> song song tại collector và biến áp cách ly DC ra <code>AM OUT</code></td>
+<td>Tụ $470\text{ pF}$ ghép song song sơ cấp $L_{3}$ tạo bộ lọc thông dải chọn riêng sóng mang $f_{0} = f_{c}$ cùng hai dải biên $f_{c} \pm f_{m}$ và khử các hài bậc cao $2f_{c}, 3f_{c}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<ol>
+<li><strong>Cấp nguồn nuôi $+12\text{ V}$:</strong> Nối nguồn một chiều $+12\text{ V}$ và <code>GND</code> vào các chốt tương ứng của mảng <code>A10-2</code>. <em>Lý do:</em> <code>T1</code> cần nguồn dương phân cực collector và cấp áp cho cầu phân áp base $R_{1}$–$R_{2}$.</li>
+<li><strong>Đặt que đo dao động ký nấc <code>10X</code>:</strong> Nối <code>CH2</code> vào <code>AM OUT</code> (chế độ <code>AC</code>). <em>Lý do:</em> Giảm điện dung ký sinh của cáp đo để không làm lệch đỉnh cộng hưởng $f_{0}$ của khung $C_{3}$–<code>TF2</code>.</li>
+<li><strong>Quét tần số tìm đỉnh cộng hưởng khung collector:</strong> Đặt máy phát HF ở chế độ sin, biên độ $600\text{ mV}_{pp}$, nối vào <code>CARRIER FREQUENCY</code> – <code>GND</code> (để hở <code>TONE SIGNAL</code>). Thay đổi tần số và biên độ HF để xác định tần số cộng hưởng $f_{0}$ của khung $L_{3}$–$C_{3}$ sao cho sóng ra <code>AM OUT</code> đạt biên độ cực đại nhưng vẫn là hình sin sạch không méo. <em>Lý do:</em> Xác lập đúng điểm làm việc trung tâm của khung lọc lối ra.</li>
+<li><strong>Cấp tín hiệu âm tần biên độ nhỏ:</strong> Giữ HF tại $f_{0}$. Đặt máy phát LF phát sóng sin $f_{m} = 1\text{ kHz}$, biên độ <strong><code>20 mV</code> đỉnh–đỉnh</strong> ($20\text{ mV}_{pp}$), nối vào <code>TONE SIGNAL</code> – <code>GND</code> và đưa song song vào <code>CH1</code> (đặt trigger theo <code>CH1</code>). <em>Lý do:</em> Vì emitter <code>T1</code> nối thẳng đất (không có trở hồi tiếp emitter), độ nhạy điều chế rất cao; chỉ cần $20\text{ mV}_{pp}$ đã đủ điều biến sâu, đặt lớn sẽ gây quá điều chế và cắt đỉnh ngay.</li>
+<li><strong>Điều chỉnh tìm điều biên cực đại và ghép sang <a href="A10-3_ly_thuyet.html" class="wiki" data-id="bai/10/A10-3_ly_thuyet">A10-3</a>:</strong> Tinh chỉnh biên độ HF và LF để nhận sóng AM biên độ lớn, đường bao đều đặn với các giá trị $m$ khác nhau (Mục 2). Giữ nguyên thiết lập này khi nối <code>AM OUT</code> của <code>A10-2</code> sang <code>AM SIGNAL IN</code> của <code>A10-3</code> để thực hiện bài giải điều biên ở Mục 3 (Câu 2-Bài 10).</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Cơ sở toán học về khai triển Taylor bậc hai và công thức tổng quát của mạch điều chế cực base xem tại <a href="../../Khai%20niem/Mach_dieu_bien.html" class="wiki" data-id="Khai niem/Mach_dieu_bien">Mạch điều biên</a>. Trên bo <code>A10-2</code>, hai tín hiệu được phối hợp vào cực base của <code>T1</code> theo cơ chế tách biệt hai dải tần như sau:</p>
+<ul>
+<li><strong>Đường đi tín hiệu phân cực một chiều (DC):</strong> Nguồn $+12\text{ V}$ qua $R_{1} = 33\text{ k}\Omega$, cuộn thứ cấp $L_{2}$ (có điện trở DC rất nhỏ) và $R_{2} = 1{,}4\text{ k}\Omega$ xuống <code>GND</code>, tạo thế tĩnh tại nút chân $L_{2}$ và base <code>T1</code> bằng $V_{BB} \approx 0{,}488\text{ V}$. Với điện thế này, <code>T1</code> nằm sát ngưỡng mở dẫn của tiếp giáp <code>B–E</code> (chế độ AB/B nhẹ), có dòng tĩnh nhỏ nên vùng đặc tuyến $I_{C}(v_{BE})$ cong gắt và giàu thành phần bậc hai.</li>
+<li><strong>Đường đi tín hiệu âm tần (<code>TONE SIGNAL</code>, $1\text{ kHz}$):</strong> Tín hiệu đi qua tụ ghép $C_{1} = 10\ \mu\text{F}$ ($|X_{C1}| \approx 15{,}9\ \Omega$). Tại nút chân dưới $L_{2}$, tụ thoát $C_{2} = 0{,}01\ \mu\text{F}$ có dung kháng $|X_{C2}| \approx 15{,}9\text{ k}\Omega \gg R_{2} = 1{,}4\text{ k}\Omega$ nên coi như hở mạch ở âm tần, đồng thời cuộn thứ cấp $L_{2}$ có cảm kháng không đáng kể ở $1\text{ kHz}$; do đó tín hiệu âm tần $v_{m}(t)$ đi xuyên qua $L_{2}$ đặt lên cực base <code>T1</code>, làm dịch chuyển chậm điểm làm việc tĩnh quanh $V_{BB}$.</li>
+<li><strong>Đường đi sóng mang cao tần (<code>CARRIER FREQUENCY</code>, $f_{c}$):</strong> Sóng mang cảm ứng sang thứ cấp $L_{2}$ của <code>TF1</code>. Ở tần số cao (cỡ $500\text{ kHz}$), tụ $C_{2} = 0{,}01\ \mu\text{F}$ có dung kháng chỉ $|X_{C2}| \approx 31{,}8\ \Omega \ll R_{2}$, nối tắt chân dưới cuộn $L_{2}$ xuống <code>GND</code> về phương diện xoay chiều cao tần, nên gần như toàn bộ điện áp sóng mang $v_{c}(t)$ rơi trọn giữa cực base và cực emitter (đang nối thẳng <code>GND</code>).</li>
+<li><strong>Trộn tần và lọc cộng hưởng collector:</strong> Tổng điện áp $v_{BE}(t) = V_{BB} + v_{m}(t) + v_{c}(t)$ khiến dòng collector <code>T1</code> (chảy từ $+12\text{ V}$ qua $L_{3}$ vào <code>C</code> rồi thoát thẳng từ <code>E</code> xuống <code>GND</code>) biến thành chuỗi xung dòng có biên độ được điều biến bởi $v_{m}(t)$. Khung cộng hưởng song song $C_{3} \parallel L_{3}$ giữ lại riêng cụm phổ $[f_{c} - f_{m},\; f_{c} + f_{m}]$ và cảm ứng sang thứ cấp $L_{4}$ ra chốt <code>AM OUT</code>.</li>
+</ul>
+<p><img alt="Đặc tính chọn lọc R2//C2, cộng hưởng collector và dạng sóng AM của A10-2" src="hinh/A10-2_dang_song.svg" /></p>
+<p><em>Hình 1. Phân tích định lượng mảng <code>A10-2</code>: (a) Đặc tuyến trở kháng $|Z(f)|$ của cụm $R_{2} = 1{,}4\text{ k}\Omega \parallel C_{2} = 0{,}01\ \mu\text{F}$ chứng minh tác dụng giữ âm tần ở $1\text{ kHz}$ ($1{,}40\text{ k}\Omega$) và nối đất cao tần ở $500\text{ kHz}$ ($31{,}8\ \Omega$); (b) Đường cong cộng hưởng khung collector $C_{3} = 470\text{ pF} \parallel L_{3}$ (giả thiết $L_{3} = 215\ \mu\text{H}, Q = 20$); (c) Tổng $v_{BE}(t)$ quanh $V_{BB} \approx 0{,}49\text{ V}$ tạo xung dòng collector $i_{C}(t)$ thay đổi độ cao theo âm tần; (d) Sóng AM tại <code>AM OUT</code> khi chỉnh biên độ <code>TONE</code> cho $m = 0{,}40$ và $m = 0{,}85$.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> Nguồn $+12{,}0\text{ V}$; <code>2SC1815</code> có ngưỡng dẫn $V_{BE,\text{on}} \approx 0{,}65\text{–}0{,}70\text{ V}$; tần số âm tần $f_{m} = 1{,}00\text{ kHz}$; tần số sóng mang giả thiết $f_{c} = 500\text{ kHz}$ ứng với giả thiết điện cảm sơ cấp <code>TF2</code> bằng $L_{3} = 215\ \mu\text{H}$ và $Q = 20$ (khớp <a href="../../Khai%20niem/Mach_dieu_bien.html" class="wiki" data-id="Khai niem/Mach_dieu_bien">Mạch điều biên</a>); tỷ số biến áp <code>TF1</code>, <code>TF2</code> lấy $1{:}1$ để ước lượng biên độ.</p>
+<h3>4.1 Chế độ phân cực DC và đáp ứng tách dải tần của cụm $C_{1}, R_{1}, R_{2}, C_{2}$</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Đại lượng</th>
+<th>Công thức / Điều kiện</th>
+<th>Giá trị tính toán</th>
+<th>Ý nghĩa mạch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thế phân cực Thévenin $V_{BB}$</td>
+<td>$12 \times \dfrac{1{,}4}{33 + 1{,}4}$</td>
+<td>$0{,}488\text{ V}$</td>
+<td>Đặt <code>T1</code> ở ngưỡng chớm dẫn (lớp AB/B nhẹ)</td>
+</tr>
+<tr>
+<td>Trở Thévenin phân áp $R_{\text{Th}}$</td>
+<td>$33\text{ k}\Omega \parallel 1{,}4\text{ k}\Omega$</td>
+<td>$1{,}343\text{ k}\Omega$</td>
+<td>Trở nội mạch phân áp DC tại chân dưới $L_{2}$</td>
+</tr>
+<tr>
+<td>Đỉnh $v_{BE,\max}$ (HF $600\text{ mV}_{pp}$, LF $20\text{ mV}_{pp}$)</td>
+<td>$V_{BB} + 0{,}30 + 0{,}01$</td>
+<td>$0{,}798\text{ V}$</td>
+<td>Đủ vượt ngưỡng dẫn $0{,}65\text{–}0{,}70\text{ V}$ trên đỉnh dương</td>
+</tr>
+<tr>
+<td>Tần số góc cụm $R_{2} \parallel C_{2}$</td>
+<td>$\dfrac{1}{2\pi R_{2}C_{2}}$</td>
+<td>$11{,}37\text{ kHz}$</td>
+<td>Nằm giữa âm tần ($1\text{ kHz}$) và cao tần ($500\text{ kHz}$)</td>
+</tr>
+<tr>
+<td>Dung kháng $\lvert X_{C1}\rvert$ tại $f_{m} = 1\text{ kHz}$</td>
+<td>$\dfrac{1}{2\pi \cdot 10^{3} \cdot 10^{-5}}$</td>
+<td>$15{,}92\ \Omega$</td>
+<td>Nhỏ hơn $88$ lần $R_{2}$, truyền hầu như nguyên vẹn âm tần</td>
+</tr>
+<tr>
+<td>Tổng trở $\lvert Z_{2}\rvert$ của $R_{2} \parallel C_{2}$ tại $1\text{ kHz}$</td>
+<td>$\left(\dfrac{1}{R_{2}^{2}} + \omega_{m}^{2}C_{2}^{2}\right)^{-1/2}$</td>
+<td>$1{,}395\text{ k}\Omega$ ($\lvert X_{C2}\rvert = 15{,}92\text{ k}\Omega$)</td>
+<td>$\lvert X_{C2}\rvert / R_{2} = 11{,}37$, không thoát âm tần</td>
+</tr>
+<tr>
+<td>Tổng trở $\lvert Z_{2}\rvert$ của $R_{2} \parallel C_{2}$ tại $500\text{ kHz}$</td>
+<td>$\left(\dfrac{1}{R_{2}^{2}} + \omega_{c}^{2}C_{2}^{2}\right)^{-1/2}$</td>
+<td>$31{,}82\ \Omega$ ($\lvert X_{C2}\rvert = 31{,}83\ \Omega$)</td>
+<td>$R_{2} / \lvert X_{C2}\rvert = 43{,}98$, nối tắt cao tần xuống đất</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2 Thông số khung cộng hưởng collector $C_{3}$–<code>TF2</code> và bảng biên độ sóng AM</h3>
+<ul>
+<li>Với $C_{3} = 470\text{ pF}$, giả thiết $L_{3} = 215\ \mu\text{H}$ và $Q = 20$:<ul>
+<li>$f_{0} = \frac{1}{2\pi\sqrt{L_{3}C_{3}}} \approx 500{,}6\text{ kHz}$, $X_{0} = \sqrt{L_{3}/C_{3}} \approx 676{,}3\ \Omega$, $R_{p} = Q\,X_{0} \approx 13{,}53\text{ k}\Omega$.</li>
+<li>$BW_{-3\text{ dB}} = f_{0}/Q \approx 25{,}03\text{ kHz}$ (rộng gấp $12{,}5$ lần $2f_{m} = 2{,}0\text{ kHz}$); hài bậc hai $2f_{0}$ bị nén $-29{,}55\text{ dB}$.</li>
+<li>Ảnh hưởng que đo: nấc <code>10X</code> ($+12\text{ pF}$) chỉ kéo $f_{0}$ tụt $1{,}25\%$ xuống $494{,}3\text{ kHz}$, trong khi nấc <code>1X</code> ($+100\text{ pF}$) kéo $f_{0}$ tụt $9{,}30\%$ xuống $454{,}0\text{ kHz}$.</li>
+</ul>
+</li>
+<li>Giả thiết sóng ra tại <code>AM OUT</code> sau cộng hưởng có biên độ sóng mang $V_{c,\text{out}} = 2{,}50\text{ V}$ (tức $5{,}00\text{ V}_{pp}$ khi chưa điều chế — đủ lớn để lái tốt mạch tách sóng <code>A10-3</code>):</li>
+</ul>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Chỉ số điều chế $m$</th>
+<th>Biên độ đỉnh $V_{\max}$ (V)</th>
+<th>Biên độ đáy $V_{\min}$ (V)</th>
+<th>Đỉnh–đỉnh lớn $A = 2V_{\max}$ ($\text{V}_{pp}$)</th>
+<th>Đỉnh–đỉnh nhỏ $B = 2V_{\min}$ ($\text{V}_{pp}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0{,}20$ ($20\%$)</td>
+<td>$3{,}00$</td>
+<td>$2{,}00$</td>
+<td>$6{,}00$</td>
+<td>$4{,}00$</td>
+</tr>
+<tr>
+<td>$0{,}50$ ($50\%$)</td>
+<td>$3{,}75$</td>
+<td>$1{,}25$</td>
+<td>$7{,}50$</td>
+<td>$2{,}50$</td>
+</tr>
+<tr>
+<td>$0{,}80$ ($80\%$)</td>
+<td>$4{,}50$</td>
+<td>$0{,}50$</td>
+<td>$9{,}00$</td>
+<td>$1{,}00$</td>
+</tr>
+<tr>
+<td>$1{,}00$ ($100\%$)</td>
+<td>$5{,}00$</td>
+<td>$0{,}00$</td>
+<td>$10{,}00$</td>
+<td>$0{,}00$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên dao động ký (<code>AM OUT</code>)</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quên cấp nguồn $+12\text{ V}$ cho <code>A10-2</code></td>
+<td>Tín hiệu tại <code>AM OUT</code> bằng $0\text{ V}$ (hoặc chỉ rò nhiễu cực yếu)</td>
+<td><code>T1</code> mất nguồn nuôi collector và mất thiên áp $V_{BB}$, tiếp giáp <code>B–E</code> không dẫn ở mức tín hiệu $600\text{ mV}_{pp}$</td>
+</tr>
+<tr>
+<td>Đẩy biên độ máy phát LF (<code>TONE</code>) lên $1\text{–}2\text{ V}_{pp}$ (vượt xa $20\text{ mV}_{pp}$)</td>
+<td>Sóng AM bị quá điều chế nặng ($m \gg 1$), thắt eo kéo dài thành đoạn $0\text{ V}$ ở bán kỳ âm và cắt dẹt ở đỉnh dương</td>
+<td>Do emitter <code>T1</code> nối thẳng đất không có trở ổn định $R_{E}$, hàm truyền dòng theo $v_{BE}$ tăng theo hàm mũ cực dốc; bán kỳ âm làm <code>T1</code> tắt hẳn, bán kỳ dương đẩy <code>T1</code> vào bão hòa</td>
+</tr>
+<tr>
+<td>Đứt hở mạch tụ thoát cao tần $C_{2} = 0{,}01\ \mu\text{F}$</td>
+<td>Biên độ sóng mang tại <code>AM OUT</code> giảm mạnh hẳn</td>
+<td>Ở cao tần $500\text{ kHz}$, chân dưới $L_{2}$ không còn nối đất cao tần nữa mà phải đi qua $R_{2} = 1{,}4\text{ k}\Omega$, làm điện áp sóng mang bị chia áp sụt mạnh trước khi tới base <code>T1</code></td>
+</tr>
+<tr>
+<td>Nối tắt (chập) tụ $C_{2} = 0{,}01\ \mu\text{F}$ hoặc thay $C_{2}$ quá lớn (ví dụ $10\ \mu\text{F}$)</td>
+<td>Có sóng mang $f_{c}$ ở lối ra nhưng <strong>mất điều chế</strong> (đường bao phẳng lì, $m \approx 0$)</td>
+<td>$C_{2}$ nối tắt luôn tín hiệu âm tần $1\text{ kHz}$ từ <code>TONE SIGNAL</code> xuống đất ngay tại chân $L_{2}$, không còn $v_{m}$ đặt lên base <code>T1</code></td>
+</tr>
+<tr>
+<td>Đứt trở phân cực $R_{1} = 33\text{ k}\Omega$</td>
+<td>Sóng ra mất hẳn hoặc giảm cực nhỏ và méo cắt xén</td>
+<td>Mất phân áp $V_{BB} = 0{,}488\text{ V}$; với đỉnh sóng mang chỉ $300\text{ mV}$, tiếp giáp <code>B–E</code> của <code>T1</code> không vượt nổi ngưỡng dẫn $0{,}6\text{–}0{,}7\text{ V}$</td>
+</tr>
+<tr>
+<td>Đứt tụ ghép $C_{1} = 10\ \mu\text{F}$</td>
+<td>Chỉ còn sóng mang sin đều tại <code>AM OUT</code>, không có đường bao âm tần</td>
+<td>Tín hiệu từ <code>TONE SIGNAL</code> bị chặn hoàn toàn không tới được nút chân $L_{2}$</td>
+</tr>
+<tr>
+<td>Hở mạch tụ khung $C_{3} = 470\text{ pF}$</td>
+<td>Không tìm thấy đỉnh cộng hưởng sắc nét; sóng ra biến dạng nhiều xung nhọn hài cao tần</td>
+<td>Mất phần tử tụ của khung cộng hưởng collector; tải collector chỉ còn điện cảm tự thân $L_{3}$ cộng hưởng ký sinh ở tần số rất cao</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Câu hỏi Mục 2 (trang 167):</strong> <em>"Thay đổi biên độ và tần số của các máy phát để nhận các giá trị hệ số điều chế m khác nhau, nhận xét kết quả."</em><ul>
+<li><strong>Trả lời:</strong> Khi tăng biên độ âm tần (<code>TONE</code>) quanh vùng vài chục $\text{mV}_{pp}$, chỉ số điều chế $m = (A - B)/(A + B)$ tăng tuyến tính theo $V_{m}$; vượt quá mức này, <code>T1</code> chuyển sang tắt ở bán kỳ âm ($m &gt; 1$) và bão hòa ở đỉnh dương gây méo đường bao. Khi thay đổi tần số âm tần $f_{m}$ trong dải nghe được (vài trăm $\text{Hz}$ tới vài $\text{kHz}$), chu kỳ đường bao co giãn theo $1/f_{m}$ nhưng độ sâu điều chế $m$ giữ gần như không đổi vì $BW$ khung cộng hưởng collector rộng hơn nhiều $2f_{m}$ và $C_{2}$ vẫn hở ở âm tần. Ngược lại, dịch tần số sóng mang $f_{c}$ lệch khỏi đỉnh cộng hưởng $f_{0}$ của $L_{3}$–$C_{3}$ sẽ làm biên độ ra sụt nhanh và làm lệch đối xứng hai dải biên.</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3><p class="sang-van-dap">Mạch này dùng cho <a target="_top" href="../../index.html#b10/c2/van_dap">Câu 2-Bài 10</a>. Đề và phần trả lời xem ở chế độ Vấn đáp.</p><h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao trong bài <code>A10-1</code> dùng biên độ âm tần $1\text{ V}_{pp}$ nhưng sang <code>A10-2</code> chỉ đặt $20\text{ mV}_{pp}$?</strong><ul>
+<li>Thứ nhất, <code>T1</code> có độ khuếch đại điện áp và độ dốc hàm mũ $g_{m} = I_{C}/V_{T}$ lớn hơn nhiều diode thụ động; thứ hai, trên <code>A10-2</code> cực emitter của <code>T1</code> nối thẳng xuống <code>GND</code> (không có điện trở hồi tiếp âm emitter $R_{E}$ làm phẳng đặc tuyến), nên chỉ cần $\pm 10\text{ mV}$ tại base đã biến thiên mạnh dòng collector. Đặt $1\text{ V}_{pp}$ vào <code>A10-2</code> sẽ đẩy <code>T1</code> cắt ngưng và bão hòa ngay lập tức.</li>
+<li><em>Từ khóa cần nói:</em> emitter nối thẳng <code>GND</code>, không hồi tiếp âm $R_{E}$, độ hỗ dẫn lớn, tránh quá điều chế.</li>
+</ul>
+</li>
+<li><strong>Tại sao phải mắc cụm $R_{2} = 1{,}4\text{ k}\Omega \parallel C_{2} = 0{,}01\ \mu\text{F}$ ở đầu dưới cuộn thứ cấp $L_{2}$ mà không nối thẳng $L_{2}$ xuống đất?</strong><ul>
+<li>Nếu nối thẳng đầu dưới $L_{2}$ xuống đất, điểm làm việc một chiều tại base bị ghim về $0\text{ V}$ khiến <code>T1</code> khóa cứng ở sóng mang $600\text{ mV}_{pp}$, đồng thời tín hiệu âm tần từ <code>TONE</code> cũng bị nối tắt xuống đất không vào được base. Cụm $R_{2} \parallel C_{2}$ giải quyết cùng lúc ba việc: giữ điện thế DC $0{,}488\text{ V}$ qua $R_{2}$, giữ tín hiệu âm tần $1\text{ kHz}$ đi vào base vì $|X_{C2}| \gg R_{2}$, và nối tắt cao tần $500\text{ kHz}$ xuống đất vì $|X_{C2}| \ll R_{2}$.</li>
+<li><em>Từ khóa cần nói:</em> giữ thế tĩnh $V_{BB}$, không thoát âm tần ($|X_{C2}| \approx 15{,}9\text{ k}\Omega$), nối tắt cao tần ($|X_{C2}| \approx 31{,}8\ \Omega$).</li>
+</ul>
+</li>
+<li><strong>So sánh ưu nhược điểm của bộ điều biên dùng transistor <code>A10-2</code> với bộ điều biên dùng diode <code>A10-1</code>?</strong><ul>
+<li><code>A10-1</code> thụ động, không cần nguồn nuôi và cấu tạo đơn giản, nhưng tín hiệu ra bị suy hao nên biên độ nhỏ (khó trực tiếp vượt ngưỡng diode tách sóng nếu nguồn HF yếu). <code>A10-2</code> cần nguồn $+12\text{ V}$, nhưng <code>T1</code> vừa trộn phi tuyến vừa khuếch đại công suất và ngăn phản xạ từ tải ra nguồn nhờ cách ly collector–base, cho sóng AM biên độ lớn, lái tốt mạch tách sóng <code>A10-3</code>.</li>
+<li><em>Từ khóa cần nói:</em> thụ động suy hao so với tích cực có khuếch đại, cách ly vào–ra, đủ biên độ lái <code>A10-3</code>.</li>
+</ul>
+</li>
+<li><strong>Sơ đồ <code>A10-2</code> là điều chế base; khác biệt cơ bản của nó so với điều chế collector trong lý thuyết (Hình 10.5) là gì?</strong><ul>
+<li>Trong điều chế base (<code>A10-2</code>), tín hiệu điều chế và sóng mang cùng đưa vào mạch base công suất nhỏ nên chỉ cần nguồn âm tần công suất bé ($20\text{ mV}_{pp}$), nhưng điểm làm việc dịch trên vùng cong phi tuyến dễ sinh méo hài nếu biên độ tin tức lớn; còn điều chế collector thay đổi trực tiếp điện áp nguồn collector theo tín hiệu tin tức ở chế độ C quá áp nên tuyến tính và hiệu suất công suất cao hơn, nhưng đòi hỏi tầng khuếch đại âm tần công suất lớn để điều biến dòng nguồn collector.</li>
+<li><em>Từ khóa cần nói:</em> công suất tín hiệu điều chế nhỏ, điều chế cực điều khiển so với điều biến nguồn collector, độ tuyến tính và hiệu suất.</li>
+</ul>
+</li>
+<li><strong>Làm thế nào trên bàn thí nghiệm kiểm tra nhanh xem khung cộng hưởng $L_{3}$–$C_{3}$ đã chỉnh đúng tần số sóng mang chưa?</strong><ul>
+<li>Ngắt tạm tín hiệu <code>TONE</code> (hoặc vặn biên độ LF về $0$), chỉnh tần số máy phát HF sao cho biên độ sóng sin tại <code>AM OUT</code> đạt cực đại tuyệt đối trong khi giữ biên độ máy phát HF cố định không đổi; khi bật lại <code>TONE</code>, đường bao trên và dưới phải uốn lượn đối xứng đều đặn hai phía.</li>
+<li><em>Từ khóa cần nói:</em> ngắt LF, tìm cực đại đỉnh cộng hưởng theo tần số HF, kiểm tra đối xứng đường bao.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Sự khác nhau giữa ảnh mặt bo (trang 166) và sơ đồ nguyên lý (trang 167):</strong><ul>
+<li>Ảnh bo <code>A10-2</code> trên trang 166 in trùng tên <code>R1</code> cho cả hai điện trở ở nhánh base (<code>R1 33K</code> nối lên <code>+12V</code> và <code>R1 10K</code> nối tiếp từ đầu trên thứ cấp <code>TF1</code> vào cực <code>B</code> của <code>T1</code>). Sơ đồ nguyên lý trang 167 chỉ giữ lại <code>R1 33K</code> (nối từ <code>+12V</code> xuống nút $L_{2}$–$C_{1}$–$R_{2}$–$C_{2}$) và nối thẳng đầu trên $L_{2}$ vào base <code>T1</code>.</li>
+<li>Mức $0{,}488\text{ V}$ tính ở mục 4.1 cho thấy dù có hay không có điện trở nối tiếp $10\text{ k}\Omega$ thì điện thế tĩnh hở mạch tại base vẫn là $0{,}488\text{ V}$ (vì dòng tĩnh $I_{B}$ gần bằng $0$ dưới ngưỡng dẫn); điện trở $10\text{ k}\Omega$ trên bo thực chất đóng vai trò hạn dòng đỉnh base khi sóng mang cao tần lớn.</li>
+</ul>
+</li>
+<li><strong>Giả thiết về biến áp <code>TF1</code>, <code>TF2</code>:</strong> Tài liệu không ghi thông số điện cảm và tỷ số vòng của <code>TF1</code>, <code>TF2</code>. Các con số $f_{0} \approx 501\text{ kHz}$ và $BW \approx 25{,}0\text{ kHz}$ trong mục 4.2 là tính theo giả thiết $L_{3} = 215\ \mu\text{H}$ và $Q = 20$ để minh họa đáp ứng khung lọc; khi đo thực tế cần lấy giá trị $f_{0}$ đo trực tiếp từ cực đại trên dao động ký.</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 10</h2><ul><li><a href="A10-1.html" class="wiki" data-id="bai/10/A10-1_ly_thuyet">A10-1 · Bộ điều biên AM dùng diode có mạch cộng hưởng lối ra</a></li><li><strong class="hien-mach">A10-2 · Bộ điều biên AM dùng transistor</strong></li><li><a href="A10-3.html" class="wiki" data-id="bai/10/A10-3_ly_thuyet">A10-3 · Mạch giải điều chế biên độ (tách sóng đường bao toàn sóng)</a></li><li><a href="A10-4.html" class="wiki" data-id="bai/10/A10-4_ly_thuyet">A10-4 · Bộ điều tần FM dùng transistor</a></li><li><a href="A10-5.html" class="wiki" data-id="bai/10/A10-5_ly_thuyet">A10-5 · Bộ điều tần xung dùng vi mạch IC LM555</a></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

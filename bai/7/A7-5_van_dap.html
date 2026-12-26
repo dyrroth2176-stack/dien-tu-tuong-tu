@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A7-5 · Mạch dao động RC dịch pha ba mắt C–R</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A7-5</div><h1>A7-5 · Mạch dao động RC dịch pha ba mắt C–R</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b7/A7-5/ly_thuyet">A7-5 · Mạch dao động RC dịch pha ba mắt C–R</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-7-4">Câu 4-Bài 7</h4>
+<blockquote>
+<p><strong>Câu 4-Bài 7:</strong><br>
+a) Phần thực hành: khảo sát mạch dao động cao tần LC trong sơ đồ A7-5 và đo tần số dao động của mạch.<br>
+b) Trình bày các điều kiện dao động của mạch tạo dao động. Cách thực hiện các điều kiện dao động trong sơ đồ trên.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+<p><strong>Giải thích lỗi in trong đề cương:</strong> Câu 4-Bài 7 in nhầm cụm chữ <em>"dao động cao tần LC trong sơ đồ A7-5"</em>. Trên bo thực hành <code>AE-107</code>, mã <strong><code>A7-5</code></strong> chính là <strong><code>PHASE SHIFT OSCILLATOR</code></strong> — <strong>mạch dao động RC dịch pha dùng ba mắt C–R</strong>, hoàn toàn không chứa cuộn cảm <code>L</code> và làm việc ở tần số âm tần ($\sim 1{,}4\text{–}3{,}3\text{ kHz}$). Khi làm bài thực hành và trả lời vấn đáp, cần thực hiện đúng trên sơ đồ <code>A7-5</code> theo nguyên lý dao động RC dịch pha (đồng thời có thể đối chiếu sang hai mạch LC <code>A7-1</code>, <code>A7-2</code> hoặc mạch <a href="A7-3_ly_thuyet.html" class="wiki" data-id="bai/7/A7-3_ly_thuyet">thạch anh <code>A7-3</code></a> nếu cán bộ hỏi thêm).</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp $+12\text{ V}$ và <code>GND</code> cho mảng <code>A7-5</code>, mở <code>J1</code>. Đo sụt áp DC trên $R_{1} = 4{,}7\text{ k}\Omega$ để kiểm tra dòng tĩnh $I_{C}$ của <code>T1</code> (khoảng $2{,}1\text{–}2{,}3\text{ mA}$).</li>
+<li>Nối kênh 1 dao động ký (ghép <code>AC</code>, que <code>1:10</code>) vào <code>OUT</code> và <code>GND</code>, đặt thang thời gian cỡ $0{,}2\text{–}0{,}5\text{ ms/div}$.</li>
+<li>Đóng <code>J1</code>, vặn biến trở <code>P1</code> để xuất hiện sóng sin không méo dạng. Vẽ lại dạng sóng, đo chu kỳ $T$ và tính tần số phát $f = 1/T$.</li>
+</ol>
+</li>
+<li><strong>b) Điều kiện dao động và cách thực hiện trên <code>A7-5</code>:</strong><ul>
+<li><em>Hai điều kiện dao động (Barkhausen):</em> (1) <strong>Cân bằng pha:</strong> tổng dịch pha quanh vòng kín $\varphi_{A} + \varphi_{\beta} = 2k\pi$ ($0^{\circ}$ hoặc $360^{\circ}$); (2) <strong>Cân bằng biên độ:</strong> tích độ lợi $|\beta A| = 1$ ở trạng thái xác lập (lúc khởi động cần $|\beta A_{0}| &gt; 1$).</li>
+<li><em>Cách thực hiện trên <code>A7-5</code>:</em></li>
+<li><strong>Điều kiện pha:</strong> Tầng khuếch đại CE <code>T1</code> đảo pha $\varphi_{A} = 180^{\circ}$. Mạng hồi tiếp gồm ba mắt thông cao C–R nối tiếp nhau ($C_{1}\text{–}R_{3}$, $C_{2}\text{–}(P_{1}+R_{4})$, $C_{3}\text{–}r_{\text{in}}$), mỗi mắt dịch pha dương dưới $90^{\circ}$ nên ba mắt ghép lại đạt đúng $\varphi_{\beta} = +180^{\circ}$ tại một tần số duy nhất $f_{0}$, tạo tổng dịch pha $360^{\circ}$ (hồi tiếp dương).</li>
+<li><strong>Điều kiện biên độ:</strong> Để thắng độ suy giảm của chuỗi ba mắt ($|\beta| = 1/29$ trong trường hợp ba mắt đều nhau), tầng khuếch đại CE <code>T1</code> nối đất trực tiếp cực emitter (không có trở emitter gây hồi tiếp âm) và phân cực tuyến tính qua $R_{1}, R_{2}$ để đạt $|A| \ge 29$; biến trở <code>P1</code> tinh chỉnh tổng trở và điểm cắt pha nhằm đưa độ lợi vòng vừa vượt $1$ để giữ sóng sin không méo.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao mạch dịch pha <code>A7-5</code> bắt buộc phải dùng ít nhất ba mắt C–R mà không dùng một hoặc hai mắt C–R?</strong><ul>
+<li>Một mắt C–R bậc một có góc dịch pha $\varphi = \arctan\frac{1}{\omega R C} &lt; 90^{\circ}$ với mọi tần số hữu hạn khác $0$. Do đó hai mắt nối tiếp chỉ dịch được tối đa nhỏ hơn $180^{\circ}$, không bao giờ bù đủ góc đảo pha $180^{\circ}$ của tầng CE <code>T1</code>. Cần tối thiểu <strong>ba mắt</strong> (mỗi mắt dịch khoảng $60^{\circ}$) mới tạo được đúng $\varphi_{\beta} = 180^{\circ}$ tại một tần số xác định $\omega_{0} &gt; 0$.</li>
+<li><em>Từ khóa cần nói:</em> giới hạn $&lt; 90^{\circ}$ mỗi mắt, hai mắt $&lt; 180^{\circ}$, ba mắt $\approx 60^{\circ} \times 3 = 180^{\circ}$.</li>
+</ul>
+</li>
+<li><strong>Tại sao khi thay số $R = 4{,}7\text{ k}\Omega, C = 10\text{ nF}$ vào công thức $f = \frac{1}{2\pi\sqrt{6}\,R C}$ ra $1{,}38\text{ kHz}$, nhưng tần số đo trên bo <code>A7-5</code> lại thường lớn hơn (cỡ $2\text{–}3\text{ kHz}$)?</strong><ul>
+<li>Công thức $\frac{1}{2\pi\sqrt{6}\,R C}$ giả định cả ba mắt đều có điện trở $R = 4{,}7\text{ k}\Omega$ giống hệt nhau và không bị tầng sau chất tải. Trên bo <code>A7-5</code>, điện trở mắt thứ ba chính là trở vào $r_{\pi} \approx 1{,}2\text{–}2{,}3\text{ k}\Omega$ của <code>T1</code> (nhỏ hơn $4{,}7\text{ k}\Omega$), còn mắt thứ hai dùng <code>P1 + R4</code> chỉnh được từ $1\text{ k}\Omega$ đến $6\text{ k}\Omega$. Điện trở mắt nhỏ hơn làm góc dịch pha tại $1{,}38\text{ kHz}$ vượt quá $60^{\circ}$, buộc tần số cân bằng pha phải dâng lên vùng $2\text{–}3\text{ kHz}$.</li>
+<li><em>Từ khóa cần nói:</em> bất đối xứng điện trở, tải $r_{\pi}$ của base <code>T1</code>, dịch pha phụ thuộc $1/(\omega RC)$.</li>
+</ul>
+</li>
+<li><strong>Ở dải tần thấp, vì sao mạch <code>A7-5</code> có một biến trở <code>P1</code> lại thay đổi đồng thời cả điều kiện khởi động lẫn tần số phát?</strong><ul>
+<li><code>P1</code> nằm ngay tại nhánh rẽ của mắt dịch pha thứ hai: đổi <code>P1</code> làm thay đổi tần số cắt pha $180^{\circ}$, đồng thời tại tần số đó tỉ lệ chia áp trên mắt thứ ba ($C_{3}$ vào $r_{\pi}$) thay đổi theo tần số khiến độ lợi vòng $|T|$ đổi mạnh (khi <code>P1</code> lớn, tần số hạ thấp làm $X_{C3}$ tăng và mạch suy hao quá mạnh nên tắt dao động).</li>
+<li><em>Từ khóa cần nói:</em> thay đổi đồng thời pha và suy hao, dung kháng $X_{C3}$ tăng ở tần số thấp.</li>
+</ul>
+</li>
+<li><strong>Nếu đảo ngược cấu trúc ba mắt từ C–R (tụ nối tiếp, trở xuống đất — thông cao) sang ba mắt R–C (trở nối tiếp, tụ xuống đất — thông thấp) thì công thức tần số có đổi không?</strong><ul>
+<li>Với ba mắt R–C đồng nhất, mỗi mắt trễ pha tối đa $90^{\circ}$ ($\varphi = -\arctan(\omega RC)$) và tổng dịch pha đạt $-180^{\circ}$ tại $\omega_{0} = \frac{\sqrt{6}}{RC}$, tức $f_{0} = \frac{\sqrt{6}}{2\pi R C}$ — cao hơn đúng $6$ lần so với mạch C–R ($f_{0} = \frac{1}{2\pi\sqrt{6}\,R C}$), nhưng vẫn đòi hỏi $|A| \ge 29$. Ngoài ra, chuỗi R–C dẫn DC nên không dùng trực tiếp được nếu thiếu tụ chặn DC giữa collector và base.</li>
+<li><em>Từ khóa cần nói:</em> R–C trễ pha $-\arctan(\omega RC)$, $\alpha_{\text{RC}} = \sqrt{6}$ ($6$ lần), vấn đề cách ly DC.</li>
+</ul>
+</li>
+<li><strong>So sánh hai mạch dao động RC trên bo <code>AE-107</code>: cầu Wien <code>A7-4</code> và dịch pha ba mắt <code>A7-5</code> về điều kiện độ lợi và phạm vi ứng dụng.</strong><ul>
+<li>Mạch <a href="A7-4_ly_thuyet.html" class="wiki" data-id="bai/7/A7-4_ly_thuyet">cầu Wien <code>A7-4</code></a> suy hao tối đa $3$ lần ở dạng đối xứng ($\beta_{\max} = 1/3$, chỉ cần $A \ge 3$) nhưng phải dùng hai tầng khuếch đại đồng pha; đổi lại sóng sin ít méo hơn và dễ quét dải tần rộng. Mạch dịch pha <code>A7-5</code> gọn hơn (chỉ $1$ transistor CE) nhưng mạng ba mắt suy hao tới $29$ lần nên dễ bị ảnh hưởng bởi biến thiên $\beta$ của transistor và thường dùng phát tần số cố định.</li>
+<li><em>Từ khóa cần nói:</em> $\beta = 1/3$ ($A \ge 3$) vs $|\beta| = 1/29$ ($|A| \ge 29$), $2$ tầng đồng pha vs $1$ tầng đảo pha, tính ổn định và độ méo.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

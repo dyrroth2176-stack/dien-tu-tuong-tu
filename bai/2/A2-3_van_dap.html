@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A2-3 · Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A2-3</div><h1>A2-3 · Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b2/A2-3/ly_thuyet">A2-3 · Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-2-4">Câu 4-Bài 2</h4>
+<blockquote>
+<p><strong>Câu 4-Bài 2</strong><br>
+a) Phần thực hành: Khảo sát mạch khuếch đại mắc theo kiểu Collector chung trong sơ đồ hình A2-3. Đo hệ số khuếch đại dòng điện và điện áp của mạch.<br>
+b) Nêu những đặc điểm chính của tầng khuếch đại dùng transistor với các sơ đồ Emittor chung, Base chung, Colector chung và các ứng dụng của các sơ đồ đó.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp <code>+12V</code>/<code>GND</code> cho <code>A2-3</code>, mắc đồng hồ <code>uA</code> ở cực Base và đồng hồ <code>mA</code> ở cực Emitter đúng cực tính <code>+</code>/<code>-</code>.</li>
+<li>Lần lượt đóng <code>J2</code> ($100\text{ }\Omega$), <code>J1</code> ($1\text{ k}\Omega$), <code>J3</code> ($51\text{ }\Omega$); mỗi lần chỉnh $P_{1}$ ở $I_{B1} = 10\text{ }\mu\text{A}$ và $I_{B2} = 20\text{ }\mu\text{A}$, đọc $I_{E1}, I_{E2}$ vào <code>Bảng A2-B8</code> và tính $A(I) = \frac{I_{E2} - I_{E1}}{I_{B2} - I_{B1}}$.</li>
+<li>Giữ $I_{B} = 10\text{ }\mu\text{A}$, cấp sóng sin $1\text{ kHz}, 500\text{ mV}_{pp}$ vào <code>IN</code> (<code>CH1</code>), đo <code>OUT1</code> bằng <code>CH2</code> ở chế độ ghép <code>AC</code> cho các jumper <code>J1, J2, J3</code>, tính $A_{v} = V_{\text{out}}/V_{\text{in}}$ và nhận xét pha cùng méo đáy âm.</li>
+</ol>
+</li>
+<li><strong>b) Đặc điểm chính và ứng dụng của ba cấu hình CE, CB, CC (đối chiếu <a href="A2-2_ly_thuyet.html" class="wiki" data-id="bai/2/A2-2_ly_thuyet">A2-2</a> và <a href="A2-4_ly_thuyet.html" class="wiki" data-id="bai/2/A2-4_ly_thuyet">A2-4</a>):</strong></li>
+</ul>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Đặc trưng</th>
+<th>Emitter chung — <strong>CE</strong> (<code>A2-2</code>)</th>
+<th>Base chung — <strong>CB</strong> (<code>A2-4</code>)</th>
+<th>Collector chung — <strong>CC</strong> (<code>A2-3</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cực vào $\to$ ra (cực chung AC)</strong></td>
+<td>Base $\to$ Collector (Emitter)</td>
+<td>Emitter $\to$ Collector (Base)</td>
+<td>Base $\to$ Emitter (Collector)</td>
+</tr>
+<tr>
+<td><strong>Khuếch đại điện áp $A_{v}$</strong></td>
+<td><strong>Lớn</strong>, đảo pha ($-g_{m}R_{L}&#x27;$ hoặc $-R_{L}&#x27;/R_{E}$)</td>
+<td><strong>Lớn</strong>, đồng pha ($+g_{m}R_{L}&#x27;$)</td>
+<td><strong>Xấp xỉ $+1$</strong> ($&lt; 1$, đồng pha)</td>
+</tr>
+<tr>
+<td><strong>Khuếch đại dòng $A_{i}$ (lõi BJT)</strong></td>
+<td><strong>Lớn</strong> ($\approx \beta$)</td>
+<td><strong>Nhỏ hơn $1$</strong> ($\alpha = \frac{\beta}{\beta+1} \approx 0{,}995$)</td>
+<td><strong>Lớn nhất</strong> ($\beta + 1$)</td>
+</tr>
+<tr>
+<td><strong>Khuếch đại công suất $A_{p}$</strong></td>
+<td><strong>Lớn nhất</strong></td>
+<td>Khá lớn ($\approx \alpha A_{v}$)</td>
+<td>Trung bình ($\approx \beta + 1$)</td>
+</tr>
+<tr>
+<td><strong>Góc lệch pha vào – ra</strong></td>
+<td><strong>$180^{\circ}$ (ngược pha)</strong></td>
+<td><strong>$0^{\circ}$ (đồng pha)</strong></td>
+<td><strong>$0^{\circ}$ (đồng pha)</strong></td>
+</tr>
+<tr>
+<td><strong>Tổng trở vào $R_{\text{in}}$</strong></td>
+<td>Trung bình ($R_{B} \parallel r_{\pi}$, cỡ $1\text{–}3\text{ k}\Omega$; tăng khi có $R_{E}$)</td>
+<td><strong>Nhỏ nhất</strong> ($\approx r_{e} \sim 10\text{–}30\text{ }\Omega$)</td>
+<td><strong>Lớn nhất</strong> ($R_{B} \parallel (\beta+1)(r_{e}+R_{E}&#x27;)$)</td>
+</tr>
+<tr>
+<td><strong>Tổng trở ra $R_{\text{out}}$</strong></td>
+<td>Khá lớn ($\approx R_{C}$, vài $\text{k}\Omega$)</td>
+<td>Lớn ($\approx R_{C}$, vài $\text{k}\Omega$)</td>
+<td><strong>Nhỏ nhất</strong> ($\approx r_{e} + \frac{R_{s} \parallel R_{B}}{\beta+1} \sim 10\text{–}30\text{ }\Omega$)</td>
+</tr>
+<tr>
+<td><strong>Ứng dụng chính</strong></td>
+<td>Tầng khuếch đại điện áp &amp; công suất đa dụng ở âm tần/trung tần, khuếch đại nhiều tầng</td>
+<td>Khuếch đại cao tần RF (không bị hiệu ứng Miller), tầng cascode, phối hợp cáp $50\text{ }\Omega$, mạch <a href="../../Khai%20niem/Dao_dong_LC.html" class="wiki" data-id="Khai niem/Dao_dong_LC">dao động LC</a></td>
+<td>Tầng đệm phối hợp trở kháng giữa nguồn trở lớn và tải trở nhỏ (như <code>T3</code> trong <a href="../../Khai%20niem/Ghep_tang.html" class="wiki" data-id="Khai niem/Ghep_tang">ghép tầng</a>), tầng ra công suất</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Mạch CC có $A_{v} &lt; 1$ (không khuếch đại điện áp), vậy tại sao vẫn gọi nó là "bộ khuếch đại"?</strong><ul>
+<li>Vì mạch khuếch đại <strong>dòng điện</strong> lên $A_{i} \approx \beta + 1 \approx 200$ lần, nên hệ số khuếch đại <strong>công suất</strong> là $A_{p} = A_{v}A_{i} \approx \beta + 1 \gg 1$. Nhờ biến đổi nguồn có nội trở lớn thành nguồn có nội trở thấp ($R_{\text{out}} \approx 10\text{–}15\text{ }\Omega$), tầng CC truyền được công suất lớn sang tải trở kháng thấp mà không làm sụt áp tầng trước.</li>
+<li><em>Từ khóa cần nói:</em> khuếch đại dòng $\beta + 1$, khuếch đại công suất $A_{p} = A_{v}A_{i}$, phối hợp trở kháng.</li>
+</ul>
+</li>
+<li><strong>Vì sao $R_{\text{in,base}}$ của <code>T1</code> khi đóng <code>J1</code> lên tới $203{,}6\text{ k}\Omega$, nhưng tổng trở vào toàn mạch đo tại chốt <code>IN</code> trên <code>A2-3</code> chỉ đạt khoảng $4{,}59\text{ k}\Omega$?</strong><ul>
+<li>Vì nhánh phân cực Base nối song song trực tiếp với cực Base: ở $1\text{ kHz}$, tụ lọc $C_{2} = 1\text{ }\mu\text{F}$ ($X_{C2} \approx 159\text{ }\Omega$) nối gần như thẳng đầu trái của $R_{2} = 4{,}7\text{ k}\Omega$ xuống đất AC. Do đó $R_{\text{in}} = R_{2} \parallel R_{\text{in,base}} = 4{,}7\text{ k}\Omega \parallel 203{,}6\text{ k}\Omega \approx 4{,}59\text{ k}\Omega$ luôn bị chặn trần bởi $R_{2}$.</li>
+<li><em>Từ khóa cần nói:</em> nhánh phân cực mắc song song, $R_{2} = 4{,}7\text{ k}\Omega$ chặn trần $R_{\text{in}}$, tụ $C_{2}$ nối đất AC.</li>
+</ul>
+</li>
+<li><strong>Ở trường hợp đóng <code>J3</code> ($R_{6} = 51\text{ }\Omega$) với $V_{\text{in}} = 500\text{ mV}_{pp}$, tại sao chỉ có đáy âm bị xén phẳng còn đỉnh dương vẫn tròn đẹp? Làm cách nào hết xén mà không giảm $V_{\text{in}}$?</strong><ul>
+<li>Trong nửa chu kỳ dương, transistor tăng dòng $i_{E}$ dễ dàng nhờ nguồn $+12\text{ V}$ ở Collector; nhưng trong nửa chu kỳ âm, dòng $i_{E}$ chỉ giảm tối đa về $0$ (vùng cắt), giới hạn biên độ âm ở $I_{EQ}R_{6} = 2{,}01\text{ mA} \times 51\text{ }\Omega \approx 102{,}5\text{ mV} &lt; 250\text{ mV}$. Để hết xén khi giữ nguyên $R_{6} = 51\text{ }\Omega$ và $V_{\text{in}} = 500\text{ mV}_{pp}$, chỉ cần vặn $P_{1}$ tăng dòng tĩnh $I_{B}$ sao cho $I_{EQ} &gt; \frac{250\text{ mV}}{51\text{ }\Omega} \approx 4{,}9\text{ mA}$ (tức $I_{B} \gtrsim 25\text{ }\mu\text{A}$).</li>
+<li><em>Từ khóa cần nói:</em> BJT NPN chỉ đẩy dòng một chiều ($i_{E} \ge 0$), ngưỡng cắt $-I_{EQ}R_{E}$, tăng dòng tĩnh $I_{B}$.</li>
+</ul>
+</li>
+<li><strong>Nếu mắc thêm một tụ thoát $22\text{ }\mu\text{F}$ song song với $R_{4}$ ở mạch CC giống như mạch CE thì chuyện gì xảy ra?</strong><ul>
+<li>Tín hiệu xoay chiều tại chốt <code>OUT1</code> sẽ bị <strong>nối tắt thẳng xuống đất</strong> ($v_{\text{out}} \approx 0$). Khác với CE lấy áp ra ở Collector nên cần thoát AC cực Emitter, mạch CC lấy áp ra <strong>ngay trên $R_{E}$</strong> nên tuyệt đối không bao giờ mắc tụ thoát song song $R_{E}$.</li>
+<li><em>Từ khóa cần nói:</em> lấy tín hiệu ra ngay trên $R_{E}$, chập tắt tín hiệu ra xuống đất AC.</li>
+</ul>
+</li>
+<li><strong>Làm thế nào đo trực tiếp $R_{\text{out}}$ của tầng CC trên <code>A2-3</code> bằng máy phát và dao động ký?</strong><ul>
+<li>Dùng <code>J1</code> ($1\text{ k}\Omega$) với tín hiệu nhỏ ($V_{\text{in}} \approx 100\text{ mV}_{pp}$) để đo điện áp ra không tải $V_{o,\text{hở}}$, sau đó mắc song song thêm một điện trở tải thử $R_{L}$ đã biết (cỡ $10\text{–}51\text{ }\Omega$, qua tụ ghép lớn để không đổi DC) đo $V_{o,\text{tải}}$ rồi áp dụng $R_{\text{out}} = R_{L}\frac{V_{o,\text{hở}} - V_{o,\text{tải}}}{V_{o,\text{tải}}}$. Do $R_{\text{out}} \approx 13\text{ }\Omega$ nhỏ, phải chọn $R_{L}$ cỡ vài chục $\Omega$ (thay vì $10\text{ k}\Omega$) thì độ sụt áp mới đủ lớn để đọc chính xác.</li>
+<li><em>Từ khóa cần nói:</em> phương pháp sụt áp tải Thevenin, chọn $R_{L}$ cỡ vài chục $\Omega$ gần bằng $R_{\text{out}}$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

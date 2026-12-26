@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A6-4 · Mạch Trigger Schmitt dùng KĐTT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A6-4</div><h1>A6-4 · Mạch Trigger Schmitt dùng KĐTT</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b6/A6-4/ly_thuyet">A6-4 · Mạch Trigger Schmitt dùng KĐTT</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-6-1">Câu 1-Bài 6</h4>
+<blockquote>
+<p><strong>Câu 1-Bài 6:</strong><br>
+a) Phần thực hành: Khảo sát mạch trigơ Smith trong sơ đồ A6-4<br>
+b) Giải thích nguyên lý hoạt động mạch và vai trò các linh kiện trong mạch. Tín hiệu lối vào cần thỏa mãn điều kiện gì để lối ra thu được xung.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp nguồn $\pm 12\text{ V}$ và nối chung <code>GND</code> cho mảng <code>A6-4</code>. Nối máy phát sóng sin $1\text{ kHz}$ (ban đầu $1\text{ V}_{\text{pp}}$) vào <code>IN A</code> và <code>CH1</code>, nối <code>OUT C</code> (sau đó <code>E</code>) vào <code>CH2</code> chế độ <code>DC</code>.</li>
+<li>Chỉnh <code>P1</code> đặt $V_{U} = +3\text{ V}$ (<code>Bảng A6-B5</code>): tăng chậm biên độ máy phát cho tới khi <code>OUT C</code> bắt đầu lật xung ($\approx 22\text{ V}_{\text{pp}}$), ghi $V_{\text{in}}(A)$ và đo thế tại điểm <code>E</code>; sau đó giảm biên độ tới khi <code>OUT C</code> ngừng lật kẹt ở mức $+11\text{ V}$ ($+10{,}8\text{ V}$), ghi lại giá trị vào bảng và vẽ giản đồ xung kèm hai ngưỡng.</li>
+<li>Chỉnh <code>P1</code> sang $V_{U} = +2\text{ V}$ (<code>Bảng A6-B6</code>), lặp lại các bước đo trên để hoàn thành bảng và so sánh hai vòng trễ.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý hoạt động:</em> <code>IC1</code> (<code>LM741</code>) làm việc ở chế độ so sánh vòng bão hòa với hồi tiếp dương qua $R_{5}, R_{4}$ về chân <code>+</code> (<code>E</code>). Khi <code>OUT C</code> ở $+V_{\text{sat}}$, hồi tiếp dương giữ chân <code>+</code> ở ngưỡng trên $V_{UTP} = \frac{R_{4}}{R_{4}+R_{5}}V_{\text{sat}} \approx +1{,}89\text{ V}$ (<code>D1</code> khóa khi $V_{U} = +2\text{ V}$). Khi $v_{\text{in}}$ tăng vượt $V_{UTP}$, ngõ ra lật nhanh xuống $-V_{\text{sat}}$ nhờ hiệu ứng thác lũ hồi tiếp dương, kéo <code>E</code> xuống âm làm <code>D1</code> dẫn thuận nâng ngưỡng dưới lên mức $V_{LTP} = V_{E}^{(-)} &gt; -1{,}89\text{ V}$, giữ ổn định trạng thái Thấp tới khi $v_{\text{in}}$ giảm xuống thấp hơn $V_{LTP}$ mới bật lại mức Cao.</li>
+<li><em>Vai trò linh kiện:</em> <code>IC1</code> (<code>LM741</code>) khuếch đại vi sai lật bão hòa $\pm 10{,}8\text{ V}$; $R_{1} = 10\text{ k}\Omega$ tạo tải đầu vào và đường thoát dòng phân cực; $R_{5} = 4{,}7\text{ k}\Omega$ và $R_{4} = 1\text{ k}\Omega$ chia áp hồi tiếp dương định hệ số $\beta = 1/5{,}7$; <code>P1</code>, $R_{2}, R_{3}$ đặt điện áp dịch chuẩn tại <code>U</code>; <code>D1</code> (<code>1N4148</code>) dẫn một chiều khi <code>OUT C</code> ở mức Thấp để dịch riêng ngưỡng dưới thành hai ngưỡng bất đối xứng.</li>
+<li><em>Điều kiện tín hiệu lối vào để lối ra thu được xung:</em> Tín hiệu tuần hoàn lối vào $v_{\text{in}}(t)$ bắt buộc phải <strong>quét vượt qua trọn vẹn cả hai ngưỡng lật</strong> trong mỗi chu kỳ:
+<div class="math-khoi">$$v_{\text{in},\max} &gt; V_{UTP} \qquad \text{và} \qquad v_{\text{in},\min} &lt; V_{LTP}.$$</div>
+Hệ quả là biên độ đỉnh-đỉnh phải lớn hơn bề rộng vòng trễ ($V_{\text{in,pp}} &gt; V_{UTP} - V_{LTP} = \Delta V_{H}$); riêng với sóng sin đối xứng quanh $0\text{ V}$ ($v_{\text{in}} = V_{m}\sin\omega t$), biên độ đỉnh phải thỏa mãn $V_{m} &gt; \max(|V_{UTP}|,\, |V_{LTP}|)$. Nếu $V_{m}$ nhỏ hơn giá trị này, ngõ ra sẽ kẹt chết ở một mức bão hòa duy nhất mà không xuất hiện xung.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao trong bảng số liệu thực hành <code>Bảng A6-B5</code> ($V_{P1} = +3\text{ V}$) công thức lý thuyết cho $V_{E}^{(-)} = +0{,}37\text{ V}$, nhưng khi đo thực tế tại <code>E</code> giá trị thường âm khoảng $-1{,}3\text{ V}$?</strong><ul>
+<li>Công thức trên bảng giả sử chốt <code>U</code> là nguồn áp lý tưởng giữ cứng $+3{,}0\text{ V}$ không sụt áp. Trên mạch bo <code>A6-4</code> thực tế, <code>U</code> lấy từ con chạy biến trở $P_{1} = 10\text{ k}\Omega$ kẹp giữa hai trở $5{,}6\text{ k}\Omega$ nên có nội trở Thevenin lên tới $R_{Th,U} \approx 4{,}97\text{ k}\Omega$ (lớn gấp $6$ lần trở $R_{Th,E} \approx 0{,}825\text{ k}\Omega$ tại nút <code>E</code>); khi <code>D1</code> dẫn dòng $0{,}73\text{ mA}$, áp rơi trên nội trở biến trở kéo tụt điện áp tại <code>U</code> xuống chỉ còn khoảng $-0{,}64\text{ V}$ và đẩy $V_{E}^{(-)}$ về $-1{,}29\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> nội trở Thevenin $R_{Th,U} \approx 5\text{ k}\Omega$, sụt áp khi <code>D1</code> dẫn, $R_{Th,U} \gg R_{Th,E}$.</li>
+</ul>
+</li>
+<li><strong>Với sóng sin đối xứng quanh $0\text{ V}$, tại sao lúc tăng biên độ máy phát mạch bắt đầu lật xung ở $V_{m} = V_{UTP}$, và khi giảm biên độ mạch cũng ngừng lật ở đúng mức $V_{m} = V_{UTP}$?</strong><ul>
+<li>Vì $V_{UTP} \approx +1{,}9\text{ V}$ có trị tuyệt đối lớn hơn $|V_{LTP}|$ (cỡ $1{,}3\text{–}1{,}5\text{ V}$, thậm chí dương nếu theo công thức ước tính). Khi $V_{m}$ vừa hạ xuống thấp hơn $V_{UTP}$, đáy âm $-V_{m}$ vẫn dư sức tụt xuống dưới $V_{LTP}$ để kéo <code>OUT C</code> lên $+10{,}8\text{ V}$, nhưng ngay sau đó đỉnh dương $+V_{m}$ không chạm nổi $V_{UTP}$ nữa nên <code>OUT C</code> kẹt luôn ở mức $+10{,}8\text{ V}$ đúng như mô tả thí nghiệm. Để tách riêng được hai ngưỡng trên đường vào tăng và giảm, cần cấp điện áp quét DC lên–xuống hoặc sóng sin có cộng thêm thế lệch DC.</li>
+<li><em>Từ khóa cần nói:</em> $|V_{LTP}| &lt; V_{UTP}$, sóng sin đối xứng $\pm V_{m}$, kẹt ở $+V_{\text{sat}}$, cần quét DC để tách hai ngưỡng.</li>
+</ul>
+</li>
+<li><strong>Nếu thay đổi vị trí <code>IN A</code> vào chân $3$ (<code>+</code>) và đưa tín hiệu qua một điện trở vào $R_{s}$ còn $R_{5}$ vẫn nối chân $6$ về chân $3$ (chân $2$ nối đất), mạch thành gì và vòng trễ đổi chiều thế nào?</strong><ul>
+<li>Mạch chuyển thành <strong>Trigger Schmitt không đảo</strong> (ngưỡng trên $V_{UTP} = +\frac{R_{s}}{R_{5}}|V_{\text{sat}}^{-}|$ và ngưỡng dưới $V_{LTP} = -\frac{R_{s}}{R_{5}}V_{\text{sat}}^{+}$). Trên đồ thị đặc tuyến $v_{\text{out}}(v_{\text{in}})$, hai nhánh đổi chỗ nhau (trái nằm ở Thấp, phải nằm ở Cao) khiến mũi tên vòng trễ quay <strong>ngược chiều kim đồng hồ</strong> thay vì thuận chiều kim đồng hồ như <code>A6-4</code>.</li>
+<li><em>Từ khóa cần nói:</em> Schmitt không đảo, điều kiện $R_{s} &lt; R_{5}$, vòng trễ quay ngược chiều kim đồng hồ.</li>
+</ul>
+</li>
+<li><strong>Muốn làm tăng bề rộng vòng trễ đối xứng của <code>A6-4</code> từ $3{,}79\text{ V}$ lên khoảng $6\text{ V}$ (khi bỏ qua <code>D1</code>), ta cần tăng hay giảm $R_{5}$?</strong><ul>
+<li>Vì $\Delta V_{H} = 2\beta V_{\text{sat}} = 2\,\frac{R_{4}}{R_{4} + R_{5}}\,V_{\text{sat}}$, muốn tăng $\Delta V_{H}$ lên khoảng $6\text{ V}$ (tức tăng $\beta$ từ $0{,}175$ lên $\approx 0{,}278$), cần <strong>giảm $R_{5}$</strong> xuống khoảng $2{,}6\text{ k}\Omega$ (hoặc tăng $R_{4}$ lên khoảng $1{,}8\text{ k}\Omega$).</li>
+<li><em>Từ khóa cần nói:</em> $\beta = R_{4}/(R_{4}+R_{5})$, giảm $R_{5}$ hoặc tăng $R_{4}$ để tăng vòng trễ.</li>
+</ul>
+</li>
+<li><strong>Trong đồ thị đặc tuyến của Trigger Schmitt <code>A6-4</code>, vì sao có thể vẽ hai cạnh đứng gần như thẳng tắp nhưng lại không dùng cho tần số cao hàng trăm kilohertz?</strong><ul>
+<li>Tốc độ chuyển trạng thái của <code>A6-4</code> bị giới hạn bởi $SR = 0{,}50\text{ V}/\mu\text{s}$ của <code>LM741</code>, mất tới $43{,}2\text{ }\mu\text{s}$ cho một sườn và $\approx 86{,}4\text{ }\mu\text{s}$ cho cả hai sườn trong một chu kỳ. Ở $100\text{ kHz}$ ($T = 10\text{ }\mu\text{s}$), ngõ ra chỉ kịp nhích vài vôn đã phải quay đầu, làm biến mất dạng xung vuông; muốn chạy tần số cao phải lắp hồi tiếp dương quanh <code>LM311</code> hoặc dùng IC Schmitt số như <code>74HC14</code>.</li>
+<li><em>Từ khóa cần nói:</em> giới hạn Slew Rate $0{,}5\text{ V}/\mu\text{s}$, $86{,}4\text{ }\mu\text{s}$ hai sườn, thay bằng <code>LM311</code> hoặc <code>74HC14</code>.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

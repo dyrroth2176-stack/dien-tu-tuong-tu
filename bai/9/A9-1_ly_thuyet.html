@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A9-1 · Bộ liên kết quang</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A9-1 · Bộ liên kết quang</h1>
+<blockquote>
+<p>Bo AE-109 · mảng <code>A9-1</code> · Không có câu đề cương riêng (nền tảng Bài 9 và khối đồng bộ lưới đầu vào cho <code>A9-4</code>, <code>Câu 2-Bài 9</code>)</p>
+<p>Mảng mạch <code>A9-1</code> khảo sát nguyên lý truyền tín hiệu và cách ly điện áp bằng ánh sáng hồng ngoại qua bộ ghép quang <code>4N35</code>. Ngoài thực tế, bộ liên kết quang bảo vệ mạch điều khiển điện áp thấp và người vận hành khỏi lưới điện xoay chiều $220\text{ V}_{\text{AC}}$ hoặc nhiễu công nghiệp, đồng thời đóng vai trò tầng tạo xung vuông đồng bộ tần số lưới cho mạch <a href="../../Khai%20niem/Dieu_khien_pha.html" class="wiki" data-id="Khai niem/Dieu_khien_pha">điều khiển pha</a> <a href="../../Khai%20niem/Thyristor.html" class="wiki" data-id="Khai niem/Thyristor">Thyristor</a> ở sơ đồ <a href="A9-4_ly_thuyet.html" class="wiki" data-id="bai/9/A9-4_ly_thuyet">A9-4</a>.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A9-1_bo.png" target="_blank"><img src="hinh/A9-1_bo.png" alt="Mảng mạch A9-1 trên bo thực nghiệm"></a><figcaption>Mảng mạch A9-1 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 9).</figcaption></figure>
+<p>Mảng <code>A9-1</code> (<code>OPTOCOUPLER</code>) gồm một khối chức năng duy nhất: phía sơ cấp đưa tín hiệu xoay chiều <code>IN 1</code> (<code>VAC1</code>–<code>VAC2</code>) qua điện trở hạn dòng $R_{1} = 4{,}7\text{ k}\Omega$ vào LED hồng ngoại của <code>IC1</code> (<code>4N35</code>) có diode bảo vệ ngược <code>D2</code> (<code>1N4148</code>); phía thứ cấp cách ly hoàn toàn về điện, kéo collector của phototransistor (chân $5$) lên nguồn $+12\text{ V}$ qua $R_{2} = 220\text{ k}\Omega$ ra chốt <code>OUT1</code> và nối emitter (chân $4$) xuống <code>GND</code>.</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A9-1" src="hinh/A9-1_so_do.svg" /></p>
+<p><em>Sơ đồ nguyên lý mảng <code>A9-1</code> dựng lại đúng theo các nút nối trên bo <code>AE-109</code>.</em></p>
+<h3>1.2 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VAC1</code>, <code>VAC2</code> (<code>IN 1</code>)</td>
+<td>Hai chốt ngõ vào sơ cấp</td>
+<td><code>VAC1</code> nối đầu trái điện trở <code>R1</code>; <code>VAC2</code> nối đầu dưới (anode) <code>D2</code> và chân $2$ (cathode LED) của <code>IC1</code></td>
+</tr>
+<tr>
+<td><code>R1</code> (<code>4K7</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trái nối chốt <code>VAC1</code>; đầu phải nối chung với đầu trên (cathode) <code>D2</code> và chân $1$ (anode LED) của <code>IC1</code></td>
+</tr>
+<tr>
+<td><code>D2</code> (<code>1N4148</code>)</td>
+<td>Anode (dưới) / Cathode (trên)</td>
+<td>Mắc song song ngược với LED sơ cấp của <code>IC1</code>: cathode nối sau <code>R1</code> và chân $1$; anode nối đường <code>VAC2</code> và chân $2$</td>
+</tr>
+<tr>
+<td><code>IC1</code> (<code>OPTOCOUPLER</code>, <code>4N35</code>)</td>
+<td>Vỏ DIP-6 ($6$ chân)</td>
+<td>Chân $1$ (anode LED) $\to$ sau <code>R1</code>; chân $2$ (cathode LED) $\to$ <code>VAC2</code>; chân $3$ (<code>NC</code>) và chân $6$ (base phototransistor) để hở; chân $4$ (emitter) $\to$ <code>GND</code>; chân $5$ (collector) $\to$ nút <code>OUT1</code> và đầu dưới <code>R2</code></td>
+</tr>
+<tr>
+<td><code>R2</code> (<code>220K</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trên nối thanh nguồn <code>+12V</code>; đầu dưới nối chân $5$ của <code>IC1</code> và chốt <code>OUT1</code></td>
+</tr>
+<tr>
+<td><code>+12V</code></td>
+<td>Chốt nguồn nuôi thứ cấp</td>
+<td>Nối đầu trên điện trở kéo <code>R2</code></td>
+</tr>
+<tr>
+<td><code>OUT1</code></td>
+<td>Chốt ngõ ra thứ cấp</td>
+<td>Nối chân $5$ (collector) của <code>IC1</code> và đầu dưới <code>R2</code></td>
+</tr>
+<tr>
+<td><code>GND</code></td>
+<td>Chốt đất thứ cấp</td>
+<td>Nối chân $4$ (emitter) của <code>IC1</code> và ký hiệu đất mạch in</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Ký hiệu <code>IN 1</code> trên mặt bo dùng để chỉ chung cặp chốt ngõ vào <code>VAC1</code>–<code>VAC2</code>, không phải chốt cắm thứ ba. Phần sơ cấp (<code>VAC1</code>, <code>VAC2</code>) và phần thứ cấp (<code>+12V</code>, <code>OUT1</code>, <code>GND</code>) không có đường mạch đồng nối chung trên bo <code>A9-1</code>.</p>
+</blockquote>
+<h3>1.3 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IC1</code></td>
+<td><a href="../../Linh%20kien/4N35.html" class="wiki" data-id="Linh kien/4N35">4N35</a> (DIP-6)</td>
+<td>Bộ <a href="../../Khai%20niem/Ghep_quang.html" class="wiki" data-id="Khai niem/Ghep_quang">ghép quang</a> LED hồng ngoại GaAs – phototransistor NPN</td>
+<td>Điện áp cách ly $V_{\text{ISO}} = 5000\text{ V}_{\text{RMS}}$, hệ số truyền đạt dòng $\text{CTR} \ge 100\%$ ở $I_{F} = 10\text{ mA}$, dễ đạt bão hòa thứ cấp ngay ở dòng sơ cấp vài chục $\mu\text{A}$</td>
+</tr>
+<tr>
+<td>$R_{1}$</td>
+<td>$4{,}7\text{ k}\Omega$</td>
+<td>Điện trở hạn dòng phía sơ cấp cho LED của <code>IC1</code> và cho <code>D2</code></td>
+<td>Ở mức tín hiệu nhỏ vài vôn cho dòng vài trăm $\mu\text{A}$ (đủ bão hòa thứ cấp), còn khi nối nguồn $\sim 9\text{ V}_{\text{AC}}$ trong bài <code>A9-4</code> giữ dòng đỉnh qua LED ở $2{,}43\text{ mA} \ll 60\text{ mA}$</td>
+</tr>
+<tr>
+<td><code>D2</code></td>
+<td><a href="../../Linh%20kien/1N4148.html" class="wiki" data-id="Linh kien/1N4148">1N4148</a></td>
+<td>Diode mắc song song ngược bảo vệ LED sơ cấp ở bán kỳ âm</td>
+<td>LED hồng ngoại của <code>4N35</code> có giới hạn đánh thủng ngược chỉ $V_{R,\max} = 6\text{ V}$; <code>D2</code> dẫn ở bán kỳ âm để ghim áp ngược trên LED ở $\approx -0{,}7\text{ V}$</td>
+</tr>
+<tr>
+<td>$R_{2}$</td>
+<td>$220\text{ k}\Omega$</td>
+<td>Điện trở kéo lên nguồn $+12\text{ V}$ cho cực collector hở chân $5$</td>
+<td>Giá trị lớn giúp phototransistor bão hòa sớm chỉ với $I_{C,\text{sat}} \approx 53{,}2\ \mu\text{A}$, chuyển sóng sin thành xung vuông đồng bộ sắc nét và đồng thời cấp đúng dòng nền $51{,}4\ \mu\text{A}$ cho tầng <code>T2</code> khi nối sang <a href="A9-4_ly_thuyet.html" class="wiki" data-id="bai/9/A9-4_ly_thuyet">A9-4</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<ol>
+<li><strong>Cấp nguồn thứ cấp:</strong> Nối nguồn một chiều $+12\text{ V}_{\text{DC}}$ vào chốt <code>+12V</code> và nối đất nguồn vào chốt <code>GND</code> của mảng <code>A9-1</code>. <em>Lý do:</em> Phototransistor thứ cấp cần nguồn $+12\text{ V}$ qua $R_{2}$ để kéo mức cao khi LED tắt.</li>
+<li><strong>Nối máy phát tín hiệu:</strong> Đặt máy phát ở chế độ sóng sin, tần số $f = 50\text{ Hz}$ ($T = 20\text{ ms}$), biên độ khởi đầu $2\text{ V}$ đỉnh–đỉnh ($V_{\text{pp}} = 2\text{ V}$); nối ngõ ra máy phát vào <code>VAC1</code> và dây đất máy phát vào <code>VAC2</code>. <em>Lý do:</em> Mô phỏng tần số lưới $50\text{ Hz}$ ở điện áp thấp an toàn để khảo sát ngưỡng chuyển trạng thái quanh $1{,}3\text{ V}$.</li>
+<li><strong>Nối dao động ký (lưu ý quy tắc đất chung):</strong> Nối <code>CH1</code> vào <code>VAC1</code> (đất ở <code>VAC2</code>) và <code>CH2</code> vào <code>OUT1</code> (đất ở <code>GND</code>); đặt cả hai kênh ở chế độ ghép <strong><code>DC</code></strong> để đọc đúng mức nền $+12\text{ V}$ và sụt áp bão hòa $\approx 0{,}3\text{ V}$. <em>Lý do:</em> Vì dùng máy phát tín hiệu cách ly điện áp thấp nên cho phép nối chung <code>VAC2</code> với <code>GND</code> qua vỏ BNC của dao động ký; nếu sơ cấp nối trực tiếp vào nguồn lưới không cách ly thì tuyệt đối không được kẹp chung đất hai kênh như vậy.</li>
+<li><strong>Quét biên độ vào theo <code>Bảng A9-B1</code>:</strong> Tăng lần lượt biên độ máy phát qua các mốc $\sim 2\text{ V}$, $\sim 3\text{ V}$, $\sim 4\text{ V}$, $\sim 6\text{ V}$, $\sim 8\text{ V}$, $\sim 10\text{ V}$ (giữ nguyên $f = 50\text{ Hz}$), ghi lại biên độ và vẽ dạng tín hiệu ở <code>IN 1</code> và <code>OUT1</code>.</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Cơ sở truyền đạt quang điện và thông số $\text{CTR} = I_{C}/I_{F}$ được trình bày trong ghi chú <a href="../../Khai%20niem/Ghep_quang.html" class="wiki" data-id="Khai niem/Ghep_quang">Bộ ghép quang</a> và đặc tính <a href="../../Khai%20niem/LED.html" class="wiki" data-id="Khai niem/LED">LED</a>. Áp dụng cho mảng <code>A9-1</code>:</p>
+<ul>
+<li><strong>Khi điện áp vào ở bán kỳ dương thấp ($0 &lt; v_{\text{in}} &lt; V_{F} \approx 1{,}30\text{ V}$):</strong> Điện áp đặt lên LED GaAs chưa vượt ngưỡng mở thuận nên $I_{F} \approx 0$. Phototransistor thứ cấp khóa hoàn toàn ($I_{C} \approx 0$), không có sụt áp trên $R_{2}$, nên <code>OUT1</code> giữ nguyên mức cao $+12{,}0\text{ V}$.</li>
+<li><strong>Khi điện áp vào vượt ngưỡng dẫn ($v_{\text{in}} &gt; V_{F} \approx 1{,}30\text{ V}$):</strong> Dòng thuận đi từ <code>VAC1</code> qua $R_{1} = 4{,}7\text{ k}\Omega$ vào chân $1$, xuyên qua LED hồng ngoại về chân $2$ tới <code>VAC2</code> (trong khi <code>D2</code> phân cực ngược nên khóa). Quang thông hồng ngoại chiếu vào miền base–collector của phototransistor NPN làm dòng collector $I_{C} = \text{CTR} \cdot I_{F}$ chảy từ <code>+12V</code> qua $R_{2} = 220\text{ k}\Omega$ từ chân $5$ xuống chân $4$ về <code>GND</code>. Ngay khi $v_{\text{in}}$ chạm ngưỡng bão hòa $V_{\text{vào,sat}} = 1{,}30 + 53{,}2\ \mu\text{A} \times 4{,}7\text{ k}\Omega \approx 1{,}55\text{ V}$, điện thế <code>OUT1</code> sập xuống mức bão hòa $V_{CE(\text{sat})} \approx 0{,}30\text{ V}$ và giữ phẳng cho tới khi $v_{\text{in}}$ giảm xuống dưới $1{,}55\text{ V}$.</li>
+<li><strong>Trong toàn bộ bán kỳ âm ($v_{\text{in}} &lt; 0$):</strong> Khi $v_{\text{in}} &lt; -0{,}70\text{ V}$, diode <code>D2</code> (<code>1N4148</code>) dẫn thuận từ <code>VAC2</code> qua <code>D2</code> và $R_{1}$ về <code>VAC1</code>, ghim áp ngược trên LED ở $-0{,}70\text{ V}$ (bảo vệ LED khỏi ngưỡng đánh thủng $6\text{ V}$). LED tắt hoàn toàn nên phototransistor khóa, trả <code>OUT1</code> về $+12{,}0\text{ V}$.</li>
+</ul>
+<p><img alt="Dạng sóng và đặc tuyến truyền đạt A9-1" src="hinh/A9-1_dang_song.svg" /></p>
+<p><em>Hình 1. (a) Dạng sóng ra <code>OUT1</code> tính toán theo bốn mức biên độ vào điển hình của <code>Bảng A9-B1</code> ($f = 50\text{ Hz}$): ở $2\text{ V}_{\text{pp}}$ mạch chưa mở; ở $3\text{ V}_{\text{pp}}$ bắt đầu sụt sâu quanh đỉnh; từ $4\text{ V}_{\text{pp}}$ đến $10\text{ V}_{\text{pp}}$ trở thành xung vuông $0{,}3\text{–}12\text{ V}$ mở rộng dần về $50\%$ chu kỳ. (b) Đặc tuyến truyền đạt tĩnh $V_{\text{OUT1}}(V_{\text{in}})$ cho thấy bước chuyển trạng thái dốc đứng trong khoảng $1{,}30\text{–}1{,}55\text{ V}$.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> <code>IC1 = 4N35</code> (datasheet Vishay Doc. 81181) có sụt áp thuận LED GaAs $V_{F} = 1{,}30\text{ V}$, hệ số truyền đạt dòng $\text{CTR} = 100\%$, điện áp bão hòa thứ cấp $V_{CE(\text{sat})} = 0{,}30\text{ V}$; <code>D2 = 1N4148</code> có $V_{D2,\text{on}} = 0{,}70\text{ V}$; nguồn nuôi $+12{,}0\text{ V}$; tín hiệu vào dạng sin $f = 50\text{ Hz}$ ($T = 20{,}0\text{ ms}$) đọc theo biên độ đỉnh–đỉnh $V_{\text{pp}}$ (nối tiếp bước đặt $2\text{ V}$ đỉnh–đỉnh trong hướng dẫn; xem thêm mục 8).</p>
+<p>Theo <a href="../../Khai%20niem/Dinh_luat_Ohm.html" class="wiki" data-id="Khai niem/Dinh_luat_Ohm">định luật Ohm</a>, dòng collector bão hòa thứ cấp là $I_{C,\text{sat}} = \frac{12{,}0 - 0{,}30}{220\text{ k}\Omega} = 53{,}2\ \mu\text{A}$; với $\text{CTR} = 100\%$, ngưỡng điện áp vào bão hòa là $V_{\text{vào,sat}} = 1{,}30 + 53{,}2\ \mu\text{A} \times 4{,}7\text{ k}\Omega = 1{,}55\text{ V}$ (tức $3{,}10\text{ V}_{\text{pp}}$). Khi $V_{m} &gt; 1{,}55\text{ V}$, góc pha bắt đầu bão hòa là $\theta_{\text{sat}} = \arcsin(1{,}55/V_{m})$ và độ rộng phần mức thấp trong chu kỳ $20\text{ ms}$ là $t_{\text{low}} = \frac{180^{\circ} - 2\theta_{\text{sat}}}{360^{\circ}} \times 20\text{ ms}$.</p>
+<h3>4.1 Bảng dự đoán cho <code>Bảng A9-B1</code> (<code>IN 1</code> vs <code>OUT1</code>, $f = 50\text{ Hz}$)</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Biên độ vào (<code>Vpp</code> / đỉnh $V_{m}$)</th>
+<th>Dòng đỉnh LED $I_{F,\text{peak}}$</th>
+<th>Biên độ ra <code>OUT1</code> ($V_{\text{pp,out}}$)</th>
+<th>Dạng tín hiệu ra tại <code>OUT1</code></th>
+<th>Bề rộng đáy thấp / chu kỳ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\sim 2\text{ V}_{\text{pp}}$ ($V_{m} = 1{,}00\text{ V}$)</td>
+<td>$\approx 0\ \mu\text{A}$ ($V_{m} &lt; 1{,}30\text{ V}$)</td>
+<td>$\approx 0\text{ V}$ (giữ phẳng $+12{,}0\text{ V}$)</td>
+<td>Đường thẳng DC ở $+12{,}0\text{ V}$ (LED chưa dẫn)</td>
+<td>$0\text{ ms}$ ($0\%$)</td>
+</tr>
+<tr>
+<td>$\sim 3\text{ V}_{\text{pp}}$ ($V_{m} = 1{,}50\text{ V}$)</td>
+<td>$42{,}6\ \mu\text{A}$ (quanh ngưỡng $1{,}30\text{ V}$)</td>
+<td>$9{,}36\text{ V}$ (từ $12{,}0\text{ V}$ xuống $2{,}64\text{ V}$; chạm $11{,}7\text{ V}$ nếu $\text{CTR} \ge 125\%$)</td>
+<td>Xung âm hẹp có đáy tròn tại chỏm bán kỳ dương ($\theta_{\text{on}} = 60{,}1^{\circ}$)</td>
+<td>$3{,}33\text{ ms}$ ($16{,}6\%$)</td>
+</tr>
+<tr>
+<td>$\sim 4\text{ V}_{\text{pp}}$ ($V_{m} = 2{,}00\text{ V}$)</td>
+<td>$148{,}9\ \mu\text{A}$</td>
+<td>$11{,}7\text{ V}$ ($+12{,}0\text{ V} \leftrightarrow 0{,}30\text{ V}$)</td>
+<td>Xung vuông đáy phẳng bão hòa ($\theta_{\text{sat}} = 50{,}8^{\circ}$)</td>
+<td>$4{,}36\text{ ms}$ ($21{,}8\%$)</td>
+</tr>
+<tr>
+<td>$\sim 6\text{ V}_{\text{pp}}$ ($V_{m} = 3{,}00\text{ V}$)</td>
+<td>$361{,}7\ \mu\text{A}$</td>
+<td>$11{,}7\text{ V}$ ($+12{,}0\text{ V} \leftrightarrow 0{,}30\text{ V}$)</td>
+<td>Xung vuông sườn dốc đứng ($\theta_{\text{sat}} = 31{,}1^{\circ}$)</td>
+<td>$6{,}54\text{ ms}$ ($32{,}7\%$)</td>
+</tr>
+<tr>
+<td>$\sim 8\text{ V}_{\text{pp}}$ ($V_{m} = 4{,}00\text{ V}$)</td>
+<td>$574{,}5\ \mu\text{A}$</td>
+<td>$11{,}7\text{ V}$ ($+12{,}0\text{ V} \leftrightarrow 0{,}30\text{ V}$)</td>
+<td>Xung vuông mở rộng ($\theta_{\text{sat}} = 22{,}8^{\circ}$)</td>
+<td>$7{,}47\text{ ms}$ ($37{,}3\%$)</td>
+</tr>
+<tr>
+<td>$\sim 10\text{ V}_{\text{pp}}$ ($V_{m} = 5{,}00\text{ V}$)</td>
+<td>$787{,}2\ \mu\text{A}$</td>
+<td>$11{,}7\text{ V}$ ($+12{,}0\text{ V} \leftrightarrow 0{,}30\text{ V}$)</td>
+<td>Xung vuông tiệm cận $50\%$ chu kỳ ($\theta_{\text{sat}} = 18{,}1^{\circ}$)</td>
+<td>$7{,}99\text{ ms}$ ($40{,}0\%$)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2 Chế độ đồng bộ lưới $\sim 9\text{ V}_{\text{rms}}$ (khi phối hợp với <code>A9-4</code>)</h3>
+<p>Khi nối <code>VAC1</code>–<code>VAC2</code> vào nguồn xoay chiều phụ $\sim 9\text{ V}_{\text{rms}}$ ($V_{m} = 9\sqrt{2} \approx 12{,}73\text{ V}$):</p>
+<ul>
+<li>Dòng đỉnh qua LED sơ cấp đạt $I_{F,\text{peak}} = \frac{12{,}73 - 1{,}30}{4{,}7\text{ k}\Omega} \approx 2{,}43\text{ mA}$; ở bán kỳ âm dòng qua <code>D2</code> đạt $I_{D2,\text{peak}} = \frac{12{,}73 - 0{,}70}{4{,}7\text{ k}\Omega} \approx 2{,}56\text{ mA}$.</li>
+<li>Phototransistor bão hòa ngay từ $\theta_{\text{sat}} = \arcsin(1{,}55 / 12{,}73) \approx 6{,}99^{\circ}$ ($0{,}389\text{ ms}$ sau điểm qua không), giữ mức thấp trong $t_{\text{low}} = 9{,}22\text{ ms}$ ($46{,}1\%$ chu kỳ $20\text{ ms}$), tạo xung đồng bộ gần đối xứng $50\%$ cấp cho mạch <code>A9-4</code>.</li>
+</ul>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên dao động ký (<code>OUT1</code>)</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đứt hở mạch diode bảo vệ <code>D2</code> (<code>1N4148</code>) khi cấp nguồn $\sim 9\text{ V}_{\text{rms}}$</td>
+<td>Ban đầu xung ra vẫn có dạng vuông, nhưng sau đó LED bên trong <code>4N35</code> có thể hỏng hẳn làm <code>OUT1</code> kẹt cố định ở $+12\text{ V}$</td>
+<td>Đỉnh âm $-12{,}73\text{ V}$ đặt trực tiếp lên LED hồng ngoại vốn chỉ chịu được áp ngược tối đa $V_{R} = 6\text{ V}$, gây đánh thủng tiếp giáp phát quang</td>
+</tr>
+<tr>
+<td>Cắm ngược chiều <code>D2</code> (cathode xuống <code>VAC2</code>, anode lên sau <code>R1</code>)</td>
+<td>Ở mọi mức biên độ vào, <code>OUT1</code> giữ phẳng $+12\text{ V}$ (hoặc không bão hòa được)</td>
+<td>Trong bán kỳ dương <code>D2</code> dẫn sớm ở $0{,}70\text{ V}$, ghim nút chân $1$ dưới ngưỡng mở $1{,}30\text{ V}$ của LED GaAs nên LED không bao giờ phát sáng</td>
+</tr>
+<tr>
+<td>Nối tắt <code>D2</code> hoặc <code>IC1</code> hỏng đứt LED sơ cấp</td>
+<td><code>OUT1</code> phẳng lì ở $+12{,}0\text{ V}$ không phản ứng theo tín hiệu vào</td>
+<td>Không có dòng quang điện tạo ra ở thứ cấp nên phototransistor khóa hoàn toàn</td>
+</tr>
+<tr>
+<td>Thay $R_{2} = 220\text{ k}\Omega$ bằng điện trở nhỏ (ví dụ $1\text{ k}\Omega$)</td>
+<td>Tại mức $4\text{ V}_{\text{pp}}$–$10\text{ V}_{\text{pp}}$, <code>OUT1</code> chỉ tụt nhẹ từ $12\text{ V}$ xuống $\sim 11{,}2\text{ V}$ mà không thành xung vuông bão hòa</td>
+<td>Để kéo qua $1\text{ k}\Omega$ cần $I_{C,\text{sat}} = 11{,}7\text{ mA}$, đòi hỏi biên độ vào hàng chục vôn; trong dải $2\text{–}10\text{ V}_{\text{pp}}$ phototransistor làm việc ở vùng tuyến tính</td>
+</tr>
+<tr>
+<td>Để <code>CH2</code> ở chế độ ghép <code>AC</code> khi quan sát <code>OUT1</code></td>
+<td>Sóng vuông mất mức đáy $0{,}3\text{ V}$, dao động đối xứng giả tạo quanh vạch $0\text{ V}$ (từ âm sang dương)</td>
+<td>Tụ ghép <code>AC</code> của dao động ký chặn thành phần một chiều trung bình $\approx +7\text{ V}$ của xung vuông đơn cực $0{,}3\text{–}12\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 1 (<code>Bảng A9-B1</code>):</strong> <em>"Dựa theo kết quả thu được. Nhận xét về đặc điểm hoạt động của bộ liên kết quang."</em><ul>
+<li><strong>Trả lời:</strong> Bộ liên kết quang chỉ bắt đầu dẫn ở bán kỳ dương khi điện áp vào vượt qua ngưỡng sụt áp thuận của LED hồng ngoại ($V_{\text{in}} \gtrsim 1{,}3\text{ V}$ đỉnh, tức $\sim 2{,}6\text{–}3\text{ V}_{\text{pp}}$); trước ngưỡng này, lối ra giữ nguyên $+12\text{ V}$. Khi biên độ vào tăng qua $\sim 1{,}55\text{ V}$ đỉnh ($3{,}1\text{ V}_{\text{pp}}$), phototransistor thứ cấp nhanh chóng chuyển sang bão hòa sâu ($V_{\text{OUT1}} \approx 0{,}3\text{ V}$) nhờ điện trở tải lớn $R_{2} = 220\text{ k}\Omega$, biến tín hiệu sin vào thành xung vuông biên độ cố định $11{,}7\text{ V}$ có độ rộng mức thấp tăng dần tới $50\%$ chu kỳ — phù hợp để truyền xung đồng bộ pha cách ly điện hoàn toàn giữa sơ cấp và thứ cấp.</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<p>Không có câu đề cương riêng cho mảng <code>A9-1</code>; kiến thức về ngưỡng chuyển trạng thái tại $V_{\text{AC}} \approx 1{,}3\text{ V}$, vai trò bảo vệ của <code>D2</code>, khả năng cách ly và tạo xung vuông đồng bộ là nền tảng trực tiếp cho khối đầu vào của mạch <a href="A9-4_ly_thuyet.html" class="wiki" data-id="bai/9/A9-4_ly_thuyet">điều khiển đồng bộ Thyristor</a> (<code>Câu 2-Bài 9</code>).</p>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao trong chú ý của tài liệu thực hành lại nhấn mạnh việc nối đất máy hiện sóng ở hai chế độ nguồn vào khác nhau?</strong><ul>
+<li>Hai kẹp đất của <code>CH1</code> và <code>CH2</code> trên dao động ký thông mạch trực tiếp với nhau bên trong vỏ máy. Khi sơ cấp nối lưới điện xoay chiều $220\text{ V}$ không cách ly, kẹp đất <code>CH1</code> vào <code>VAC2</code> và <code>CH2</code> vào <code>GND</code> sẽ nối tắt hoàn toàn lớp cách ly $5000\text{ V}$ của <code>4N35</code> và gây ngắn mạch lưới điện. Ở bài đo <code>A9-1</code> dùng máy phát tín hiệu cách ly (hoặc biến áp cách ly $\sim 9\text{ V}$ ở <code>A9-4</code>) nên cho phép nối chung đất để quan sát đồng thời hai kênh.</li>
+<li><em>Từ khóa cần nói:</em> đất chung vỏ BNC, phá vỡ cách ly $5000\text{ V}_{\text{RMS}}$, máy phát / biến áp cách ly.</li>
+</ul>
+</li>
+<li><strong>Tại sao điện áp ngưỡng sụt áp của <code>OUT1</code> lại nằm quanh $V_{\text{AC}} \approx 1{,}3\text{ V}$ chứ không phải $0{,}7\text{ V}$ như diode silic thông thường?</strong><ul>
+<li>Phần phát của <code>4N35</code> là LED hồng ngoại bán dẫn hợp chất GaAs có năng lượng vùng cấm lớn hơn silic ($\approx 1{,}42\text{ eV}$ so với $1{,}12\text{ eV}$), nên điện áp mở thuận điển hình đạt $V_{F} \approx 1{,}2\text{–}1{,}3\text{ V}$ (cao hơn diode Si $0{,}7\text{ V}$ nhưng thấp hơn LED đỏ/lục nhìn thấy $1{,}8\text{–}2{,}2\text{ V}$).</li>
+<li><em>Từ khóa cần nói:</em> LED hồng ngoại GaAs, $V_{F} \approx 1{,}3\text{ V}$, vùng cấm lớn hơn Si.</li>
+</ul>
+</li>
+<li><strong>Trên <code>A9-1</code>, chân $6$ (<code>Base</code>) của <code>4N35</code> để hở có lợi và có hại gì so với việc nối một điện trở thoát xuống chân $4$ (<code>Emitter</code>)?</strong><ul>
+<li>Để hở chân $6$ giúp toàn bộ dòng quang điện $I_{\text{ph}}$ đi vào khuếch đại qua base, giữ hệ số truyền đạt $\text{CTR}$ lớn nhất và giúp mạch bão hòa sớm ở dòng sơ cấp thấp ($\sim 53\ \mu\text{A}$). Ngược lại, nhược điểm là độ ổn định nhiệt và tốc độ tắt kém hơn vì hạt dẫn dư trong base không có đường thoát nhanh ra ngoài; ở tần số lưới $50\text{ Hz}$ nhược điểm tốc độ này hoàn toàn không ảnh hưởng.</li>
+<li><em>Từ khóa cần nói:</em> tối đa hóa $\text{CTR}$, thoát điện tích base, đánh đổi độ lợi và tốc độ/nhiệt độ.</li>
+</ul>
+</li>
+<li><strong>Nếu nâng tần số máy phát từ $50\text{ Hz}$ lên $50\text{ kHz}$ ($V_{\text{pp}} = 10\text{ V}$), dạng xung ở <code>OUT1</code> thay đổi thế nào?</strong><ul>
+<li>Với điện trở kéo $R_{2} = 220\text{ k}\Omega$ lớn kết hợp điện dung collector–base của phototransistor (cộng điện dung đầu dò dao động ký $\sim 15\text{–}100\text{ pF}$), hằng số thời gian sườn lên khi phototransistor tắt kéo dài tới hàng chục micro-giây. Tại $50\text{ kHz}$ (chu kỳ $20\ \mu\text{s}$), sườn lên bị vát nghiêng thành dạng răng cưa và không còn chạm kịp $+12\text{ V}$ trước xung kế tiếp.</li>
+<li><em>Từ khóa cần nói:</em> hằng số thời gian $R_{2}C_{cb}$, sườn lên chậm khi $R_{2} = 220\text{ k}\Omega$, băng thông hẹp.</li>
+</ul>
+</li>
+<li><strong>Diode <code>D2</code> (<code>1N4148</code>) có đóng góp vào việc tạo xung vuông ở <code>OUT1</code> không nếu xét trên một lưới điện $220\text{ V}$ chỉnh nhỏ?</strong><ul>
+<li>Về dạng sóng thứ cấp ở bán kỳ âm, dù có hay không có <code>D2</code> thì LED vẫn tắt và <code>OUT1</code> vẫn ở $+12\text{ V}$; nhưng nếu không có <code>D2</code>, LED sẽ bị đánh thủng phá hủy vĩnh viễn ngay từ bán kỳ âm đầu tiên vượt $-6\text{ V}$. Nhờ <code>D2</code> dẫn thoát dòng ở bán kỳ âm, <code>R1</code> gánh toàn bộ điện áp âm dư để bảo vệ LED hoạt động bền vững.</li>
+<li><em>Từ khóa cần nói:</em> bảo vệ đánh thủng ngược $V_{R} = 6\text{ V}$, ghim ở $-0{,}7\text{ V}$, <code>R1</code> gánh áp dư.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Cách đọc giá trị cột <code>Biên độ vào</code> trong <code>Bảng A9-B1</code>:</strong> Vì bước ngay trước bảng yêu cầu đặt máy phát <em>"biên độ $2\text{ V}$ đỉnh–đỉnh"</em>, bảng mục 4.1 tính theo điện áp đỉnh–đỉnh $V_{\text{pp}} = 2, 3, 4, 6, 8, 10\text{ V}$ (tức biên độ đỉnh $1{,}0 \to 5{,}0\text{ V}$), làm lộ rõ ranh giới chưa dẫn ở $2\text{ V}_{\text{pp}}$ và bắt đầu sụt áp quanh $3\text{ V}_{\text{pp}}$ ($V_{m} = 1{,}50\text{ V} &gt; 1{,}30\text{ V}$). Nếu máy phát hiển thị theo biên độ đỉnh $V_{m}$ hoặc giá trị hiệu dụng $V_{\text{rms}}$, ngay từ mức $2\text{ V}$ tín hiệu đỉnh đã vượt $1{,}55\text{ V}$ nên <code>OUT1</code> sẽ bão hòa thành xung vuông ngay từ hàng đầu tiên.</li>
+<li><strong>Độ rộng thực tế của điểm chuyển $\text{CTR}$:</strong> Thông số $\text{CTR}_{\min} = 100\%$ của <code>4N35</code> đo tại $I_{F} = 10\text{ mA}$; ở dòng nhỏ quanh $50\ \mu\text{A}$ thực tế $\text{CTR}$ của linh kiện có thể thấp hơn hoặc cao hơn $100\%$ tùy lô sản xuất, khiến ngưỡng sụt sâu dao động nhẹ trong khoảng $V_{m} \approx 1{,}3\text{–}1{,}8\text{ V}$.</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 9</h2><ul><li><strong class="hien-mach">A9-1 · Bộ liên kết quang</strong></li><li><a href="A9-2.html" class="wiki" data-id="bai/9/A9-2_ly_thuyet">A9-2 · Khảo sát đặc tuyến I–V của Thyristor và Triac</a></li><li><a href="A9-4.html" class="wiki" data-id="bai/9/A9-4_ly_thuyet">A9-4 · Mạch điều khiển đồng bộ Thyristor theo góc pha</a></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A9-2 · Khảo sát đặc tuyến I–V của Thyristor và Triac</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A9-2</div><h1>A9-2 · Khảo sát đặc tuyến I–V của Thyristor và Triac</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b9/A9-2/ly_thuyet">A9-2 · Khảo sát đặc tuyến I–V của Thyristor và Triac</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-9-1">Câu 1-Bài 9</h4>
+<blockquote>
+<p><strong>Câu 1-Bài 9</strong><br>
+a) Phần thực hành: Đo đặc trưng I-V của triac hoặc thyristor.<br>
+b) Giải thích đặc tuyến I-V đo được và nêu vai trò của tín hiệu điều khiển tại G.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp nguồn $\pm 12\text{ V}$ cho <code>A9-2</code>; mắc ba đồng hồ: ampe kế tại <code>mA (G)</code>, ampe kế tại <code>mA (E)</code> và vôn kế tại <code>V</code>. Nối nguồn điều chỉnh $0 \dots \pm 15\text{ V}$ (đang ở $0\text{ V}$) vào chốt <code>V</code>.</li>
+<li><strong>Nếu đo Thyristor:</strong> nối <code>A9-2</code> sang <code>THYRYSTOR</code> (<code>A9-5</code>) theo <code>G–G, E–A, F–K</code>. Kiểm tra $I_{G} &lt; 0$ (SCR khóa), sau đó đặt hai mức $I_{(G)1} &lt; I_{(G)2}$ dương để quét $0 \dots +15\text{ V}$ ghi <code>Bảng A9-B2</code> và <code>A9-B3</code> (nhớ hạ nguồn <code>V</code> về $0\text{ V}$ trước khi đổi mức $I_{G}$), rồi thử kích xung sau khi tháo nguồn $\pm 12\text{ V}$.</li>
+<li><strong>Nếu đo Triac:</strong> nối <code>A9-2</code> sang <code>TRIAC</code> (<code>A9-5</code>) theo <code>G–G, E–T1, F–T2</code>. Lần lượt quét nguồn dương $0 \dots +15\text{ V}$ với $I_{G} &lt; 0$ (<code>Bảng A9-B4</code>, Q-II) và $I_{G} &gt; 0$ (<code>Bảng A9-B5</code>, Q-I); rồi đổi sang nguồn âm $0 \dots -15\text{ V}$ với $I_{G} &lt; 0$ (<code>Bảng A9-B6</code>, Q-III) và $I_{G} &gt; 0$ (<code>Bảng A9-B7</code>, Q-IV); vẽ đặc tuyến cả hai phía và thử kích xung.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích đặc tuyến $I\text{–}V$ và vai trò tín hiệu tại <code>G</code>:</strong><ul>
+<li><em>Đặc tuyến $I\text{–}V$:</em> Với Thyristor, đồ thị nằm ở góc phần tư thứ nhất: từ $0$ đến $V_{BO}(I_{G})$, SCR khóa ($I_{A} \approx 0, U_{AK} = V$); vượt $V_{BO}(I_{G})$, tiếp giáp giữa $J_{2}$ sập chốt sang bão hòa ($U_{AK} \approx 1\text{ V}$) và dòng nhảy vọt theo đường tải $(V - 1)/R_{4}$. Với Triac, đặc tuyến đối xứng hai chiều ở góc phần tư I và III (dẫn cả hai chiều với sụt áp $\pm 1\text{ V}$ khi kích mở).</li>
+<li><em>Vai trò tín hiệu điều khiển tại <code>G</code>:</em> Dòng kích tại <code>G</code> bơm hạt dẫn vào lớp điều khiển để kích hoạt hồi tiếp dương ($\alpha_{1} + \alpha_{2} \to 1$), làm hạ mạnh điện áp chuyển tiếp mở $V_{BO}$ từ hàng trăm vôn xuống chỉ còn vài vôn (càng tăng $|I_{G}|$, điểm gập càng lùi sát về trục tung). Ở Triac, cực tính và độ lớn của $I_{G}$ quyết định độ nhạy của $4$ góc phần tư (Q-I, Q-II, Q-III nhạy hơn hẳn Q-IV). Sau khi linh kiện đã chốt dẫn, tín hiệu tại <code>G</code> mất hoàn toàn khả năng khóa mạch.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Khi đã kích mở SCR trên <code>A9-2</code>, tại sao vặn <code>P1</code> về $0$ hoặc sang vùng dòng cổng âm ($I_{G} &lt; 0$) mà dòng tải <code>mA (E)</code> vẫn không đổi?</strong><ul>
+<li>Vì khi SCR đã chốt dẫn, vòng hồi tiếp dương giữa hai transistor tương đương bên trong (<code>T1</code> PNP và <code>T2</code> NPN) tự nuôi nhau với $\alpha_{1} + \alpha_{2} \ge 1$ nhờ dòng tải $I_{A}$ gấp nhiều lần dòng cổng nhỏ bé. Cực <code>G</code> chỉ điều khiển được quá trình <em>mở</em>; muốn <em>khóa</em> SCR trong mạch DC trên <code>A9-2</code>, bắt buộc phải vặn nguồn <code>V</code> về gần $0\text{ V}$ để hạ dòng $I_{A}$ xuống dưới dòng duy trì $I_{H}$.</li>
+<li><em>Từ khóa cần nói:</em> tự chốt (latching), vòng hồi tiếp dương $\alpha_{1} + \alpha_{2} \ge 1$, hạ $I_{A} &lt; I_{H}$.</li>
+</ul>
+</li>
+<li><strong>Nếu sinh viên ghi nhầm cột điện áp nguồn ngoài $V$ ($0 \dots +15\text{ V}$) thay cho số chỉ của vôn kế tại chốt <code>V</code> thì đồ thị $I\text{–}V$ thu được sẽ biến dạng ra sao?</strong><ul>
+<li>Trước khi SCR mở thì $U_{AK} = V$, nhưng ngay khi SCR mở thì sụt áp trên SCR tụt mạnh xuống $\approx 1{,}0\text{ V}$ còn phần dư $V - 1{,}0\text{ V}$ rơi trên trở hạn dòng $R_{4}$. Nếu lấy nhầm $V$ làm trục hoành $U_{AK}$, đồ thị sẽ mất hoàn toàn đoạn gập ngược (vùng điện trở âm) mà đi chéo lên theo đường thẳng của $R_{4}$.</li>
+<li><em>Từ khóa cần nói:</em> sụt áp trên $R_{4}$, gập lùi về $1{,}0\text{ V}$, vùng điện trở vi phân âm.</li>
+</ul>
+</li>
+<li><strong>Phân biệt dòng kích $I_{GT}$, dòng chốt $I_{L}$ và dòng duy trì $I_{H}$ — tại sao luôn có $I_{L} &gt; I_{H}$?</strong><ul>
+<li>$I_{GT}$ là dòng tối thiểu ở <em>cực cổng <code>G</code></em> để kích phát dẫn, còn $I_{L}$ và $I_{H}$ là dòng ở <em>cực chính Anode</em>. $I_{L}$ (dòng chốt) là dòng tải tối thiểu phải đạt ngay lúc xung cổng vừa dứt để SCR không tắt lại khi chuyển từ TẮT sang BẬT; $I_{H}$ (dòng duy trì) là ngưỡng dòng tải tối thiểu để giữ SCR tiếp tục dẫn khi đã bão hòa ổn định (từ BẬT về TẮT). Khi vừa khởi phát dẫn, mật độ hạt dẫn chưa lan hết tiết diện nên cần dòng cao hơn ($I_{L} \approx 2\text{–}3\,I_{H}$).</li>
+<li><em>Từ khóa cần nói:</em> $I_{GT}$ ở cổng, $I_{L}$ chuyển tắt $\to$ bật, $I_{H}$ chuyển bật $\to$ tắt, $I_{L} &gt; I_{H}$.</li>
+</ul>
+</li>
+<li><strong>Trong <code>4</code> góc phần tư kích Triac (<code>Bảng A9-B4..B7</code>), vì sao góc phần tư IV (<code>Bảng A9-B7</code>) kém nhạy nhất và trong thiết kế thực tế người ta tránh nó như thế nào?</strong><ul>
+<li>Ở góc phần tư IV ($U_{T} &lt; 0, I_{G} &gt; 0$, theo quy ước <code>T2</code> làm gốc), cực cổng dương bơm hạt dẫn ở vùng khuếch tán <code>N4</code> nằm xa vùng chuyển tiếp chính <code>P1-N2</code> của nhánh SCR ngược; hạt thiểu số phải di chuyển quãng đường dài và bị tái hợp mất nhiều trước khi gây thác lũ nên cần $I_{GT}$ gấp $2\text{–}4$ lần các góc khác. Trong mạch vi điều khiển thực tế, người ta nối nguồn sao cho cổng luôn <em>hút dòng âm</em> ($I_{G} &lt; 0$) ở cả hai nửa chu kỳ để Triac chỉ làm việc ở cặp Q-II và Q-III.</li>
+<li><em>Từ khóa cần nói:</em> mồi cổng xa, tỷ lệ tái hợp cao, ưu tiên cặp Q-I/Q-III hoặc Q-II/Q-III.</li>
+</ul>
+</li>
+<li><strong>Tại sao cùng cấu trúc bán dẫn điều khiển được cả hai nửa chu kỳ, nhưng trong tải cảm lớn công nghiệp người ta vẫn dùng hai SCR rời đấu song song ngược thay cho một Triac?</strong><ul>
+<li>Do hai nhánh SCR của Triac dùng chung một đơn tinh thể silic nên tại điểm dòng tải qua không, điện áp nguồn xoay chiều đã nhảy vọt lên chiều ngược lại; tốc độ biến thiên áp chuyển mạch $dV/dt$ lớn dễ làm các hạt dẫn dư từ nửa chu kỳ trước kích mở nhầm luôn nhánh SCR kia khiến Triac mất điều khiển. Hai SCR rời tách biệt hoàn toàn về khối silic và cho khả năng chịu dòng, tản nhiệt cao hơn nhiều.</li>
+<li><em>Từ khóa cần nói:</em> chung tinh thể silic, $dV/dt$ chuyển mạch, hạt dẫn dư ở tải cảm.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

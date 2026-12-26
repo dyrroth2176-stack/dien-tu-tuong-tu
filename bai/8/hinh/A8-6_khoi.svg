@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="777.293333pt" height="360.434812pt" viewBox="0 0 777.293333 360.434812" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-08T13:37:02.629122</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 360.434812 
+L 777.293333 360.434812 
+L 777.293333 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 641.079667 256.793146 
+L 136.213667 256.793146 
+" clip-path="url(#p8675c7a8f4)" style="fill: none; stroke: #ba7517; stroke-width: 1.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 53.4265 193.820612 
+L 219.000833 193.820612 
+Q 226.600967 193.820612 226.600967 186.220479 
+L 226.600967 121.076479 
+Q 226.600967 113.476346 219.000833 113.476346 
+L 53.4265 113.476346 
+Q 45.826367 113.476346 45.826367 121.076479 
+L 45.826367 186.220479 
+Q 45.826367 193.820612 53.4265 193.820612 
+z
+" clip-path="url(#p8675c7a8f4)" style="fill: #f3f7fc; stroke: #185fa5; stroke-width: 1.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 308.573833 193.820612 
+L 468.7195 193.820612 
+Q 476.319633 193.820612 476.319633 186.220479 
+L 476.319633 121.076479 
+Q 476.319633 113.476346 468.7195 113.476346 
+L 308.573833 113.476346 
+Q 300.9737 113.476346 300.9737 121.076479 
+L 300.9737 186.220479 
+Q 300.9737 193.820612 308.573833 193.820612 
+z
+" clip-path="url(#p8675c7a8f4)" style="fill: #f6f5fc; stroke: #534ab7; stroke-width: 1.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 558.2925 193.820612 
+L 723.866833 193.820612 
+Q 731.466967 193.820612 731.466967 186.220479 
+L 731.466967 121.076479 
+Q 731.466967 113.476346 723.866833 113.476346 
+L 558.2925 113.476346 
+Q 550.692367 113.476346 550.692367 121.076479 
+L 550.692367 186.220479 
+Q 550.692367 193.820612 558.2925 193.820612 
+z
+" clip-path="url(#p8675c7a8f4)" style="fill: #f2faf8; stroke: #0f6e56; stroke-width: 1.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'DejaVu Sans', 'Arial', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #222220" x="388.646667" y="18.074813" transform="rotate(-0 388.646667 18.074813)">Sơ đồ khối chức năng mảng A8-6 (Máy phát hàm dùng 3 KĐTT LM741)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'DejaVu Sans', 'Arial', 'Liberation Sans', sans-serif; fill: #222220" transform="translate(70.095026 150.483755)">1. Trigger Schmitt &amp; AMP</text>
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'DejaVu Sans', 'Arial', 'Liberation Sans', sans-serif; fill: #222220" transform="translate(123.585284 161.645571)">(IC1)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans', 'Arial', 'Liberation Sans', sans-serif; fill: #5f5e5a" transform="translate(79.027315 211.81546)">IC1 (LM741); R1, R2 = 2 kΩ</text>
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans', 'Arial', 'Liberation Sans', sans-serif; fill: #5f5e5a" transform="translate(72.723854 221.919088)">P1 = 10 kΩ (đặt ngưỡng ±Vm)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'DejaVu Sans', 'Arial', 'Liberation Sans', sans-serif; fill: #222220" transform="translate(341.622815 151.007606)">2. Khuếch đại đảo</text>
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'DejaVu Sans', 'Arial', 'Liberation Sans', sans-serif; fill: #222220" transform="translate(343.665909 162.169423)">(IC2, Av2 = −2,2)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans', 'Arial', 'Liberation Sans', sans-serif; fill: #5f5e5a" transform="translate(336.98176 211.81546)">IC2 (LM741); R3 = 10 kΩ</text>
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans', 'Arial', 'Liberation Sans', sans-serif; fill: #5f5e5a" transform="translate(338.301979 221.777729)">R5 = 22 kΩ; R4 = 10 kΩ</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'DejaVu Sans', 'Arial', 'Liberation Sans', sans-serif; fill: #222220" transform="translate(580.333229 150.669755)">3. Bộ tích phân &amp; FREQ</text>
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'DejaVu Sans', 'Arial', 'Liberation Sans', sans-serif; fill: #222220" transform="translate(628.451284 161.831571)">(IC3)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans', 'Arial', 'Liberation Sans', sans-serif; fill: #5f5e5a" transform="translate(589.796042 211.81546)">IC3 (LM741); P2 = 10 kΩ</text>
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans', 'Arial', 'Liberation Sans', sans-serif; fill: #5f5e5a" transform="translate(577.748721 221.777729)">R6 = 4,7 kΩ; C1 = 0,47 µF; R7</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 228.602821 153.648479 
+Q 263.787772 153.648479 297.183869 153.648479 
+" clip-path="url(#p8675c7a8f4)" style="fill: none; stroke: #185fa5; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 292.783869 151.448479 
+L 297.183869 153.648479 
+L 292.783869 155.848479 
+z
+" clip-path="url(#p8675c7a8f4)" style="fill: #185fa5; stroke: #185fa5; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 478.321487 153.648479 
+Q 513.506438 153.648479 546.902535 153.648479 
+" clip-path="url(#p8675c7a8f4)" style="fill: none; stroke: #534ab7; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 542.502535 151.448479 
+L 546.902535 153.648479 
+L 542.502535 155.848479 
+z
+" clip-path="url(#p8675c7a8f4)" style="fill: #534ab7; stroke: #534ab7; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 513.506 156.634246 
+C 514.297835 156.634246 515.057344 156.319647 515.617256 155.759735 
+C 516.177167 155.199823 516.491767 154.440314 516.491767 153.648479 
+C 516.491767 152.856645 516.177167 152.097135 515.617256 151.537223 
+C 515.057344 150.977312 514.297835 150.662712 513.506 150.662712 
+C 512.714165 150.662712 511.954656 150.977312 511.394744 151.537223 
+C 510.834833 152.097135 510.520233 152.856645 510.520233 153.648479 
+C 510.520233 154.440314 510.834833 155.199823 511.394744 155.759735 
+C 511.954656 156.319647 512.714165 156.634246 513.506 156.634246 
+z
+" clip-path="url(#p8675c7a8f4)" style="fill: #222220; stroke: #222220; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 513.506 151.646029 
+Q 513.506 107.502375 513.506 65.147575 
+" clip-path="url(#p8675c7a8f4)" style="fill: none; stroke: #534ab7; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 511.306 69.547575 
+L 513.506 65.147575 
+L 515.706 69.547575 
+z
+" clip-path="url(#p8675c7a8f4)" style="fill: #534ab7; stroke: #534ab7; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 641.079667 195.823924 
+Q 641.079667 249.737064 641.079667 301.86135 
+" clip-path="url(#p8675c7a8f4)" style="fill: none; stroke: #0f6e56; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 643.279667 297.46135 
+L 641.079667 301.86135 
+L 638.879667 297.46135 
+z
+" clip-path="url(#p8675c7a8f4)" style="fill: #0f6e56; stroke: #0f6e56; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 641.079667 259.778912 
+C 641.871501 259.778912 642.631011 259.464313 643.190923 258.904402 
+C 643.750834 258.34449 644.065433 257.58498 644.065433 256.793146 
+C 644.065433 256.001311 643.750834 255.241802 643.190923 254.68189 
+C 642.631011 254.121978 641.871501 253.807379 641.079667 253.807379 
+C 640.287832 253.807379 639.528322 254.121978 638.968411 254.68189 
+C 638.408499 255.241802 638.0939 256.001311 638.0939 256.793146 
+C 638.0939 257.58498 638.408499 258.34449 638.968411 258.904402 
+C 639.528322 259.464313 640.287832 259.778912 641.079667 259.778912 
+z
+" clip-path="url(#p8675c7a8f4)" style="fill: #222220; stroke: #222220; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 136.213667 254.790662 
+Q 136.213667 225.304811 136.213667 197.607814 
+" clip-path="url(#p8675c7a8f4)" style="fill: none; stroke: #ba7517; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 134.013667 202.007814 
+L 136.213667 197.607814 
+L 138.413667 202.007814 
+z
+" clip-path="url(#p8675c7a8f4)" style="fill: #ba7517; stroke: #ba7517; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans', 'Arial', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #185fa5" x="263.787333" y="140.73415" transform="rotate(-0 263.787333 140.73415)">±Vm</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans', 'Arial', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #534ab7" x="513.506" y="140.910494" transform="rotate(-0 513.506 140.910494)">01 (vuông)</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans', 'Arial', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #534ab7" x="554.221" y="89.542348" transform="rotate(-0 554.221 89.542348)">Chốt 01 (vuông)</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans', 'Arial', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #0f6e56" x="700.795" y="262.173948" transform="rotate(-0 700.795 262.173948)">Chốt 02 (tam giác)</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans', 'Arial', 'Liberation Sans', sans-serif; text-anchor: middle; fill: #ba7517" x="388.646667" y="272.490477" transform="rotate(-0 388.646667 272.490477)">Sóng tam giác 02 hồi tiếp về chân 2 (−) IC1</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8675c7a8f4">
+   <rect x="8.64" y="26.074813" width="760.013333" height="325.72"/>
+  </clipPath>
+ </defs>
+</svg>

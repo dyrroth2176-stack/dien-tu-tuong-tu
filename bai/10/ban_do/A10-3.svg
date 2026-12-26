@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1325" font-family="Arial, sans-serif">
+  <!-- Bo A10-3 · FULLWAVE DEMODULATOR (vẽ lại theo ảnh Bai 10/Ly thuyet/hinh/A10-3_bo.png). -->
+  <defs>
+    <filter id="A10-3-bong" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="2" dy="3" stdDeviation="2.2" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+    <radialGradient id="A10-3-kim" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#f4f6f7"/><stop offset=".55" stop-color="#b9c0c5"/><stop offset="1" stop-color="#6d767c"/>
+    </radialGradient>
+    <linearGradient id="A10-3-than-rh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e2bd"/><stop offset=".5" stop-color="#dcc18e"/><stop offset="1" stop-color="#b99c66"/>
+    </linearGradient>
+    <linearGradient id="A10-3-than-d" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f59e42"/><stop offset=".5" stop-color="#d96b1b"/><stop offset="1" stop-color="#9a3412"/>
+    </linearGradient>
+    <radialGradient id="A10-3-gom" cx="38%" cy="32%" r="68%">
+      <stop offset="0" stop-color="#ffe082"/><stop offset=".55" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/>
+    </radialGradient>
+    <linearGradient id="A10-3-xfmr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff099"/><stop offset=".5" stop-color="#f5ca3b"/><stop offset="1" stop-color="#c99512"/>
+    </linearGradient>
+  </defs>
+
+  <!-- mặt bo -->
+  <rect x="8" y="8" width="984" height="1309" rx="14" fill="#f7f5ec" stroke="#1d1d1d" stroke-width="5"/>
+  <line x1="8" y1="58" x2="992" y2="58" stroke="#1d1d1d" stroke-width="4"/>
+  <text x="30" y="44" font-size="27" font-weight="700" fill="#111">FULLWAVE DEMODULATOR</text>
+  <text x="970" y="44" font-size="27" font-weight="700" fill="#111" text-anchor="end">A10-3</text>
+
+  <!-- nét mạch in -->
+  <g fill="none" stroke="#111" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M107 393 V615 H215"/>                                    <!-- AM SIGNAL IN – TF1 sơ cấp trên -->
+    <path d="M215 980 H108 V1120"/>                                    <!-- TF1 sơ cấp dưới – GND1 -->
+    <!-- nửa trên thứ cấp TF1 – D1 – thanh GND phải -->
+    <path d="M497 615 H650 M750 615 H892 V1215 H836"/>
+    <!-- điểm giữa thứ cấp TF1 (nối chập 2 chân giữa ở x=560) – nút R1||C1 -->
+    <path d="M497 705 H650"/>
+    <path d="M497 895 H560 V705"/>
+    <!-- đường ra SIGNAL OUT nhảy cầu qua dây D1 tại y=615 -->
+    <path d="M618 705 V628 A13 13 0 0 1 618 602 V255 H839"/>
+    <!-- mạch song song R1 33K || C1 470p về thanh GND phải -->
+    <path d="M618 705 V795 H705"/>
+    <path d="M775 705 H855 V795 H765"/>
+    <path d="M855 750 H892"/>
+    <!-- nửa dưới thứ cấp TF1 – D2 – GND2 -->
+    <path d="M497 980 H560 V1215 H630 M730 1215 H836"/>
+  </g>
+  <g fill="#111">
+    <circle cx="560" cy="705" r="7"/><circle cx="618" cy="705" r="7"/>
+    <circle cx="855" cy="750" r="7"/><circle cx="892" cy="750" r="7"/><circle cx="892" cy="1215" r="7"/>
+  </g>
+
+  <!-- TF1: biến áp tách pha điểm giữa -->
+  <g filter="url(#A10-3-bong)">
+    <rect x="183" y="565" width="336" height="465" rx="10" fill="url(#A10-3-xfmr)" stroke="#6d5106" stroke-width="2.5"/>
+    <rect x="195" y="577" width="312" height="441" rx="5" fill="#fcf8e3" stroke="#9e7a14" stroke-width="1.5"/>
+  </g>
+  <g fill="none" stroke="#1d1d1d" stroke-width="3">
+    <line x1="342" y1="612" x2="342" y2="982"/>
+    <line x1="360" y1="612" x2="360" y2="982"/>
+    <!-- cuộn sơ cấp (trái) -->
+    <path d="M215 615 H258 V710 A11 11 0 0 1 258 732 A11 11 0 0 1 258 754 A11 11 0 0 1 258 776 A11 11 0 0 1 258 798 A11 11 0 0 1 258 820 A11 11 0 0 1 258 842 A11 11 0 0 1 258 864 V980 H215"/>
+    <!-- nửa trên thứ cấp (phải: chân 1 – chân 2) -->
+    <path d="M497 615 H454 V642 A10 10 0 0 0 454 662 A10 10 0 0 0 454 682 V705 H497"/>
+    <!-- nửa dưới thứ cấp (phải: chân 3 – chân 4) -->
+    <path d="M497 895 H454 V920 A10 10 0 0 0 454 940 A10 10 0 0 0 454 960 V980 H497"/>
+  </g>
+  <g fill="url(#A10-3-kim)" stroke="#111" stroke-width="2">
+    <circle cx="215" cy="615" r="10"/><circle cx="215" cy="980" r="10"/>
+    <circle cx="497" cy="615" r="10"/><circle cx="497" cy="705" r="10"/>
+    <circle cx="497" cy="895" r="10"/><circle cx="497" cy="980" r="10"/>
+  </g>
+  <text x="351" y="544" font-size="22" font-weight="700" text-anchor="middle" fill="#111">TF1</text>
+
+  <!-- D1 1N4148 (ngang: anode trái, cathode phải vạch đen về GND) -->
+  <g filter="url(#A10-3-bong)">
+    <circle cx="650" cy="615" r="7" fill="#111"/><rect x="743" y="608" width="14" height="14" fill="#111"/>
+    <line x1="650" y1="615" x2="750" y2="615" stroke="#9ea4a8" stroke-width="3"/>
+    <rect x="670" y="604" width="60" height="22" rx="4" fill="url(#A10-3-than-d)" stroke="#7c2d12" stroke-width="1"/>
+    <rect x="718" y="604" width="8" height="22" fill="#111"/>
+  </g>
+  <text x="700" y="568" font-size="19" font-weight="700" text-anchor="middle" fill="#111">D1</text>
+  <text x="700" y="592" font-size="18" text-anchor="middle" fill="#111">1N4148</text>
+
+  <!-- R1 33K (ngang): cam cam cam, nhũ vàng -->
+  <g filter="url(#A10-3-bong)">
+    <circle cx="650" cy="705" r="7" fill="#111"/><circle cx="775" cy="705" r="7" fill="#111"/>
+    <line x1="650" y1="705" x2="775" y2="705" stroke="#9ea4a8" stroke-width="3"/>
+    <rect x="678" y="694" width="70" height="22" rx="10" fill="url(#A10-3-than-rh)" stroke="#8a7146" stroke-width="1"/>
+    <rect x="688" y="694" width="6" height="22" fill="#ef6c00"/><rect x="699" y="694" width="6" height="22" fill="#ef6c00"/>
+    <rect x="710" y="694" width="6" height="22" fill="#ef6c00"/><rect x="730" y="694" width="5" height="22" fill="#c9a227"/>
+  </g>
+  <text x="713" y="676" font-size="19" font-weight="700" text-anchor="middle" fill="#111">R1</text>
+  <text x="713" y="742" font-size="18" text-anchor="middle" fill="#111">33K</text>
+
+  <!-- C1 470p (tụ gốm đặt ngang song song R1) -->
+  <g filter="url(#A10-3-bong)">
+    <circle cx="705" cy="795" r="6" fill="#111"/><circle cx="765" cy="795" r="6" fill="#111"/>
+    <circle cx="735" cy="795" r="24" fill="url(#A10-3-gom)" stroke="#7c3d06" stroke-width="1.5"/>
+    <ellipse cx="728" cy="788" rx="6.5" ry="3.8" transform="rotate(-30 728 788)" fill="#fff" opacity=".45"/>
+  </g>
+  <text x="735" y="846" font-size="18" text-anchor="middle" fill="#111">C1</text>
+  <text x="735" y="870" font-size="18" text-anchor="middle" fill="#111">470p</text>
+
+  <!-- D2 1N4148 (ngang dưới đáy: anode trái, cathode phải vạch đen về GND2) -->
+  <g filter="url(#A10-3-bong)">
+    <circle cx="630" cy="1215" r="7" fill="#111"/><rect x="723" y="1208" width="14" height="14" fill="#111"/>
+    <line x1="630" y1="1215" x2="730" y2="1215" stroke="#9ea4a8" stroke-width="3"/>
+    <rect x="650" y="1204" width="60" height="22" rx="4" fill="url(#A10-3-than-d)" stroke="#7c2d12" stroke-width="1"/>
+    <rect x="698" y="1204" width="8" height="22" fill="#111"/>
+  </g>
+  <text x="680" y="1166" font-size="19" font-weight="700" text-anchor="middle" fill="#111">D2</text>
+  <text x="680" y="1190" font-size="18" text-anchor="middle" fill="#111">1N4148</text>
+
+  <!-- chốt cắm -->
+  <g font-size="25" font-weight="700" fill="#111" text-anchor="middle">
+    <text x="236" y="330">AM SIGNAL IN</text>
+    <text x="108" y="1205">GND</text>
+    <text x="752" y="176">SIGNAL OUT</text>
+    <text x="836" y="1142">GND</text>
+  </g>
+  <g data-chot="IN" filter="url(#A10-3-bong)"><circle cx="107" cy="393" r="19" fill="url(#A10-3-kim)" stroke="#2b2b2b" stroke-width="2"/><circle cx="107" cy="393" r="7" fill="#151515"/></g>
+  <g data-chot="GND1" filter="url(#A10-3-bong)"><circle cx="108" cy="1120" r="19" fill="url(#A10-3-kim)" stroke="#2b2b2b" stroke-width="2"/><circle cx="108" cy="1120" r="7" fill="#151515"/></g>
+  <g data-chot="OUT" filter="url(#A10-3-bong)"><circle cx="839" cy="255" r="19" fill="url(#A10-3-kim)" stroke="#2b2b2b" stroke-width="2"/><circle cx="839" cy="255" r="7" fill="#151515"/></g>
+  <g data-chot="GND2" filter="url(#A10-3-bong)"><circle cx="836" cy="1215" r="19" fill="url(#A10-3-kim)" stroke="#2b2b2b" stroke-width="2"/><circle cx="836" cy="1215" r="7" fill="#151515"/></g>
+</svg>

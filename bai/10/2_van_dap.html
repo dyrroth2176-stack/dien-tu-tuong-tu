@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 2-Bài 10 · Khảo sát mạch điều biên</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Câu 2-Bài 10 · Vấn đáp</div><h1>Khảo sát mạch điều biên</h1><ul class="de-cau"><li><b>a)</b> Phần thực hành: Khảo sát mạch điều biên trong sơ đồ A10-2 và giải điều biên trong sơ đồ A10-3</li><li><b>b)</b> Giải thích nguyên lý hoạt động của từng sơ đồ và vai trò các linh kiện trong sơ đồ.</li><li><b>c)</b> Câu hỏi tùy chọn của cán bộ hỏi thi.</li></ul><p class="mach-cau">Mạch trên bo: <a target="_top" href="../../index.html#b10/A10-2/ly_thuyet">A10-2 · Bộ điều biên AM dùng transistor</a> hoặc <a target="_top" href="../../index.html#b10/A10-3/ly_thuyet">A10-3 · Mạch giải điều chế biên độ (tách sóng đường bao toàn sóng)</a>. Lý thuyết của mạch xem ở chế độ Lý thuyết.</p></section><article>
+<blockquote>
+<p>Mạch <code>A10-2</code>, <code>A10-3</code> · <a href="A10-2_ly_thuyet.html" class="wiki" data-id="bai/10/A10-2_ly_thuyet">Lý thuyết A10-2</a> · <a href="A10-2_lab.html" class="wiki" data-id="bai/10/A10-2_lab">Lab A10-2</a> · <a href="A10-3_ly_thuyet.html" class="wiki" data-id="bai/10/A10-3_ly_thuyet">Lý thuyết A10-3</a> · <a href="A10-3_lab.html" class="wiki" data-id="bai/10/A10-3_lab">Lab A10-3</a></p>
+</blockquote>
+<h2>1. Ý chính</h2>
+<ul>
+<li><code>A10-2</code> là bộ <a href="../../Khai%20niem/Dieu_bien_AM.html" class="wiki" data-id="Khai niem/Dieu_bien_AM">điều biên AM</a> <strong>điều chế cực base</strong> dùng transistor NPN <code>T1</code> (<code>2SC1815</code>, nguồn <code>+12V</code>), vừa trộn tần phi tuyến vừa khuếch đại nên cho sóng AM biên độ lớn ($\ge 2\text{ V}_{pp}$) lái tốt <code>A10-3</code>.</li>
+<li>Cầu phân áp $R_{1} = 33\text{ k}\Omega$ – $R_{2} = 1{,}4\text{ k}\Omega$ đặt $V_{BB} \approx 0{,}488\text{ V}$ sát ngưỡng dẫn, cực emitter nối thẳng <code>GND</code> nên độ nhạy cao: chỉ cấp âm tần <strong>$20\text{ mV}_{pp}$</strong> cùng sóng mang $600\text{ mV}_{pp}$ tại đỉnh cộng hưởng $f_{0}$ ($\approx 500{,}6\text{ kHz}$ ước lượng).</li>
+<li>Cụm $R_{2} = 1{,}4\text{ k}\Omega \parallel C_{2} = 0{,}01\ \mu\text{F}$ dưới thứ cấp $L_{2}$ (<code>TF1</code>) giữ thế tĩnh $V_{BB}$ và giữ âm tần $1\text{ kHz}$ ($|X_{C2}| \approx 15{,}9\text{ k}\Omega$), đồng thời nối tắt cao tần $500\text{ kHz}$ xuống đất ($|X_{C2}| \approx 31{,}8\ \Omega$).</li>
+<li>Trên ảnh bo <code>A10-2</code> (trang 166) có hai điện trở cùng in trùng tên <code>R1</code> (<code>R1 33K</code> lên <code>+12V</code> và <code>R1 10K</code> nối tiếp vào base <code>T1</code>), còn sơ đồ trang 167 chỉ vẽ <code>R1 33K</code>.</li>
+<li><code>A10-3</code> <a href="../../Khai%20niem/Tach_song_duong_bao.html" class="wiki" data-id="Khai niem/Tach_song_duong_bao">tách sóng đường bao</a> toàn sóng bằng biến áp điểm giữa <code>TF1</code>, cặp <code>1N4148</code> (<code>D1</code>, <code>D2</code>) chung cathode về <code>GND</code> và mắt lọc $33\text{ k}\Omega \parallel 470\text{ pF}$ ($\tau = 15{,}51\ \mu\text{s}$), cho đường bao <strong>cực tính âm</strong> tại <code>SIGNAL OUT</code>.</li>
+</ul>
+<h2>2. a) Phần thực hành</h2>
+<p>Làm và nói theo thứ tự:</p>
+<ol>
+<li>Cấp đúng nguồn <code>+12V</code> – <code>GND</code> cho <code>A10-2</code> (tắt nguồn trước khi đổi dây); nối chung <code>GND</code> nguồn, hai máy phát và dao động ký; đặt cả hai que đo sang nấc <strong><code>1:10</code></strong> (<code>10X</code>).</li>
+<li><strong>Dò cộng hưởng trên <code>A10-2</code>:</strong> để hở <code>TONE SIGNAL</code>, nối sin HF ($600\text{ mV}_{pp}$) vào <code>CARRIER FREQUENCY</code> – <code>GND</code> và <code>CH2</code> (<code>AC</code>) vào <code>AM OUT</code>; quét tần số HF tìm đỉnh cộng hưởng $f_{0}$ cực đại không méo.</li>
+<li><strong>Điều biên trên <code>A10-2</code>:</strong> giữ $f_{c} = f_{0}$, đưa sin LF ($1{,}00\text{ kHz}$, <strong>$20\text{ mV}_{pp}$</strong>) vào <code>TONE SIGNAL</code> và <code>CH1</code>, đặt <strong>trigger theo <code>CH1</code></strong>; tinh chỉnh biên độ HF, LF để chỉ cho cán bộ sóng AM đối xứng rõ nét ($m &lt; 1$) và đọc $A, B$ tính $m = (A - B)/(A + B)$.</li>
+<li><strong>Ghép giải điều biên sang <code>A10-3</code>:</strong> tắt nguồn, nối <code>AM OUT</code> (<code>A10-2</code>) tới <code>AM SIGNAL IN</code> (<code>A10-3</code>) và nối chung <code>GND</code>, bật nguồn; chuyển <code>CH2</code> sang <code>SIGNAL OUT</code> của <code>A10-3</code>.</li>
+<li><strong>So sánh tín hiệu khôi phục:</strong> đặt <code>CH2</code> ghép <strong><code>DC</code></strong> để chỉ đường bao <strong>cực tính âm</strong> dưới vạch $0\text{ V}$, rồi chuyển ghép <strong><code>AC</code></strong> để chỉ sóng sin âm tần đối xứng quanh $0\text{ V}$, khớp tần số $f_{m}$ và ngược pha $180^{\circ}$ với <code>CH1</code>.</li>
+</ol>
+<p>Thao tác chi tiết: <a href="A10-2_lab.html" class="wiki" data-id="bai/10/A10-2_lab">Lab A10-2</a> mục 6 và <a href="A10-3_lab.html" class="wiki" data-id="bai/10/A10-3_lab">Lab A10-3</a> mục 6.</p>
+<h2>3. b) Trả lời mẫu</h2>
+<h3>3.1 Nguyên lý</h3>
+<p>Trên <code>A10-2</code>, theo nguyên lý <a href="../../Khai%20niem/Mach_dieu_bien.html" class="wiki" data-id="Khai niem/Mach_dieu_bien">mạch điều biên</a> cực base, cầu $R_{1}$–$R_{2}$ đặt <code>T1</code> (<code>2SC1815</code>) tại $V_{BB} \approx 0{,}488\text{ V}$ sát ngưỡng dẫn, emitter nối <code>GND</code>. Sóng mang từ <code>TF1</code> (chân dưới $L_{2}$ nối đất cao tần qua $C_{2}$) cộng âm tần qua $C_{1}$ điều biến phi tuyến dòng collector, rồi khung <a href="../../Khai%20niem/Cong_huong_LC.html" class="wiki" data-id="Khai niem/Cong_huong_LC">cộng hưởng LC</a> $C_{3} \parallel L_{3}$ lọc phổ $f_{c}, f_{c} \pm f_{m}$ ra <code>AM OUT</code>.</p>
+<p>Trên <code>A10-3</code>, biến áp <code>TF1</code> tách pha cho <code>D1, D2</code> (<code>1N4148</code>) <a href="../../Khai%20niem/Chinh_luu.html" class="wiki" data-id="Khai niem/Chinh_luu">chỉnh lưu</a> toàn sóng về <code>GND</code>; mắt lọc $R_{1} \parallel C_{1}$ ($\tau = 15{,}51\ \mu\text{s}$) triệt gợn $2f_{c}$ và bám đường bao $f_{m}$, cho áp ra <strong>cực tính âm</strong> tại <code>SIGNAL OUT</code>.</p>
+<h3>3.2 Vai trò linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Vai trò</th>
+<th>Bỏ đi hoặc thay đổi thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code> (<code>2SC1815</code>, <code>A10-2</code>)</td>
+<td>Trộn tần phi tuyến cực base kiêm khuếch đại sóng AM ($f_{T} \ge 80\text{ MHz}$)</td>
+<td>Thiếu <code>+12V</code> hoặc đứt <code>T1</code>: <code>AM OUT</code> bằng $0\text{ V}$</td>
+</tr>
+<tr>
+<td>$R_{1}$ = 33 kΩ, $R_{2}$ = 1,4 kΩ (<code>A10-2</code>)</td>
+<td><a href="../../Khai%20niem/Bo_chia_ap.html" class="wiki" data-id="Khai niem/Bo_chia_ap">Bộ chia áp</a> đặt thế tĩnh $V_{BB} = 0{,}488\text{ V}$ sát ngưỡng mở <code>T1</code></td>
+<td>Đứt $R_{1}$: mất $V_{BB}$, đỉnh HF $0{,}30\text{ V}$ không mở nổi <code>T1</code>; chập $R_{2}$: ghim base về $0\text{ V}$</td>
+</tr>
+<tr>
+<td><code>R1*</code> = 10 kΩ (<code>A10-2</code>, ảnh bo)</td>
+<td>Hạn dòng đỉnh nạp B–E khi sóng mang lớn (lược bỏ ở hình trang 167)</td>
+<td>Dòng tĩnh $I_{B} \approx 0$ dưới ngưỡng nên có hay bỏ <code>10K</code> thì $V_{BB}$ không đổi</td>
+</tr>
+<tr>
+<td>$C_{1}$ = 10 µF (<code>A10-2</code>)</td>
+<td>Ghép xoay chiều âm tần ($15{,}92\ \Omega$ ở $1\text{ kHz}$) và chặn rò DC</td>
+<td>Đứt $C_{1}$: chỉ còn sóng mang sin đều, mất đường bao âm tần</td>
+</tr>
+<tr>
+<td>$C_{2}$ = 0,01 µF (<code>A10-2</code>)</td>
+<td>Thoát cao tần dưới $L_{2}$: hở ở $1\text{ kHz}$ ($15{,}92\text{ k}\Omega$), nối tắt ở $500\text{ kHz}$ ($31{,}83\ \Omega$)</td>
+<td>Đứt $C_{2}$: sóng mang chia áp qua $R_{2}$ giảm mạnh; chập $C_{2}$: ngắn mạch âm tần, $m = 0$</td>
+</tr>
+<tr>
+<td><code>TF1</code>, $C_{3}$ = 470 pF, <code>TF2</code> (<code>A10-2</code>)</td>
+<td><code>TF1</code> ghép HF; $C_{3} \parallel L_{3}$ cộng hưởng chọn $f_{c} \pm f_{m}$ và <code>TF2</code> cách ly ra <code>AM OUT</code></td>
+<td>Hở $C_{3}$: mất đỉnh cộng hưởng, ra đầy gai hài cao tần</td>
+</tr>
+<tr>
+<td><code>TF1</code>, <code>D1</code>, <code>D2</code>, $R_{1}$ = 33 kΩ, $C_{1}$ = 470 pF (<code>A10-3</code>)</td>
+<td>Tách pha, chỉnh lưu toàn sóng về <code>GND</code> và lọc đường bao cực tính âm ($\tau = 15{,}51\ \mu\text{s}$)</td>
+<td>Đứt 1 diode: thành nửa sóng; thay $C_{1} = 10\text{ nF}$: méo cắt đường chéo; hở $C_{1}$: ra xung $2f_{c}$</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tín hiệu thu được</h3>
+<p><code>AM OUT</code> (<code>A10-2</code>) cho đường bao đối xứng khi <code>TONE</code> quanh $20\text{ mV}_{pp}$; <code>SIGNAL OUT</code> (<code>A10-3</code>) ghép <code>DC</code> mang <strong>cực tính âm</strong> dưới $0\text{ V}$, còn ghép <code>AC</code> đảo pha $180^{\circ}$ với <code>CH1</code>:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Mạch</th>
+<th>Thông số</th>
+<th>Giá trị dự đoán</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A10-2</code></td>
+<td>Phân cực ($600 / 20\text{ mV}_{pp}$)</td>
+<td>$V_{BB} = 0{,}488\text{ V}$, $v_{BE,\max} = 0{,}798\text{ V}$</td>
+</tr>
+<tr>
+<td><code>A10-2</code></td>
+<td>Khung <code>TF2</code>–$C_{3}$ ($Q = 20$)</td>
+<td>$f_{0} = 500{,}6\text{ kHz}$ (<code>10X</code>: $494{,}3\text{ kHz}$), $BW = 25{,}03\text{ kHz}$</td>
+</tr>
+<tr>
+<td><code>A10-2</code></td>
+<td>AM ($V_{c,\text{out}} = 2{,}50\text{ V}, m = 0{,}50$)</td>
+<td>$A = 7{,}50\text{ V}_{pp}$, $B = 2{,}50\text{ V}_{pp}$</td>
+</tr>
+<tr>
+<td><code>A10-3</code></td>
+<td><code>SIGNAL OUT</code> <code>DC</code> ($2{,}50\text{ V}$, $m = 0{,}60$)</td>
+<td>$\tau = 15{,}51\ \mu\text{s}$; đỉnh $-3{,}30\text{ V}$, đáy $-0{,}30\text{ V}$, $V_{\text{DC}} = -1{,}80\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Đặc tính chọn lọc R2//C2, cộng hưởng collector và dạng sóng AM của A10-2" src="hinh/A10-2_dang_song.svg" /></p>
+<p><img alt="Dạng sóng tách sóng đường bao, giới hạn méo cắt chéo và đáp ứng lọc của A10-3" src="hinh/A10-3_dang_song.svg" /></p>
+<h3>3.4 Công thức viết lên giấy</h3>
+<ul>
+<li>$V_{BB} = V_{CC}\dfrac{R_{2}}{R_{1} + R_{2}},\quad f_{\text{góc}} = \dfrac{1}{2\pi R_{2}C_{2}}$ ($V_{BB}$: thế tĩnh base <code>T1</code>; $f_{\text{góc}}$: tần số phân tách âm tần–cao tần dưới $L_{2}$).</li>
+<li>$m = \dfrac{A - B}{A + B},\quad f_{0} = \dfrac{1}{2\pi\sqrt{L_{3}C_{3}}}$ ($A, B$: đỉnh–đỉnh lớn, nhỏ; $f_{0}$: tần số cộng hưởng collector <code>TF2</code>–$C_{3}$).</li>
+<li>$\dfrac{1}{2f_{c}} \ll R_{1}C_{1} \le \dfrac{\sqrt{1 - m^{2}}}{2\pi m f_{m}}$ ($\tau = R_{1}C_{1}$ của <code>A10-3</code>: chặn gợn $2f_{c}$ và tránh méo cắt đường chéo).</li>
+</ul>
+<h2>4. c) Câu hỏi thêm của cán bộ</h2><p class="goi-y">Tự trả lời trước, rồi bấm vào câu hỏi để xem đáp án.</p>
+<details class="hoi"><summary>Vì sao trên <code>A10-1</code> cấp biên độ âm tần $1{,}00\text{ V}_{pp}$ nhưng sang <code>A10-2</code> chỉ đặt $20\text{ mV}_{pp}$?</summary><div class="dap">
+<p><code>T1</code> (<code>2SC1815</code>) có độ khuếch đại điện áp và độ dốc hàm mũ $g_{m}$ lớn hơn nhiều diode thụ động. Hơn nữa cực emitter <code>T1</code> trên bo <code>A10-2</code> nối thẳng xuống <code>GND</code> (không có điện trở hồi tiếp âm $R_{E}$), nên chỉ $\pm 10\text{ mV}$ tại base đã biến thiên mạnh dòng collector; đặt $1\text{ V}_{pp}$ sẽ đẩy <code>T1</code> cắt ngưng và bão hòa ngay lập tức.</p>
+<p><strong>Từ khóa:</strong> emitter nối thẳng <code>GND</code>, không hồi tiếp $R_{E}$, độ hỗ dẫn lớn.</p>
+</div></details><details class="hoi"><summary>Tại sao phải mắc cụm $R_{2} = 1{,}4\text{ k}\Omega \parallel C_{2} = 0{,}01\ \mu\text{F}$ ở đầu dưới cuộn $L_{2}$ mà không nối thẳng xuống đất?</summary><div class="dap">
+<p>Nối thẳng đầu dưới $L_{2}$ xuống đất sẽ ghim phân cực base về $0\text{ V}$ làm <code>T1</code> khóa cứng và nối tắt luôn tín hiệu âm tần xuống đất. Cụm $R_{2} \parallel C_{2}$ đồng thời giữ thế tĩnh $V_{BB} = 0{,}488\text{ V}$, cho âm tần $1\text{ kHz}$ đi vào base ($|X_{C2}| = 15{,}92\text{ k}\Omega \gg R_{2}$) và nối tắt cao tần $500\text{ kHz}$ xuống đất ($|X_{C2}| = 31{,}83\ \Omega \ll R_{2}$).</p>
+<p><strong>Từ khóa:</strong> giữ $V_{BB}$, không thoát âm tần, nối tắt cao tần.</p>
+</div></details><details class="hoi"><summary>So sánh ưu nhược điểm giữa mạch điều biên transistor <code>A10-2</code> và mạch điều biên diode <code>A10-1</code>?</summary><div class="dap">
+<p><code>A10-1</code> thụ động, không cần nguồn nuôi và đơn giản, nhưng bị suy hao khiến biên độ sóng AM ra nhỏ (dễ yếu khi qua ngưỡng $0{,}7\text{ V}$ của <code>A10-3</code>). <code>A10-2</code> cần nguồn <code>+12V</code>, nhưng <code>T1</code> vừa trộn tần vừa khuếch đại và cách ly collector–base, tạo sóng AM biên độ lớn lái sạch <code>A10-3</code>.</p>
+<p><strong>Từ khóa:</strong> thụ động suy hao so với tích cực khuếch đại, cách ly vào–ra.</p>
+</div></details><details class="hoi"><summary>Điều chế cực base trên <code>A10-2</code> khác gì so với điều chế cực collector trong lý thuyết?</summary><div class="dap">
+<p>Ở điều chế cực base (<code>A10-2</code>), tín hiệu điều chế đưa vào mạch base công suất nhỏ nên chỉ cần nguồn âm tần $20\text{ mV}_{pp}$, nhưng điểm tĩnh dịch trên vùng cong phi tuyến dễ méo khi tin tức lớn. Điều chế collector biến thiên điện áp nguồn collector ở chế độ C quá áp nên hiệu suất và độ tuyến tính cao hơn, đổi lại đòi hỏi tầng âm tần công suất lớn.</p>
+<p><strong>Từ khóa:</strong> công suất âm tần nhỏ, điều chế cực base so với collector, tuyến tính và hiệu suất.</p>
+</div></details><details class="hoi"><summary>Trên bàn thí nghiệm làm sao kiểm tra nhanh khung cộng hưởng $L_{3}$–$C_{3}$ của <code>A10-2</code> đã chỉnh đúng sóng mang chưa?</summary><div class="dap">
+<p>Ngắt tạm <code>TONE SIGNAL</code> (hoặc vặn biên độ LF về $0$), giữ cố định biên độ máy phát HF và chỉnh tần số HF sao cho sóng sin tại <code>AM OUT</code> đạt biên độ cực đại tuyệt đối. Khi bật lại LF, hai đường bao trên và dưới của sóng AM phải uốn lượn đối xứng đều đặn quanh trục giữa.</p>
+<p><strong>Từ khóa:</strong> ngắt LF, tìm cực đại đỉnh cộng hưởng, đối xứng đường bao.</p>
+</div></details><details class="hoi"><summary>Khi đo <code>SIGNAL OUT</code> của <code>A10-3</code>, tại sao cần chuyển giữa ghép <code>DC</code> và <code>AC</code>, và chọn trigger theo kênh nào?</summary><div class="dap">
+<p>Đo ở chế độ <code>DC</code> giúp xác nhận điện áp đường bao nằm hoàn toàn phía âm dưới vạch $0\text{ V}$ (do hai cathode nối <code>GND</code>); chuyển sang <code>AC</code> chặn mức một chiều âm để phóng to so sánh dạng sóng sin và pha đảo $180^{\circ}$ với <code>CH1</code>. Luôn đặt trigger theo <code>CH1</code> (<code>TONE SIGNAL</code>) để đường bao đứng yên trên màn.</p>
+<p><strong>Từ khóa:</strong> ghép <code>DC</code> thấy cực tính âm, ghép <code>AC</code> so pha $180^{\circ}$, trigger <code>CH1</code>.</p>
+</div></details><details class="hoi"><summary>Tính nhanh thế tĩnh $V_{BB}$ và đỉnh điện áp $v_{BE,\max}$ trên <code>A10-2</code> khi cấp HF $600\text{ mV}_{pp}$ và LF $20\text{ mV}_{pp}$?</summary><div class="dap">
+<p>Cầu phân áp $+12\text{ V}$ qua $R_{1} = 33\text{ k}\Omega$ và $R_{2} = 1{,}4\text{ k}\Omega$ cho $V_{BB} = 12 \times 1{,}4 / (33 + 1{,}4) = 0{,}488\text{ V}$. Cộng thêm biên độ đỉnh HF ($0{,}30\text{ V}$) và LF ($0{,}01\text{ V}$) đạt $v_{BE,\max} = 0{,}798\text{ V}$, đủ vượt ngưỡng dẫn $0{,}65\text{–}0{,}70\text{ V}$ trên chỏm dương.</p>
+<p><strong>Từ khóa:</strong> $V_{BB} = 0{,}488\text{ V}$, $v_{BE,\max} = 0{,}798\text{ V}$, vùng chớm dẫn.</p>
+</div></details><details class="hoi"><summary>Với <code>A10-3</code> ($R_{1} = 33\text{ k}\Omega, C_{1} = 470\text{ pF}$), vì sao chạy sạch tới $m = 0{,}99$ ở $f_{m} = 1{,}00\text{ kHz}$ nhưng lại méo ở $f_{m} = 20\text{ kHz}, m = 0{,}80$?</summary><div class="dap">
+<p>Với $\tau = 15{,}51\ \mu\text{s}$, ở $1{,}00\text{ kHz}$ điều kiện không cắt chéo đạt tới $m_{\max} = 0{,}995$. Tuy nhiên tại $m = 0{,}80$, tần số âm tần tối đa cho phép chỉ là $f_{m,\max} = \frac{\sqrt{1 - 0{,}80^{2}}}{2\pi \times 0{,}80 \times 15{,}51\ \mu\text{s}} = 7{,}70\text{ kHz}$; đẩy lên $20\text{ kHz}$ làm tụ xả chậm hơn đường bao và gây méo cắt đường chéo.</p>
+<p><strong>Từ khóa:</strong> $m_{\max} = 0{,}995$ ở $1\text{ kHz}$, $f_{m,\max} = 7{,}70\text{ kHz}$, méo cắt đường chéo.</p>
+</div></details><details class="hoi"><summary>Trên bo <code>A10-2</code>, hai điện trở in trùng nhãn <code>R1</code> (<code>33K</code> và <code>10K</code>) khác gì với sơ đồ trang 167; bỏ <code>10K</code> có đổi $V_{BB}$ không?</summary><div class="dap">
+<p>Ảnh mặt bo <code>A10-2</code> in trùng <code>R1</code> cho cả <code>33K</code> (lên <code>+12V</code>) lẫn <code>10K</code> (nối tiếp từ đầu trên $L_{2}$ vào base <code>T1</code>), còn sơ đồ trang 167 bỏ <code>10K</code>. Điện trở <code>10K</code> giúp hạn dòng đỉnh B–E khi sóng mang lớn và giảm tải cho <code>TF1</code>; vì dòng tĩnh $I_{B}$ sát $0$ dưới ngưỡng mở nên có hay bỏ <code>10K</code> thì $V_{BB} \approx 0{,}488\text{ V}$ gần như không đổi.</p>
+<p><strong>Từ khóa:</strong> nhãn trùng <code>R1</code>, hạn dòng đỉnh base, không đổi $V_{BB}$.</p>
+</div></details><details class="hoi"><summary>Trên <code>A10-2</code>, nếu chập tụ thoát $C_{2} = 0{,}01\ \mu\text{F}$ (hoặc thay tụ $10\ \mu\text{F}$) thì sóng ra thế nào; nếu đứt $C_{2}$ thì sao?</summary><div class="dap">
+<p>Chập $C_{2}$ hoặc thay tụ $10\ \mu\text{F}$ sẽ nối tắt luôn tín hiệu âm tần $1\text{ kHz}$ xuống đất ngay chân $L_{2}$, làm mất hẳn đường bao điều chế ($m \approx 0$). Ngược lại nếu đứt $C_{2}$, dòng cao tần $500\text{ kHz}$ phải qua $R_{2} = 1{,}4\text{ k}\Omega$ nên sóng mang vào base bị sụt áp mạnh, biên độ <code>AM OUT</code> giảm hẳn.</p>
+<p><strong>Từ khóa:</strong> chập $C_{2}$ mất âm tần, đứt $C_{2}$ sụt sóng mang.</p>
+</div></details><details class="hoi"><summary>Trên <code>A10-3</code>, nếu muốn tách sóng tín hiệu AM yếu hơn ngưỡng $0{,}7\text{ V}$ của <code>1N4148</code> cần đổi linh kiện gì, và <code>A10-3</code> có tách được DSB-SC không?</summary><div class="dap">
+<p>Có thể thay <code>1N4148</code> bằng diode Schottky cao tần (<code>1N5711</code>, <code>BAT85</code>) hoặc Germanium (<code>1N34A</code>) có ngưỡng mở chỉ $0{,}25\text{–}0{,}35\text{ V}$. <code>A10-3</code> không giải điều chế được sóng triệt sóng mang DSB-SC vì DSB-SC đảo pha $180^{\circ}$ tại điểm $0$ khiến diode chỉ lấy trị tuyệt đối ra tần số $2f_{m}$, buộc phải dùng tách sóng đồng bộ.</p>
+<p><strong>Từ khóa:</strong> diode Schottky / Germanium, DSB-SC đảo pha, tách sóng đồng bộ.</p>
+</div></details><details class="hoi"><summary>Nếu thấy sóng AM trên <code>A10-2</code> bị cắt dẹt đỉnh và tắt eo $0\text{ V}$, còn sang <code>A10-3</code> có bướu lật ngược ở đáy là lỗi gì?</summary><div class="dap">
+<p>Đó là lỗi quá điều chế ($m &gt; 1$) do biên độ máy phát LF vượt xa $20\text{ mV}_{pp}$ khiến <code>T1</code> vừa tắt ngưng ở bán kỳ âm vừa bão hòa ở đỉnh dương, làm sóng mang đảo pha và bị <code>A10-3</code> lật ngược thành bướu phụ. Khắc phục bằng cách giảm biên độ LF về quanh $20\text{ mV}_{pp}$ (hoặc bật suy giảm <code>-20 dB</code>).</p>
+<p><strong>Từ khóa:</strong> quá $20\text{ mV}_{pp}$, tắt ngưng và bão hòa <code>T1</code>, suy giảm <code>-20 dB</code>.</p>
+</div></details><details class="hoi"><summary>Khi dò cộng hưởng <code>A10-2</code> thấy $f_{0}$ tụt khoảng $9\%$ (xuống $454{,}0\text{ kHz}$) hoặc mất hẳn sóng <code>AM OUT</code> thì kiểm tra gì?</summary><div class="dap">
+<p>Nếu $f_{0}$ tụt $9{,}30\%$ so với mốc không tải $500{,}6\text{ kHz}$ (xuống $454{,}0\text{ kHz}$, tức tụt khoảng $8\%$ so với que <code>10X</code> $494{,}3\text{ kHz}$), que đo đang gạt nhầm nấc <code>1:1</code> ($+100\text{ pF}$) song song vào $C_{3} = 470\text{ pF}$ → gạt lại nấc <code>1:10</code> và đặt <code>10X</code>. Nếu <code>AM OUT</code> bằng $0\text{ V}$, kiểm tra đã cấp <code>+12V</code> – <code>GND</code> chưa và tần số HF có nằm gần đỉnh cộng hưởng <code>TF2</code>–$C_{3}$ chưa.</p>
+<p><strong>Từ khóa:</strong> que <code>1X</code> kéo tụt $9{,}30\%$, kiểm nguồn <code>+12V</code>, quét tìm $f_{0}$.</p>
+</div></details><details class="hoi"><summary>Vì sao trên bo <code>A10-3</code> nối cả hai cathode về <code>GND</code> thay vì nối điểm giữa <code>TF1</code> xuống đất?</summary><div class="dap">
+<p>Hai kiểu nối cho hoạt động chỉnh lưu toàn sóng và hằng số lọc $\tau = R_{1}C_{1}$ giống hệt nhau, chỉ đổi mốc tham chiếu $0\text{ V}$. Nối chung hai cathode về <code>GND</code> tạo điện áp đường bao cực tính âm tại điểm giữa <code>TF1</code> (tiện dùng làm áp AGC âm trong máy thu và khi ghép <code>AC</code> vẫn thu được sóng âm tần bình thường).</p>
+<p><strong>Từ khóa:</strong> tương đương chỉnh lưu, cực tính âm, hoán đổi mốc đất.</p>
+</div></details><details class="hoi"><summary>Xác định thứ tự chân <code>2SC1815</code> (<code>T1</code> trên <code>A10-2</code>), cực tính <code>1N4148</code> (<code>A10-3</code>) và các giới hạn chính của <code>2SC1815</code>?</summary><div class="dap">
+<p>Đặt mặt phẳng in chữ <code>C1815</code> đối diện, chân hướng xuống, thứ tự từ trái sang phải là <strong><code>E – C – B</code></strong> (Collector ở giữa, khác <code>E – B – C</code> của <code>2N3904</code>). Theo datasheet Toshiba, <code>2SC1815</code> chịu tối đa $V_{CEO} = 50\text{ V}$, $V_{EBO} = 5\text{ V}$, $I_{C,\max} = 150\text{ mA}$, $P_{C,\max} = 400\text{ mW}$, $f_{T} \ge 80\text{ MHz}$; còn <code>1N4148</code> vỏ thủy tinh DO-35 có vòng đai đen chỉ cathode.</p>
+<p><strong>Từ khóa:</strong> <code>E – C – B</code> (Collector giữa), $I_{C,\max} = 150\text{ mA}$, vòng đen cathode.</p>
+</div></details><details class="hoi"><summary>Trên <code>A10-2</code>, nếu hàn nhầm đổi chỗ hai tụ $C_{1} = 10\ \mu\text{F}$ và $C_{2} = 0{,}01\ \mu\text{F}$ cho nhau thì mạch còn điều biên $1\text{ kHz}$ được không?</summary><div class="dap">
+<p>Không, chỉ số điều chế tụt gần như bằng $0$. Lúc này ở $f_{m} = 1\text{ kHz}$, $C_{1} = 0{,}01\ \mu\text{F}$ có dung kháng $\lvert X_{C1}\rvert = 15{,}92\text{ k}\Omega$ rất lớn so với $R_{2} = 1{,}4\text{ k}\Omega$ làm tín hiệu âm tần bị chia áp suy giảm hơn $12$ lần trước khi tới $L_{2}$, đồng thời $C_{2} = 10\ \mu\text{F}$ nối tắt nốt phần âm tần còn lại xuống đất ($\lvert X_{C2}\rvert = 15{,}92\ \Omega$).</p>
+<p><strong>Từ khóa:</strong> suy giảm chia áp $\lvert X_{C1}\rvert \gg R_{2}$, $C_{2}$ lớn nối tắt âm tần, $m \approx 0$.</p>
+</div></details><details class="hoi"><summary>Trên <code>A10-2</code>, nếu đứt hở điện trở $R_{2} = 1{,}4\text{ k}\Omega$ thì <code>T1</code> bị khóa ngưng hay bão hòa; còn nếu giảm biên độ sóng mang vào xuống $200\text{ mV}_{pp}$ thì sao?</summary><div class="dap">
+<p>Nếu đứt $R_{2}$, dòng từ <code>+12V</code> qua $R_{1} = 33\text{ k}\Omega$ và cuộn $L_{2}$ đi thẳng vào tiếp giáp B–E làm <code>T1</code> dẫn bão hòa sâu, trôi khỏi vùng cong chớm dẫn nên méo nặng hoặc mất điều biên. Ngược lại, nếu giảm sóng mang xuống $200\text{ mV}_{pp}$ (đỉnh $100\text{ mV}$), đỉnh $v_{BE,\max}$ tụt dưới $0{,}60\text{ V} &lt; 0{,}65\text{ V}$ nên <code>T1</code> hầu như khóa ngưng và <code>AM OUT</code> rất yếu.</p>
+<p><strong>Từ khóa:</strong> đứt $R_{2}$ đẩy <code>T1</code> bão hòa, $200\text{ mV}_{pp}$ không vượt ngưỡng $0{,}65\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Tại sao với nguồn <code>+12V</code>, biên độ đỉnh–đỉnh sóng AM trên thứ cấp <code>A10-2</code> vẫn có thể đạt tới $10{,}00\text{ V}_{pp}$, và khi nối <code>A10-3</code> vào <code>AM OUT</code> thì băng thông khung <code>TF2</code>–$C_{3}$ đổi thế nào?</summary><div class="dap">
+<p>Nhờ khung cộng hưởng $L_{3}$–$C_{3}$ tích trữ năng lượng dao động tự do, điện áp tại collector <code>T1</code> vung đối xứng cả lên trên lẫn xuống dưới mức tĩnh $+12\text{ V}$, nên biến áp <code>TF2</code> đưa ra biên độ đỉnh–đỉnh lớn tới $10{,}00\text{ V}_{pp}$ ở $m = 1{,}00$. Khi nối tải $R_{1} = 33\text{ k}\Omega$ của <code>A10-3</code> vào, điện trở tải phản xạ song song qua <code>TF2</code> làm giảm nhẹ phẩm chất có tải $Q$ và nới rộng băng thông $BW$ quanh $f_{0}$.</p>
+<p><strong>Từ khóa:</strong> tích năng lượng khung $L_{3}$–$C_{3}$, vung quanh $+12\text{ V}$, tải <code>A10-3</code> giảm $Q$ tăng $BW$.</p>
+</div></details><h2>5. Lỗi hay gặp khi trả lời</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nói sai</th>
+<th>Nói đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Đặt biên độ <code>TONE SIGNAL</code> cho <code>A10-2</code> bằng $1\text{ V}_{pp}$ như <code>A10-1</code>"</td>
+<td>Emitter <code>T1</code> nối thẳng <code>GND</code> có độ nhạy cao, chỉ đặt <strong>$20\text{ mV}_{pp}$</strong> để tránh cắt ngưng/bão hòa</td>
+</tr>
+<tr>
+<td>"$R_{2} \parallel C_{2}$ nằm ở cực emitter của <code>T1</code>"</td>
+<td>$R_{2} = 1{,}4\text{ k}\Omega \parallel C_{2} = 0{,}01\ \mu\text{F}$ nằm ở chân dưới $L_{2}$ (nhánh base); emitter <code>T1</code> nối thẳng <code>GND</code></td>
+</tr>
+<tr>
+<td>"Bo <code>A10-2</code> chỉ có một điện trở <code>R1 33K</code>"</td>
+<td>Ảnh bo trang 166 in trùng <code>R1</code> cho cả <code>33K</code> và <code>10K</code> (sơ đồ trang 167 bỏ <code>10K</code>)</td>
+</tr>
+<tr>
+<td>"Sóng ra <code>SIGNAL OUT</code> của <code>A10-3</code> luôn dương so với <code>GND</code>"</td>
+<td>Hai cathode nối <code>GND</code> nên đường bao ở ghép <code>DC</code> mang cực tính âm và đảo pha $180^{\circ}$</td>
+</tr>
+<tr>
+<td>"Đo <code>A10-2</code> bằng que <code>1X</code> không ảnh hưởng cộng hưởng"</td>
+<td>Que <code>1X</code> ($+100\text{ pF}$) kéo $f_{0}$ của <code>TF2</code>–$C_{3}$ tụt $9{,}30\%$ từ $500{,}6\text{ kHz}$ xuống $454{,}0\text{ kHz}$</td>
+</tr>
+</tbody>
+</table></div></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

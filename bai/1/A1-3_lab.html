@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A1-3 · Lab · Quá trình chuyển trạng thái của diode</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="1/A1-3"><h1>A1-3 · Lab · Quá trình chuyển trạng thái của diode</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#1/A1-3">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-101 · mảng <code>A1-3</code></p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A1-3_ly_thuyet.html" class="wiki" data-id="bai/1/A1-3_ly_thuyet">Lý thuyết A1-3</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A1-3_bo.png" target="_blank"><img src="hinh/A1-3_bo.png" alt="Mảng mạch A1-3 trên bo thực nghiệm"></a><figcaption>Mảng mạch A1-3 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> máy phát hàm (xung vuông $50\text{ Hz}$ đến $500\text{ kHz}$), dao động ký hai kênh, hai que đo <code>1:10</code>, dây nối.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Mảng <code>A1-3</code> không dùng nguồn DC ngoài và không có jumper.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Kẹp đất dao động ký nối chốt <code>GND</code> của mảng <code>A1-3</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> ghép <code>DC</code>; khi chưa có tín hiệu, đặt vệt hai kênh trùng vạch giữa màn ($0\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Gạt cả hai que đo sang nấc <code>1:10</code> và cài đúng hệ số <code>10X</code> trên dao động ký (giảm điện dung ký sinh xuống $\sim 15\text{ pF}$ ở $500\text{ kHz}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát: <strong>xung vuông</strong>, tần số khởi đầu $50\text{ Hz}$, biên độ $\pm 5{,}0\text{ V}$ ($V_{pp} = 10{,}0\text{ V}$) đọc trên <code>CH1</code> (để quan sát rõ thềm phục hồi ngược; xem mục 7 về mức $500\text{ mV}$).</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Khảo sát diode tiếp mặt <code>1N4001</code> (mục 3.1 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối máy phát vào chốt <code>A1</code> và <code>CH1</code>; nối <code>OUT</code> vào <code>CH2</code>; chốt <code>A2</code> để hở hoàn toàn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đặt $f = 50\text{ Hz}$ ($5\text{ ms/div}$), trigger theo <code>CH1</code>. Phải thấy <code>CH2</code> là xung vuông dương $+4{,}30\text{ V}$, bán kỳ âm phẳng $0{,}00\text{ V}$; ghi Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tăng lên $f = 500\text{ Hz}$ ($0{,}5\text{ ms/div}$). Phải thấy dạng sóng ra vẫn chỉnh lưu sạch ($+4{,}30\text{ V}$ / $0{,}00\text{ V}$); ghi Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tăng lên $f = 50\text{ kHz}$ ($T/2 = 10{,}0\ \mu\text{s}$, thang $2\text{–}5\ \mu\text{s/div}$). Phải thấy ngay đầu bán kỳ âm xuất hiện <strong>thềm xung âm sâu</strong> $-5{,}70\text{ V}$ kéo dài vài micro giây ($t_{s} \approx 2{,}81\ \mu\text{s}$, $t_{rr} \approx 4{,}00\ \mu\text{s}$, chiếm $40{,}0\%$ bán kỳ âm) rồi tắt dần; ghi Bảng 1, 2.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tăng lên $f = 500\text{ kHz}$ ($T/2 = 1{,}00\ \mu\text{s}$, thang $0{,}5\ \mu\text{s/div}$). Phải thấy xung âm $-5{,}70\text{ V}$ lọt suốt toàn bộ bán kỳ âm, diode mất tác dụng chỉnh lưu; ghi Bảng 1.</li>
+</ul>
+<h3>2.2 Khảo sát diode tiếp điểm <code>1N4148</code> (mục 3.2 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Chuyển dây máy phát và <code>CH1</code> từ <code>A1</code> sang <code>A2</code> (để hở hoàn toàn <code>A1</code>); giữ nguyên <code>CH2</code> ở <code>OUT</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đặt lần lượt $50\text{ Hz}$, $500\text{ Hz}$, $50\text{ kHz}$: ở cả ba tần số, phải thấy xung ra vuông vắn $+4{,}30\text{ V}$ / $0{,}00\text{ V}$, không có thềm âm; ghi Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tăng lên $500\text{ kHz}$ ($0{,}5\ \mu\text{s/div}$): phải thấy <code>1N4148</code> vẫn chỉnh lưu sắc nét ($+4{,}30\text{ V}$ / $0{,}00\text{ V}$, tỉ lệ méo $0{,}40\%$, chỉ có gai mảnh cỡ $4\text{ ns}$ ở sườn xuống); ghi Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <em>(Tùy chọn theo chữ tài liệu)</em> Giảm biên độ xung vuông xuống $500\text{ mV}$ ($\Delta V = 0{,}50\text{ V}$) và quét $50\text{–}500\text{ kHz}$ cho lần lượt <code>A1</code> và <code>A2</code>: phải thấy gai vi phân xuyên qua $C_{J}$ của <code>1N4001</code> ($\tau_{J} = 25{,}0\text{ ns}$) lớn hơn hẳn <code>1N4148</code> ($\tau_{J} = 2{,}0\text{ ns}$); ghi Bảng 3.</li>
+</ul>
+<p><img alt="Dạng sóng mong đợi trên CH2 của A1-3" src="hinh/A1-3_dang_song.svg" /></p>
+<p><em>Dạng sóng mong đợi trên <code>CH2</code> của <code>A1-3</code> với xung vuông $\pm 5{,}0\text{ V}$: (a) tại $50\text{ kHz}$, <code>1N4001</code> tạo thềm âm $-5{,}70\text{ V}$ chiếm $40\%$ bán kỳ âm; (b) tại $500\text{ kHz}$, <code>1N4001</code> lọt ngược $100\%$ bán kỳ âm trong khi <code>1N4148</code> vẫn cắt sạch.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị lý tưởng lấy từ Lý thuyết mục 4 ($R_{1} = 1{,}0\text{ k}\Omega$, $V_{D,\text{on}} = 0{,}70\text{ V}$; thông số minh họa <code>1N4001</code> có $\tau_{p} = 5{,}0\ \mu\text{s}$, $t_{rr} = 4{,}00\ \mu\text{s}$, $C_{J1} = 25\text{ pF}$; <code>1N4148</code> có $t_{rr} = 4{,}0\text{ ns}$, $C_{J2} = 2{,}0\text{ pF}$).</p>
+<p><strong>Bảng 1 — Đỉnh dương và mức âm lối ra theo tần số (xung vuông $\pm 5{,}0\text{ V}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Diode</th>
+<th>Tần số</th>
+<th>$V_{\text{out},+}$ lý tưởng (V)</th>
+<th>Số đo (V)</th>
+<th>$V_{\text{out},-}$ lý tưởng (V)</th>
+<th>Số đo (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1N4001</code> (<code>A1</code>)</td>
+<td>$50\text{ Hz}$</td>
+<td>$+4{,}30$</td>
+<td></td>
+<td>$0{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>1N4001</code> (<code>A1</code>)</td>
+<td>$500\text{ Hz}$</td>
+<td>$+4{,}30$</td>
+<td></td>
+<td>$0{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>1N4001</code> (<code>A1</code>)</td>
+<td>$50\text{ kHz}$</td>
+<td>$+4{,}30$</td>
+<td></td>
+<td>$-5{,}70$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>1N4001</code> (<code>A1</code>)</td>
+<td>$500\text{ kHz}$</td>
+<td>$+4{,}30$</td>
+<td></td>
+<td>$-5{,}70$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>1N4148</code> (<code>A2</code>)</td>
+<td>$50\text{ Hz}$</td>
+<td>$+4{,}30$</td>
+<td></td>
+<td>$0{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>1N4148</code> (<code>A2</code>)</td>
+<td>$500\text{ Hz}$</td>
+<td>$+4{,}30$</td>
+<td></td>
+<td>$0{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>1N4148</code> (<code>A2</code>)</td>
+<td>$50\text{ kHz}$</td>
+<td>$+4{,}30$</td>
+<td></td>
+<td>$0{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>1N4148</code> (<code>A2</code>)</td>
+<td>$500\text{ kHz}$</td>
+<td>$+4{,}30$</td>
+<td></td>
+<td>$0{,}00$</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2a — Thời gian phục hồi ngược <code>1N4001</code> ở $50\text{ kHz}$ ($\pm 5{,}0\text{ V}$, $T/2 = 10{,}0\ \mu\text{s}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Thông số</th>
+<th>Lý tưởng ($\mu\text{s}$)</th>
+<th>Số đo ($\mu\text{s}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thời gian lưu trữ $t_{s}$</td>
+<td>2,81</td>
+<td></td>
+</tr>
+<tr>
+<td>Thời gian phục hồi ngược $t_{rr}$</td>
+<td>4,00</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2b — Tỉ lệ méo $t_{rr}/(T/2)$ ở $50\text{ kHz}$ (<code>1N4001</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Diode, tần số</th>
+<th>Lý tưởng (%)</th>
+<th>Số đo (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1N4001</code> ở $50\text{ kHz}$</td>
+<td>40,0</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Với <code>1N4148</code>, $t_{rr} = 4{,}0\text{ ns}$ cho tỉ lệ méo tại $50\text{ kHz}$ và $500\text{ kHz}$ chỉ bằng $0{,}04\%$ và $0{,}40\%$ (Lý thuyết mục 4.1).</p>
+<p><strong>Bảng 3 — Hằng số thời gian gai xuyên điện dung (bước nhảy nhỏ $\Delta V = 0{,}50\text{ V}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Diode</th>
+<th>$\tau_{J} = R_{1}C_{J}$ lý tưởng (ns)</th>
+<th>Số đo (ns)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1N4001</code> (<code>A1</code>)</td>
+<td>25,0</td>
+<td></td>
+</tr>
+<tr>
+<td><code>1N4148</code> (<code>A2</code>)</td>
+<td>2,0</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng vào ($\pm 5{,}0\text{ V}$)</td>
+<td><code>CH1</code>, <code>DC</code></td>
+<td>$2\text{ V/div}$</td>
+<td>$V_{pp} = 10{,}0\text{ V}$ chiếm $5{,}00$ ô dọc ($\pm 2{,}50$ ô)</td>
+</tr>
+<tr>
+<td>Sóng ra <code>OUT</code></td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$2\text{ V/div}$</td>
+<td>Đỉnh $+4{,}30\text{ V}$ cao $2{,}15$ ô; thềm âm $-5{,}70\text{ V}$ sâu $2{,}85$ ô dưới vạch giữa</td>
+</tr>
+<tr>
+<td>Ở $50\text{ Hz}$ / $500\text{ Hz}$</td>
+<td><code>CH1</code>, <code>CH2</code></td>
+<td>$5\text{ ms/div}$ / $0{,}5\text{ ms/div}$</td>
+<td>Một chu kỳ ($20{,}0\text{ ms}$ / $2{,}00\text{ ms}$) chiếm $4{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Ở $50\text{ kHz}$ ($T = 20{,}0\ \mu\text{s}$)</td>
+<td><code>CH1</code>, <code>CH2</code></td>
+<td>$5\ \mu\text{s/div}$ (đọc $t_{rr}$: $2\ \mu\text{s/div}$)</td>
+<td>Ở $5\ \mu\text{s/div}$: $T = 4{,}00$ ô; ở $2\ \mu\text{s/div}$: $t_{s} = 1{,}41$ ô, $t_{rr} = 2{,}00$ ô</td>
+</tr>
+<tr>
+<td>Ở $500\text{ kHz}$ ($T = 2{,}00\ \mu\text{s}$)</td>
+<td><code>CH1</code>, <code>CH2</code></td>
+<td>$0{,}5\ \mu\text{s/div}$</td>
+<td>Một chu kỳ chiếm $4{,}00$ ô ngang (nửa chu kỳ $1{,}00\ \mu\text{s}$ = $2{,}00$ ô)</td>
+</tr>
+<tr>
+<td>Thử bước nhỏ $0{,}50\text{ V}$</td>
+<td><code>CH1</code>, <code>CH2</code>, <code>DC</code></td>
+<td>$0{,}2\text{ V/div}$</td>
+<td>Biên độ bước $500\text{ mV}$ ($0{,}50\text{ V}$) chiếm $2{,}50$ ô dọc</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đo $t_{s}$ từ lúc <code>CH1</code> nhảy xuống $-5{,}0\text{ V}$ đến hết đoạn phẳng $-5{,}70\text{ V}$ trên <code>CH2</code>, và $t_{rr}$ đến lúc dòng ngược tắt về $10\%$ đỉnh (hoặc $\approx 0\text{ V}$).</p>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ở $50\text{–}500\text{ kHz}$, <code>1N4001</code> không có thềm âm, chỉ thấy gai nhỏ</td>
+<td>Biên độ máy phát đang nhỏ hơn ngưỡng $0{,}7\text{ V}$ (ví dụ $500\text{ mV}_{pp}$) → tăng lên $\pm 5{,}0\text{ V}$</td>
+</tr>
+<tr>
+<td>Sườn xung <code>1N4148</code> ở $500\text{ kHz}$ bị bo tròn mạnh ($\tau \sim 100\text{ ns}$)</td>
+<td>Que đo đang gạt <code>1:1</code> ($\sim 100\text{ pF}$) → chuyển sang <code>1:10</code> và cài <code>10X</code> trên máy</td>
+</tr>
+<tr>
+<td>Đo ở <code>A2</code> (<code>1N4148</code>) mà sóng vẫn méo giống <code>1N4001</code></td>
+<td>Chưa rút dây khỏi <code>A1</code> khiến hai diode mắc song song</td>
+</tr>
+<tr>
+<td><code>1N4001</code> ở $50\text{ kHz}$ lọt ngược yếu, không có thềm phẳng âm</td>
+<td>Máy phát đang chọn sóng sin thay vì xung vuông</td>
+</tr>
+<tr>
+<td>Biên độ đọc sai $10$ lần</td>
+<td>Hệ số que đo cài trên máy khác nấc <code>1X</code>/<code>10X</code> của que</td>
+</tr>
+<tr>
+<td>Sóng bị trôi ngang ở $50\text{–}500\text{ kHz}$</td>
+<td>Chưa đặt nguồn trigger vào <code>CH1</code> (tín hiệu vào ổn định hơn)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt diode, hỏng $R_{1}$): xem <a href="A1-3_ly_thuyet.html" class="wiki" data-id="bai/1/A1-3_ly_thuyet">Lý thuyết A1-3</a> mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p>Mạch không có câu đề cương riêng; kiến thức về thời gian phục hồi ngược $t_{rr}$ thường được hỏi kèm phần (c) của Bài 1 (so sánh diode chỉnh lưu <code>1N4007</code> với diode xung <code>1N4148</code>) và Bài 10 (vì sao mạch tách sóng AM <code>A10-3</code> bắt buộc dùng <code>1N4148</code>).</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Tài liệu ghi <em>"biên độ giữ không đổi $500\text{ mV}$"</em>: mức này thấp hơn ngưỡng mở $0{,}70\text{ V}$ của diode Si nên ở $50\text{–}500\text{ kHz}$ chỉ thấy gai xuyên điện dung $C_{J}$ (Lý thuyết mục 8). Muốn thấy thềm phục hồi ngược $t_{rr}$, cần nâng xung vuông lên $\pm 5{,}0\text{ V}$.</li>
+<li>Giá trị $t_{rr}$ của <code>1N4001</code> phụ thuộc lô linh kiện và tỷ số $I_{F}/I_{R}$ (thực tế $2\text{–}30\ \mu\text{s}$); mức $4{,}00\ \mu\text{s}$ ở Bảng 2 là giá trị minh họa tiêu biểu. Hằng số $\tau_{J} = 2{,}0\text{ ns}$ của <code>1N4148</code> nhỏ hơn băng thông nhiều dao động ký phổ thông nên chủ yếu quan sát định tính là gai nhỏ hơn hẳn <code>1N4001</code>.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

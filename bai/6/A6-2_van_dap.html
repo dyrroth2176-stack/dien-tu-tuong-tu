@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A6-2 · Mạch biến đổi lôgarit và hàm mũ dùng KĐTT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A6-2</div><h1>A6-2 · Mạch biến đổi lôgarit và hàm mũ dùng KĐTT</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b6/A6-2/ly_thuyet">A6-2 · Mạch biến đổi lôgarit và hàm mũ dùng KĐTT</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<p>Không có câu đề cương riêng; nội dung thực nghiệm của mảng <code>A6-2</code> minh họa trực tiếp cách dùng nút <a href="../../Khai%20niem/Dat_ao.html" class="wiki" data-id="Khai niem/Dat_ao">đất ảo</a> trong các mạch phi tuyến (cùng nhóm mạch ứng dụng KĐTT với <code>Câu 2-Bài 6</code> và <code>Câu 3-Bài 6</code> trên <a href="A6-1_ly_thuyet.html" class="wiki" data-id="bai/6/A6-1_ly_thuyet">A6-1</a>), dựa trên lý thuyết tổng hợp tại <a href="../../Khai%20niem/Bo_logarit_ham_mu.html" class="wiki" data-id="Khai niem/Bo_logarit_ham_mu">bộ lôgarit và hàm mũ</a> và <a href="../../Khai%20niem/Phuong_trinh_Shockley.html" class="wiki" data-id="Khai niem/Phuong_trinh_Shockley">phương trình Shockley</a>.</p>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao trong sơ đồ <code>A6-2</code> thực tế lại mắc thêm $R_{1} = 1\text{ k}\Omega$ nối tiếp <code>D1</code> và $R_{6} = 10\text{ k}\Omega$ nối tiếp <code>D2</code>, khác với hai sơ đồ lý thuyết Hình 6.4 và 6.5?</strong><ul>
+<li>Trong bài thực tập, sinh viên vặn nguồn <code>IN A</code> từ $0{,}1\text{ V}$ lên tận $8\text{ V}$. Ở mạch hàm mũ lý tưởng không có $R_{1}$, đặt thẳng $2\text{ V}$ lên diode <code>1N4148</code> sẽ tạo dòng hàng trăm ampe làm cháy hỏng diode ngay lập tức; còn ở mạch lôgarit, $R_{6} = 10\text{ k}\Omega$ hạn dòng qua nhánh hồi tiếp đồng thời giúp dễ quan sát sự khác nhau rõ rệt giữa ba nấc <code>L1</code>, <code>L2</code>, <code>L3</code> trên thang vôn kế thông thường.</li>
+<li><em>Từ khóa cần nói:</em> bảo vệ quá dòng <code>1N4148</code>, mở rộng dải quét $0\text{–}8\text{ V}$, chuyển từ hàm mũ thuần sang dốc $-R_{2}/R_{1}$.</li>
+</ul>
+</li>
+<li><strong>Tại sao muốn thu được hàm lôgarit chính xác trên nhiều thập phân, người ta lại dùng BJT mắc kiểu transdiode (collector nối chân $2$, base nối đất, emitter nối ngõ ra) thay vì diode rời <code>1N4148</code>?</strong><ul>
+<li>Diode rời <code>1N4148</code> có hệ số lý tưởng $n \approx 1{,}7\text{–}2{,}0$ biến thiên theo dòng và bị dòng rò cùng điện trở khối làm méo đường bán-lôgarit ở dòng quá nhỏ hoặc quá lớn. Trái lại, một BJT mắc transdiode có $V_{CB} = 0\text{ V}$ nên quan hệ $I_{C}(V_{BE})$ tuân thủ hệ số $n = 1{,}00$ cực chuẩn qua $6\text{–}8$ bậc thập phân dòng điện từ $\text{nA}$ đến $\text{mA}$.</li>
+<li><em>Từ khóa cần nói:</em> cấu hình transdiode, $n = 1{,}00$, $V_{CB} = 0\text{ V}$, dải động $6\text{–}8$ thập phân.</li>
+</ul>
+</li>
+<li><strong>Ở chế độ lôgarit, nếu đặt ngõ vào $V_{\text{in}} = +0{,}1\text{ V}$ mà có điện áp lệch tĩnh đầu vào $V_{OS} = +3\text{ mV}$, sai số gây ra là bao nhiêu?</strong><ul>
+<li>Dòng thực qua điện trở vào sẽ là $\frac{V_{\text{in}} - V_{OS}}{R_{\text{in}}}$ (sai khác $3\%$ ở $V_{\text{in}} = 0{,}1\text{ V}$, và lên tới $30\%$ nếu giảm $V_{\text{in}}$ xuống $10\text{ mV}$!), cộng thêm $V_{OS}$ trực tiếp vào điện áp ra. Khi đo ở dải milivôn hoặc micro-ampe, cần bù offset hoặc chọn KĐTT có <a href="../../Khai%20niem/Sai_so_DC_KDTT.html" class="wiki" data-id="Khai niem/Sai_so_DC_KDTT">sai số DC</a> thấp.</li>
+<li><em>Từ khóa cần nói:</em> sai số tỷ lệ ở $V_{\text{in}}$ nhỏ, cộng trực tiếp $V_{OS}$ vào $V_{D2}$, ảnh hưởng $I_{IB}$.</li>
+</ul>
+</li>
+<li><strong>Vì sao trong bài thí nghiệm cấm chạm tay vào thân <code>D1</code> hoặc <code>D2</code> lúc ghi số liệu, và nhiệt độ ảnh hưởng tới hàm lôgarit mạnh như thế nào?</strong><ul>
+<li>Trong công thức $v_{\text{out}} = -n V_{T}\ln\frac{v_{\text{in}}}{R} + n V_{T}\ln I_{S}(T)$, nhiệt độ làm $V_{T} = kT/q$ tăng tuyến tính ($+0{,}33\%/^{\circ}\text{C}$) và làm dòng bão hòa $I_{S}(T)$ tăng gấp đôi sau mỗi $\Delta T \approx 10^{\circ}\text{C}$, kéo $|V_{D}|$ tụt khoảng $2\text{ mV}/^{\circ}\text{C}$ ở dòng không đổi. Ở mạch hàm mũ không có $R_{1}$, ấm lên $10^{\circ}\text{C}$ làm dòng đầu ra tăng hơn gấp đôi!</li>
+<li><em>Từ khóa cần nói:</em> trôi $V_{T}$ tuyến tính, $I_{S}(T)$ tăng gấp đôi mỗi $10^{\circ}\text{C}$, hệ số $-2\text{ mV}/^{\circ}\text{C}$.</li>
+</ul>
+</li>
+<li><strong>Từ hai mạch <code>A6-2</code>, làm thế nào ghép nối tiếp để thực hiện phép tính tương tự $v_{\text{out}} = k\,(v_{1}\cdot v_{2})$ (bộ nhân tương tự)?</strong><ul>
+<li>Đưa từng tín hiệu $v_{1}$ và $v_{2}$ qua hai bộ biến đổi lôgarit giống nhau để lấy $-\ln v_{1}$ và $-\ln v_{2}$, đưa hai điện áp này vào một <a href="../../Khai%20niem/Bo_cong.html" class="wiki" data-id="Khai niem/Bo_cong">bộ cộng</a> để được $-(\ln v_{1} + \ln v_{2}) = -\ln(v_{1}v_{2})$, rồi đưa qua một bộ biến đổi hàm mũ (đối lôgarit) để khôi phục tích $v_{1}v_{2}$.</li>
+<li><em>Từ khóa cần nói:</em> đồng nhất thức $\exp(\ln v_{1} + \ln v_{2}) = v_{1}v_{2}$, ghép log $\to$ cộng $\to$ đối log.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

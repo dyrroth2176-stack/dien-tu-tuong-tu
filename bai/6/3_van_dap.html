@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 3-Bài 6 · Khảo sát mạch vi phân</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Câu 3-Bài 6 · Vấn đáp</div><h1>Khảo sát mạch vi phân</h1><ul class="de-cau"><li><b>a)</b> Phần thực hành: Khảo sát mạch vi phân trong sơ đồ A6-1. Cho tín hiệu lối vào là xung vuông, quan sát dạng tín hiệu lối ra và giải thích.</li><li><b>b)</b> Viết biểu thức biểu diễn tín hiệu lối ra theo lối vào và giải thích hoạt động của mạch? So sánh mạch vi phân dùng các linh kiện RC và mạch vi phân dùng khuếch đại thuật toán.</li><li><b>c)</b> Câu hỏi tùy chọn của cán bộ hỏi thi.</li></ul><p class="mach-cau">Mạch trên bo: <a target="_top" href="../../index.html#b6/A6-1/ly_thuyet">A6-1 · Mạch tích phân và vi phân dùng KĐTT</a>. Lý thuyết của mạch xem ở chế độ Lý thuyết.</p></section><article>
+<blockquote>
+<p>Mạch <code>A6-1</code> · <a href="A6-1_ly_thuyet.html" class="wiki" data-id="bai/6/A6-1_ly_thuyet">Lý thuyết A6-1</a> · <a href="A6-1_lab.html" class="wiki" data-id="bai/6/A6-1_lab">Lab A6-1</a></p>
+</blockquote>
+<h2>1. Ý chính</h2>
+<ul>
+<li>Nhánh vi phân trên <code>A6-1</code> (đóng <code>J7</code>, mở hoàn toàn <code>J8</code>, <code>I1</code>–<code>I3</code>, <code>J9</code>) xuất điện áp tỉ lệ với đạo hàm tín hiệu vào và đảo dấu ở tần số thấp $f \ll f_{0} = \frac{1}{2\pi R_{4}C}$: $v_{\text{out}}(t) = -R_{5}C\,\frac{dv_{\text{in}}(t)}{dt}$.</li>
+<li>Điện trở nối tiếp đầu vào $R_{4} = 10{,}0\text{ k}\Omega$ hạn chế tạp âm cao tần và chống tự kích bằng cách hãm trần độ lợi ở $-R_{5}/R_{4} = -0{,}10$, giữ $|Z_{\text{in}}| \ge 10{,}0\text{ k}\Omega$ và định trực tiếp hằng số thời gian quá độ $\tau = R_{4}C$.</li>
+<li>Với xung vuông $1{,}00\text{ kHz}$, $4{,}00\text{ V}_{\text{pp}}$ ($\Delta V = 4{,}00\text{ V}$), ngõ ra tạo gai xung âm ở sườn lên và gai dương ở sườn xuống, đỉnh lý tưởng $\pm 400\text{ mV}$, tắt theo hàm mũ $e^{-t/(R_{4}C)}$.</li>
+<li>Thời gian mặt giảm $90\% \to 10\%$ là $t_{\text{đ}} = (\ln 9)R_{4}C \approx 2{,}20\,R_{4}C$ ($2{,}20;\; 22{,}0;\; 220\ \mu\text{s}$ ứng với <code>D1</code>, <code>D2</code>, <code>D3</code>).</li>
+</ul>
+<h2>2. a) Phần thực hành</h2>
+<p>Làm và nói theo thứ tự:</p>
+<ol>
+<li>Tắt nguồn trước khi đổi jumper; <strong>mở hết <code>J8</code>, <code>I1</code>–<code>I3</code>, <code>J9</code></strong> và <strong>đóng <code>J7</code></strong>. Cấp nguồn $\pm 12\text{ V}$ và nối chung <code>GND</code>.</li>
+<li>Giữ máy phát sóng vuông $1{,}00\text{ kHz}$, $4{,}00\text{ V}_{\text{pp}}$ ($\pm 2{,}00\text{ V}$, bước nhảy $\Delta V = 4{,}00\text{ V}$) nối vào <code>IN A</code> và <code>CH1</code>; nối <code>OUT C</code> vào <code>CH2</code> (<code>0,2 V/div</code>, <code>DC</code>) và đặt <code>Trigger</code> theo sườn lên của <code>CH1</code>.</li>
+<li>Lần lượt đóng riêng từng jumper <code>D1</code> ($100\text{ pF}$, thang <code>1 µs/div</code>), <code>D2</code> ($1{,}0\text{ nF}$, <code>10 µs/div</code>), <code>D3</code> ($10\text{ nF}$, <code>50 µs/div</code>): chỉ gai âm ở sườn lên và gai dương ở sườn xuống (đỉnh $\pm 400\text{ mV}$; riêng <code>D1</code> thấp và hơi tù do $SR$).</li>
+<li>Đo mặt giảm $t_{\text{đ}}$ từ $90\%$ xuống $10\%$ đỉnh gai ($2{,}20;\; 22{,}0;\; 220\ \mu\text{s}$), tính $k = t_{\text{đ}}/(R_{4}C) \approx 2{,}20$ để điền <code>Bảng A6-B2</code>.</li>
+</ol>
+<p>Thao tác chi tiết: <a href="A6-1_lab.html" class="wiki" data-id="bai/6/A6-1_lab">Lab A6-1</a> mục 6.</p>
+<h2>3. b) Trả lời mẫu</h2>
+<h3>3.1 Nguyên lý</h3>
+<p><a href="../../Khai%20niem/Bo_vi_phan.html" class="wiki" data-id="Khai niem/Bo_vi_phan">Bộ vi phân</a> đảo <code>A6-1</code> dùng <code>IC1</code> (<a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a>) giữ chân $2$ ở <a href="../../Khai%20niem/Dat_ao.html" class="wiki" data-id="Khai niem/Dat_ao">đất ảo</a> $0\text{ V}$ qua trở hồi tiếp $R_{5} = 1{,}0\text{ k}\Omega$. Ở $f \ll f_{0} = \frac{1}{2\pi R_{4}C}$, dòng $i = C\,dv_{\text{in}}/dt$ qua $R_{5}$ cho $v_{\text{out}} = -R_{5}C\,dv_{\text{in}}/dt$; với bước nhảy $\Delta V$, tụ nối tắt tức thời nên $\Delta V$ rơi trên $R_{4} = 10{,}0\text{ k}\Omega$, tạo gai $\mp 400\text{ mV}$ tắt theo <a href="../../Khai%20niem/Qua_do_RC.html" class="wiki" data-id="Khai niem/Qua_do_RC">quá độ RC</a> với $\tau = R_{4}C$. Khác vi phân RC thụ động bị $v_{R}$ trừ ngược nên biên độ nhỏ và đổi $\tau$ khi có tải, mạch KĐTT khuếch đại theo $R_{5}$, trở ra $\approx 0\ \Omega$, còn $R_{4}$ hãm nhiễu cao tần và chống tự kích.</p>
+<h3>3.2 Vai trò linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Vai trò</th>
+<th>Bỏ đi hoặc thay đổi thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IC1</code> (<a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a>)</td>
+<td>Giữ đất ảo chân $2$, chuyển dòng xung tụ thành áp ra</td>
+<td>Giới hạn $SR = 0{,}50\text{ V}/\mu\text{s}$ làm gai <code>D1</code> ($\tau = 1{,}00\ \mu\text{s}$) thấp hơn $400\text{ mV}$ và tù đỉnh</td>
+</tr>
+<tr>
+<td><code>J7</code> (và mở <code>J8</code>)</td>
+<td>Đưa nhánh vi phân vào chân $2$</td>
+<td>Mở <code>D1</code>–<code>D3</code> hết: <code>CH2</code> nằm phẳng $0\text{ V}$; đóng chung <code>J8</code>: mất gai vi phân</td>
+</tr>
+<tr>
+<td>$C_{1} = 100\text{ pF}$ (<code>D1</code>), $C_{2} = 1{,}0\text{ nF}$ (<code>D2</code>), $C_{3} = 10\text{ nF}$ (<code>D3</code>)</td>
+<td>Tụ đầu vào dẫn dòng tỷ lệ $dv_{\text{in}}/dt$, tạo $3$ mức $\tau$</td>
+<td>Tăng $C$ gấp $10$ lần kéo dài $t_{\text{đ}}$ gấp $10$ lần và giảm $f_{0}$ đi $10$ lần</td>
+</tr>
+<tr>
+<td>$R_{4} = 10{,}0\text{ k}\Omega$</td>
+<td>Hạn tạp âm cao tần, chống tự kích, định $\tau = R_{4}C$ và biên gai</td>
+<td>Nối tắt $R_{4}$: gai vọt tới $\pm 10{,}8\text{ V}$, rung dao động tắt dần kèm nhiễu cao tần</td>
+</tr>
+<tr>
+<td>$R_{5} = 1{,}0\text{ k}\Omega$</td>
+<td>Điện trở hồi tiếp âm biến dòng thành áp và ổn định điểm DC</td>
+<td>Tăng $R_{5}$ quá $R_{4}$ dễ làm đỉnh gai chạm bão hòa $\pm 10{,}8\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tín hiệu thu được</h3>
+<p>Xung vuông $1{,}00\text{ kHz}$, $4{,}00\text{ V}_{\text{pp}}$ ($\Delta V = 4{,}00\text{ V}$), gai âm ở sườn lên và dương ở sườn xuống:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nhánh</th>
+<th style="text-align: right;">$\tau = R_{4}C$ ($\mu\text{s}$)</th>
+<th style="text-align: right;">$\lvert V_{0}\rvert$ (mV)</th>
+<th style="text-align: right;">$t_{\text{đ}}$ ($\mu\text{s}$)</th>
+<th style="text-align: right;">$k$</th>
+<th style="text-align: right;">$f_{0}$ (kHz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>D1</code> ($100\text{ pF}$)</td>
+<td style="text-align: right;">$1{,}00$</td>
+<td style="text-align: right;">$400$ <em>(giảm do $SR$)</em></td>
+<td style="text-align: right;">$2{,}20$</td>
+<td style="text-align: right;">$2{,}20$</td>
+<td style="text-align: right;">$159{,}2$</td>
+</tr>
+<tr>
+<td><code>D2</code> ($1{,}0\text{ nF}$)</td>
+<td style="text-align: right;">$10{,}0$</td>
+<td style="text-align: right;">$400$</td>
+<td style="text-align: right;">$22{,}0$</td>
+<td style="text-align: right;">$2{,}20$</td>
+<td style="text-align: right;">$15{,}92$</td>
+</tr>
+<tr>
+<td><code>D3</code> ($10\text{ nF}$)</td>
+<td style="text-align: right;">$100$</td>
+<td style="text-align: right;">$400$</td>
+<td style="text-align: right;">$220$</td>
+<td style="text-align: right;">$2{,}20$</td>
+<td style="text-align: right;">$1{,}592$</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Dạng sóng mạch vi phân A6-1" src="hinh/A6-1_dang_song.svg" /></p>
+<h3>3.4 Công thức viết lên giấy</h3>
+<ul>
+<li>Vi phân lý tưởng ($f \ll f_{0} = \dfrac{1}{2\pi R_{4}C}$): $v_{\text{out}}(t) = -R_{5}C\,\dfrac{dv_{\text{in}}(t)}{dt}$; hàm truyền thực: $H(j\omega) = -\dfrac{j\omega R_{5}C}{1 + j\omega R_{4}C}$.</li>
+<li>Đáp ứng bước nhảy $\Delta V$: $v_{\text{out}}(t) = -\dfrac{R_{5}}{R_{4}}\,\Delta V\,e^{-t/(R_{4}C)}$ $\implies |V_{0}| = \dfrac{R_{5}}{R_{4}}\,\Delta V$.</li>
+<li>Mặt giảm $90\% \to 10\%$: $t_{\text{đ}} = R_{4}C\ln\!\left(\dfrac{0{,}9}{0{,}1}\right) = (\ln 9)\,R_{4}C \approx 2{,}197\,R_{4}C \approx 2{,}20\,R_{4}C$.</li>
+</ul>
+<h2>4. c) Câu hỏi thêm của cán bộ</h2><p class="goi-y">Tự trả lời trước, rồi bấm vào câu hỏi để xem đáp án.</p>
+<details class="hoi"><summary>Trong <code>Bảng A6-B2</code>, vì sao phải lấy $R = R_{4} = 10{,}0\text{ k}\Omega$ để tính $t = RC$ chứ không lấy điện trở hồi tiếp $R_{5} = 1{,}0\text{ k}\Omega$?</summary><div class="dap">
+<p>Vì chân $2$ của <code>IC1</code> là đất ảo ($0\text{ V}$) nên tụ $C$ phóng–nạp qua nối tiếp $R_{4} = 10{,}0\text{ k}\Omega$ về điểm $0\text{ V}$ cố định, không phụ thuộc $R_{5}$. Do đó hằng số thời gian quá độ là $\tau = R_{4}C$, còn $R_{5} = 1{,}0\text{ k}\Omega$ chỉ biến dòng thành áp ra; nếu thay nhầm $R_{5}$, hệ số $k$ sẽ vọt lên khoảng $22$ thay vì $2{,}20$.</p>
+<p><strong>Từ khóa:</strong> đất ảo chân $2$, $\tau = R_{4}C$, $R_{5}$ chỉ biến dòng thành áp.</p>
+</div></details><details class="hoi"><summary>Vì sao ở sườn lên của xung vuông, gai xung ra lại hướng xuống âm, còn ở sườn xuống lại hướng lên dương?</summary><div class="dap">
+<p>Vì tín hiệu đi vào chân đảo $2$ (<code>-</code>) của <code>LM741</code>. Tại sườn lên ($\Delta V &gt; 0$), dòng xung nạp dương chảy từ <code>IN A</code> qua $C, R_{4}$ tới chân $2$ rồi chạy qua $R_{5}$ vào chân $6$ thoát xuống <code>-12V</code>, kéo ngõ ra sụt xuống $-400\text{ mV}$; tại sườn xuống ($\Delta V &lt; 0$), tụ phóng ngược kéo dòng từ <code>+12V</code> qua chân $6$ và $R_{5}$ tạo gai dương $+400\text{ mV}$.</p>
+<p><strong>Từ khóa:</strong> mạch đảo chân $2$, chiều dòng nạp–phóng, $\Delta V &gt; 0$ cho gai âm.</p>
+</div></details><details class="hoi"><summary>Nhẩm nhanh đỉnh gai $V_{0}$ và thời gian mặt giảm $t_{\text{đ}}$ cho nhánh <code>D3</code> ($10\text{ nF}$) với xung vuông $\Delta V = 4{,}00\text{ V}$ (hoặc $8{,}00\text{ V}$)?</summary><div class="dap">
+<p>Tỉ số trở cho $|V_{0}| = \frac{R_{5}}{R_{4}}\Delta V = \frac{1{,}0}{10{,}0} \times 4{,}00 = 0{,}400\text{ V} = 400\text{ mV}$ (hoặc $800\text{ mV}$ nếu $\Delta V = 8{,}00\text{ V}$). Với <code>D3</code> ($C_{3} = 10\text{ nF}$), hằng số thời gian là $\tau = 10{,}0\text{ k}\Omega \times 10\text{ nF} = 100\ \mu\text{s}$, suy ra $t_{\text{đ}} \approx 2{,}20 \times 100 = 220\ \mu\text{s}$.</p>
+<p><strong>Từ khóa:</strong> $|V_{0}| = 400\text{ mV}$, $\tau = 100\ \mu\text{s}$, $t_{\text{đ}} = 220\ \mu\text{s}$.</p>
+</div></details><details class="hoi"><summary>Vì sao hệ số $k = t_{\text{đ}}/(R_{4}C)$ trong <code>Bảng A6-B2</code> luôn xấp xỉ $2{,}20$ ($2{,}197$)?</summary><div class="dap">
+<p>Theo hàm suy giảm mũ $e^{-t/(R_{4}C)}$, biên độ tụt xuống $90\%$ đỉnh tại $t_{1} = -R_{4}C\ln(0{,}9)$ và xuống $10\%$ đỉnh tại $t_{2} = -R_{4}C\ln(0{,}1)$. Hiệu hai mốc thời gian là $t_{\text{đ}} = t_{2} - t_{1} = R_{4}C\ln\!\left(\frac{0{,}9}{0{,}1}\right) = R_{4}C\ln 9 \approx 2{,}197\,R_{4}C$, không phụ thuộc $C$ hay $\Delta V$.</p>
+<p><strong>Từ khóa:</strong> suy giảm hàm mũ, $90\% \to 10\%$, $\ln 9 \approx 2{,}20$.</p>
+</div></details><details class="hoi"><summary>Vì sao mạch vi phân lý tưởng không có $R_{4}$ hay bị tạp âm cao tần và tự kích, còn <code>A6-1</code> lắp $R_{4} = 10{,}0\text{ k}\Omega$ thì khắc phục được?</summary><div class="dap">
+<p>Mạch vi phân lý tưởng có $|H| = \omega R_{5}C$ tăng $+20\text{ dB/decade}$ nên khuếch đại cực mạnh nhiễu cao tần, $|Z_{\text{in}}| = 1/(\omega C)$ sụt về $0$ làm quá tải nguồn, và mạng $R_{5}$–$C$ cộng pha trễ nội của KĐTT đẩy tổng pha vòng tới $-180^{\circ}$ gây tự kích. Mắc nối tiếp $R_{4} = 10{,}0\text{ k}\Omega$ chặn trần độ lợi cao tần ở $-R_{5}/R_{4} = -0{,}10$ và giữ $|Z_{\text{in}}| \ge 10{,}0\text{ k}\Omega$ nên dập nhiễu lẫn tự kích.</p>
+<p><strong>Từ khóa:</strong> độ lợi tăng theo tần số, tổng pha $-180^{\circ}$, $R_{4}$ hãm trần $-0{,}10$.</p>
+</div></details><details class="hoi"><summary>Vì sao ở nhánh <code>D1</code> ($C_{1} = 100\text{ pF}$), gai xung thực tế có đỉnh thấp hơn $400\text{ mV}$ và hơi tù so với <code>D2</code>, <code>D3</code>?</summary><div class="dap">
+<p>Ở <code>D1</code>, hằng số thời gian tụ chỉ là $\tau = 1{,}00\ \mu\text{s}$, trong khi để nhảy $0{,}40\text{ V}$ dưới giới hạn <a href="../../Khai%20niem/Toc_do_bien_thien.html" class="wiki" data-id="Khai niem/Toc_do_bien_thien">tốc độ biến thiên</a> $SR = 0{,}50\text{ V}/\mu\text{s}$ của <code>LM741</code>, ngõ ra đã mất $0{,}80\ \mu\text{s}$ ($80\%$ của $\tau$). Trong lúc ngõ ra còn đang leo dốc, $C_{1}$ đã kịp nạp bớt qua $R_{4}$ làm đỉnh gai bị xén thấp và kéo tù ra.</p>
+<p><strong>Từ khóa:</strong> $\tau = 1{,}00\ \mu\text{s}$, thời gian leo $0{,}80\ \mu\text{s}$ do $SR$, tụ nạp bớt.</p>
+</div></details><details class="hoi"><summary>Khi đo <code>D1</code> ($100\text{ pF}$), vì sao phải thu nhỏ thang thời gian về $1\text{–}2\ \mu\text{s/div}$ và đặt <code>Trigger</code> theo sườn lên <code>CH1</code>?</summary><div class="dap">
+<p>Ở tần số $1{,}00\text{ kHz}$ ($T = 1000\ \mu\text{s}$), gai xung của <code>D1</code> chỉ rộng $t_{\text{đ}} = 2{,}20\ \mu\text{s}$ (bằng $1/500$ chu kỳ), nên để thang quét thưa gai sẽ mảnh như sợi chỉ dễ bị bỏ sót. Thu về <code>1 µs/div</code> (cho $2{,}20$ ô ngang) và kích <code>Trigger</code> theo sườn lên <code>CH1</code> kết hợp <code>CH2</code> đặt <code>0,2 V/div</code> giúp gai $\pm 400\text{ mV}$ hiện to $\pm 2{,}00$ ô rõ nét.</p>
+<p><strong>Từ khóa:</strong> gai $2{,}20\ \mu\text{s}$ mảnh, thang <code>1 µs/div</code>, <code>Trigger</code> theo <code>CH1</code>.</p>
+</div></details><details class="hoi"><summary>Đã đóng <code>J7</code> nhưng trên <code>CH2</code> chỉ thấy đường phẳng $0\text{ V}$ — cần kiểm tra theo thứ tự nào?</summary><div class="dap">
+<p>Trước tiên kiểm tra đã đóng đúng một jumper trong <code>D1</code>–<code>D3</code> và mở hoàn toàn <code>J8</code> chưa. Tiếp theo kiểm tra máy phát đang đặt sóng vuông <code>4,00 Vpp</code> ở <code>CH1</code>, thu nhỏ thang thời gian về <code>1–50 µs/div</code> và bật <code>Trigger</code> theo <code>CH1</code> để không bỏ lọt gai xung quá hẹp.</p>
+<p><strong>Từ khóa:</strong> mở <code>J8</code>, đóng một trong <code>D1</code>–<code>D3</code>, thu thang thời gian và đặt <code>Trigger</code>.</p>
+</div></details><details class="hoi"><summary>Nếu dùng sóng sin $1{,}00\text{ kHz}$ thay cho xung vuông khi làm <code>Bảng A6-B2</code> thì có xác định được $t_{\text{đ}}$ không?</summary><div class="dap">
+<p>Không. Đạo hàm của sóng sin vẫn là sóng cosin trơn liên tục (chỉ dịch pha $-90^{\circ}$), không có bước nhảy bậc nên không xuất hiện gai xung quá độ để đo mặt giảm $t_{\text{đ}}$; bắt buộc phải đặt máy phát ở chế độ xung vuông.</p>
+<p><strong>Từ khóa:</strong> sin ra cosin trơn, không có bước nhảy $\Delta V$.</p>
+</div></details><details class="hoi"><summary>Nếu nối tắt (short) điện trở $R_{4} = 10{,}0\text{ k}\Omega$ khi đang chạy chế độ vi phân (<code>J7</code>) thì dạng sóng gai xung trên <code>CH2</code> ra sao?</summary><div class="dap">
+<p>Khi mất $R_{4}$, biên độ gai không còn bị ghim ở $0{,}10\,\Delta V$ nữa mà tăng vọt lên bão hòa $\pm 10{,}8\text{ V}$ vì chỉ còn nội trở $50\ \Omega$ của máy phát nối tiếp tụ $C$. Đồng thời mặt giảm thu hẹp nhanh và xuất hiện rung dao động tắt dần kèm nhiều nhiễu cao tần chồng lên sóng ra.</p>
+<p><strong>Từ khóa:</strong> vọt bão hòa $\pm 10{,}8\text{ V}$, rung tắt dần, nhiễu cao tần.</p>
+</div></details><details class="hoi"><summary>Nếu đổi giá trị thành $R_{4} = 1{,}0\text{ k}\Omega$ và $R_{5} = 10{,}0\text{ k}\Omega$ (ngược với bo) với $\Delta V = 4{,}00\text{ V}$ thì gai xung ra bị gì?</summary><div class="dap">
+<p>Đỉnh gai lý tưởng khi đó vọt lên $\frac{R_{5}}{R_{4}}\Delta V = 10 \times 4{,}00 = 40\text{ V}$, vượt xa nguồn nuôi $\pm 12\text{ V}$ nên gai xung lập tức bị xén cụt ở bão hòa $\pm 10{,}8\text{ V}$, làm sai phép đo $t_{\text{đ}}$. Bo cố ý chọn $R_{5}/R_{4} = 0{,}10$ để giữ gai nằm gọn trong vài trăm milivôn tuyến tính.</p>
+<p><strong>Từ khóa:</strong> tỉ số $R_{5}/R_{4} = 0{,}10$, tránh xén bão hòa $\pm 10{,}8\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Nếu cấp sóng tam giác $1{,}00\text{ kHz}$ vào <code>IN A</code> ở chế độ <code>J7</code>, nên chọn <code>D3</code> hay <code>D2</code> để thu được sóng vuông sắc nét?</summary><div class="dap">
+<p>Đạo hàm sóng tam giác có độ dốc không đổi trên mỗi nửa chu kỳ là sóng vuông đảo pha nếu $f \ll f_{0} = \frac{1}{2\pi R_{4}C}$. Trên <code>D3</code>, $f_{0} = 1{,}592\text{ kHz}$ quá sát $1{,}00\text{ kHz}$ nên các cạnh sóng vuông bị bo cong mũ mất $220\ \mu\text{s}$; chuyển sang <code>D2</code> có $f_{0} = 15{,}92\text{ kHz}$ lớn gấp hơn $15$ lần $1{,}00\text{ kHz}$ sẽ cho sóng vuông sắc nét hơn hẳn.</p>
+<p><strong>Từ khóa:</strong> tam giác $\to$ vuông, $f \ll f_{0}$, chọn <code>D2</code> ($15{,}92\text{ kHz}$) thay <code>D3</code> ($1{,}592\text{ kHz}$).</p>
+</div></details><details class="hoi"><summary>So sánh mạch vi phân <code>A6-1</code> với mạch <a href="../../Khai%20niem/Loc_RC_bac_mot.html" class="wiki" data-id="Khai niem/Loc_RC_bac_mot">lọc thông cao RC</a> thụ động: vì sao KĐTT khuếch đại được đạo hàm và không bị tải làm đổi $\tau$?</summary><div class="dap">
+<p>Trong mạch RC thụ động, áp ra $v_{R}$ trừ ngược vào áp trên tụ làm méo đạo hàm trừ khi $\tau \ll T$ (biên độ nhỏ), và nối tải $R_{L}$ sẽ mắc song song $R$ làm giảm ngay $\tau$. Ở <code>A6-1</code>, đất ảo chân $2$ giữ bản phải tụ cố định ở $0\text{ V}$ nên dòng tụ không phụ thuộc áp ra hay tải, còn $R_{5}$ chọn độc lập để khuếch đại và chân $6$ có trở ra $\approx 0\ \Omega$.</p>
+<p><strong>Từ khóa:</strong> đất ảo cố định $0\text{ V}$, chọn độc lập $R_{5}$, trở ra $\approx 0\ \Omega$.</p>
+</div></details><details class="hoi"><summary>Trên bo <code>A6-1</code>, ký hiệu in trên bo của $C_{1}, C_{2}$ và thứ tự chân vào, ra, nguồn của <code>IC1 = LM741</code> cần lưu ý gì?</summary><div class="dap">
+<p>Trên mặt bo <code>A6-1</code> (in nhầm tiêu đề <code>INTERGRATION</code>), tụ $C_{1}$ chỉ in trị số <code>100</code> (tức $100\text{ pF}$), tụ $C_{2}$ in chữ thường <code>c2</code> ($1{,}0\text{ nF}$), cả năm tụ $C_{1}$–$C_{5}$ đều không phân cực và hàn cố định. Vi mạch <code>IC1 = LM741</code> (PDIP-8) có chân $2$ (<code>IN−</code>) nối <code>J7</code>, chân $3$ (<code>IN+</code>) nối <code>GND</code>, chân $6$ (<code>OUT</code>) nối $R_{5}$ và <code>OUT C</code>, chân $7/4$ nối $\pm 12\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> <code>100</code> ($100\text{ pF}$), <code>c2</code> ($1{,}0\text{ nF}$), <code>LM741</code> chân $2(-), 3(+), 6(\text{OUT}), 7/4(\pm 12\text{ V})$.</p>
+</div></details><details class="hoi"><summary>Với cùng <code>IC1 = LM741</code> ($V_{OS} \approx 2\text{ mV}$), vì sao mạch vi phân <code>J7</code> không bị trôi bão hòa DC như mạch tích phân <code>J8</code>, và sai số DC tại <code>OUT C</code> bằng bao nhiêu?</summary><div class="dap">
+<p>Ở chế độ một chiều ($f = 0$), các tụ đầu vào <code>D1</code>–<code>D3</code> đều hở mạch nên nhánh <code>IN A</code> không dẫn dòng DC, trong khi điện trở hồi tiếp $R_{5} = 1{,}0\text{ k}\Omega$ nối liền chân $6$ về chân $2$. Do đó mạch vi phân làm việc ở độ lợi nhiễu DC bằng $1$, chỉ xuất sai số tĩnh đúng bằng $V_{OS} \approx 2\text{ mV}$ chứ không trôi tới $\pm 10{,}8\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> tụ vào hở mạch ở DC, hồi tiếp qua $R_{5}$, độ lợi DC với $V_{OS}$ bằng $1$.</p>
+</div></details><details class="hoi"><summary>Tại sao với sóng vuông đối xứng $4{,}00\text{ V}_{\text{pp}}$ ($\pm 2{,}00\text{ V}$), biên độ đỉnh gai trên <code>Bảng A6-B2</code> lại tính là $\frac{R_{5}}{R_{4}}\Delta V = 400\text{ mV}$ (lấy $\Delta V = 4{,}00\text{ V}$) chứ không phải $200\text{ mV}$?</summary><div class="dap">
+<p>Vì $\tau \le 100\ \mu\text{s} \ll T/2 = 500\ \mu\text{s}$ ở $1{,}00\text{ kHz}$, tụ kịp nạp đầy tới mức cuối của nửa chu kỳ trước ($\mp 2{,}00\text{ V}$) trước khi gặp sườn nhảy. Khi đầu vào nhảy từ $-2{,}00\text{ V}$ lên $+2{,}00\text{ V}$, điện áp trên tụ không đổi tức thời được nên toàn bộ bước nhảy $\Delta V = 4{,}00\text{ V}$ đặt lên $R_{4}$, tạo đỉnh gai $\pm 400\text{ mV}$.</p>
+<p><strong>Từ khóa:</strong> tụ đã nạp $\mp 2{,}00\text{ V}$ từ nửa chu kỳ trước, bước nhảy $\Delta V = 4{,}00\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Trên nhánh <code>D3</code> ($\tau = 100\ \mu\text{s}$), nếu tăng tần số xung vuông từ $1{,}00\text{ kHz}$ lên $10\text{ kHz}$ ($T/2 = 50\ \mu\text{s}$), ngõ ra có còn là gai xung tắt về $0\text{ V}$ với đỉnh $\pm 400\text{ mV}$ không?</summary><div class="dap">
+<p>Không. Khi $T/2 = 50\ \mu\text{s} &lt; \tau = 100\ \mu\text{s}$, tụ chưa kịp phóng hết đã gặp sườn tiếp theo, đồng thời tần số $10\text{ kHz}$ đã vượt xa $f_{0} = 1{,}592\text{ kHz}$. Mạch chuyển sang vùng khuếch đại đảo độ lợi $-0{,}10$, xuất sóng vuông đảo pha gần phẳng có đỉnh $\pm 200\text{ mV}$ ($400\text{ mV}_{\text{pp}}$) thay vì gai xung tắt về $0\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> $T/2 &lt; \tau$, $10\text{ kHz} \gg f_{0}$, chuyển thành khuếch đại đảo $-0{,}10$.</p>
+</div></details><details class="hoi"><summary>Yêu cầu về thời gian leo sườn xung vuông của máy phát ($t_{\text{rise,in}}$) so với $\tau = R_{4}C$ khi đo nhánh <code>D1</code> ($1{,}00\ \mu\text{s}$) và <code>D2</code> ($10{,}0\ \mu\text{s}$) là gì?</summary><div class="dap">
+<p>Để đáp ứng bước nhảy đúng công thức hàm mũ, sườn xung vào của máy phát phải dốc đứng hơn nhiều hằng số thời gian mạch ($t_{\text{rise,in}} \ll R_{4}C$). Máy phát xung phòng thí nghiệm thường có sườn cỡ vài chục nanôgiây ($\ll 1{,}00\ \mu\text{s}$ ở <code>D1</code>); nếu sườn máy phát chậm ngang bằng hoặc lớn hơn $1{,}00\ \mu\text{s}$ thì đỉnh gai <code>D1</code> sẽ sụt mạnh và sai lệch kết quả $t_{\text{đ}}$.</p>
+<p><strong>Từ khóa:</strong> điều kiện $t_{\text{rise,in}} \ll R_{4}C$, tránh sườn vào chậm làm tụt đỉnh gai.</p>
+</div></details><h2>5. Lỗi hay gặp khi trả lời</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nói sai</th>
+<th>Nói đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Hằng số thời gian Bảng <code>A6-B2</code> là $t = R_{5}C$ ($1\text{ k}\Omega \cdot C$)"</td>
+<td>Chân $2$ là đất ảo $0\text{ V}$ nên tụ nạp–xả qua $R_{4} = 10{,}0\text{ k}\Omega$, cho $t = R_{4}C$</td>
+</tr>
+<tr>
+<td>"Sườn lên xung vuông tạo gai dương ở lối ra"</td>
+<td>Cấu hình đảo chân $2$ nên sườn lên tạo gai âm ($-400\text{ mV}$), sườn xuống tạo gai dương</td>
+</tr>
+<tr>
+<td>"$R_{4} = 10{,}0\text{ k}\Omega$ chỉ để chia áp giống mạch khuếch đại"</td>
+<td>$R_{4}$ hãm trần độ lợi cao tần ở $-0{,}10$ để chặn tạp âm, chống tự kích và định $\tau = R_{4}C$</td>
+</tr>
+<tr>
+<td>"Mạch vi phân trên bo cho $v_{\text{out}} = -R_{5}C\,dv_{\text{in}}/dt$ ở mọi tần số"</td>
+<td>Chỉ vi phân đúng khi $f \ll f_{0} = \frac{1}{2\pi R_{4}C}$; khi $f \gg f_{0}$ mạch thành khuếch đại đảo độ lợi $-0{,}10$</td>
+</tr>
+<tr>
+<td>"Không thấy gai xung ở <code>D1</code> nghĩa là hỏng mạch"</td>
+<td>Gai <code>D1</code> chỉ rộng $2{,}20\ \mu\text{s}$ trên chu kỳ $1000\ \mu\text{s}$; phải thu thang về <code>1 µs/div</code> và bật <code>Trigger</code> <code>CH1</code></td>
+</tr>
+</tbody>
+</table></div></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A6-1 · Lab · Mạch tích phân và vi phân dùng KĐTT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="6/A6-1"><h1>A6-1 · Lab · Mạch tích phân và vi phân dùng KĐTT</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#6/A6-1">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-106 · mảng <code>A6-1</code> · Câu đề cương: Câu 2-Bài 6, Câu 3-Bài 6</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A6-1_ly_thuyet.html" class="wiki" data-id="bai/6/A6-1_ly_thuyet">Lý thuyết A6-1</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A6-1_bo.png" target="_blank"><img src="hinh/A6-1_bo.png" alt="Mảng mạch A6-1 trên bo thực nghiệm"></a><figcaption>Mảng mạch A6-1 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC đối xứng $\pm 12\text{ V}$, máy phát tín hiệu (sóng vuông), dao động ký hai kênh, dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Kiểm tra đúng cực nguồn $+12\text{ V}$, $-12\text{ V}$, <code>GND</code> trước khi nối mảng <code>A6-1</code>. Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tất cả các jumper <code>J7</code>, <code>J8</code>, <code>J9</code>, <code>D1</code>–<code>D3</code>, <code>I1</code>–<code>I3</code> đều mở.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất nguồn, máy phát và dao động ký nối chung chốt <code>GND</code> của mảng <code>A6-1</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> đặt ghép <code>DC</code>; khi chưa có tín hiệu, chỉnh vệt hai kênh trùng vạch giữa màn ($0\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hệ số que đo cài trên máy khớp que đang dùng ($1{:}1$ hoặc $1{:}10$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát: sóng vuông đối xứng, $f = 1{,}00\text{ kHz}$, <code>DC Offset = 0,00 V</code>, đặt $V_{\text{pp,in}} = 4{,}00\text{ V}$ ($\pm 2{,}00\text{ V}$) đọc trực tiếp trên <code>CH1</code> sau khi nối vào <code>IN/A</code>.</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Bộ tích phân (mục 1 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ <code>J7</code> và <code>D1</code>–<code>D3</code> mở; <strong>đóng <code>J8</code></strong>, đóng duy nhất <code>I1</code> ($R_{1} = 1\text{ k}\Omega$), mở <code>J9</code> ($C_{4} = 1\text{ nF}$). Nối máy phát vào <code>IN/A</code> và <code>CH1</code>, nối <code>OUT C</code> vào <code>CH2</code> (<code>5 V/div</code>, <code>DC</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Bật nguồn $\pm 12\text{ V}$. Nếu sóng ra trôi kịch về $\pm 10{,}8\text{ V}$, chỉnh tinh <code>DC Offset</code> máy phát về đúng $0\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đo biên độ đỉnh-đỉnh $V_{0}$ và thời gian sườn tăng $t_{r}$ trên <code>CH2</code>, ghi vào Bảng 1 và tính $t_{r(\text{tính})} = V_{0}RC/V_{\text{in}}$: ở <code>I1</code>, phải thấy hình thang $\pm 10{,}8\text{ V}$ ($21{,}6\text{ V}_{\text{pp}}$) với $t_{r} \approx 43{,}2\ \mu\text{s}$ (bị giới hạn bởi $SR$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; mở <code>I1</code>, lần lượt đóng riêng <code>I2</code> ($5{,}1\text{ k}\Omega$) rồi <code>I3</code> ($10\text{ k}\Omega$) (vẫn mở <code>J9</code>), bật nguồn đo $V_{0}$ và $t_{r}$ ghi Bảng 1: phải thấy hình thang $21{,}6\text{ V}_{\text{pp}}$ với $t_{r}$ tăng lần lượt thành $55{,}1\ \mu\text{s}$ và $108\ \mu\text{s}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn; <strong>đóng thêm <code>J9</code></strong> ($C = C_{4} + C_{5} = 11\text{ nF}$), đo lần lượt <code>I1</code> + <code>J9</code>, <code>I2</code> + <code>J9</code>, <code>I3</code> + <code>J9</code>, ghi Bảng 1: phải thấy <code>I1</code> + <code>J9</code> vẫn là hình thang ($t_{r} = 118{,}8\ \mu\text{s}$), còn <code>I2</code> + <code>J9</code> ($17{,}83\text{ V}_{\text{pp}}$) và <code>I3</code> + <code>J9</code> ($9{,}09\text{ V}_{\text{pp}}$) chuyển thành <strong>tam giác tuyến tính</strong> có sườn tăng và giảm đối xứng.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ <code>I3</code> và <code>J9</code> đóng: hạ tần số máy phát xuống dưới $421\text{ Hz}$ để thấy đỉnh phẳng, rồi tăng dần tới khi vừa mất đỉnh phẳng chuyển sang tam giác nhọn (tại $f_{\text{ngưỡng}} \approx 421\text{ Hz}$, đọc nửa chu kỳ $T/2 = 1{,}188\text{ ms} \approx t_{r,\max}$); tăng tiếp lên $2\text{–}5\text{ kHz}$, phải thấy tam giác giữ dạng và biên độ giảm tỉ lệ nghịch $1/f$.</li>
+</ul>
+<h3>2.2 Bộ vi phân (mục 2 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; <strong>mở hết <code>J8</code>, <code>I1</code>–<code>I3</code> và <code>J9</code></strong>, rồi <strong>đóng <code>J7</code></strong> và <code>D1</code> ($C_{1} = 100\text{ pF}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ máy phát sóng vuông $1\text{ kHz}$, $4{,}00\text{ V}_{\text{pp}}$ ($\pm 2{,}00\text{ V}$, bước nhảy $\Delta V = 4{,}00\text{ V}$); đặt <code>Trigger</code> theo sườn lên <code>CH1</code>, <code>CH2</code> đặt <code>0,2 V/div</code> (<code>DC</code>), thang thời gian <code>1 µs/div</code>, bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đo biên độ đỉnh gai $V_{0}$ và thời gian mặt giảm $t_{\text{đ}}$ (từ $90\%$ xuống $10\%$ đỉnh gai), ghi vào Bảng 2: với <code>D1</code>, phải thấy gai âm ở sườn lên và gai dương ở sườn xuống (đỉnh nhỏ hơn $400\text{ mV}$ và hơi tù do $SR$, $t_{\text{đ}} \approx 2{,}20\ \mu\text{s}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; lần lượt thay <code>D1</code> bằng <code>D2</code> ($1\text{ nF}$, đặt <code>10 µs/div</code>) rồi <code>D3</code> ($10\text{ nF}$, đặt <code>50 µs/div</code>), bật nguồn đo $V_{0}$ ($\pm 400\text{ mV}$) và $t_{\text{đ}}$ ($22{,}0\ \mu\text{s}$ và $220\ \mu\text{s}$), tính $k = t_{\text{đ}}/(R_{4}C) \approx 2{,}20$, ghi Bảng 2.</li>
+</ul>
+<p><img alt="Dạng sóng tính toán cho mảng A6-1" src="hinh/A6-1_dang_song.svg" /></p>
+<p><em>Dạng sóng tính toán trên <code>OUT C</code> của mảng <code>A6-1</code>: (a, b) bộ tích phân hình thang/tam giác và quét tần số ở <code>I3</code> + <code>J9</code>; (c, d) gai xung vi phân và khoảng đo $t_{\text{đ}}$ ($90\% \to 10\%$).</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 ($V_{\text{sat}} = \pm 10{,}8\text{ V}$, $SR = 0{,}50\text{ V}/\mu\text{s}$, sóng vuông $1{,}00\text{ kHz}$ với $V_{\text{pp,in}} = 4{,}00\text{ V} \iff V_{\text{in}} = 2{,}00\text{ V}$).</p>
+<p><strong>Bảng 1 — Bộ tích phân (<code>Bảng A6-B1</code>, đóng <code>J8</code>, mở <code>J7</code> và <code>D1</code>–<code>D3</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tổ hợp</th>
+<th>$\tau = RC$ ($\mu\text{s}$)</th>
+<th>$V_{0}$ dự đoán ($\text{V}_{\text{pp}}$)</th>
+<th>Số đo ($\text{V}_{\text{pp}}$)</th>
+<th>$t_{r}$ dự đoán ($\mu\text{s}$)</th>
+<th>Số đo ($\mu\text{s}$)</th>
+<th>$t_{r(\text{tính})}$ lý tưởng ($\mu\text{s}$)</th>
+<th>Dạng sóng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>I1</code></td>
+<td>$1{,}00$</td>
+<td>21,6</td>
+<td></td>
+<td>43,2</td>
+<td></td>
+<td>$10{,}8$</td>
+<td>Hình thang</td>
+</tr>
+<tr>
+<td><code>I2</code></td>
+<td>$5{,}10$</td>
+<td>21,6</td>
+<td></td>
+<td>55,1</td>
+<td></td>
+<td>$55{,}1$</td>
+<td>Hình thang</td>
+</tr>
+<tr>
+<td><code>I3</code></td>
+<td>$10{,}0$</td>
+<td>21,6</td>
+<td></td>
+<td>108</td>
+<td></td>
+<td>$108$</td>
+<td>Hình thang</td>
+</tr>
+<tr>
+<td><code>I1</code> và <code>J9</code></td>
+<td>$11{,}0$</td>
+<td>21,6</td>
+<td></td>
+<td>118,8</td>
+<td></td>
+<td>$118{,}8$</td>
+<td>Hình thang</td>
+</tr>
+<tr>
+<td><code>I2</code> và <code>J9</code></td>
+<td>$56{,}1$</td>
+<td>17,83</td>
+<td></td>
+<td>500</td>
+<td></td>
+<td>$500$</td>
+<td>Tam giác</td>
+</tr>
+<tr>
+<td><code>I3</code> và <code>J9</code></td>
+<td>$110$</td>
+<td>9,09</td>
+<td></td>
+<td>500</td>
+<td></td>
+<td>$500$</td>
+<td>Tam giác</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2 — Bộ vi phân (<code>Bảng A6-B2</code>, đóng <code>J7</code>, mở <code>J8</code>, <code>I1</code>–<code>I3</code>, <code>J9</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tổ hợp ($C$)</th>
+<th>$t = R_{4}C$ ($\mu\text{s}$)</th>
+<th>$\lvert V_{0}\rvert$ lý tưởng (mV)</th>
+<th>Số đo (mV)</th>
+<th>$t_{\text{đ}}$ dự đoán ($\mu\text{s}$)</th>
+<th>Số đo ($\mu\text{s}$)</th>
+<th>$k$ lý tưởng</th>
+<th>Số đo hệ số</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>D1</code> ($100\text{ pF}$)</td>
+<td>$1{,}00$</td>
+<td>400</td>
+<td></td>
+<td>2,20</td>
+<td></td>
+<td>2,20</td>
+<td></td>
+</tr>
+<tr>
+<td><code>D2</code> ($1{,}0\text{ nF}$)</td>
+<td>$10{,}0$</td>
+<td>400</td>
+<td></td>
+<td>22,0</td>
+<td></td>
+<td>2,20</td>
+<td></td>
+</tr>
+<tr>
+<td><code>D3</code> ($10\text{ nF}$)</td>
+<td>$100$</td>
+<td>400</td>
+<td></td>
+<td>220</td>
+<td></td>
+<td>2,20</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Lưu ý ở <code>D1</code>: giá trị $400\text{ mV}$ ($0{,}400\text{ V}$) và $2{,}20\ \mu\text{s}$ là lý tưởng chưa xét $SR$; trên <code>LM741</code> đỉnh gai có thể thấp hơn $400\text{ mV}$.</em></p>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng vào <code>IN/A</code></td>
+<td><code>CH1</code>, <code>DC</code></td>
+<td>$1\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Đỉnh $\pm 2{,}00\text{ V}$ cách vạch giữa $\pm 2{,}00$ ô ($4{,}00$ ô dọc); chu kỳ $1\text{ ms}$ chiếm $5{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Tích phân bão hòa (<code>I1</code>–<code>I3</code>, <code>I1+J9</code>)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$; $20\text{–}50\ \mu\text{s/div}$</td>
+<td>Hình thang $\pm 10{,}8\text{ V}$ chiếm $\pm 2{,}16$ ô ($4{,}32$ ô dọc); $t_{r}$: <code>I1</code> $2{,}16$ ô và <code>I2</code> $2{,}76$ ô (<code>20 µs/div</code>), <code>I3</code> $2{,}16$ ô và <code>I1+J9</code> $2{,}38$ ô (<code>50 µs/div</code>)</td>
+</tr>
+<tr>
+<td>Tích phân tam giác (<code>I2+J9</code>, <code>I3+J9</code>)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td><code>I2+J9</code>: $5\text{ V/div}$; <code>I3+J9</code>: $2\text{ V/div}$; $0{,}2\text{ ms/div}$</td>
+<td><code>I2+J9</code> ($\pm 8{,}91\text{ V}$) chiếm $\pm 1{,}78$ ô ($3{,}57$ ô dọc); <code>I3+J9</code> ($\pm 4{,}55\text{ V}$) chiếm $\pm 2{,}28$ ô ($4{,}55$ ô dọc); nửa chu kỳ $2{,}50$ ô ngang</td>
+</tr>
+<tr>
+<td>Quét ngưỡng <code>I3+J9</code> ($421\text{ Hz}$)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$, $0{,}5\text{ ms/div}$</td>
+<td>Đỉnh $\pm 10{,}8\text{ V}$ ($\pm 2{,}16$ ô); nửa chu kỳ $1{,}188\text{ ms}$ chiếm $2{,}38$ ô ngang ($T = 2{,}38\text{ ms}$ chiếm $4{,}75$ ô)</td>
+</tr>
+<tr>
+<td>Vi phân <code>D1</code>, <code>D2</code>, <code>D3</code></td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$0{,}2\text{ V/div}$; <code>1</code> / <code>10</code> / <code>50 µs/div</code></td>
+<td>Đỉnh gai $\pm 400\text{ mV}$ cách vạch giữa $\pm 2{,}00$ ô ($4{,}00$ ô dọc); $t_{\text{đ}}$ chiếm $2{,}20$ ô (<code>D1</code>, <code>D2</code>) và $4{,}40$ ô (<code>D3</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đo $t_{r}$ và $t_{\text{đ}}$ bằng con trỏ thời gian nếu máy có; đặt kích (<code>Trigger</code>) vào sườn lên của <code>CH1</code> để khóa hình ổn định khi phóng đại thang $\mu\text{s/div}$.</p>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng tích phân trôi lệch chạm $+10{,}8\text{ V}$ hoặc $-10{,}8\text{ V}$</td>
+<td>Chỉnh <code>DC Offset</code> máy phát về $0{,}00\text{ V}$; chuyển <code>CH2</code> về <code>DC</code>; kiểm tra đã đóng một jumper <code>I1</code>–<code>I3</code> chưa</td>
+</tr>
+<tr>
+<td>Ở <code>J8</code>, ngõ ra biến thành xung vuông đảo biên độ lớn hoặc sai hình dạng</td>
+<td>Có đang đóng nhầm cả <code>J7</code> và <code>J8</code> cùng lúc không → mở <code>J7</code>, mở <code>D1</code>–<code>D3</code></td>
+</tr>
+<tr>
+<td>Đóng <code>J7</code> nhưng không thấy gai vi phân trên màn</td>
+<td>Thu nhỏ thang thời gian xuống <code>1–50 µs/div</code>; bật <code>Trigger</code> theo <code>CH1</code>; kiểm tra đã đóng một jumper <code>D1</code>–<code>D3</code> và mở <code>J8</code> chưa</td>
+</tr>
+<tr>
+<td><code>I3</code> + <code>J9</code> ở $1\text{ kHz}$ đã là tam giác, không thấy đỉnh phẳng</td>
+<td>Hạ tần số máy phát xuống dưới $421\text{ Hz}$ để thấy hình thang trước khi tăng tần số</td>
+</tr>
+<tr>
+<td>Giá trị đo gấp đôi hoặc bằng $1/10$ dự đoán</td>
+<td>Kiểm tra <code>CH1</code> đang đọc $4{,}00\text{ V}_{\text{pp}}$ hay $\pm 4{,}00\text{ V}$; kiểm tra hệ số que đo (<code>1:1</code> / <code>1:10</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt $C_{4}$, nối tắt $R_{4}$, quên mở <code>D1</code>–<code>D3</code>): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 2-Bài 6 — khảo sát mạch tích phân.</strong> Cấp nguồn $\pm 12\text{ V}$, nối chung <code>GND</code>; đóng <code>J8</code>, mở <code>J7</code> và <code>D1</code>–<code>D3</code>. Đặt sóng vuông $1\text{ kHz}$, $4{,}00\text{ V}_{\text{pp}}$, <code>DC Offset = 0 V</code> vào <code>IN/A</code> (<code>CH1</code>), nối <code>OUT C</code> vào <code>CH2</code> (<code>DC</code>). Đóng lần lượt <code>I1</code>–<code>I3</code> (mở rồi đóng <code>J9</code>), chỉ cho cán bộ hình thang bão hòa $\pm 10{,}8\text{ V}$ (<code>I1</code>–<code>I3</code>, <code>I1+J9</code>) chuyển sang tam giác tuyến tính có hai sườn đối xứng (<code>I2+J9</code> $17{,}83\text{ V}_{\text{pp}}$, <code>I3+J9</code> $9{,}09\text{ V}_{\text{pp}}$); trên <code>I3+J9</code>, hạ rồi tăng tần số qua $421\text{ Hz}$ để chỉ điểm chuyển hình thang sang tam giác và biên độ giảm theo $1/f$.</p>
+<p><strong>Câu 3-Bài 6 — khảo sát mạch vi phân.</strong> Tắt nguồn, mở <code>J8</code>, <code>I1</code>–<code>I3</code>, <code>J9</code>; đóng <code>J7</code>, bật nguồn. Giữ sóng vuông $1\text{ kHz}$, $4{,}00\text{ V}_{\text{pp}}$, kích <code>Trigger</code> theo <code>CH1</code>. Lần lượt đóng <code>D1</code>, <code>D2</code>, <code>D3</code> (thu hẹp thang về <code>1–50 µs/div</code>), chỉ cho cán bộ gai xung âm ở sườn lên và dương ở sườn xuống đỉnh $\pm 400\text{ mV}$, đo mặt giảm $90\% \to 10\%$ để nghiệm $t_{\text{đ}} \approx 2{,}20\,R_{4}C$ ($2{,}20;\; 22{,}0;\; 220\ \mu\text{s}$).</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Tài liệu ghi <em>"biên độ ra 4V"</em>: bảng trên tính theo $4{,}00\text{ V}_{\text{pp}}$ ($\pm 2{,}00\text{ V}$). Nếu đặt đỉnh $\pm 4{,}00\text{ V}$ ($8{,}00\text{ V}_{\text{pp}}$), $t_{r}$ giảm một nửa (<code>I1</code>, <code>I2</code> bị $SR$ ghim ở $43{,}2\ \mu\text{s}$; <code>I3</code> $54{,}0\ \mu\text{s}$; <code>I1+J9</code> $59{,}4\ \mu\text{s}$; <code>I2+J9</code> $303\ \mu\text{s}$), <code>I3+J9</code> cho tam giác $18{,}18\text{ V}_{\text{pp}}$ ($f_{\text{ngưỡng}} = 842\text{ Hz}$), và đỉnh gai vi phân thành $\pm 800\text{ mV}$.</li>
+<li>Hằng số thời gian Bảng 2 tính theo $R = R_{4} = 10\text{ k}\Omega$ (không phải $R_{5} = 1\text{ k}\Omega$); mặt giảm đo trong khoảng rơi từ $90\%$ xuống $10\%$ biên độ đỉnh.</li>
+<li>Giới hạn $SR = 0{,}50\text{ V}/\mu\text{s}$ của <code>LM741</code> làm <code>I1</code> chậm từ $10{,}8\ \mu\text{s}$ thành $43{,}2\ \mu\text{s}$ và làm đỉnh gai <code>D1</code> thấp hơn $400\text{ mV}$.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

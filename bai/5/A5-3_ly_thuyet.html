@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A5-3 · Bộ lấy tổng đại số và bộ khuếch đại hiệu</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A5-3 · Bộ lấy tổng đại số và bộ khuếch đại hiệu</h1>
+<blockquote>
+<p>Bo AE-105 · mảng <code>A5-3</code> · Câu đề cương: Câu 4-Bài 5</p>
+<p>Mảng mạch <code>A5-3</code> thực hiện hai phép toán tương tự kinh điển bằng một vi mạch khuếch đại thuật toán <code>LM741</code>: <strong>bộ lấy tổng đại số</strong> (cộng có trọng số các điện áp một chiều hoặc dịch mức nền DC cho tín hiệu xoay chiều) và <strong>bộ khuếch đại hiệu</strong> (khuếch đại chênh lệch giữa hai điện áp vào). Ngoài thực tế, hai cấu trúc này là lõi của bàn trộn âm thanh (audio mixer), bộ chuyển đổi số–tương tự (DAC) trọng số nhị phân, mạch dịch mức tín hiệu và tầng đầu trích tín hiệu vi sai từ cầu cảm biến.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A5-3_bo.png" target="_blank"><img src="hinh/A5-3_bo.png" alt="Mảng mạch A5-3 trên bo thực nghiệm"></a><figcaption>Mảng mạch A5-3 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 5).</figcaption></figure>
+<p>Mảng <code>A5-3</code> (<code>SUMMING &amp; DIFFERENCE AMP</code>) tích hợp sẵn 3 cụm nguồn điện áp DC chỉnh bằng biến trở (<code>P1</code> dương; <code>P2</code>, <code>P3</code> âm) cùng 1 ngõ vào tín hiệu <code>IN A</code> (ra chốt <code>G</code>), chụm vào vi mạch <code>IC1 = LM741</code> nuôi nguồn $\pm 12\text{ V}$.</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A5-3" src="hinh/A5-3_so_do.svg" /></p>
+<p><em>Sơ đồ nguyên lý mảng <code>A5-3</code> dựng lại theo đúng các nút nối trên bo thực nghiệm.</em></p>
+<h3>1.2 Sơ đồ khối</h3>
+<p><img alt="Sơ đồ khối A5-3" src="hinh/A5-3_khoi.svg" /></p>
+<p><em>Sơ đồ khối chức năng mảng <code>A5-3</code> gồm khối nguồn DC chuẩn &amp; tín hiệu vào, mạng cộng trọng số cửa <code>-</code>, nhánh chọn chế độ hiệu cửa <code>+</code>, lõi KĐTT <code>LM741</code>, mạng hồi tiếp và ngõ ra <code>OUT/C</code>.</em></p>
+<h3>1.3 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt / jumper</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+12V</code>, <code>-12V</code>, <code>GND</code></td>
+<td>Ba chốt nguồn bên phải</td>
+<td><code>+12V</code> nối đầu trên $R_{1}$ và chân 7 <code>IC1</code>; <code>-12V</code> nối chân 4 <code>IC1</code>, đầu dưới $R_{2}$ và đầu dưới $R_{3}$ (nhảy qua dây đất $R_{8}$); <code>GND</code> nối nút đất dưới $R_{8}$ (chung đất với điểm giữa <code>P1</code>–<code>P3</code> và đầu trên <code>P2</code>)</td>
+</tr>
+<tr>
+<td><code>R1</code>, <code>P1</code></td>
+<td>$R_{1} = 4{,}7\text{ k}\Omega$ (<code>4K7</code>), <code>P1</code> $= 5\text{ k}\Omega$</td>
+<td><code>+12V</code> $\to R_{1} \to$ đầu trên <code>P1</code>, đầu dưới <code>P1</code> nối <code>GND</code> (chung nút đất với <code>P3</code>); con chạy <code>P1</code> nối ra chốt <code>U1</code> và kéo thẳng sang chốt <code>E</code> (nhảy qua dây <code>P2</code>–$R_{2}$)</td>
+</tr>
+<tr>
+<td><code>P2</code>, <code>R2</code></td>
+<td><code>P2</code> $= 5\text{ k}\Omega$, $R_{2} = 4{,}7\text{ k}\Omega$ (<code>4K7</code>)</td>
+<td>Đầu trên <code>P2</code> nối <code>GND</code>, đầu dưới nối qua $R_{2}$ tới thanh <code>-12V</code>; con chạy <code>P2</code> nối tới chốt <code>U2</code></td>
+</tr>
+<tr>
+<td><code>P3</code>, <code>R3</code></td>
+<td><code>P3</code> $= 5\text{ k}\Omega$, $R_{3} = 4{,}7\text{ k}\Omega$ (<code>4K7</code>)</td>
+<td>Đầu trên <code>P3</code> nối <code>GND</code> (chung nút đất với <code>P1</code>), đầu dưới nối qua $R_{3}$ tới <code>-12V</code>; con chạy <code>P3</code> nối tới chốt <code>U3</code>, nhảy qua dây $R_{2}$–(<code>-12V</code>) rồi chia hai nhánh lên chốt <code>F</code> và tới đầu trái jumper <code>J1</code></td>
+</tr>
+<tr>
+<td><code>IN A</code>, <code>G</code></td>
+<td>Chốt vào xoay chiều và chốt <code>G</code></td>
+<td><code>IN A</code> nối thẳng tới chốt <code>G</code> (nhảy qua dây $R_{2}$–(<code>-12V</code>), không nối nhau)</td>
+</tr>
+<tr>
+<td><code>U2</code>, <code>R4</code></td>
+<td>Chốt <code>U2</code> và $R_{4} = 1\text{ k}\Omega$</td>
+<td><code>U2</code> nối cố định qua $R_{4}$ tới nút chân 2 (<code>-</code>) của <code>IC1</code></td>
+</tr>
+<tr>
+<td><code>H</code>–<code>R5</code>, <code>I</code>–<code>R6</code>, <code>K</code>–<code>R7</code></td>
+<td>Ba chốt chọn kênh cộng ($1;\; 2;\; 5\text{ k}\Omega$)</td>
+<td><code>H</code> qua $R_{5} = 1\text{ k}\Omega$, <code>I</code> qua $R_{6} = 2\text{ k}\Omega$, <code>K</code> qua $R_{7} = 5\text{ k}\Omega$; cả ba nhánh chụm cùng đầu phải $R_{4}$ vào chân 2 (<code>-</code>) của <code>IC1</code></td>
+</tr>
+<tr>
+<td><code>J1</code>, <code>R8</code></td>
+<td>Jumper 2 chân và $R_{8} = 5{,}1\text{ k}\Omega$ (<code>5K1</code>)</td>
+<td>Đầu trái <code>J1</code> nối đường dây từ <code>U3</code>/<code>F</code>; đầu phải <code>J1</code> nối tới nút chân 3 (<code>+</code>) của <code>IC1</code> và đầu trên $R_{8}$; đầu dưới $R_{8}$ nối xuống <code>GND</code>. Đóng <code>J1</code> đưa $V_{\text{in}3}$ thẳng vào chân 3 (chế độ khuếch đại hiệu); mở <code>J1</code> giữ chân 3 nối đất qua $R_{8}$ (chế độ bộ cộng)</td>
+</tr>
+<tr>
+<td><code>IC1</code></td>
+<td><code>LM741</code> (DIP-8)</td>
+<td>Chân 2 (<code>-</code>) $\to$ nút tổng $R_{4}$–$R_{7}$ &amp; thanh hồi tiếp; chân 3 (<code>+</code>) $\to$ <code>J1</code> &amp; $R_{8}$; chân 7 $\to$ <code>+12V</code>; chân 4 $\to$ <code>-12V</code>; chân 6 $\to$ <code>OUT/C</code></td>
+</tr>
+<tr>
+<td><code>R9</code>, <code>C1</code>, <code>OUT/C</code></td>
+<td>$R_{9} = 5{,}1\text{ k}\Omega$, $C_{1} = 4{,}7\text{ pF}$ (<code>4p7</code>), chốt ra</td>
+<td>Thanh hồi tiếp từ chân 2 (nhảy qua đường <code>+12V</code>–chân 7) nối tới <code>R9</code> mắc song song cố định với <code>C1</code> về dây <code>chân 6 – OUT/C</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Trên mặt bo <code>A5-3</code>, chữ <code>P1</code>, <code>P2</code>, <code>P3</code> in dưới ba núm xoay bị chấm hàn chân giữa che một phần nhưng nhãn giá trị ngay bên ký hiệu biến trở (<code>P1 5K</code>, <code>P2 5K</code>, <code>P3 5K</code>) đọc rõ; các giao điểm dây giữa nhánh <code>U1</code>–<code>E</code>, <code>U3</code>–<code>F</code>, <code>IN A</code>–<code>G</code> với cột <code>P2</code>–$R_{2}$ cũng như giao điểm thanh <code>-12V</code> với dây đất $R_{8}$ và thanh hồi tiếp với dây nguồn chân 7 đều có cung nhảy rõ ràng, không nối nhau. Vị trí <code>C1</code> (<code>4p7</code>) là cặp lỗ hàn tụ cố định, không phải jumper tháo rời.</p>
+</blockquote>
+<h3>1.4 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IC1</code></td>
+<td><a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a> (DIP-8)</td>
+<td>Lõi KĐTT thực hiện tổng dòng tại nút đất ảo (mục 4) hoặc khuếch đại hai cửa (mục 5)</td>
+<td>Độ lợi vòng hở $A_{0} = 2 \times 10^{5}$ bảo đảm nút đảo cách ly tốt giữa các kênh cộng; dải ra $\pm 10{,}8\text{ V}$ với nguồn $\pm 12\text{ V}$</td>
+</tr>
+<tr>
+<td><code>P1</code>, $R_{1}$</td>
+<td>$5{,}0\text{ k}\Omega$, $4{,}7\text{ k}\Omega$</td>
+<td>Nguồn DC dương: $R_{1}$ lên <code>+12V</code>, đầu dưới <code>P1</code> xuống <code>GND</code>, con chạy ra <code>U1</code> nối liền chốt <code>E</code></td>
+<td>Giới hạn áp không tải $U_{1} \in [0,\; +6{,}19]\text{ V}$, đủ cung cấp $+0{,}75\text{ V}$ và $+1{,}50\text{ V}$ mà không làm bão hòa mạch</td>
+</tr>
+<tr>
+<td><code>P2</code>, $R_{2}$</td>
+<td>$5{,}0\text{ k}\Omega$, $4{,}7\text{ k}\Omega$</td>
+<td>Nguồn DC âm: đầu trên <code>P2</code> nối <code>GND</code>, $R_{2}$ xuống <code>-12V</code>, con chạy ra <code>U2</code> nối cố định qua $R_{4}$ vào chân 2</td>
+<td>Tạo điện áp âm $V_{\text{in}2}$ cho cả mục 4 và mục 5; không tải quét tới $-6{,}19\text{ V}$ (khi có tải $R_{4} = 1\text{ k}\Omega$ về đất ảo đạt tới $-1{,}81\text{ V}$)</td>
+</tr>
+<tr>
+<td><code>P3</code>, $R_{3}$</td>
+<td>$5{,}0\text{ k}\Omega$, $4{,}7\text{ k}\Omega$</td>
+<td>Nguồn DC âm: đầu trên <code>P3</code> nối <code>GND</code>, $R_{3}$ xuống <code>-12V</code>, con chạy ra <code>U3</code> nối liền <code>F</code> và nhánh <code>J1</code></td>
+<td>Cấp $V_{\text{in}3}$ cho bộ cộng (qua <code>F</code>) hoặc đưa thẳng vào chân 3 (<code>+</code>) qua <code>J1</code>; khi đóng <code>J1</code> (tải $R_{8} = 5{,}1\text{ k}\Omega$) quét được tới $-4{,}19\text{ V}$, phủ đủ mốc $-4{,}0\text{ V}$</td>
+</tr>
+<tr>
+<td>$R_{4}$</td>
+<td>$1{,}0\text{ k}\Omega$</td>
+<td>Điện trở vào cố định từ <code>U2</code> tới chân 2 (<code>-</code>)</td>
+<td>Cùng với $R_{9} = 5{,}1\text{ k}\Omega$ đặt trọng số cố định $-5{,}10$ cho kênh <code>P2</code> ở cả hai chế độ cộng và hiệu</td>
+</tr>
+<tr>
+<td>$R_{5}, R_{6}, R_{7}$</td>
+<td>$1{,}0;\; 2{,}0;\; 5{,}0\text{ k}\Omega$</td>
+<td>Ba nhánh điện trở vào chân 2 (<code>-</code>), nối tương ứng với ba chốt <code>H</code>, <code>I</code>, <code>K</code></td>
+<td>Tạo 3 nấc trọng số kênh thứ hai của bộ cộng lần lượt là $5{,}10$ (<code>H</code>), $2{,}55$ (<code>I</code>) và $1{,}02$ (<code>K</code>)</td>
+</tr>
+<tr>
+<td>$R_{8}$, <code>J1</code></td>
+<td>$5{,}1\text{ k}\Omega$, jumper</td>
+<td>$R_{8}$ nối cố định từ chân 3 (<code>+</code>) xuống <code>GND</code>; <code>J1</code> nối <code>U3</code> vào chân 3 (<code>+</code>) ở mục 5</td>
+<td>Khi mở <code>J1</code> (mục 4), $R_{8}$ nối đất DC và bù dòng phân cực cho chân 3; khi đóng <code>J1</code> (mục 5), <code>J1</code> đưa thẳng $V_{\text{in}3}$ vào chân 3 tạo bộ khuếch đại hiệu</td>
+</tr>
+<tr>
+<td>$R_{9}$, $C_{1}$</td>
+<td>$5{,}1\text{ k}\Omega$, $4{,}7\text{ pF}$ (<code>4p7</code>)</td>
+<td>Nhánh hồi tiếp âm từ chân 2 (<code>-</code>) tới chân 6 (<code>OUT C</code>)</td>
+<td>$R_{9}$ quy đổi tổng dòng về điện áp ra; $C_{1}$ tạo cực bù $f_{p} = \frac{1}{2\pi R_{9}C_{1}} = 6{,}64\text{ MHz}$ chống tự kích cao tần mà không ảnh hưởng sóng $1\text{ kHz}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<p>Cấp nguồn đối xứng $\pm 12\text{ V}$ và nối chung <code>GND</code> cho mảng <code>A5-3</code> trước mọi phép thử:</p>
+<ol>
+<li><strong>Mục 4.1.1 &amp; 4.1.2 — Bộ cộng hai điện áp DC (<code>Bảng A5-B6</code>, <code>Bảng A5-B7</code>):</strong><ul>
+<li><strong>Mở jumper <code>J1</code></strong>, không nối máy phát vào <code>IN A</code>. <em>Lý do:</em> Giữ chân 3 (<code>+</code>) ở $0\text{ V}$ qua $R_{8}$ để thiết lập nút đất ảo tại chân 2.</li>
+<li>Với từng tổ hợp nối dây (<code>E</code>–<code>H</code>, <code>E</code>–<code>I</code>, <code>E</code>–<code>K</code> và <code>F</code>–<code>H</code>, <code>F</code>–<code>I</code>, <code>F</code>–<code>K</code>), <strong>cắm dây nối trước rồi mới đo tại chốt <code>U1</code>/<code>U2</code>/<code>U3</code> và chỉnh <code>P1</code>, <code>P2</code>, <code>P3</code></strong> đúng mức yêu cầu (<code>Bảng A5-B6</code>: $V_{\text{in}1} = +1{,}50\text{ V}, V_{\text{in}2} = -1{,}00\text{ V}, V_{\text{in}3} = -0{,}50\text{ V}$; <code>Bảng A5-B7</code>: $+0{,}75\text{ V}, -0{,}50\text{ V}, -0{,}75\text{ V}$). <em>Lý do:</em> Nội trở Thevenin của biến trở $5\text{ k}\Omega$ cỡ $1\text{ k}\Omega$ tương đương $R_{4}, R_{5}$; nếu chỉnh lúc hở dây rồi mới cắm tải thì áp đầu vào sẽ sụt mạnh.</li>
+<li>Dùng vôn kế DC đo điện áp ra $V_{o}$ tại <code>OUT C</code> và ghi bảng.</li>
+</ul>
+</li>
+<li><strong>Mục 4.2 — Cộng điện áp DC với xung vuông (<code>Bảng A5-B8</code>):</strong><ul>
+<li>Tháo dây ở <code>E</code>, <code>F</code>, giữ <strong><code>J1</code> mở</strong>; nối chốt <strong><code>G</code> với <code>I</code></strong> ($R_{6} = 2\text{ k}\Omega$).</li>
+<li>Đặt máy phát sóng vuông, tần số $1\text{ kHz}$, biên độ đỉnh $1{,}00\text{ V}$ ($\pm 1{,}00\text{ V}$) nối vào <code>IN A</code> và <code>CH1</code>; nối <code>OUT C</code> vào <code>CH2</code>. <strong>Đặt cả <code>CH1</code> và <code>CH2</code> ở chế độ ghép <code>DC</code></strong>. <em>Lý do:</em> Ghép <code>AC</code> sẽ cắt mất thế nền một chiều cần đo.</li>
+<li>Chỉnh <code>P2</code> đo tại <code>U2</code> qua các mốc $-0{,}25;\; -0{,}50;\; -0{,}75;\; -1{,}00;\; -1{,}50;\; -2{,}00\text{ V}$, đọc cả biên độ xung và mức nền trung bình trên <code>CH2</code>.</li>
+</ul>
+</li>
+<li><strong>Mục 5.1 &amp; 5.2 — Bộ khuếch đại hiệu (<code>Bảng A5-B9</code>, <code>Bảng A5-B10</code>):</strong><ul>
+<li><strong>Tháo toàn bộ dây nối khỏi <code>H</code>, <code>I</code>, <code>K</code></strong> (không nối <code>E</code>, <code>F</code>, <code>G</code>); <strong>đóng jumper <code>J1</code></strong>. <em>Lý do:</em> Cắt sạch các nhánh cộng phụ ở chân 2 và nối $V_{\text{in}3}$ từ <code>U3</code> vào chân 3 (<code>+</code>).</li>
+<li>Đặt cố định $V_{\text{in}2}(P_{2}) = -1{,}00\text{ V}$ (<code>Bảng A5-B9</code>) rồi $-1{,}50\text{ V}$ (<code>Bảng A5-B10</code>); quét $V_{\text{in}3}(P_{3})$ tại <code>U3</code> qua $-1{,}0;\; -1{,}5;\; -2{,}0;\; -2{,}5;\; -3{,}0;\; -4{,}0\text{ V}$ (kiểm tra lại $V_{\text{in}2}$ ở mỗi bước nếu $U_{2}$ trôi nhẹ theo $v_{-}$), đo $U_{o}$ tại <code>OUT C</code> bằng vôn kế DC.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Cơ sở lý thuyết và chứng minh đầy đủ được trình bày trong hai ghi chú thư viện <a href="../../Khai%20niem/Bo_cong.html" class="wiki" data-id="Khai niem/Bo_cong">Bộ cộng điện áp</a> và <a href="../../Khai%20niem/Bo_tru.html" class="wiki" data-id="Khai niem/Bo_tru">Bộ trừ điện áp</a>, dựa trên <a href="../../Khai%20niem/Dat_ao.html" class="wiki" data-id="Khai niem/Dat_ao">đất ảo</a>, <a href="../../Khai%20niem/Dinh_luat_Kirchhoff.html" class="wiki" data-id="Khai niem/Dinh_luat_Kirchhoff">định luật Kirchhoff</a> và <a href="../../Khai%20niem/Nguyen_ly_xep_chong.html" class="wiki" data-id="Khai niem/Nguyen_ly_xep_chong">nguyên lý xếp chồng</a>. Áp dụng trực tiếp trên bo <code>A5-3</code>:</p>
+<ul>
+<li><strong>Chế độ lấy tổng đại số (mục 4, <code>J1</code> mở):</strong> Chân 3 nối đất qua $R_{8} = 5{,}1\text{ k}\Omega$ ($v_{+} \approx 0\text{ V}$) nên hồi tiếp âm qua $R_{9}$ ghim chân 2 làm nút <strong>đất ảo</strong> ($v_{-} \approx 0\text{ V}, i_{-} \approx 0$). Dòng của hai nhánh vào hoàn toàn độc lập nhau: nhánh cố định chảy $i_{2} = V_{\text{in}2}/R_{4}$ qua $R_{4}$, còn nhánh nối vào <code>H</code>/<code>I</code>/<code>K</code> chảy $i_{j} = V_{\text{in}k}/R_{j}$ ($k = 1, 3, 4$). Tổng đại số $i_{f} = i_{2} + i_{j}$ đi qua $R_{9} = 5{,}1\text{ k}\Omega$ tới chân 6 (<code>OUT C</code>) rồi khép mạch qua tầng công suất <code>IC1</code> về thanh $+12\text{ V}$ hoặc $-12\text{ V}$:
+  <div class="math-khoi">$$V_{o} = -\left(\frac{R_{9}}{R_{4}}\,V_{\text{in}2} + \frac{R_{9}}{R_{j}}\,V_{\text{in}k}\right)$$</div>
+  Ví dụ ở <code>E</code>–<code>H</code> (<code>Bảng A5-B6</code>), nhánh <code>P1</code> ($+1{,}50\text{ V}$) đẩy $+1{,}50\text{ mA}$ vào chân 2, nhánh <code>P2</code> ($-1{,}00\text{ V}$) hút ra $1{,}00\text{ mA}$ về <code>-12V</code>, phần dư $+0{,}50\text{ mA}$ chảy sang phải qua $R_{9} = 5{,}1\text{ k}\Omega$ tạo $V_{o} = -2{,}55\text{ V}$ rồi thoát qua chân 4 về <code>-12V</code>.</li>
+<li><strong>Chế độ khuếch đại hiệu (mục 5, <code>J1</code> đóng, tháo hết dây <code>H</code>, <code>I</code>, <code>K</code>):</strong> Khi đóng <code>J1</code>, điện áp $V_{\text{in}3}$ từ <code>U3</code> đặt <strong>trực tiếp</strong> lên chân 3 (<code>+</code>) mà không qua cầu chia áp nối tiếp trước $R_{8}$ (dòng từ <code>U3</code> chỉ rẽ thêm qua $R_{8} = 5{,}1\text{ k}\Omega$ xuống <code>GND</code>, nên $v_{+} = V_{\text{in}3}$). Ngắn mạch ảo ghim $v_{-} = v_{+} = V_{\text{in}3} \neq 0\text{ V}$. Áp dụng xếp chồng giữa mạch <a href="../../Khai%20niem/KD_khong_dao_va_lap_lai.html" class="wiki" data-id="Khai niem/KD_khong_dao_va_lap_lai">khuếch đại không đảo</a> cho $V_{\text{in}3}$ (hệ số $1 + \frac{R_{9}}{R_{4}} = 6{,}10$) và <a href="../../Khai%20niem/Khuech_dai_dao.html" class="wiki" data-id="Khai niem/Khuech_dai_dao">khuếch đại đảo</a> cho $V_{\text{in}2}$ (hệ số $-\frac{R_{9}}{R_{4}} = -5{,}10$), ta nhận được đúng công thức trên bo <code>A5-3</code>:
+  <div class="math-khoi">$$V_{o} = V_{\text{in}3}\,\frac{R_{4} + R_{9}}{R_{4}} - V_{\text{in}2}\,\frac{R_{9}}{R_{4}} = 6{,}10\,V_{\text{in}3} - 5{,}10\,V_{\text{in}2}$$</div>
+  Vì hai hệ số chênh nhau $1{,}00$ đơn vị ($6{,}10 \neq 5{,}10$), mạch vẫn khuếch đại thành phần đồng pha với hệ số $+1{,}00$: khi $V_{\text{in}3} = V_{\text{in}2}$, lối ra bằng đúng $V_{\text{in}3}$ thay vì $0\text{ V}$.</li>
+</ul>
+<p><img alt="Đặc tuyến và dạng sóng tính toán cho mảng A5-3" src="hinh/A5-3_dac_tuyen.svg" /></p>
+<p><em>Hình 1. Các kết quả tính toán cho mảng <code>A5-3</code> (<code>LM741</code>, $\pm 12\text{ V}$, $V_{\text{sat}}^{\pm} = \pm 10{,}8\text{ V}$): (a) Điện áp ra DC của bộ cộng ở <code>Bảng A5-B6</code> và <code>A5-B7</code>; (b) Cộng DC với xung vuông $1\text{ kHz}$ (<code>Bảng A5-B8</code>, <code>G</code>–<code>I</code>): mức $V_{\text{in}2} = -0{,}50\text{ V}$ dịch sóng thành đơn cực $0 \dots +5{,}10\text{ V}$, còn $V_{\text{in}2} = -2{,}00\text{ V}$ bị xén đỉnh tại $+10{,}8\text{ V}$ thay vì $+12{,}75\text{ V}$; (c) Đặc tuyến bộ khuếch đại hiệu (<code>Bảng A5-B9</code> và <code>A5-B10</code>) chỉ rõ vùng bão hòa âm tại $V_{\text{in}3} = -3\text{ V}, -4\text{ V}$; (d) So sánh mạch bất đối xứng trên bo <code>A5-3</code> với bộ trừ cầu cân bằng 4 điện trở.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> <code>IC1 = LM741</code> ($\pm 12{,}0\text{ V}$, $V_{\text{sat}}^{\pm} = \pm 10{,}8\text{ V}$); các điện trở bằng đúng trị số danh định ($R_{4} = R_{5} = 1{,}0\text{ k}\Omega$, $R_{6} = 2{,}0\text{ k}\Omega$, $R_{7} = 5{,}0\text{ k}\Omega$, $R_{9} = 5{,}1\text{ k}\Omega$); mọi điện áp vào $V_{\text{in}1}, V_{\text{in}2}, V_{\text{in}3}$ được hiệu chỉnh đúng giá trị sau khi đã cắm dây tải.</p>
+<h3>4.1 Bộ lấy tổng DC — Phép thử 1 (<code>Bảng A5-B6</code>) và Phép thử 2 (<code>Bảng A5-B7</code>)</h3>
+<ul>
+<li><strong>Phép thử 1 (<code>Bảng A5-B6</code>):</strong> $V_{\text{in}1}(P_{1}) = +1{,}50\text{ V}$, $V_{\text{in}2}(P_{2}) = -1{,}00\text{ V}$, $V_{\text{in}3}(P_{3}) = -0{,}50\text{ V}$ (đóng góp của <code>P2</code> là $-\frac{5{,}1}{1{,}0}(-1{,}00) = +5{,}10\text{ V}$):</li>
+</ul>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tổ hợp nối chốt</th>
+<th style="text-align: right;"><code>E</code> nối <code>H</code></th>
+<th style="text-align: right;"><code>E</code> nối <code>I</code></th>
+<th style="text-align: right;"><code>E</code> nối <code>K</code></th>
+<th style="text-align: right;"><code>F</code> nối <code>H</code></th>
+<th style="text-align: right;"><code>F</code> nối <code>I</code></th>
+<th style="text-align: right;"><code>F</code> nối <code>K</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$R_{j}$ (theo bảng <code>A5-B6</code>)</td>
+<td style="text-align: right;">$R_{5} = 1\text{ k}\Omega$</td>
+<td style="text-align: right;">$R_{6} = 2\text{ k}\Omega$</td>
+<td style="text-align: right;">$R_{7} = 5\text{ k}\Omega$</td>
+<td style="text-align: right;">$R_{5} = 1\text{ k}\Omega$</td>
+<td style="text-align: right;">$R_{6} = 2\text{ k}\Omega$</td>
+<td style="text-align: right;">$R_{7} = 5\text{ k}\Omega$</td>
+</tr>
+<tr>
+<td>Trọng số $R_{9}/R_{j}$</td>
+<td style="text-align: right;">$5{,}10$</td>
+<td style="text-align: right;">$2{,}55$</td>
+<td style="text-align: right;">$1{,}02$</td>
+<td style="text-align: right;">$5{,}10$</td>
+<td style="text-align: right;">$2{,}55$</td>
+<td style="text-align: right;">$1{,}02$</td>
+</tr>
+<tr>
+<td>Giá trị tính $V_{o}$ (V)</td>
+<td style="text-align: right;">$-2{,}55$</td>
+<td style="text-align: right;">$+1{,}28$</td>
+<td style="text-align: right;">$+3{,}57$</td>
+<td style="text-align: right;">$+7{,}65$</td>
+<td style="text-align: right;">$+6{,}38$</td>
+<td style="text-align: right;">$+5{,}61$</td>
+</tr>
+<tr>
+<td>Dự đoán số đo $V_{o}$ (V)</td>
+<td style="text-align: right;">$-2{,}55$</td>
+<td style="text-align: right;">$+1{,}28$</td>
+<td style="text-align: right;">$+3{,}57$</td>
+<td style="text-align: right;">$+7{,}65$</td>
+<td style="text-align: right;">$+6{,}38$</td>
+<td style="text-align: right;">$+5{,}61$</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Giá trị chính xác trước làm tròn của <code>E</code>–<code>I</code> là $+1{,}275\text{ V}$ và <code>F</code>–<code>I</code> là $+6{,}375\text{ V}$; cả 6 trường hợp đều nằm trong vùng tuyến tính).</em></p>
+<ul>
+<li><strong>Phép thử 2 (<code>Bảng A5-B7</code>):</strong> $V_{\text{in}1}(P_{1}) = +0{,}75\text{ V}$, $V_{\text{in}2}(P_{2}) = -0{,}50\text{ V}$, $V_{\text{in}3}(P_{3}) = -0{,}75\text{ V}$ (đóng góp của <code>P2</code> là $+2{,}55\text{ V}$):</li>
+</ul>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tổ hợp nối chốt</th>
+<th style="text-align: right;"><code>E</code> nối <code>H</code></th>
+<th style="text-align: right;"><code>E</code> nối <code>I</code></th>
+<th style="text-align: right;"><code>E</code> nối <code>K</code></th>
+<th style="text-align: right;"><code>F</code> nối <code>H</code></th>
+<th style="text-align: right;"><code>F</code> nối <code>I</code></th>
+<th style="text-align: right;"><code>F</code> nối <code>K</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Giá trị tính $V_{o}$ (V)</td>
+<td style="text-align: right;">$-1{,}28$</td>
+<td style="text-align: right;">$+0{,}638$</td>
+<td style="text-align: right;">$+1{,}79$</td>
+<td style="text-align: right;">$+6{,}38$</td>
+<td style="text-align: right;">$+4{,}46$</td>
+<td style="text-align: right;">$+3{,}32$</td>
+</tr>
+<tr>
+<td>Dự đoán số đo $V_{o}$ (V)</td>
+<td style="text-align: right;">$-1{,}28$</td>
+<td style="text-align: right;">$+0{,}638$</td>
+<td style="text-align: right;">$+1{,}79$</td>
+<td style="text-align: right;">$+6{,}38$</td>
+<td style="text-align: right;">$+4{,}46$</td>
+<td style="text-align: right;">$+3{,}32$</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2 Cộng điện áp DC với xung vuông $1\text{ kHz}$ (<code>Bảng A5-B8</code>)</h3>
+<p>Nối <code>G</code>–<code>I</code> ($R_{6} = 2{,}0\text{ k}\Omega$), sóng vuông vào biên độ đỉnh $V_{m,\text{vào}} = 1{,}00\text{ V}$ ($\pm 1{,}00\text{ V}$, tức $2{,}00\text{ V}_{pp}$). Hệ số xoay chiều $-\frac{5{,}1}{2{,}0} = -2{,}55$ tạo biên độ đỉnh lý tưởng $2{,}55\text{ V}$ ($V_{pp} = 5{,}10\text{ V}$); thế nền DC lý tưởng $V_{\text{nền}} = -5{,}10\,V_{\text{in}2}$:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{\text{in}2}$ (V)</th>
+<th style="text-align: right;">$-0{,}25$</th>
+<th style="text-align: right;">$-0{,}50$</th>
+<th style="text-align: right;">$-0{,}75$</th>
+<th style="text-align: right;">$-1{,}00$</th>
+<th style="text-align: right;">$-1{,}50$</th>
+<th style="text-align: right;">$-2{,}00$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thế nền lý tưởng $V_{\text{nền}}$ (V)</td>
+<td style="text-align: right;">$+1{,}28$</td>
+<td style="text-align: right;">$+2{,}55$</td>
+<td style="text-align: right;">$+3{,}83$</td>
+<td style="text-align: right;">$+5{,}10$</td>
+<td style="text-align: right;">$+7{,}65$</td>
+<td style="text-align: right;">$+10{,}20$</td>
+</tr>
+<tr>
+<td>Mức đáy / đỉnh lý tưởng (V)</td>
+<td style="text-align: right;">$-1{,}28$ / $+3{,}83$</td>
+<td style="text-align: right;">$0{,}00$ / $+5{,}10$</td>
+<td style="text-align: right;">$+1{,}28$ / $+6{,}38$</td>
+<td style="text-align: right;">$+2{,}55$ / $+7{,}65$</td>
+<td style="text-align: right;">$+5{,}10$ / $+10{,}20$</td>
+<td style="text-align: right;">$+7{,}65$ / $+12{,}75$</td>
+</tr>
+<tr>
+<td>Biên độ xung ra $V_{pp}$ dự đoán (V)</td>
+<td style="text-align: right;">$5{,}10$</td>
+<td style="text-align: right;">$5{,}10$</td>
+<td style="text-align: right;">$5{,}10$</td>
+<td style="text-align: right;">$5{,}10$</td>
+<td style="text-align: right;">$5{,}10$</td>
+<td style="text-align: right;"><strong>$3{,}15$ (xén đỉnh)</strong></td>
+</tr>
+<tr>
+<td>Thế nền lối ra dự đoán (V)</td>
+<td style="text-align: right;">$+1{,}28$</td>
+<td style="text-align: right;">$+2{,}55$</td>
+<td style="text-align: right;">$+3{,}83$</td>
+<td style="text-align: right;">$+5{,}10$</td>
+<td style="text-align: right;">$+7{,}65$</td>
+<td style="text-align: right;"><strong>$+9{,}23$</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Tại $V_{\text{in}2} = -2{,}00\text{ V}$, đỉnh trên bị xén cứng tại $V_{\text{sat}}^{+} = +10{,}8\text{ V}$ nên $V_{pp}$ giảm còn $10{,}8 - 7{,}65 = 3{,}15\text{ V}$ và mức trung bình tụt xuống $\frac{10{,}8 + 7{,}65}{2} = +9{,}23\text{ V}$; xem thêm giới hạn chỉnh áp của <code>P2</code> ở mục 8).</em></p>
+<h3>4.3 Bộ khuếch đại hiệu — Phép thử 1 (<code>Bảng A5-B9</code>) và Phép thử 2 (<code>Bảng A5-B10</code>)</h3>
+<p>Đóng <code>J1</code>, dùng công thức $V_{o} = 6{,}10\,V_{\text{in}3} - 5{,}10\,V_{\text{in}2}$:</p>
+<ul>
+<li><strong>Phép thử 1 (<code>Bảng A5-B9</code>, $V_{\text{in}2} = -1{,}00\text{ V} \implies V_{o} = 6{,}10\,V_{\text{in}3} + 5{,}10\text{ V}$):</strong></li>
+</ul>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$P_{3} / V_{\text{in}3}$ (V)</th>
+<th style="text-align: right;">$-1{,}0$</th>
+<th style="text-align: right;">$-1{,}5$</th>
+<th style="text-align: right;">$-2{,}0$</th>
+<th style="text-align: right;">$-2{,}5$</th>
+<th style="text-align: right;">$-3{,}0$</th>
+<th style="text-align: right;">$-4{,}0$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Giá trị tính $V_{o}$ (V)</td>
+<td style="text-align: right;">$-1{,}00$</td>
+<td style="text-align: right;">$-4{,}05$</td>
+<td style="text-align: right;">$-7{,}10$</td>
+<td style="text-align: right;">$-10{,}15$</td>
+<td style="text-align: right;">$-13{,}20$</td>
+<td style="text-align: right;">$-19{,}30$</td>
+</tr>
+<tr>
+<td>Dự đoán điện thế ra $U_{o}$ (V)</td>
+<td style="text-align: right;">$-1{,}00$</td>
+<td style="text-align: right;">$-4{,}05$</td>
+<td style="text-align: right;">$-7{,}10$</td>
+<td style="text-align: right;">$-10{,}15$</td>
+<td style="text-align: right;"><strong>$-10{,}8$ (bão hòa)</strong></td>
+<td style="text-align: right;"><strong>$-10{,}8$ (bão hòa)</strong></td>
+</tr>
+<tr>
+<td>Chênh lệch $|U_{o} - V_{o}|$ (V)</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$2{,}40$</td>
+<td style="text-align: right;">$8{,}50$</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Phép thử 2 (<code>Bảng A5-B10</code>, $V_{\text{in}2} = -1{,}50\text{ V} \implies V_{o} = 6{,}10\,V_{\text{in}3} + 7{,}65\text{ V}$):</strong></li>
+</ul>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$P_{3} / V_{\text{in}3}$ (V)</th>
+<th style="text-align: right;">$-1{,}0$</th>
+<th style="text-align: right;">$-1{,}5$</th>
+<th style="text-align: right;">$-2{,}0$</th>
+<th style="text-align: right;">$-2{,}5$</th>
+<th style="text-align: right;">$-3{,}0$</th>
+<th style="text-align: right;">$-4{,}0$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Giá trị tính $V_{o}$ (V)</td>
+<td style="text-align: right;">$+1{,}55$</td>
+<td style="text-align: right;">$-1{,}50$</td>
+<td style="text-align: right;">$-4{,}55$</td>
+<td style="text-align: right;">$-7{,}60$</td>
+<td style="text-align: right;">$-10{,}65$</td>
+<td style="text-align: right;">$-16{,}75$</td>
+</tr>
+<tr>
+<td>Dự đoán điện thế ra $U_{o}$ (V)</td>
+<td style="text-align: right;">$+1{,}55$</td>
+<td style="text-align: right;">$-1{,}50$</td>
+<td style="text-align: right;">$-4{,}55$</td>
+<td style="text-align: right;">$-7{,}60$</td>
+<td style="text-align: right;">$-10{,}65$</td>
+<td style="text-align: right;"><strong>$-10{,}8$ (bão hòa)</strong></td>
+</tr>
+<tr>
+<td>Chênh lệch $|U_{o} - V_{o}|$ (V)</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$5{,}95$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên dao động ký / đồng hồ</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chỉnh <code>P1</code> đúng $+1{,}50\text{ V}$ khi chưa nối <code>E</code>–<code>H</code>, sau đó mới cắm dây</td>
+<td>Điện áp thực tại <code>U1</code> tụt còn $\approx +0{,}73\text{ V}$, khiến $V_{o}$ (<code>Bảng A5-B6</code>) nhảy từ $-2{,}55\text{ V}$ lên $+1{,}39\text{ V}$</td>
+<td>Nội trở Thevenin của <code>P1</code> ở mức $+1{,}50\text{ V}$ là $1{,}06\text{ k}\Omega$, chia áp gần một nửa với $R_{5} = 1{,}0\text{ k}\Omega$ về đất ảo</td>
+</tr>
+<tr>
+<td>Để <code>CH2</code> ở chế độ ghép <code>AC</code> khi đo <code>Bảng A5-B8</code> (mục 4.2)</td>
+<td>Vặn <code>P2</code> từ $-0{,}25\text{ V}$ tới $-1{,}50\text{ V}$ nhưng sóng vẫn nằm giữa vạch $0\text{ V}$ (tới sát $-2\text{ V}$ mới thấy xén đỉnh)</td>
+<td>Tụ ghép <code>AC</code> của dao động ký chặn toàn bộ thành phần thế nền DC $V_{\text{nền}}$</td>
+</tr>
+<tr>
+<td>Đóng nhầm <code>J1</code> khi đang làm bộ cộng (mục 4.1)</td>
+<td>Điện áp ra lệch thêm một lượng $+6{,}10\,V_{\text{in}3}$ (với $V_{\text{in}3} = -0{,}50\text{ V}$ bị kéo âm thêm $-3{,}05\text{ V}$)</td>
+<td><code>J1</code> đưa $V_{\text{in}3}$ vào chân 3 (<code>+</code>), phá vỡ đất ảo $0\text{ V}$ tại chân 2 và cộng thêm thành phần không đảo</td>
+</tr>
+<tr>
+<td>Quên đóng <code>J1</code> khi làm bộ khuếch đại hiệu (mục 5)</td>
+<td>Vặn <code>P3</code> từ $-1\text{ V}$ đến $-4\text{ V}$ nhưng $U_{o}$ đứng im tại $+5{,}10\text{ V}$ (<code>B9</code>) hoặc $+7{,}65\text{ V}$ (<code>B10</code>)</td>
+<td>Chân 3 vẫn nối đất qua $R_{8}$, kênh $V_{\text{in}3}$ bị cách ly hoàn toàn khỏi IC; mạch chỉ khuếch đại đảo $V_{\text{in}2}$</td>
+</tr>
+<tr>
+<td>Quên tháo dây nối <code>E</code>–<code>H</code> khi chuyển từ mục 4 sang mục 5 (có đóng <code>J1</code>)</td>
+<td>$V_{o}$ sai lệch hẳn khỏi bảng <code>A5-B9</code>, bị dịch thêm một lượng $-5{,}10\,(V_{\text{in}1} - V_{\text{in}3})$ (còn riêng dây <code>F</code>–<code>H</code> không đổi công thức vì hai đầu $R_{5}$ cùng thế $V_{\text{in}3}$)</td>
+<td>Khi đóng <code>J1</code>, $v_{-} = V_{\text{in}3}$; dây <code>E</code>–<code>H</code> nối <code>P1</code> vào $R_{5}$ bơm thêm dòng $(V_{\text{in}1} - V_{\text{in}3})/R_{5}$ vào nút chân 2</td>
+</tr>
+<tr>
+<td>Đứt hở điện trở hồi tiếp $R_{9} = 5{,}1\text{ k}\Omega$</td>
+<td>Lối ra kẹt cứng ở $+10{,}8\text{ V}$ hoặc $-10{,}8\text{ V}$ ở mọi mức chỉnh biến trở</td>
+<td>Mất đường hồi tiếp âm DC khiến <code>IC1</code> bão hòa theo dấu dòng tổng đầu vào</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 4.1.1 &amp; 4.1.2 (<code>Bảng A5-B6</code>, <code>A5-B7</code>):</strong> <em>"So sánh kết quả đo và tính toán tương ứng. Nếu xem chúng bằng nhau thì sai số là bao nhiêu? Tìm những nguyên nhân gây nên sự sai khác đó."</em><ul>
+<li><strong>Trả lời:</strong> Trong vùng tuyến tính, số đo khớp gần sát giá trị tính (sai số điển hình vài phần trăm). Ba nguyên nhân sai khác chính: (1) nội trở nguồn của các biến trở <code>P1</code>, <code>P2</code>, <code>P3</code> ($5\text{ k}\Omega$) làm sụt áp đầu vào nếu không đo lại sau khi cắm tải; (2) dung sai điện trở $\pm 1\%\text{–}5\%$ của $R_{4}, R_{5}, R_{6}, R_{7}, R_{9}$; (3) <a href="../../Khai%20niem/Sai_so_DC_KDTT.html" class="wiki" data-id="Khai niem/Sai_so_DC_KDTT">sai số DC của KĐTT</a> ($V_{OS}$ bị nhân lên tới $1 + \frac{5{,}1}{0{,}5} = 11{,}2$ lần tại tổ hợp <code>E</code>–<code>H</code>, gây lệch khoảng $11\text{–}22\text{ mV}$).</li>
+</ul>
+</li>
+<li><strong>Mục 4.2 (<code>Bảng A5-B8</code>):</strong> <em>"Tương tự mục 4.1.1, tính toán các giá trị thế và tín hiệu lối ra IC1 và so sánh với giá trị đo tương ứng."</em><ul>
+<li><strong>Trả lời:</strong> Trong 5 mốc đầu ($-0{,}25\text{ V}$ đến $-1{,}50\text{ V}$), biên độ xung ra giữ hằng ở $5{,}10\text{ V}_{pp}$ (đỉnh $2{,}55\text{ V}$, ngược pha sóng vào) còn thế nền DC tăng tuyến tính theo $-5{,}10\,V_{\text{in}2}$ từ $+1{,}28\text{ V}$ đến $+7{,}65\text{ V}$. Tới mốc $-2{,}00\text{ V}$, đỉnh lý tưởng $+12{,}75\text{ V}$ vượt $V_{\text{sat}}^{+} = +10{,}8\text{ V}$ nên xung bị xén phẳng phía trên làm $V_{pp}$ tụt còn $3{,}15\text{ V}$.</li>
+</ul>
+</li>
+<li><strong>Mục 5.1 &amp; 5.2 (<code>Bảng A5-B9</code>, <code>A5-B10</code>):</strong> <em>"Tính giá trị thế ra theo công thức $V_{o} = V_{\text{in}3}\frac{R_{4}+R_{9}}{R_{4}} - V_{\text{in}2}\frac{R_{9}}{R_{4}}$. So sánh kết quả đo và tính toán, tìm nguyên nhân sai khác."</em><ul>
+<li><strong>Trả lời:</strong> Các điểm nằm trong khoảng $|V_{o}| &lt; 10{,}8\text{ V}$ (4 cột đầu của <code>Bảng A5-B9</code> và 5 cột đầu của <code>Bảng A5-B10</code>) khớp sát công thức (sai số nhỏ do dung sai điện trở và trôi tải trên <code>P2</code> khi $v_{-} = V_{\text{in}3}$ thay đổi). Ở các cột cuối (<code>Bảng A5-B9</code>: $-3\text{ V}, -4\text{ V}$; <code>Bảng A5-B10</code>: $-4\text{ V}$), công thức tuyến tính cho $-13{,}20;\; -19{,}30;\; -16{,}75\text{ V}$ nhưng lối ra <code>LM741</code> bị <strong>bão hòa cứng tại $V_{\text{sat}}^{-} \approx -10{,}8\text{ V}$</strong>, tạo độ chênh lên tới $8{,}50\text{ V}$.</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3><p class="sang-van-dap">Mạch này dùng cho <a target="_top" href="../../index.html#b5/c4/van_dap">Câu 4-Bài 5</a>. Đề và phần trả lời xem ở chế độ Vấn đáp.</p><h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Làm thế nào cải tạo sơ đồ mục 5 trên bo <code>A5-3</code> thành bộ khuếch đại hiệu cân bằng triệt sạch tín hiệu đồng pha ($V_{o} = 0$ khi $V_{\text{in}3} = V_{\text{in}2}$)?</strong><ul>
+<li>Mở <code>J1</code> và mắc thêm một điện trở $R_{x} = 1{,}0\text{ k}\Omega$ nối tiếp giữa chốt <code>F</code> (<code>U3</code>) với chân 3 (<code>+</code>) của <code>IC1</code>. Khi đó $R_{x} = 1{,}0\text{ k}\Omega$ và $R_{8} = 5{,}1\text{ k}\Omega$ tạo cầu chia áp tỷ số $\frac{5{,}1}{1{,}0 + 5{,}1} = \frac{5{,}1}{6{,}1}$ cân bằng đúng với $\frac{R_{9}}{R_{4}} = 5{,}1$, cho $V_{o} = 5{,}10\,(V_{\text{in}3} - V_{\text{in}2})$ và triệt tiêu hoàn toàn thành phần đồng pha.</li>
+<li><em>Từ khóa cần nói:</em> cầu điện trở cân bằng $\frac{R_{8}}{R_{x}} = \frac{R_{9}}{R_{4}}$, chèn trở $1\text{ k}\Omega$ nối tiếp trước $R_{8}$.</li>
+</ul>
+</li>
+<li><strong>Vì sao trong thực tế người ta ưu tiên bộ cộng đảo dùng KĐTT hơn bộ cộng không đảo hoặc chụm điện trở thụ động?</strong><ul>
+<li>Ở bộ cộng đảo, nút chân 2 là đất ảo ($0\text{ V}$) nên các kênh đầu vào cách ly hoàn toàn khỏi nhau: rút hở hay đổi trọng số một kênh không làm thay đổi hệ số khuếch đại các kênh còn lại. Ngược lại, ở bộ cộng thụ động hay bộ cộng không đảo, tổng dẫn $G_{\Sigma} = \sum 1/R_{k}$ nằm chung dưới mẫu số nên bật/tắt một kênh lập tức làm nhảy độ lợi toàn bộ các kênh khác.</li>
+<li><em>Từ khóa cần nói:</em> cách ly kênh nhờ đất ảo, không xuyên âm, mẫu số tổng dẫn $G_{\Sigma}$.</li>
+</ul>
+</li>
+<li><strong>Khi đo <code>Bảng A5-B9</code> (mục 5.1), vì sao mỗi khi vặn <code>P3</code> sang mức mới lại nên kiểm tra lại điện áp $V_{\text{in}2}$ tại <code>U2</code> dù không chạm vào <code>P2</code>?</strong><ul>
+<li>Ở mạch hiệu, chân 2 không còn là đất ảo $0\text{ V}$ mà luôn bằng $v_{-} = v_{+} = V_{\text{in}3}$. Khi vặn <code>P3</code> từ $-1\text{ V}$ xuống $-4\text{ V}$, điện thế đầu phải của $R_{4}$ hạ theo từ $-1\text{ V}$ xuống $-4\text{ V}$, làm thay đổi dòng chảy qua $R_{4}$ và kéo lệch nhẹ điện áp tại con chạy <code>U2</code> của biến trở <code>P2</code> (vốn có nội trở Thevenin cỡ $1\text{ k}\Omega$).</li>
+<li><em>Từ khóa cần nói:</em> $v_{-} = V_{\text{in}3} \neq 0\text{ V}$, mất đất ảo $0\text{ V}$, nội trở Thevenin của <code>P2</code>.</li>
+</ul>
+</li>
+<li><strong>Dùng 4 điện trở sai số $\pm 5\%$ lắp bộ trừ cân bằng $A_{d} = 1$ trên <code>LM741</code> ($CMRR_{\text{IC}} = 90\text{ dB}$) thì <code>CMRR</code> thực của mạch còn bao nhiêu? Giải pháp nâng cao <code>CMRR</code> là gì?</strong><ul>
+<li>Theo phân tích trong <a href="../../Khai%20niem/CMRR.html" class="wiki" data-id="Khai niem/CMRR">CMRR</a>, tổ hợp dung sai xấu nhất $\delta = 5\%$ hạ $CMRR$ xuống trần $\frac{1 + A_{d}}{4\delta} = \frac{2}{0{,}20} = 10{,}0$ lần ($20{,}0\text{ dB}$), dù bản thân IC đạt $90\text{ dB}$. Để vừa có $R_{\text{in}}$ rất cao, đối xứng hai cửa vừa giữ $CMRR &gt; 80\text{ dB}$, phải dùng <strong>bộ khuếch đại công cụ (đo lường) 3 KĐTT</strong> với điện trở khắc laser đồng nhất trên cùng đế chip.</li>
+<li><em>Từ khóa cần nói:</em> công thức $(1+A_{d})/(4\delta)$, dung sai điện trở phá hủy <code>CMRR</code>, khuếch đại công cụ 3 KĐTT.</li>
+</ul>
+</li>
+<li><strong>Trong mục 4.2 (<code>Bảng A5-B8</code>), có thể giữ nguyên kết nối nhưng đổi $V_{\text{in}2}$ từ âm sang dương được không?</strong><ul>
+<li>Trên bo <code>A5-3</code>, biến trở <code>P2</code> nối giữa <code>GND</code> và <code>-12V</code> nên chỉ tạo được điện áp âm, đẩy thế nền đầu ra lên phía dương ($V_{\text{nền}} = -5{,}10\,V_{\text{in}2} &gt; 0$). Muốn dịch nền xung vuông xuống phía âm, cần giữ $P_{2} = 0\text{ V}$ và nối thêm nguồn dương <code>E</code> (<code>P1</code>) vào một trong các chốt <code>H</code> hoặc <code>K</code> (song song với <code>G</code>–<code>I</code>).</li>
+<li><em>Từ khóa cần nói:</em> cực tính nguồn <code>P2</code> âm, đảo dấu của bộ cộng đảo, dùng <code>P1</code> qua <code>H</code>/<code>K</code> để dịch nền âm.</li>
+</ul>
+</li>
+<li><strong>Vì sao băng thông của bộ cộng đảo bị thu hẹp mạnh hơn khi ghép nhiều kênh đầu vào có trọng số lớn?</strong><ul>
+<li>Băng thông bị khống chế bởi độ lợi nhiễu $G_{n} = 1 + \frac{R_{9}}{R_{4} \parallel R_{j}} = 1 + \frac{R_{9}}{R_{4}} + \frac{R_{9}}{R_{j}}$. Chẳng hạn khi nối <code>E</code>–<code>H</code> ($R_{4} = R_{5} = 1\text{ k}\Omega$), $G_{n} = 1 + 5{,}1 + 5{,}1 = 11{,}2$, nên băng thông $-3\text{ dB}$ của <code>LM741</code> thu hẹp còn $\frac{1{,}00\text{ MHz}}{11{,}2} \approx 89{,}3\text{ kHz}$ (trong khi khi nối <code>G</code>–<code>I</code> ở mục 4.2, $G_{n} = 1 + 5{,}1 + 2{,}55 = 8{,}65 \implies BW_{f} \approx 116\text{ kHz}$).</li>
+<li><em>Từ khóa cần nói:</em> độ lợi nhiễu $G_{n} = 1 + \sum R_{f}/R_{k}$, bảo toàn $GBW$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Các lỗi in và ký hiệu viết tắt trong tài liệu gốc (trang 12–14):</strong><ul>
+<li>Mục 4.1 dòng 2 in nhầm <em>"tới lối vào <code>+</code> bộ khuếch đại thuật toán"</em>: đối chiếu sơ đồ bo <code>A5-3</code> và công thức <code>Bảng A5-B6</code>, cả ba chốt <code>H</code>, <code>I</code>, <code>K</code> đều nối qua $R_{5}, R_{6}, R_{7}$ vào <strong>lối vào đảo <code>-</code> (chân 2)</strong>, còn <code>J1</code> để mở.</li>
+<li>Câu dưới công thức <code>Bảng A5-B6</code> viết tắt <em>"bảng A5-6"</em> — đây là <code>Bảng A5-B6</code>, không tồn tại mạch <code>A5-6</code>.</li>
+<li>Một số lỗi chính tả in trên bảng: <code>R5 = iK</code> (đúng: <code>R5 = 1K</code>), <code>Pi</code> / <code>Vini</code> ở mục 4.1.2 (đúng: <code>P1</code> / <code>V_in1</code>), và <code>P3/ v,3</code> ở <code>Bảng A5-B9</code> (đúng: <code>P3 / V_in3</code>).</li>
+</ul>
+</li>
+<li><strong>Giới hạn điện áp chỉnh được tại <code>U2</code> ở mốc cuối <code>Bảng A5-B8</code>:</strong> Trên bo <code>A5-3</code>, biến trở <code>P2</code> ($5\text{ k}\Omega$) nối tiếp $R_{2} = 4{,}7\text{ k}\Omega$ xuống <code>-12V</code> và chịu tải cố định $R_{4} = 1\text{ k}\Omega$ về nút đất ảo $0\text{ V}$. Theo <a href="../../Khai%20niem/Mach_tuong_duong_Thevenin.html" class="wiki" data-id="Khai niem/Mach_tuong_duong_Thevenin">mạch tương đương Thevenin</a>, ngay khi vặn kịch <code>P2</code>, điện áp âm nhất tại <code>U2</code> khi mạch chưa bão hòa chỉ đạt $-12{,}0 \times \frac{5{,}0 \parallel 1{,}0}{4{,}7 + (5{,}0 \parallel 1{,}0)} \approx -1{,}81\text{ V}$. Vì vậy trên bo thực tế ở nguồn đúng $-12\text{ V}$, mốc $-2{,}00\text{ V}$ khó vặn tới hoặc chỉ quan sát được khi nguồn thực tế cao hơn $-12\text{ V}$ / đầu ra đã vào vùng xén bão hòa.</li>
+<li><strong>Giả thiết biên độ ở mục 4.2 (<code>Bảng A5-B8</code>):</strong> Bảng mục 4.2 tính với sóng vuông đối xứng biên độ đỉnh $V_{m,\text{vào}} = 1{,}00\text{ V}$ ($2{,}00\text{ V}_{pp}$). Nếu đặt máy phát $1{,}00\text{ V}_{pp}$ ($V_{m,\text{vào}} = 0{,}50\text{ V}$) thì biên độ xung ra lý tưởng là $2{,}55\text{ V}_{pp}$ và ở $V_{\text{in}2} = -2{,}00\text{ V}$ đỉnh tuyến tính là $10{,}20 + 1{,}275 = +11{,}48\text{ V}$, vẫn bị xén tại $+10{,}8\text{ V}$.</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 5</h2><ul><li><a href="A5-1.html" class="wiki" data-id="bai/5/A5-1_ly_thuyet">A5-1 · Đặc trưng cơ bản và bộ lặp lại điện thế dùng KĐTT</a></li><li><a href="A5-2.html" class="wiki" data-id="bai/5/A5-2_ly_thuyet">A5-2 · Bộ khuếch đại không đảo và khuếch đại đảo dùng KĐTT</a></li><li><strong class="hien-mach">A5-3 · Bộ lấy tổng đại số và bộ khuếch đại hiệu</strong></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datasheet linh kiện — Bài 8: Các mạch phát dao động dạng khác sin</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>Datasheet linh kiện — Bài 8: Các mạch phát dao động dạng khác sin</h1>
+<blockquote>
+<p>Tổng hợp linh kiện bán dẫn và vi mạch trên bo thực hành <code>AE-108</code>.</p>
+</blockquote>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu trên bo</th>
+<th>Mảng mạch</th>
+<th>Mã linh kiện</th>
+<th>Loại &amp; vai trò</th>
+<th>Thẻ thông số</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code>, <code>T2</code></td>
+<td><code>A8-1</code></td>
+<td><code>C1815</code> (<code>2SC1815</code>)</td>
+<td>Cặp transistor BJT loại NPN — khóa chuyển mạch tái sinh trong mạch đa hài tự dao động đối xứng / bất đối xứng</td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a></td>
+</tr>
+<tr>
+<td><code>IC1</code></td>
+<td><code>A8-2</code></td>
+<td><code>LM741</code></td>
+<td>Vi mạch khuếch đại thuật toán đa dụng — bộ tạo xung vuông đa hài tự dao động chạy nguồn đơn $+12\text{ V}$</td>
+<td><a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a></td>
+</tr>
+<tr>
+<td><code>T1</code>, <code>T2</code></td>
+<td><code>A8-3</code></td>
+<td><code>C1815</code> (<code>2SC1815</code>)</td>
+<td>Cặp transistor BJT loại NPN ghép emitter chung — mạch đa hài đợi (một trạng thái ổn định)</td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a></td>
+</tr>
+<tr>
+<td><code>IC1</code></td>
+<td><code>A8-4</code></td>
+<td><code>LM741</code></td>
+<td>Vi mạch khuếch đại thuật toán đa dụng — mạch đa hài đợi chạy nguồn đối xứng $\pm 12\text{ V}$</td>
+<td><a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a></td>
+</tr>
+<tr>
+<td><code>T1</code></td>
+<td><code>A8-5</code></td>
+<td><code>C1815</code> (<code>2SC1815</code>)</td>
+<td>Transistor BJT loại NPN — khóa điện tử bão hòa xả nhanh tụ $C_{1} = 10\text{ nF}$ xuống gần $0\text{ V}$</td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a></td>
+</tr>
+<tr>
+<td><code>T2</code></td>
+<td><code>A8-5</code></td>
+<td><code>A1015</code> (<code>2SA1015</code>)</td>
+<td>Transistor BJT loại PNP — nguồn dòng hằng nạp tuyến tính cho tụ $C_{1}$ để tạo sườn dốc xung răng cưa</td>
+<td><a href="../../Linh%20kien/2SA1015.html" class="wiki" data-id="Linh kien/2SA1015">2SA1015</a></td>
+</tr>
+<tr>
+<td><code>IC1</code>, <code>IC2</code>, <code>IC3</code></td>
+<td><code>A8-6</code></td>
+<td><code>LM741</code></td>
+<td>Bộ ba vi mạch khuếch đại thuật toán — vòng kín so sánh Schmitt (<code>IC1</code>) – đệm/đảo (<code>IC2</code>) – tích phân (<code>IC3</code>) phát xung vuông và tam giác</td>
+<td><a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Lưu ý nhận diện chân và giới hạn an toàn</h2>
+<ul>
+<li><strong>Thứ tự chân BJT (<code>E – C – B</code>) và IC <code>LM741</code> (PDIP-8):</strong> Cả <code>2SC1815</code> (NPN) và <code>2SA1015</code> (PNP) đều đóng vỏ TO-92 theo thứ tự <strong><code>E – C – B</code></strong> từ trái sang phải khi nhìn mặt vát phẳng in chữ; phân biệt rõ loại NPN (<code>T1</code> trên <code>A8-5</code>) và PNP (<code>T2</code> nguồn dòng trên <code>A8-5</code>). Vi mạch <code>LM741</code> có chân <code>2 = IN−</code>, chân <code>3 = IN+</code>, chân <code>4 = V−</code>, chân <code>6 = OUT</code>, chân <code>7 = V+</code>.</li>
+<li><strong>Phân biệt nguồn đơn (<code>+12V</code>) và nguồn đối xứng (<code>±12V</code>) trên bo <code>AE-108</code>:</strong><ul>
+<li><code>A8-1</code>, <code>A8-2</code>, <code>A8-3</code>, <code>A8-5</code> chỉ cấp <strong>nguồn đơn <code>+12V</code> và <code>GND</code></strong> (riêng chân 4 của <code>LM741</code> trên <code>A8-2</code> nối thẳng <code>GND</code>, nên mức ra thấp dừng quanh $1{,}5\text{–}2\text{ V}$ chứ không xuống $0\text{ V}$).</li>
+<li><code>A8-4</code> và <code>A8-6</code> bắt buộc cấp đủ <strong>nguồn đối xứng <code>+12V</code>, <code>-12V</code> và <code>GND</code></strong>.</li>
+</ul>
+</li>
+<li><strong>Giới hạn áp ngược <code>B–E</code> của BJT trong đa hài (<code>A8-1</code>, <code>A8-3</code>):</strong> Tiếp giáp Base–Emitter của <code>2SC1815</code> có giới hạn đánh thủng ngược $V_{EBO} = 5\text{ V}$. Trên <code>A8-1</code>, lúc chuyển trạng thái cực Base bị tụ ghép đẩy âm xuống gần $-11\text{ V}$, dòng ngược được điện trở $R_{3}, R_{4} = 22\text{ k}\Omega$ hạn chế an toàn; không tự ý giảm trở hoặc cấp nguồn vượt quá $+12\text{ V}$.</li>
+</ul></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

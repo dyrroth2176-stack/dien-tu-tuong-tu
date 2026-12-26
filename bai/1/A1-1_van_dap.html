@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A1-1 · Khảo sát đặc tuyến I–V của các loại diode</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A1-1</div><h1>A1-1 · Khảo sát đặc tuyến I–V của các loại diode</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b1/A1-1/ly_thuyet">A1-1 · Khảo sát đặc tuyến I–V của các loại diode</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<p>Không có câu đề cương riêng cho mảng <code>A1-1</code>; kiến thức về ngưỡng mở $V_{\text{ON}}$, điện trở động và vùng đánh thủng là nền tảng trực tiếp để giải thích mọi sơ đồ của Bài 1 (<code>Câu 1</code> đến <code>Câu 4-Bài 1</code>).</p>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Trên sơ đồ <code>A1-1</code>, vôn kế <code>V</code> mắc trước ampe kế <code>mA</code> (đo chung cả <code>mA</code> và diode) thì gây sai số gì?</strong><ul>
+<li>Số chỉ vôn kế thực chất là $V_{\text{đo}} = V_{D} + I_{D}R_{A}$, lớn hơn $V_{D}$ thực một lượng bằng sụt áp trên nội trở ampe kế $R_{A}$. Ở dải đo $\text{mA}$, $R_{A}$ thường cỡ $1\text{–}10\text{ }\Omega$, nên tại $I_{D} = 10\text{ mA}$ sai số chỉ $10\text{–}100\text{ mV}$ (ở dải đo ngược $\mu\text{A}$, $R_{A}$ cỡ vài trăm $\Omega$ nhưng dòng rất nhỏ nên sai số vẫn không đáng kể). Muốn loại bỏ sai số này ở dòng lớn, kẹp đầu dương vôn kế trực tiếp vào chốt <code>A</code> (sau ampe kế).</li>
+<li><em>Từ khóa cần nói:</em> sụt áp trên nội trở ampe kế $I_{D}R_{A}$, cách mắc đo áp trước dòng, kẹp vôn kế vào chốt <code>A</code>.</li>
+</ul>
+</li>
+<li><strong>Vì sao trong vùng thuận, dòng $I_{D}$ tăng gấp $10$ lần mà điện áp $V_{D}$ trên diode Si chỉ tăng khoảng $60\text{–}120\text{ mV}$?</strong><ul>
+<li>Theo <a href="../../Khai%20niem/Phuong_trinh_Shockley.html" class="wiki" data-id="Khai niem/Phuong_trinh_Shockley">phương trình Shockley</a> $I_{D} \approx I_{S}e^{V_{D}/(nV_{T})}$, mỗi lần dòng tăng gấp $10$ lần, điện áp chỉ tăng thêm $\Delta V_{D} = nV_{T}\ln 10 \approx 59{,}5\,n\text{ mV}$ (ở $300\text{ K}$, với $n \in [1,\,2]$). Chính tính phi tuyến hàm mũ này tạo ra đoạn dốc đứng quanh $V_{\text{ON}}$.</li>
+<li><em>Từ khóa cần nói:</em> phương trình Shockley, $\Delta V_{D} = nV_{T}\ln 10$, $60\text{ mV/decade}$.</li>
+</ul>
+</li>
+<li><strong>Nếu nung nóng diode Si <code>D1</code> và Zener <code>Z8V2</code> trên <code>A1-1</code>, điện áp $V_{D}$ (thuận) và $V_{Z}$ (ngược) thay đổi theo chiều nào?</strong><ul>
+<li>Ở chiều thuận, điện áp $V_{D}$ của diode Si <strong>giảm</strong> khoảng $-2\text{ mV}/^{\circ}\text{C}$ do dòng bão hòa ngược $I_{S}$ tăng mạnh theo nhiệt độ (<a href="../../Khai%20niem/Anh_huong_nhiet_do_diode.html" class="wiki" data-id="Khai niem/Anh_huong_nhiet_do_diode">ảnh hưởng nhiệt độ diode</a>). Ngược lại, Zener <code>8V2</code> ($V_{Z} &gt; 6\text{ V}$) hoạt động chủ yếu theo cơ chế đánh thủng thác lũ nên $V_{Z}$ <strong>tăng</strong> theo nhiệt độ (hệ số dương khoảng $+4\text{–}5\text{ mV}/^{\circ}\text{C}$).</li>
+<li><em>Từ khóa cần nói:</em> hệ số nhiệt âm $-2\text{ mV}/^{\circ}\text{C}$ ở chiều thuận, đánh thủng thác lũ, hệ số nhiệt dương ở $V_{Z} &gt; 6\text{ V}$.</li>
+</ul>
+</li>
+<li><strong>Hệ số ổn áp $\beta(\%)$ tính ở mục 1.2 càng lớn hay càng nhỏ thì ổn áp càng tốt? Quan hệ của nó với điện trở động $r_{z}$?</strong><ul>
+<li>Do $\beta(\%) = \frac{\Delta V_{Z}}{\Delta V_{\text{in}}} \times 100\% = \frac{r_{z}}{R_{S,\text{tổng}} + r_{z}} \times 100\%$, $\beta(\%)$ <strong>càng nhỏ càng tốt</strong> vì điều đó có nghĩa áp ra ít biến động nhất khi nguồn vào thay đổi. Để $\beta(\%)$ nhỏ, cần chọn diode Zener có điện trở động $r_{z}$ thật nhỏ và trở hạn dòng $R_{S,\text{tổng}}$ lớn nhất có thể trong giới hạn đảm bảo $I_{Z} \ge I_{Z,\min}$.</li>
+<li><em>Từ khóa cần nói:</em> $\beta(\%) = \Delta V_{Z}/\Delta V_{\text{in}}$, càng nhỏ càng tốt, giảm $r_{z}$.</li>
+</ul>
+</li>
+<li><strong>Tại sao cùng vật liệu bán dẫn nhưng diode Si và Ge không phát sáng còn LED phát sáng, và vì sao không được mắc hai LED khác màu song song chung một trở hạn dòng?</strong><ul>
+<li>Si và Ge là bán dẫn vùng cấm gián tiếp nên năng lượng tái hợp chuyển thành nhiệt (phonon), còn LED chế tạo từ bán dẫn hợp chất vùng cấm trực tiếp (GaAsP, GaP, InGaN) phát xạ trực tiếp photon. Nếu mắc song song hai LED khác màu chung một trở, LED có $V_{F}$ thấp hơn (ví dụ đỏ $1{,}8\text{ V}$) sẽ mở trước, ghim áp nút ở $1{,}8\text{ V}$ khiến LED kia (ví dụ lục $2{,}15\text{ V}$) không mở được và toàn bộ dòng dồn vào LED đỏ.</li>
+<li><em>Từ khóa cần nói:</em> vùng cấm trực tiếp so với gián tiếp, ghim áp ở LED có $V_{F}$ nhỏ hơn.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

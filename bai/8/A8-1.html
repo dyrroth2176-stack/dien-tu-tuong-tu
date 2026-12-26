@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A8-1 · Mạch đa hài tự dao động dùng BJT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A8-1 · Mạch đa hài tự dao động dùng BJT</h1>
+<blockquote>
+<p>Bo AE-108 · mảng <code>A8-1</code> · Câu đề cương: Câu 1-Bài 8</p>
+<p>Mảng mạch <code>A8-1</code> (<code>BJT BASED MULTIVIBRATOR</code>) là mạch đa hài tự dao động đối xứng hoặc bất đối xứng gồm hai transistor NPN <code>2SC1815</code> ghép chéo qua các cặp tụ định thời chọn bằng jumper <code>J1</code>–<code>J6</code>, tự tạo chuỗi xung vuông liên tục tại hai ngõ ra ngược pha <code>OUT1</code> và <code>OUT2</code> mà không cần tín hiệu kích ngoài. Trong thực tế, cấu trúc này dùng để tạo xung nhịp đơn giản, mạch nháy đèn luân phiên, phát âm thanh cảnh báo và mạch định thời tốc độ trung bình.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A8-1_bo.png" target="_blank"><img src="hinh/A8-1_bo.png" alt="Mảng mạch A8-1 trên bo thực nghiệm"></a><figcaption>Mảng mạch A8-1 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 8).</figcaption></figure>
+<p>Mảng <code>A8-1</code> gồm hai tầng chuyển mạch đảo dùng BJT ghép chéo hồi tiếp dương: nửa trái quanh <code>T1</code> (<code>R1</code>, <code>R3</code>, <code>J1</code>–<code>J3</code>, <code>C1</code>–<code>C3</code>) và nửa phải quanh <code>T2</code> (<code>R2</code>, <code>R4</code>, <code>J4</code>–<code>J6</code>, <code>C4</code>–<code>C6</code>), dùng chung nguồn <code>+12V</code> và thanh <code>GND</code>.</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A8-1" src="hinh/A8-1_so_do.svg" /></p>
+<h3>1.2 Sơ đồ khối</h3>
+<p><img alt="Sơ đồ khối A8-1" src="hinh/A8-1_khoi.svg" /></p>
+<h3>1.3 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt / jumper</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+12V</code></td>
+<td>Chốt nguồn trên phải</td>
+<td>Thanh nguồn chung nối đầu trên <code>R1</code>, <code>R3</code>, <code>R4</code>, <code>R2</code></td>
+</tr>
+<tr>
+<td><code>GND</code> (trái, phải)</td>
+<td>Hai chốt đất dưới</td>
+<td>Thanh đất chung có hai ký hiệu đất, nối trực tiếp emitter <code>T1</code> và emitter <code>T2</code></td>
+</tr>
+<tr>
+<td><code>R1</code> (<code>1K</code>), <code>R2</code> (<code>1K</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trên nối <code>+12V</code>; đầu dưới <code>R1</code> nối collector <code>T1</code>, chốt <code>OUT1</code> và chốt trái <code>J1, J2, J3</code>; đầu dưới <code>R2</code> nối collector <code>T2</code>, chốt <code>OUT2</code> và chốt phải <code>J4, J5, J6</code></td>
+</tr>
+<tr>
+<td><code>R3</code> (<code>22K</code>), <code>R4</code> (<code>22K</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trên nối <code>+12V</code>; đầu dưới <code>R3</code> nối đầu phải <code>C1, C2, C3</code> và kéo chéo (không nối dây chéo còn lại) sang chốt <code>B2</code> và base <code>T2</code>; đầu dưới <code>R4</code> nối đầu trái <code>C4, C5, C6</code> và kéo chéo sang chốt <code>B1</code> và base <code>T1</code></td>
+</tr>
+<tr>
+<td><code>J1</code>–<code>C1</code> (<code>10n</code>), <code>J2</code>–<code>C2</code> (<code>0.1u</code>), <code>J3</code>–<code>C3</code> (<code>1uF</code>)</td>
+<td>Nhánh trái</td>
+<td><code>J1, J2, J3</code> nối tiếp với <code>C1, C2, C3</code> giữa thanh collector <code>T1</code> (<code>OUT1</code>) và thanh <code>R3</code>/base <code>T2</code>. Trên bo, <code>C3</code> (<code>1uF</code>) là tụ hóa đối xứng với <code>C6</code>, cực dương hướng về phía <code>J3</code>/collector <code>T1</code></td>
+</tr>
+<tr>
+<td><code>C4</code> (<code>10n</code>)–<code>J4</code>, <code>C5</code> (<code>0.1u</code>)–<code>J5</code>, <code>C6</code> (<code>1uF</code>)–<code>J6</code></td>
+<td>Nhánh phải</td>
+<td><code>C4, C5, C6</code> nối tiếp với <code>J4, J5, J6</code> giữa thanh <code>R4</code>/base <code>T1</code> và thanh collector <code>T2</code> (<code>OUT2</code>). Trên bo, <code>C6</code> (<code>1uF</code>) in dấu <code>+</code> ở phía nối <code>J6</code>/collector <code>T2</code></td>
+</tr>
+<tr>
+<td><code>T1</code>, <code>T2</code> (<code>C1815</code>)</td>
+<td><code>C</code> / <code>B</code> / <code>E</code></td>
+<td><code>C</code> lên tải collector và ngõ ra <code>OUT1</code>/<code>OUT2</code>; <code>E</code> nối thanh <code>GND</code>; <code>B</code> nối ra chốt đo <code>B1</code>/<code>B2</code> và nhận dây chéo từ nhánh tụ đối diện</td>
+</tr>
+<tr>
+<td><code>OUT1</code>, <code>OUT2</code>, <code>B1</code>, <code>B2</code></td>
+<td>Bốn chốt đo</td>
+<td><code>OUT1</code> nối collector <code>T1</code>; <code>OUT2</code> nối collector <code>T2</code>; <code>B1</code> nối base <code>T1</code>; <code>B2</code> nối base <code>T2</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Hai dây nối chéo từ đáy <code>R3</code> sang <code>B2</code> và từ đáy <code>R4</code> sang <code>B1</code> cắt nhau ở giữa sơ đồ nhưng không có điểm nối. Trên ảnh bo, tụ hóa <code>C6</code> (<code>1uF</code>) in rõ dấu <code>+</code> quay về phía <code>J6</code> (collector <code>T2</code>), còn <code>C3</code> (<code>1uF</code>) không in chữ <code>+</code> nhưng đặt đối xứng chiều (cực dương hướng về <code>J3</code>/collector <code>T1</code>) vì điện thế collector luôn cao hơn hoặc bằng điện thế base trong hầu hết chu kỳ.</p>
+</blockquote>
+<h3>1.4 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code>, <code>T2</code></td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a> (NPN)</td>
+<td>Hai phần tử khuếch đại kiêm khóa chuyển mạch tái sinh</td>
+<td>Hệ số $h_{FE} = 70\text{–}700$ dễ thỏa mãn điều kiện bão hòa $\beta &gt; R_{3}/R_{1} = 22$, tần số chuyển tiếp $f_{T} \ge 80\text{ MHz}$ dư cho dải $30\text{ Hz}\text{–}3{,}3\text{ kHz}$</td>
+</tr>
+<tr>
+<td>$R_{1}, R_{2}$</td>
+<td>$1{,}0\text{ k}\Omega$</td>
+<td>Điện trở tải collector và đường nạp hồi phục tụ sau khi BJT khóa</td>
+<td>Dòng bão hòa $I_{C,\text{sat}} = 11{,}8\text{ mA}$ an toàn cho <code>2SC1815</code> ($I_{C,\max} = 150\text{ mA}$), đồng thời nhỏ hơn $22$ lần so với $R_{3}, R_{4}$ để hạn chế độ tròn sườn lên</td>
+</tr>
+<tr>
+<td>$R_{3}, R_{4}$</td>
+<td>$22\text{ k}\Omega$</td>
+<td>Điện trở cấp dòng tĩnh base và điện trở định thời phóng – nạp tụ</td>
+<td>Tạo dòng base $I_{B} = 0{,}514\text{ mA}$ đủ bão hòa $T_{1}, T_{2}$ ($I_{C,\text{sat}}/I_{B} \approx 23{,}0$) và kết hợp với ba cỡ tụ tạo tần số từ vài chục hertz tới hơn $3\text{ kHz}$</td>
+</tr>
+<tr>
+<td>$C_{1}, C_{4}$</td>
+<td>$10\text{ nF}$</td>
+<td>Cặp tụ định thời dải tần cao (chọn bằng <code>J1</code>, <code>J4</code>)</td>
+<td>Tạo hằng số $RC = 0{,}220\text{ ms}$, cho tần số đối xứng khoảng $3{,}18\text{–}3{,}28\text{ kHz}$</td>
+</tr>
+<tr>
+<td>$C_{2}, C_{5}$</td>
+<td>$0{,}1\ \mu\text{F}$</td>
+<td>Cặp tụ định thời dải tần trung bình (chọn bằng <code>J2</code>, <code>J5</code>)</td>
+<td>Tạo hằng số $RC = 2{,}20\text{ ms}$, cho tần số đối xứng khoảng $318\text{–}328\text{ Hz}$</td>
+</tr>
+<tr>
+<td>$C_{3}, C_{6}$</td>
+<td>$1{,}0\ \mu\text{F}$</td>
+<td>Cặp tụ định thời dải tần thấp (chọn bằng <code>J3</code>, <code>J6</code>)</td>
+<td>Tạo hằng số $RC = 22{,}0\text{ ms}$, cho tần số đối xứng khoảng $31{,}8\text{–}32{,}8\text{ Hz}$</td>
+</tr>
+<tr>
+<td><code>J1</code>–<code>J6</code></td>
+<td>$6$ jumper</td>
+<td>Đóng/ngắt từng tụ định thời để đo chế độ đối xứng và bất đối xứng</td>
+<td>Cho phép thay đổi nhanh $5$ cấu hình trong <code>Bảng A8-B1</code> và ngắt hết tụ để kiểm tra chế độ DC tĩnh</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<ol>
+<li><strong>Tháo toàn bộ các jumper <code>J1</code>–<code>J6</code> và cấp nguồn <code>+12V</code>, <code>GND</code>:</strong> Đặt vôn kế DC đo sụt áp trên $R_{1}, R_{2}$ và điện thế collector <code>OUT1</code>, <code>OUT2</code> so với <code>GND</code>. <em>Lý do:</em> Kiểm tra riêng điểm làm việc một chiều bảo đảm cả <code>T1</code> và <code>T2</code> đều dẫn bão hòa ($V_{CE} \approx 0{,}2\text{ V}$) trước khi ghép mạch dao động.</li>
+<li><strong>Đấu dao động ký:</strong> Nối kênh 1 (<code>CH1</code>) với <code>OUT1</code>, kênh 2 (<code>CH2</code>) với <code>OUT2</code>; nối dây mass của cả hai que đo vào chốt <code>GND</code> của <code>A8-1</code>. Khi quan sát cực base <code>B1</code>, <code>B2</code>, giữ nguyên <code>CH1</code> ở <code>OUT1</code> làm chuẩn pha và chuyển <code>CH2</code> sang <code>B1</code> hoặc <code>B2</code>. <em>Lý do:</em> Hai ngõ ra đảo pha nhau $180^{\circ}$ nên cần đồng bộ hai kênh để thấy rõ sự luân phiên trạng thái và bước nhảy âm tại cực base.</li>
+<li><strong>Đặt chế độ ghép <code>DC</code> trên cả <code>CH1</code> và <code>CH2</code>:</strong> Chọn thang $5\text{ V/div}$, trục $0\text{ V}$ đặt ở giữa màn hình khi đo <code>B1</code>, <code>B2</code>. <em>Lý do:</em> Nếu đặt ghép <code>AC</code>, máy hiện sóng cắt mất mức $0\text{ V}$ tham chiếu nên không đọc được ngưỡng mở $+0{,}7\text{ V}$ và đỉnh âm xuống tới $-11{,}1\text{ V}$ của cực base.</li>
+<li><strong>Cắm lần lượt từng cặp jumper theo <code>Bảng A8-B1</code>:</strong> Chỉ đóng <strong>một jumper bên trái</strong> (<code>J1</code>, <code>J2</code> hoặc <code>J3</code>) và <strong>một jumper bên phải</strong> (<code>J4</code>, <code>J5</code> hoặc <code>J6</code>) tại mỗi lần đo (<code>J1 &amp; J4</code>, <code>J2 &amp; J5</code>, <code>J3 &amp; J6</code>, <code>J1 &amp; J5</code>, <code>J2 &amp; J4</code>). <em>Lý do:</em> Cắm nhiều jumper cùng bên sẽ mắc song song các tụ, làm thay đổi điện dung tương đương.</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Cơ sở thiết lập phương trình chuyển trạng thái được trình bày chi tiết trong ghi chú <a href="../../Khai%20niem/Da_hai_BJT.html" class="wiki" data-id="Khai niem/Da_hai_BJT">Mạch đa hài tự dao động dùng BJT</a>, dựa trên nguyên lý <a href="../../Khai%20niem/BJT_lam_khoa.html" class="wiki" data-id="Khai niem/BJT_lam_khoa">BJT làm khóa</a> và <a href="../../Khai%20niem/Qua_do_RC.html" class="wiki" data-id="Khai niem/Qua_do_RC">quá độ RC</a>. Trên bo <code>A8-1</code>, mỗi cặp tụ–trở chéo quyết định thời gian khóa của transistor phía đối diện: tụ nhánh trái $C_{\text{trái}}$ (<code>J1</code>–<code>J3</code>) cùng $R_{3} = 22\text{ k}\Omega$ định thời gian $\tau_{1}$ (<code>T2</code> khóa, <code>T1</code> bão hòa), còn tụ nhánh phải $C_{\text{phải}}$ (<code>J4</code>–<code>J6</code>) cùng $R_{4} = 22\text{ k}\Omega$ định thời gian $\tau_{2}$ (<code>T1</code> khóa, <code>T2</code> bão hòa).</p>
+<ul>
+<li><strong>Đường đi dòng điện trong nửa chu kỳ $\tau_{1}$ (<code>T1</code> bão hòa, <code>T2</code> khóa):</strong><ul>
+<li><em>Dòng collector <code>T1</code>:</em> từ <code>+12V</code> $\to R_{1} \to$ collector <code>T1</code> $\to$ emitter <code>T1</code> $\to$ <code>GND</code>, giữ <code>OUT1</code> ở mức thấp $V_{CE,\text{sat}} \approx 0{,}20\text{ V}$.</li>
+<li><em>Dòng định thời kéo base <code>T2</code> lên:</em> từ <code>+12V</code> $\to R_{3} \to$ bản phải $C_{\text{trái}}$ $\to$ qua <code>J1</code>–<code>J3</code> vào collector <code>T1</code> $\to$ qua <code>T1</code> $\to$ <code>GND</code>. Ngay tại $t = 0^{+}$, bước sụt áp $-11{,}8\text{ V}$ ở <code>OUT1</code> truyền qua $C_{\text{trái}}$ đẩy <code>B2</code> xuống $-11{,}1\text{ V}$, khóa chặt <code>T2</code>; sau đó <code>B2</code> nạp tăng dần theo hàm mũ hướng về $+12\text{ V}$ với hằng số $R_{3}C_{\text{trái}}$ cho tới lúc chạm $+0{,}70\text{ V}$ thì <code>T2</code> mở lại.</li>
+<li><em>Dòng nạp hồi phục tạo sườn lên tròn ở <code>OUT2</code>:</em> vì <code>T2</code> đã khóa, tụ nhánh phải $C_{\text{phải}}$ nạp lại từ <code>+12V</code> $\to R_{2} \to$ <code>J4</code>–<code>J6</code> $\to C_{\text{phải}} \to$ dây chéo về base <code>T1</code> $\to$ tiếp giáp <code>B–E</code> của <code>T1</code> $\to$ <code>GND</code> với hằng số thời gian $\tau_{\text{nạp}} = R_{2}C_{\text{phải}}$. Chính hằng số này làm sườn lên tại <code>OUT2</code> cong tròn theo hàm mũ thay vì thẳng đứng như sườn xuống.</li>
+</ul>
+</li>
+<li><strong>Nửa chu kỳ $\tau_{2}$ (<code>T2</code> bão hòa, <code>T1</code> khóa):</strong> Hoàn toàn đối xứng với vai trò hai nhánh hoán đổi; chu kỳ tổng bằng $T = \tau_{1} + \tau_{2}$.</li>
+</ul>
+<p><img alt="Dạng sóng tính toán cho mạch A8-1" src="hinh/A8-1_dang_song.svg" /></p>
+<p><em>Hình 1. Dạng sóng tính toán cho mảng <code>A8-1</code> ($V_{CC} = 12\text{ V}, R_{1} = R_{2} = 1\text{ k}\Omega, R_{3} = R_{4} = 22\text{ k}\Omega$): (a) Hai ngõ ra đối xứng <code>J2 &amp; J5</code> ($0{,}1\ \mu\text{F}$) ngược pha nhau với sườn lên tròn do $R_{1}C_{2} = 0{,}10\text{ ms}$; (b) Dạng sóng tại hai cực base <code>B1</code>, <code>B2</code> nhảy âm xuống $-11{,}1\text{ V}$ (nét đứt đỏ đánh dấu ngưỡng $V_{EBO} = -5\text{ V}$ của <code>2SC1815</code>); (c) Chế độ bất đối xứng <code>J1 &amp; J5</code> cho xung hẹp $D = 9{,}09\%$ ở <code>OUT2</code> chưa kịp lên hết $12\text{ V}$; (d) So sánh tần số <code>Bảng A8-B1</code> giữa công thức xấp xỉ $\ln 2$ và công thức chính xác.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> $V_{CC} = 12{,}0\text{ V}$, trị số điện trở và tụ điện đúng danh định, các transistor <code>2SC1815</code> có $V_{BE,\text{on}} = 0{,}70\text{ V}$, $V_{CE,\text{sat}} = 0{,}20\text{ V}$, bỏ qua hiện tượng ghim Zener ngược $V_{EBO}$ của tiếp giáp <code>B–E</code> và tải que đo dao động ký.</p>
+<h3>4.1 Kiểm tra chế độ một chiều (tháo toàn bộ <code>J1</code>–<code>J6</code>)</h3>
+<ul>
+<li>Dòng cực base mỗi transistor: $I_{B} = \frac{V_{CC} - V_{BE}}{R_{3}} = \frac{12{,}0 - 0{,}70}{22\text{ k}\Omega} = 0{,}514\text{ mA}$.</li>
+<li>Dòng collector bão hòa cực đại: $I_{C,\text{sat}} = \frac{V_{CC} - V_{CE,\text{sat}}}{R_{1}} = \frac{12{,}0 - 0{,}20}{1{,}0\text{ k}\Omega} = 11{,}8\text{ mA}$; sụt áp trên $R_{1}, R_{2}$ bằng $11{,}8\text{ V}$ và điện áp collector tại <code>OUT1</code>, <code>OUT2</code> bằng $0{,}20\text{ V}$.</li>
+<li>Điều kiện bão hòa:
+  <div class="math-khoi">$$\beta &gt; \frac{V_{CC} - V_{CE,\text{sat}}}{V_{CC} - V_{BE}} \cdot \frac{R_{3}}{R_{1}} = \frac{11{,}8}{11{,}3} \times 22 = 23{,}0 \approx \frac{R_{3}}{R_{1}}.$$</div>
+  Do <code>2SC1815</code> có $h_{FE} \ge 70$ (datasheet Toshiba), cả <code>T1</code> và <code>T2</code> đều bão hòa sâu.</li>
+</ul>
+<h3>4.2 So sánh công thức $\ln 2$ với công thức chính xác</h3>
+<ul>
+<li><strong>Công thức xấp xỉ slide:</strong> $\tau_{1} = R_{3}C_{\text{trái}}\ln 2 \approx 0{,}6931\,R_{3}C_{\text{trái}}$ (giả thiết $V_{CC} \gg V_{BE}, V_{CE,\text{sat}}$).</li>
+<li><strong>Công thức chính xác (tính $V_{BE}$ và $V_{CE,\text{sat}}$):</strong>
+  <div class="math-khoi">$$\tau_{1} = R_{3}C_{\text{trái}}\,\ln\!\left(\frac{2V_{CC} - V_{CE,\text{sat}} - V_{BE}}{V_{CC} - V_{BE}}\right) = R_{3}C_{\text{trái}}\,\ln\!\left(\frac{23{,}1}{11{,}3}\right) \approx 0{,}7150\,R_{3}C_{\text{trái}}.$$</div>
+  Hệ số chính xác lớn hơn $\ln 2$ là $3{,}16\%$. Với trường hợp đối xứng ($RC = R_{3}C_{\text{trái}} = R_{4}C_{\text{phải}}$), hệ số chu kỳ tổng $k = T/(RC) = 2\ln 2 = 1{,}386$ (xấp xỉ) hoặc $1{,}430$ (chính xác).</li>
+</ul>
+<h3>4.3 Dự đoán đủ 5 cột <code>Bảng A8-B1</code></h3>
+<p><em>(Ở hai cột bất đối xứng <code>J1 &amp; J5</code> và <code>J2 &amp; J4</code>, điện trở–tụ hai bên khác nhau nên hàng $k = T/(RC)$ ghi theo tổng hằng số thời gian $k_{\Sigma} = T/(R_{3}C_{\text{trái}} + R_{4}C_{\text{phải}})$ và kèm đối chiếu trung bình; hai giá trị trong ngoặc là theo công thức $\ln 2$ / công thức chính xác).</em></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Đại lượng</th>
+<th><code>J1 &amp; J4</code></th>
+<th><code>J2 &amp; J5</code></th>
+<th><code>J3 &amp; J6</code></th>
+<th><code>J1 &amp; J5</code></th>
+<th><code>J2 &amp; J4</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dạng xung ra</td>
+<td>Vuông đối xứng, $D = 50\%$</td>
+<td>Vuông đối xứng, $D = 50\%$</td>
+<td>Vuông đối xứng, $D = 50\%$</td>
+<td>Bất đối xứng ($D_{\text{OUT1}} = 90{,}9\%$; <code>OUT2</code> sườn tròn không chạm $12\text{ V}$)</td>
+<td>Bất đối xứng ($D_{\text{OUT2}} = 90{,}9\%$; <code>OUT1</code> sườn tròn không chạm $12\text{ V}$)</td>
+</tr>
+<tr>
+<td>Tính $CR$ ($\text{ms}$)</td>
+<td>$C_{1}R_{3} = 0{,}220$<br>$C_{4}R_{4} = 0{,}220$</td>
+<td>$C_{2}R_{3} = 2{,}20$<br>$C_{5}R_{4} = 2{,}20$</td>
+<td>$C_{3}R_{3} = 22{,}0$<br>$C_{6}R_{4} = 22{,}0$</td>
+<td>$C_{1}R_{3} = 0{,}220$<br>$C_{5}R_{4} = 2{,}20$</td>
+<td>$C_{2}R_{3} = 2{,}20$<br>$C_{4}R_{4} = 0{,}220$</td>
+</tr>
+<tr>
+<td>$T$ ($\text{ms}$) ($\ln 2$ / cx)</td>
+<td>$0{,}305$ / $0{,}315$</td>
+<td>$3{,}05$ / $3{,}15$</td>
+<td>$30{,}5$ / $31{,}5$</td>
+<td>$1{,}68$ / $1{,}73$</td>
+<td>$1{,}68$ / $1{,}73$</td>
+</tr>
+<tr>
+<td>$f = 1/T$ ($\ln 2$ / cx)</td>
+<td>$3{,}28$ / $3{,}18\text{ kHz}$</td>
+<td>$328$ / $318\text{ Hz}$</td>
+<td>$32{,}8$ / $31{,}8\text{ Hz}$</td>
+<td>$596$ / $578\text{ Hz}$</td>
+<td>$596$ / $578\text{ Hz}$</td>
+</tr>
+<tr>
+<td>$k = T/(RC)$ ($\ln 2$ / cx)</td>
+<td>$1{,}386$ / $1{,}430$</td>
+<td>$1{,}386$ / $1{,}430$</td>
+<td>$1{,}386$ / $1{,}430$</td>
+<td>$k_{\Sigma} = 0{,}693$ / $0{,}715$</td>
+<td>$k_{\Sigma} = 0{,}693$ / $0{,}715$</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Độ tròn sườn lên ($t_{r,\,10\%\text{–}90\%} \approx 2{,}2\,R_{1}C$):</strong> Với <code>J1 &amp; J4</code> là $\tau_{\text{nạp}} = 10{,}0\ \mu\text{s}$ ($t_{r} \approx 22{,}0\ \mu\text{s}$); <code>J2 &amp; J5</code> là $\tau_{\text{nạp}} = 0{,}100\text{ ms}$ ($t_{r} \approx 0{,}220\text{ ms}$, chiếm $14{,}4\%$ nửa chu kỳ); <code>J3 &amp; J6</code> là $\tau_{\text{nạp}} = 1{,}00\text{ ms}$ ($t_{r} \approx 2{,}20\text{ ms}$). Ở <code>J1 &amp; J5</code>, khoảng mức cao của <code>OUT2</code> chỉ kéo dài $\tau_{1} = 0{,}157\text{ ms}$ ($1{,}57\,\tau_{\text{nạp}}$) nên <code>OUT2</code> chỉ kịp vươn tới $12 - 11{,}8\,e^{-1{,}57} \approx 9{,}55\text{ V}$ trước khi bị kéo sụp xuống đất.</li>
+</ul>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên dao động ký (<code>CH1</code>, <code>CH2</code>)</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Để hở tất cả jumper <code>J1</code>–<code>J6</code> (hoặc hở một bên)</td>
+<td>Cả <code>OUT1</code> và <code>OUT2</code> đều đứng im một chiều gần $0{,}2\text{ V}$ (hoặc một bên $0{,}2\text{ V}$, bên kia $12\text{ V}$), không dao động</td>
+<td>Mất một hoặc cả hai đường hồi tiếp dương qua tụ nên mạch không thể truyền bước nhảy điện áp để khóa transistor đối diện</td>
+</tr>
+<tr>
+<td>Cắm đồng thời hai jumper trên cùng một phía (ví dụ cả <code>J1</code> và <code>J2</code>)</td>
+<td>Mạch vẫn dao động nhưng tần số giảm rõ rệt và xung mất đối xứng</td>
+<td>Mắc song song $C_{1} + C_{2} = 110\text{ nF}$ làm hằng số thời gian phía đó tăng gấp $11$ lần so với khi chỉ cắm <code>J1</code></td>
+</tr>
+<tr>
+<td>Cắm ngược cực tính tụ hóa <code>C3</code> hoặc <code>C6</code> ($1\ \mu\text{F}$)</td>
+<td>Sóng méo dạng, giảm biên độ hoặc không dao động; chu kỳ sai lệch mạnh</td>
+<td>Tụ hóa bị phân cực ngược dẫn dòng rò lớn giữa collector và base đối diện, làm tụt điện áp nạp và phá hỏng lớp điện môi</td>
+</tr>
+<tr>
+<td>Đứt hở điện trở $R_{3} = 22\text{ k}\Omega$ (hoặc $R_{4}$)</td>
+<td>Mạch ngừng dao động: <code>OUT2</code> kẹt ở $+12\text{ V}$ (<code>T2</code> khóa hẳn), <code>OUT1</code> kẹt ở $0{,}2\text{ V}$ (<code>T1</code> dẫn bão hòa)</td>
+<td>Mất dòng nạp hướng về $+12\text{ V}$ cho base <code>T2</code>, khiến <code>T2</code> không bao giờ chạm ngưỡng $+0{,}7\text{ V}$ để lật lại</td>
+</tr>
+<tr>
+<td>Đặt <code>CH2</code> ở chế độ ghép <code>AC</code> khi đo <code>B1</code>, <code>B2</code></td>
+<td>Sóng răng cưa – hàm mũ trên base trôi hẳn lên quanh giữa màn hình, mất mốc $+0{,}7\text{ V}$ và đỉnh âm</td>
+<td>Tụ ghép <code>AC</code> của dao động ký loại bỏ thành phần trung bình âm (khoảng $-3{,}6\text{ V}$) của điện áp base</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 1 (<code>trang 9</code>):</strong> <em>"Tại mỗi cặp nối, quan sát và vẽ dạng tín hiệu ra. Đo chu kỳ xung ra, tính tần số phát."</em><ul>
+<li><strong>Trả lời:</strong> Với $3$ cặp đối xứng (<code>J1 &amp; J4</code>, <code>J2 &amp; J5</code>, <code>J3 &amp; J6</code>), hai ngõ ra <code>OUT1</code> và <code>OUT2</code> là xung vuông ngược pha $180^{\circ}$ biên độ $0{,}2\text{–}12\text{ V}$, chu kỳ tăng gấp $10$ lần mỗi nấc ($0{,}315\text{ ms} \to 3{,}15\text{ ms} \to 31{,}5\text{ ms}$) và tần số giảm tương ứng ($3{,}18\text{ kHz} \to 318\text{ Hz} \to 31{,}8\text{ Hz}$); sườn xuống dốc đứng còn sườn lên cong tròn do hằng số nạp $R_{1}C$. Với hai cặp bất đối xứng (<code>J1 &amp; J5</code>, <code>J2 &amp; J4</code>), tần số chung bằng $578\text{ Hz}$ ($T = 1{,}73\text{ ms}$), nhưng tỷ số lấp đầy lệch $9{,}09\% / 90{,}9\%$ và xung hẹp bị xén cong không lên hết $12\text{ V}$.</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3><p class="sang-van-dap">Mạch này dùng cho <a target="_top" href="../../index.html#b8/c1/van_dap">Câu 1-Bài 8</a>. Đề và phần trả lời xem ở chế độ Vấn đáp.</p><h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao điện thế tại cực base <code>B1</code>, <code>B2</code> lại tụt xuống mức âm sâu gần $-11\text{ V}$ dù bo mạch chỉ cấp nguồn đơn $+12\text{ V}$ và <code>GND</code>?</strong><ul>
+<li>Ngay trước lúc <code>T1</code> mở bão hòa, bản trái của tụ nối tới <code>OUT1</code> đang ở $+12\text{ V}$ còn bản phải nối tới <code>B2</code> ở $+0{,}7\text{ V}$, nên tụ tích trữ hiệu thế $11{,}3\text{ V}$. Khi <code>T1</code> bật bão hòa kéo bản trái tụt xuống $+0{,}2\text{ V}$, điện áp trên tụ không đổi tức thời nên bản phải buộc phải tụt theo xuống $0{,}2 - 11{,}3 = -11{,}1\text{ V}$ so với <code>GND</code>.</li>
+<li><em>Từ khóa cần nói:</em> bảo toàn điện áp trên tụ, bước nhảy collector $11{,}8\text{ V}$, nạp sẵn $V_{CC} - V_{BE}$.</li>
+</ul>
+</li>
+<li><strong>Tại sao sườn xuống của xung vuông tại <code>OUT1</code>, <code>OUT2</code> rất dốc đứng còn sườn lên lại bị vát cong tròn?</strong><ul>
+<li>Khi transistor bật bão hòa (<code>OUT</code> đi xuống), tụ phóng kéo dòng trực tiếp qua tiếp giáp <code>C–E</code> có điện trở bão hòa rất nhỏ vài ôm nên sụt xuống gần $0{,}2\text{ V}$ gần như tức thời. Ngược lại, khi transistor tắt (<code>OUT</code> đi lên), tụ bên đó phải nạp lại qua điện trở tải $R_{1}$ (hoặc $R_{2}$) $= 1\text{ k}\Omega$ với hằng số thời gian $\tau_{\text{nạp}} = R_{1}C$, tạo đoạn tăng hàm mũ tròn đầu.</li>
+<li><em>Từ khóa cần nói:</em> xả trực tiếp qua BJT bão hòa, nạp hồi phục qua $R_{1} = 1\text{ k}\Omega$, hằng số thời gian $R_{1}C$.</li>
+</ul>
+</li>
+<li><strong>Điều kiện giữa $R_{3}$ và $R_{1}$ để mạch chắc chắn dao động được là gì? Vì sao không tăng $R_{3}$ lên $1\text{ M}\Omega$ để dùng tụ nhỏ hơn?</strong><ul>
+<li>Để BJT đạt bão hòa khi dẫn và tạo đủ bước nhảy biên độ, cần $I_{B} &gt; I_{C,\text{sat}}/\beta$, tức $\beta &gt; \frac{V_{CC}-V_{CE,\text{sat}}}{V_{CC}-V_{BE}}\cdot\frac{R_{3}}{R_{1}} \approx \frac{R_{3}}{R_{1}}$. Nếu tăng $R_{3}$ lên $1\text{ M}\Omega$ với $R_{1} = 1\text{ k}\Omega$, điều kiện đòi hỏi $\beta &gt; 1030$, vượt xa hệ số khuếch đại của <code>2SC1815</code> nên BJT không bão hòa được và mạch ngừng dao động.</li>
+<li><em>Từ khóa cần nói:</em> điều kiện bão hòa $\beta &gt; R_{3}/R_{1}$, giới hạn $h_{FE}$ của <code>2SC1815</code>.</li>
+</ul>
+</li>
+<li><strong>Trên dao động ký thực tế, đỉnh âm tại <code>B1</code>, <code>B2</code> thường chỉ thấy khoảng $-6\text{ V}$ đến $-7\text{ V}$ thay vì $-11{,}1\text{ V}$, và tần số đo hơi cao hơn tính toán — vì sao?</strong><ul>
+<li>Theo datasheet Toshiba của <code>2SC1815</code>, điện áp đánh thủng ngược tiếp giáp <code>B–E</code> tối đa chỉ $V_{EBO} = 5\text{ V}$. Ở nguồn $+12\text{ V}$, bước nhảy $-11{,}1\text{ V}$ làm tiếp giáp <code>B–E</code> đánh thủng Zener ngược quanh $-6\text{ V}$ (dòng bị $R_{3}$ hạn dưới $0{,}8\text{ mA}$ nên không cháy linh kiện); vì điểm xuất phát bị ghim cao hơn $-11{,}1\text{ V}$, tụ nạp tới $+0{,}7\text{ V}$ nhanh hơn, làm hệ số $k$ thực tế giảm còn cỡ $0{,}93$ thay vì $1{,}43$.</li>
+<li><em>Từ khóa cần nói:</em> đánh thủng ngược $V_{EBO} = 5\text{ V}$, ghim đỉnh âm base, làm ngắn chu kỳ.</li>
+</ul>
+</li>
+<li><strong>Vì sao đa hài BJT <code>A8-1</code> chỉ phù hợp dải tần trung bình khoảng $1\text{ kHz}$–$10\text{ kHz}$ mà không dùng cho tần số rất thấp hay rất cao như <code>A8-2</code>?</strong><ul>
+<li>Ở tần số thấp dưới $1\text{ kHz}$, điện trở $R_{3}, R_{4}$ bị chặn bởi điều kiện $\beta &gt; R_{3}/R_{1}$ nên bắt buộc phải dùng tụ dung lượng lớn cồng kềnh. Ở tần số cao trên $10\text{ kHz}$, thời gian lưu điện tích bão hòa và điện dung ký sinh của <code>2SC1815</code> kết hợp với độ tròn sườn $R_{1}C$ làm xung biến dạng gần thành răng cưa.</li>
+<li><em>Từ khóa cần nói:</em> giới hạn $R_{3}$ theo $\beta$, tụ hóa lớn ở tần thấp, thời gian lưu bão hòa ở tần cao.</li>
+</ul>
+</li>
+<li><strong>Chuyển từ cặp <code>J1 &amp; J4</code> sang <code>J1 &amp; J5</code> thì chu kỳ và biên độ hai ngõ ra đổi thế nào?</strong><ul>
+<li>Đổi <code>J4</code> ($10\text{ nF}$) sang <code>J5</code> ($0{,}1\ \mu\text{F}$) giữ nguyên $\tau_{1} \approx 0{,}157\text{ ms}$ (<code>OUT1</code> thấp, <code>OUT2</code> cao) nhưng tăng $\tau_{2}$ lên gấp $10$ lần ($\approx 1{,}57\text{ ms}$), nên tổng chu kỳ tăng từ $0{,}315\text{ ms}$ lên $1{,}73\text{ ms}$ ($f = 578\text{ Hz}$). Đồng thời hằng số hồi phục của <code>OUT2</code> là $R_{2}C_{5} = 0{,}10\text{ ms}$ gần bằng toàn bộ thời gian mức cao $0{,}157\text{ ms}$, khiến <code>OUT2</code> chỉ leo tới $\approx 9{,}55\text{ V}$ trước khi sập xuống.</li>
+<li><em>Từ khóa cần nói:</em> tỷ lệ lấp đầy $9{,}09\% / 90{,}9\%$, thời gian hồi phục $R_{2}C_{5}$ vượt quá nửa chu kỳ ngắn.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Đo với tụ <code>C3</code>, <code>C6</code> ($1\ \mu\text{F}$) bằng dao động ký:</strong> Tần số của cặp <code>J3 &amp; J6</code> chỉ khoảng $31{,}8\text{ Hz}$ ($T \approx 31{,}5\text{ ms}$), nên cần tăng thang thời gian lên $5\text{–}10\text{ ms/div}$ và đặt trigger ổn định ở sườn xuống (dốc đứng) thay vì sườn lên.</li>
+<li><strong>Hiện tượng ghim ngược $V_{EBO}$ trên <code>2SC1815</code>:</strong> Nếu số đo thực tế cho đỉnh âm base bị cắt phẳng quanh $-6\text{ V}$ và $k = T/(RC)$ nhỏ hơn giá trị bảng lý thuyết $1{,}39\text{–}1{,}43$, nguyên nhân đến từ giới hạn $V_{EBO} = 5\text{ V}$ của transistor (bo <code>A8-1</code> không mắc diode bảo vệ nối tiếp cực base).</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 8</h2><ul><li><strong class="hien-mach">A8-1 · Mạch đa hài tự dao động dùng BJT</strong></li><li><a href="A8-2.html" class="wiki" data-id="bai/8/A8-2_ly_thuyet">A8-2 · Mạch đa hài tự dao động dùng KĐTT (nguồn đơn)</a></li><li><a href="A8-3.html" class="wiki" data-id="bai/8/A8-3_ly_thuyet">A8-3 · Mạch đa hài đợi dùng BJT</a></li><li><a href="A8-4.html" class="wiki" data-id="bai/8/A8-4_ly_thuyet">A8-4 · Mạch đa hài đợi dùng KĐTT</a></li><li><a href="A8-5.html" class="wiki" data-id="bai/8/A8-5_ly_thuyet">A8-5 · Mạch tạo xung răng cưa</a></li><li><a href="A8-6.html" class="wiki" data-id="bai/8/A8-6_ly_thuyet">A8-6 · Máy phát hàm dùng KĐTT</a></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

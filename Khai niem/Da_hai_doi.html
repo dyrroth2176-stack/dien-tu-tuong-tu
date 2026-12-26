@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<script>if (window.top !== window) document.documentElement.className = "nhung";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mạch đa hài đợi — Thư viện Điện tử tương tự</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<header><button id="nut-ben" aria-label="Mở danh mục">☰</button><a class="logo" href="../thu_vien.html">Điện tử tương tự</a>
+<input id="tim" type="search" placeholder="Tìm khái niệm…" autocomplete="off"><div id="ket-qua"></div></header>
+<div class="khung"><aside id="ben"><nav><a class="muc-lon" href="../thu_vien.html">Thư viện</a><details open><summary>Khái niệm <span class='dem'>75</span></summary><ul><li><a href="../Khai%20niem/Anh_huong_nhiet_do_diode.html">Ảnh hưởng của nhiệt độ lên diode</a></li><li><a href="../Khai%20niem/BJT_lam_khoa.html">BJT làm khóa chuyển mạch điện tử</a></li><li><a href="../Khai%20niem/Bo_chia_ap.html">Bộ chia áp</a></li><li><a href="../Khai%20niem/Bo_cong.html">Bộ cộng điện áp (Mạch lấy tổng đại số)</a></li><li><a href="../Khai%20niem/Ghep_quang.html">Bộ ghép quang</a></li><li><a href="../Khai%20niem/Bo_logarit_ham_mu.html">Bộ lôgarit và hàm mũ</a></li><li><a href="../Khai%20niem/Bo_so_sanh.html">Bộ so sánh</a></li><li><a href="../Khai%20niem/Bo_tich_phan.html">Bộ tích phân</a></li><li><a href="../Khai%20niem/Bo_tru.html">Bộ trừ điện áp (Mạch khuếch đại hiệu)</a></li><li><a href="../Khai%20niem/Bo_vi_phan.html">Bộ vi phân</a></li><li><a href="../Khai%20niem/Chinh_luu.html">Chỉnh lưu</a></li><li><a href="../Khai%20niem/Cong_huong_LC.html">Cộng hưởng LC</a></li><li><a href="../Khai%20niem/Dac_tuyen_BJT.html">Đặc tuyến BJT</a></li><li><a href="../Khai%20niem/Dap_ung_tan_so.html">Đáp ứng tần số của bộ khuếch đại</a></li><li><a href="../Khai%20niem/Dat_ao.html">Đất ảo</a></li><li><a href="../Khai%20niem/Decibel.html">Decibel</a></li><li><a href="../Khai%20niem/Diem_lam_viec_duong_tai.html">Điểm làm việc và đường tải</a></li><li><a href="../Khai%20niem/Dien_tro_dong.html">Điện trở động của diode</a></li><li><a href="../Khai%20niem/Dieu_bien_AM.html">Điều biên AM</a></li><li><a href="../Khai%20niem/Dieu_khien_pha.html">Điều khiển pha</a></li><li><a href="../Khai%20niem/Dieu_kien_dao_dong.html">Điều kiện dao động</a></li><li><a href="../Khai%20niem/Dieu_tan_FM.html">Điều tần FM</a></li><li><a href="../Khai%20niem/Dinh_luat_Kirchhoff.html">Định luật Kirchhoff</a></li><li><a href="../Khai%20niem/Dinh_luat_Ohm.html">Định luật Ohm</a></li><li><a href="../Khai%20niem/LED.html">Diode phát quang (LED)</a></li><li><a href="../Khai%20niem/FET_lam_khoa.html">FET làm khóa tương tự</a></li><li><a href="../Khai%20niem/Ghep_tang.html">Ghép tầng trong bộ khuếch đại nhiều tầng</a></li><li><a href="../Khai%20niem/CMRR.html">Hệ số nén tín hiệu đồng pha (CMRR)</a></li><li><a href="../Khai%20niem/Hoi_tiep_am.html">Hồi tiếp âm trong mạch khuếch đại</a></li><li><a href="../Khai%20niem/Khuech_dai_CB.html">Khuếch đại Base chung (CB)</a></li><li><a href="../Khai%20niem/Khuech_dai_CC.html">Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</a></li><li><a href="../Khai%20niem/Khuech_dai_dao.html">Khuếch đại đảo dùng KĐTT</a></li><li><a href="../Khai%20niem/Khuech_dai_FET.html">Khuếch đại dùng FET (CS, CD, CG)</a></li><li><a href="../Khai%20niem/Khuech_dai_CE.html">Khuếch đại Emitter chung (CE)</a></li><li><a href="../Khai%20niem/KD_khong_dao_va_lap_lai.html">Khuếch đại không đảo và bộ lặp lại điện thế</a></li><li><a href="../Khai%20niem/KDTT_ly_tuong.html">Khuếch đại thuật toán lý tưởng</a></li><li><a href="../Khai%20niem/Khuech_dai_vi_sai.html">Khuếch đại vi sai dùng BJT</a></li><li><a href="../Khai%20niem/Loc_RC_bac_mot.html">Lọc RC bậc một</a></li><li><a href="../Khai%20niem/Loc_tu_gon_song.html">Lọc tụ gợn sóng</a></li><li><a href="../Khai%20niem/Da_hai_doi.html" class=hien>Mạch đa hài đợi</a></li><li><a href="../Khai%20niem/Da_hai_BJT.html">Mạch đa hài tự dao động dùng BJT</a></li><li><a href="../Khai%20niem/Da_hai_KDTT.html">Mạch đa hài tự dao động dùng KĐTT</a></li><li><a href="../Khai%20niem/Dao_dong_LC.html">Mạch dao động LC</a></li><li><a href="../Khai%20niem/Dao_dong_RC.html">Mạch dao động RC</a></li><li><a href="../Khai%20niem/Mach_dich_muc.html">Mạch dịch mức</a></li><li><a href="../Khai%20niem/Mach_dieu_bien.html">Mạch điều biên</a></li><li><a href="../Khai%20niem/Mach_han_che_bien_do.html">Mạch hạn chế biên độ</a></li><li><a href="../Khai%20niem/Xung_rang_cua.html">Mạch tạo xung răng cưa</a></li><li><a href="../Khai%20niem/Mach_tuong_duong_Thevenin.html">Mạch tương đương Thevenin</a></li><li><a href="../Khai%20niem/May_phat_ham.html">Máy phát hàm dùng KĐTT</a></li><li><a href="../Khai%20niem/Mo_hinh_gan_dung_diode.html">Mô hình gần đúng diode</a></li><li><a href="../Khai%20niem/Mo_hinh_tin_hieu_nho_BJT.html">Mô hình tín hiệu nhỏ BJT</a></li><li><a href="../Khai%20niem/Nguon_dong_guong_dong.html">Nguồn dòng và gương dòng BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_BJT.html">Nguyên lý BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_xep_chong.html">Nguyên lý xếp chồng</a></li><li><a href="../Khai%20niem/On_ap_Zener.html">Ổn áp dùng diode Zener</a></li><li><a href="../Khai%20niem/Phan_cuc_BJT.html">Phân cực BJT</a></li><li><a href="../Khai%20niem/Phuong_trinh_Shockley.html">Phương trình Shockley</a></li><li><a href="../Khai%20niem/Qua_do_RC.html">Quá độ RC</a></li><li><a href="../Khai%20niem/Sai_so_DC_KDTT.html">Sai số một chiều (DC) của KĐTT: Điện áp lệch và dòng phân cực</a></li><li><a href="../Khai%20niem/Tach_song_duong_bao.html">Tách sóng đường bao</a></li><li><a href="../Khai%20niem/Thach_anh.html">Thạch anh và mạch dao động thạch anh</a></li><li><a href="../Khai%20niem/Thoi_gian_phuc_hoi_nguoc.html">Thời gian phục hồi ngược</a></li><li><a href="../Khai%20niem/Thyristor.html">Thyristor (SCR)</a></li><li><a href="../Khai%20niem/Tich_he_so_dai_thong.html">Tích hệ số khuếch đại – dải thông (GBW)</a></li><li><a href="../Khai%20niem/Tiep_giap_pn.html">Tiếp giáp p-n</a></li><li><a href="../Khai%20niem/Toc_do_bien_thien.html">Tốc độ biến thiên cực đại (Slew Rate)</a></li><li><a href="../Khai%20niem/MOSFET.html">Transistor trường cực cổng cách ly (MOSFET)</a></li><li><a href="../Khai%20niem/JFET.html">Transistor trường tiếp giáp (JFET)</a></li><li><a href="../Khai%20niem/Tri_hieu_dung_va_trung_binh.html">Trị hiệu dụng và giá trị trung bình</a></li><li><a href="../Khai%20niem/Triac.html">Triac</a></li><li><a href="../Khai%20niem/Trigger_Schmitt.html">Trigger Schmitt</a></li><li><a href="../Khai%20niem/Tro_khang_xoay_chieu.html">Trở kháng xoay chiều</a></li><li><a href="../Khai%20niem/Tu_dien_va_cuon_cam.html">Tụ điện và cuộn cảm</a></li><li><a href="../Khai%20niem/IC_555.html">Vi mạch định thời IC 555</a></li></ul></details><details><summary>Linh kiện <span class='dem'>17</span></summary><ul><li><a href="../Linh%20kien/1N4001.html">1N4001 — Diode chỉnh lưu tiếp mặt Silic công dụng chung</a></li><li><a href="../Linh%20kien/1N4007.html">1N4007 — Diode chỉnh lưu tiếp mặt Silic điện áp ngược cao</a></li><li><a href="../Linh%20kien/1N4148.html">1N4148 — Diode chuyển mạch nhanh tín hiệu nhỏ Silic</a></li><li><a href="../Linh%20kien/2SA1015.html">2SA1015 — Transistor lưỡng cực BJT loại PNP tần số âm tần</a></li><li><a href="../Linh%20kien/2SC1815.html">2SC1815 — Transistor lưỡng cực BJT loại NPN tần số âm tần</a></li><li><a href="../Linh%20kien/2SC535.html">2SC535 — Transistor lưỡng cực BJT loại NPN cao tần VHF</a></li><li><a href="../Linh%20kien/2SC828.html">2SC828 — Transistor lưỡng cực BJT loại NPN tín hiệu nhỏ và chuyển mạch</a></li><li><a href="../Linh%20kien/2SD468.html">2SD468 — Transistor lưỡng cực BJT loại NPN khuếch đại công suất tần số thấp</a></li><li><a href="../Linh%20kien/2SK30A.html">2SK30A — Transistor trường tiếp giáp N-JFET tín hiệu nhỏ tạp âm thấp</a></li><li><a href="../Linh%20kien/4N35.html">4N35 — Vi mạch ghép quang LED hồng ngoại – Phototransistor NPN</a></li><li><a href="../Linh%20kien/BS170.html">BS170 — Transistor trường N-MOSFET kênh cảm ứng tín hiệu nhỏ</a></li><li><a href="../Linh%20kien/BT136.html">BT136 — Triac cổng nhạy 4 góc phần tư 4 A</a></li><li><a href="../Linh%20kien/BT151.html">BT151 — Thyristor (SCR) công suất trung bình 12 A</a></li><li><a href="../Linh%20kien/BZX55C8V2.html">BZX55C8V2 — Diode Zener ổn áp 8,2 V – 500 mW</a></li><li><a href="../Linh%20kien/LM311.html">LM311 — Vi mạch so sánh điện áp vi sai chuyên dụng</a></li><li><a href="../Linh%20kien/LM555.html">LM555 — Vi mạch định thời đa năng (Timer 555)</a></li><li><a href="../Linh%20kien/LM741.html">LM741 — Bộ khuếch đại thuật toán đa dụng</a></li></ul></details><a class="muc-lon" href="../index.html#/bai">Bài học</a><ul class="bai"><li><a href="../index.html#/bai/1">Bài 1</a></li><li><a href="../index.html#/bai/2">Bài 2</a></li><li><a href="../index.html#/bai/3">Bài 3</a></li><li><a href="../index.html#/bai/4">Bài 4</a></li><li><a href="../index.html#/bai/5">Bài 5</a></li><li><a href="../index.html#/bai/6">Bài 6</a></li><li><a href="../index.html#/bai/7">Bài 7</a></li><li><a href="../index.html#/bai/8">Bài 8</a></li><li><a href="../index.html#/bai/9">Bài 9</a></li><li><a href="../index.html#/bai/10">Bài 10</a></li></ul></nav></aside><main><article><h1>Mạch đa hài đợi</h1>
+<blockquote>
+<p><strong>Mạch đa hài đợi</strong> (monostable multivibrator hay one-shot) là mạch xung có <strong>một trạng thái bền</strong> và <strong>một trạng thái chuẩn bền</strong>. Khi không có tín hiệu kích, mạch đứng yên ở trạng thái bền; mỗi khi có xung kích đủ ngưỡng đi vào, lối ra lập tức lật sang trạng thái chuẩn bền và giữ nguyên trong một khoảng thời gian xác định $t_{x}$ do mạng $RC$ quyết định, rồi tự trở về trạng thái bền. Bài 8 khảo sát cả hai cấu trúc: dùng BJT ghép emitter chung trên <code>A8-3</code> và dùng KĐTT trên <code>A8-4</code> (<code>AE-108</code>).</p>
+</blockquote>
+<div class="math-khoi">$$
+\boxed{\;t_{x,\text{BJT}} = (R_{3} + R_{5})C_{2}\ln\!\left(\frac{V_{CC} - v_{B2}(0^{+})}{V_{CC} - V_{B2,\text{mở}}}\right) = k\,R_{5}C_{2}, \qquad t_{x,\text{KĐTT}} = (R_{Th} + R_{4} + P_{1})\,C\,\ln\!\left(\frac{\Delta V}{V_{E}}\right)\;}
+$$</div>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu</th>
+<th>Ý nghĩa</th>
+<th>Đơn vị</th>
+<th>Giá trị trên bo <code>AE-108</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$t_{x}$ (hay $\tau$)</td>
+<td>Độ rộng xung ra ở trạng thái chuẩn bền</td>
+<td>$\mu\text{s}, \text{ms}$</td>
+<td>Điều kiện lý tưởng: $T_{\text{vào}} &gt; t_{x} &gt; \tau_{x}$</td>
+</tr>
+<tr>
+<td>$T_{\text{vào}}, \tau_{x}$</td>
+<td>Chu kỳ và độ rộng xung kích lối vào</td>
+<td>$\text{ms}$</td>
+<td>Máy phát đặt xung vuông $1\text{ kHz}$ ($T_{\text{vào}} = 1{,}00\text{ ms}$)</td>
+</tr>
+<tr>
+<td>$R_{1}, P_{1}, R_{2}$ (<code>A8-3</code>)</td>
+<td>Phân áp tĩnh đặt $V_{B1}$ cho <code>T1</code></td>
+<td>$\text{k}\Omega$</td>
+<td>$R_{1} = 20\text{ k}\Omega$, $P_{1} = 0\text{–}100\text{ k}\Omega$, $R_{2} = 5{,}6\text{ k}\Omega$</td>
+</tr>
+<tr>
+<td>$R_{3}, R_{4}, R_{5}, R_{6}, C_{2}$ (<code>A8-3</code>)</td>
+<td>Tải collector, trở emitter chung, nhánh định thời <code>T2</code></td>
+<td>$\Omega, \text{k}\Omega, \mu\text{F}$</td>
+<td>$R_{3} = R_{6} = 1{,}5\text{ k}\Omega$, $R_{4} = 560\text{ }\Omega$, $R_{5} = 22\text{ k}\Omega$, $C_{2} = 0{,}1\ \mu\text{F}$</td>
+</tr>
+<tr>
+<td>$R_{2}, R_{3}$ (<code>A8-4</code>)</td>
+<td>Phân áp tạo ngưỡng tĩnh $V_{E}$ và trở nguồn $R_{Th}$</td>
+<td>$\text{k}\Omega$</td>
+<td>$R_{2} = 270\text{ k}\Omega$, $R_{3} = 18\text{ k}\Omega$ ($V_{E} = 0{,}750\text{ V}$, $R_{Th} = 16{,}9\text{ k}\Omega$)</td>
+</tr>
+<tr>
+<td>$R_{4}, P_{1}, C_{2}, C_{3}$ (<code>A8-4</code>)</td>
+<td>Nhánh định thời nối từ <code>E</code> qua chân 3 tới <code>OUT</code></td>
+<td>$\text{k}\Omega, \text{nF}$</td>
+<td>$R_{4} = 4{,}7\text{ k}\Omega$, $P_{1} = 100\text{ k}\Omega$, $C_{3} = 3{,}3\text{ nF}$, <code>J1</code> thêm $C_{2} = 10\text{ nF}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>1. Hình dung vật lý</h2>
+<p>Đa hài đợi giống như <strong>công tắc đèn cầu thang hẹn giờ</strong>: bình thường đèn tắt mãi mãi (trạng thái bền). Dù bạn bấm nút nhanh trong tích tắc hay giữ hơi lâu một chút, đèn đều bật sáng đúng một khoảng thời gian hẹn sẵn $t_{x}$ rồi tự tắt. Nhờ đặc tính độ rộng xung ra <strong>độc lập với biên độ và độ rộng xung kích</strong>, mạch dùng để chuẩn hóa xung méo, tạo thời gian trễ xác định hoặc chống dội tiếp điểm cơ khí.</p>
+<p>Khác với <a href="Da_hai_BJT.html" class="wiki" data-id="Khai niem/Da_hai_BJT">đa hài BJT</a> và <a href="Da_hai_KDTT.html" class="wiki" data-id="Khai niem/Da_hai_KDTT">đa hài KĐTT</a> tự dao động liên tục nhờ hai nhánh ghép tụ đối xứng, đa hài đợi chỉ giữ <strong>một nhánh ghép tụ</strong> (tạo trễ chuẩn bền) và dùng cơ chế hồi tiếp một chiều (emitter chung ở <code>A8-3</code> hoặc điện áp ngưỡng cố định $V_{E}$ ở <code>A8-4</code>) để giữ chặt trạng thái bền.</p>
+<h2>2. Thiết lập</h2>
+<h3>2.1. Đa hài đợi dùng BJT ghép emitter chung (<code>A8-3</code>)</h3>
+<p><strong>Bước 1 — Trạng thái bền (<code>T1</code> khóa, <code>T2</code> bão hòa).</strong>
+Khác với Hình 8.8 lý thuyết (hai emitter nối thẳng xuống đất), bo <code>A8-3</code> ghép chung hai emitter của <code>T1, T2</code> (<code>2SC1815</code>) qua điện trở $R_{4} = 560\text{ }\Omega$ xuống đất. Khi chưa có xung kích, <code>T2</code> nhận dòng base qua $R_{5} = 22\text{ k}\Omega$ nên dẫn bão hòa ($V_{CE,\text{sat}} \approx 0{,}20\text{ V}$, $V_{BE} \approx 0{,}70\text{ V}$). Áp dụng <a href="Dinh_luat_Kirchhoff.html" class="wiki" data-id="Khai niem/Dinh_luat_Kirchhoff">định luật Kirchhoff</a> tại nút emitter chung (với $R_{6} = 1{,}5\text{ k}\Omega$):</p>
+<div class="math-khoi">$$
+\frac{V_{E,\text{bền}}}{R_{4}} = \frac{V_{CC} - V_{CE,\text{sat}} - V_{E,\text{bền}}}{R_{6}} + \frac{V_{CC} - V_{BE} - V_{E,\text{bền}}}{R_{5}}. \tag{1}
+$$</div>
+<p>Điện thế $V_{E,\text{bền}}$ nâng emitter của <code>T1</code> lên cao. Trong khi đó, base <code>T1</code> lấy từ cầu phân áp gồm nhánh trên $R_{1} + P_{1} \in [20\text{ k}\Omega,\, 120\text{ k}\Omega]$ và nhánh dưới $R_{2} = 5{,}6\text{ k}\Omega$, cho điện thế Thevenin tĩnh chỉ nằm trong dải $V_{Th1} \in [0{,}535\text{ V},\, 2{,}625\text{ V}] &lt; V_{E,\text{bền}} + 0{,}70\text{ V}$. Do đó <code>T1</code> khóa chắc chắn, $v_{C1}(0^{-}) = V_{CC} = 12\text{ V}$, còn tụ $C_{2}$ nạp sẵn hiệu thế $V_{CC} - V_{B2,\text{bền}}$.</p>
+<p><strong>Bước 2 — Trạng thái chuẩn bền (<code>T1</code> dẫn ở vùng tích cực, <code>T2</code> khóa) và độ rộng xung $t_{x}$.</strong>
+Khi xung kích dương qua $C_{1} = 10\text{ nF}$ nâng $v_{B1}$ vượt ngưỡng $V_{E,\text{bền}} + 0{,}70\text{ V}$, <code>T1</code> mở dẫn làm $v_{C1}$ sụt đột ngột, kéo $v_{B2}$ tụt xuống khóa chặt <code>T2</code> và đẩy <code>OUT2</code> lên $+12\text{ V}$. Khi <code>T2</code> đã ngắt, <code>T1</code> một mình gánh emitter $R_{4} = 560\text{ }\Omega$ với nguồn phân áp base $V_{Th1} \le 2{,}625\text{ V}$ và nội trở $R_{Th1} = (R_{1} + P_{1}) \parallel R_{2}$. Emitter chung lập tức hạ xuống $V_{E,\text{chb}} \approx V_{B1} - 0{,}70\text{ V} \le 1{,}85\text{ V}$, nên <code>T1</code> làm việc ở <strong>vùng tích cực</strong> (không bão hòa!) với dòng collector ổn định:</p>
+<div class="math-khoi">$$
+I_{C1} \approx \frac{V_{Th1} - V_{BE}}{R_{4} + R_{Th1}/\beta}, \qquad V_{E,\text{chb}} = I_{E1}R_{4} \approx I_{C1}R_{4}, \qquad v_{C1,\infty} = V_{CC} - R_{3}I_{C1} &gt; V_{E,\text{chb}} + 0{,}2\text{ V}. \tag{2}
+$$</div>
+<p>Vì <code>T1</code> ở vùng tích cực đóng vai trò một <strong>nguồn dòng rút $I_{C1}$</strong> tại nút <code>C1</code>, áp dụng định luật Kirchhoff cho siêu nút gồm <code>C1</code> và <code>B2</code> (nối qua $C_{2}$) ngay tại $t = 0^{+}$ (khi điện áp trên $C_{2}$ chưa đổi nên hai đầu cùng tụt một bước $\Delta v_{C1} &gt; 0$):</p>
+<div class="math-khoi">$$
+\frac{\Delta v_{C1}}{R_{3}} + \frac{V_{CC} - V_{B2,\text{bền}} + \Delta v_{C1}}{R_{5}} = I_{C1} \implies \Delta v_{C1} = \frac{I_{C1} - (V_{CC} - V_{B2,\text{bền}})/R_{5}}{1/R_{3} + 1/R_{5}}. \tag{3}
+$$</div>
+<p>Sau cú nhảy xuống $v_{B2}(0^{+}) = V_{B2,\text{bền}} - \Delta v_{C1}$, nguồn dòng collector <code>T1</code> hở mạch đối với biến thiên nhỏ, nên điện trở tương đương Thevenin nhìn từ hai bản tụ $C_{2}$ là <strong>$R_{\text{eff}} = R_{3} + R_{5}$</strong>. Tụ $C_{2}$ nạp hướng về $V_{CC}$ với hằng số thời gian $\tau_{\text{eff}} = (R_{3} + R_{5})C_{2}$ cho tới khi $v_{B2}$ chạm ngưỡng mở lại của <code>T2</code> là $V_{B2,\text{mở}} = V_{E,\text{chb}} + V_{BE}$:</p>
+<div class="math-khoi">$$
+t_{x} = (R_{3} + R_{5})C_{2}\,\ln\!\left(\frac{V_{CC} - v_{B2}(0^{+})}{V_{CC} - (V_{E,\text{chb}} + V_{BE})}\right) = k\,R_{5}C_{2}. \tag{4}
+$$</div>
+<p>Do <code>T1</code> không bão hòa nên bước nhảy $\Delta v_{C1}$ nhỏ hơn nhiều so với $V_{CC}$, khiến hệ số $k = t_{x}/(R_{5}C_{2})$ trên <code>A8-3</code> nhỏ hơn đáng kể so với giá trị kinh điển $\ln 2 \approx 0{,}693$.</p>
+<h3>2.2. Đa hài đợi dùng KĐTT (<code>A8-4</code>)</h3>
+<p><strong>Bước 1 — Cấu trúc sơ đồ và trạng thái bền.</strong>
+Trên bo <code>A8-4</code> (<code>LM741</code>, nguồn $\pm 12\text{ V}$):</p>
+<ul>
+<li>Cầu chia áp $R_{2} = 270\text{ k}\Omega$ (lên $+12\text{ V}$) và $R_{3} = 18\text{ k}\Omega$ (xuống đất) đặt tại nút <code>E</code> điện áp ngưỡng dương và nội trở tương đương theo <a href="Mach_tuong_duong_Thevenin.html" class="wiki" data-id="Khai niem/Mach_tuong_duong_Thevenin">mạch tương đương Thevenin</a>:</li>
+</ul>
+<div class="math-khoi">$$
+V_{E} = V_{CC}\,\frac{R_{3}}{R_{2} + R_{3}} = 12 \times \frac{18}{270 + 18} = 0{,}750\text{ V}, \qquad R_{Th} = R_{2} \parallel R_{3} = \frac{270 \times 18}{288} \approx 16{,}88\text{ k}\Omega. \tag{5}
+$$</div>
+<ul>
+<li>Từ nút <code>E</code>, nhánh điện trở $R_{4} = 4{,}7\text{ k}\Omega$ nối tiếp biến trở $P_{1} = 100\text{ k}\Omega$ đi vào <strong>chân 3 (<code>+</code>)</strong> của <code>IC1</code>.</li>
+<li>Tụ định thời $C_{3} = 3{,}3\text{ nF}$ (ghép song song thêm $C_{2} = 10\text{ nF}$ khi đóng <code>J1</code>) mắc hồi tiếp dương trực tiếp giữa <strong>chân 3 (<code>+</code>) và <code>OUT</code> (chân 6)</strong>.</li>
+<li><strong>Chân 2 (<code>−</code>)</strong> nhận xung kích từ <code>IN/A</code> qua khâu vi phân $C_{1} = 3{,}3\text{ nF}$ và $R_{1} = 10\text{ k}\Omega$ xuống đất ($\tau_{\text{in}} = 33\ \mu\text{s}$).</li>
+</ul>
+<p>Ở trạng thái bền, không có dòng qua $C$ và $C_{1}$ nên $V_{+} = V_{E} = +0{,}750\text{ V} &gt; V_{-} = 0\text{ V}$, lối ra <code>OUT</code> giữ ổn định ở mức bão hòa dương $+V_{\text{sat}} \approx +11\text{ V}$.</p>
+<p><strong>Bước 2 — Quá trình kích lật và công thức độ rộng xung $t_{x}$.</strong>
+Khi sườn lên của xung vuông tại <code>IN/A</code> tạo đỉnh dương trên $R_{1}$ vượt quá ngưỡng $V_{E} = 0{,}750\text{ V}$ (tức biên độ kích tối thiểu $V_{\text{in}}(A) \approx V_{E} = 0{,}75\text{ V}$), chân 2 (<code>−</code>) cao hơn chân 3 (<code>+</code>) làm lối ra <code>IC1</code> lập tức lật từ $+V_{\text{sat}}$ xuống $-V_{\text{sat}}$ (xung ra có cực tính âm $V_{o}(C) \approx -11\text{ V}$, bước nhảy tổng $\Delta V = 2V_{\text{sat}} \approx 22\text{ V}$).</p>
+<p>Qua tụ $C$ nối giữa <code>OUT</code> và chân 3, điện thế chân 3 (<code>+</code>) bị kéo tụt đột ngột xuống $v_{+}(0^{+}) = V_{E} - \Delta V$. Sau khi xung vi phân hẹp tại chân 2 tắt nhanh về $0\text{ V}$, chân 3 vẫn đang âm sâu nên <code>IC1</code> giữ nguyên trạng thái chuẩn bền $V_{o} = -V_{\text{sat}}$. Tụ $C$ nạp hồi phục qua tổng trở $R_{\text{tổng}} = R_{Th} + R_{4} + P_{1}$ hướng về điện thế $V_{E}$:</p>
+<div class="math-khoi">$$
+v_{+}(t) = V_{E} - \Delta V\,e^{-\frac{t}{(R_{Th} + R_{4} + P_{1})\,C}}. \tag{6}
+$$</div>
+<p>Khi $v_{+}(t)$ tăng chạm mốc $0\text{ V}$ (bằng điện thế chân 2 đang ở $0\text{ V}$), <code>IC1</code> lập tức lật trở lại $+V_{\text{sat}}$, kết thúc xung âm. Giải $v_{+}(t_{x}) = 0$ từ (6) thu được:</p>
+<div class="math-khoi">$$
+t_{x} = (R_{Th} + R_{4} + P_{1})\,C\,\ln\!\left(\frac{\Delta V}{V_{E}}\right). \tag{7}
+$$</div>
+<h2>Đường đi của dòng điện</h2>
+<ul>
+<li><strong>Trên <code>A8-3</code> ở trạng thái chuẩn bền (<code>T1</code> dẫn tích cực, <code>T2</code> khóa):</strong> Dòng collector <code>T1</code> ($I_{C1}$) là tổng của dòng đi từ $+12\text{ V}$ qua $R_{3} = 1{,}5\text{ k}\Omega$ và dòng nạp định thời đi từ $+12\text{ V}$ qua $R_{5} = 22\text{ k}\Omega$ xuyên qua $C_{2} = 0{,}1\ \mu\text{F}$ vào nút <code>C1</code>; toàn bộ dòng này đi qua <code>T1</code> xuống điện trở emitter chung $R_{4} = 560\text{ }\Omega$ về đất. <code>T2</code> khóa nên không có dòng qua $R_{6}$, giữ <code>OUT2</code> ở $+12\text{ V}$.</li>
+<li><strong>Trên <code>A8-4</code> khi đang ở xung ra âm ($V_{o} \approx -11\text{ V}$):</strong> Dòng định thời xuất phát từ nút <code>E</code> (được nuôi qua $R_{2}, R_{3}$) chảy qua $R_{4} + P_{1}$ vào chân 3, xuyên qua tụ $C_{3}$ (hoặc $C_{2} \parallel C_{3}$) về chân 6 (<code>OUT</code>) đi vào tầng ra <code>LM741</code> xuống thanh nguồn $-12\text{ V}$.</li>
+</ul>
+<h2>3. Đọc hiểu</h2>
+<ul>
+<li><strong>Ảnh hưởng của $P_{1}$ trên <code>A8-3</code>:</strong> $P_{1}$ chỉnh thế tĩnh $V_{Th1} \in [0{,}535\text{ V},\, 2{,}625\text{ V}]$ của <code>T1</code>. Khi giảm $P_{1}$ về $0$, $V_{Th1}$ lớn nhất ($2{,}625\text{ V}$), độ nhạy kích cao nhất và dòng $I_{C1}$ lớn nhất. Ngược lại, khi vặn $P_{1}$ quá lớn ($P_{1} &gt; 70{,}4\text{ k}\Omega \implies V_{Th1} &lt; 0{,}70\text{ V}$), ngay cả khi <code>T2</code> đã ngắt thì <code>T1</code> vẫn <strong>không đủ thiên áp để tự giữ dẫn</strong> sau khi xung kích kết thúc — mạch mất khả năng giữ trạng thái chuẩn bền đúng nghĩa và tắt ngay theo sườn xung kích.</li>
+<li><strong>Vai trò hai cụm linh kiện trên <code>A8-4</code>:</strong> Cầu $R_{2}, R_{3}$ vừa đặt ngưỡng kích $V_{E} = 0{,}750\text{ V}$ vừa đóng góp điện trở nguồn $R_{Th} = 16{,}88\text{ k}\Omega$ vào vòng định thời (đặc biệt chi phối mạnh khi $P_{1} = 0$ vì $R_{Th} &gt; R_{4} = 4{,}7\text{ k}\Omega$); cụm $R_{4} + P_{1}$ và $C_{3}$ (song song $C_{2}$) quyết định trực tiếp độ rộng xung $t_{x}$ theo (7).</li>
+</ul>
+<h2>4. Phạm vi / giới hạn</h2>
+<ul>
+<li><strong>Dự đoán chế độ làm việc ở $f_{\text{vào}} = 1\text{ kHz}$ ($T_{\text{vào}} = 1{,}00\text{ ms}$):</strong><ul>
+<li><strong>Trên <code>A8-3</code>:</strong> Tại $P_{1} = 0$ ($\beta = 200$), độ rộng xung tính được là $t_{x} \approx 0{,}574\text{ ms} &lt; T_{\text{vào}} = 1{,}00\text{ ms}$, nên <strong>dự đoán không xảy ra chia tần ở $1\text{ kHz}$</strong> — mỗi xung kích cho một xung ra (tuy nhiên thời gian hồi phục tụ $\tau_{\text{hồi}} = R_{3}C_{2} = 0{,}15\text{ ms} \implies 3\tau_{\text{hồi}} = 0{,}45\text{ ms}$, nên $t_{x} + 3\tau_{\text{hồi}} \approx 1{,}02\text{ ms}$ sát giới hạn chu kỳ $1\text{ ms}$).</li>
+<li><strong>Trên <code>A8-4</code>:</strong> Với ba hàng của bảng <code>A8-B2</code>, hàng 1 ($P_{1}$ min, $C_{3}$) cho $t_{x} \approx 0{,}241\text{ ms} &lt; 1\text{ ms}$ (bám $1{:}1$ ở $1\text{ kHz}$), nhưng hàng 2 ($t_{x} \approx 1{,}36\text{ ms}$) và hàng 3 ($t_{x} \approx 5{,}46\text{ ms}$) đều <strong>vượt quá chu kỳ $1{,}00\text{ ms}$</strong>, nên ở tần số kích $1\text{ kHz}$ dự đoán sẽ xuất hiện <strong>chia tần (bỏ xung)</strong> (cần giảm tần số máy phát xuống dưới $150\text{ Hz}$ để đo đủ hàng 3 không bị bỏ xung).</li>
+</ul>
+</li>
+<li><strong>Giới hạn kẹp nguồn đầu vào trên <code>A8-4</code>:</strong> Theo công thức tuyến tính (6), tại $t = 0^{+}$ chân 3 nhảy xuống $0{,}75 - 22 = -21{,}25\text{ V}$, thấp hơn thanh nguồn âm $-12\text{ V}$ của <code>LM741</code>; trên linh kiện thực, tiếp giáp bảo vệ/đế bán dẫn có thể ghim bớt điện áp chân 3 gần thanh nguồn âm làm $t_{x}$ thực tế ngắn hơn đôi chút so với giá trị lý tưởng (7).</li>
+</ul>
+<blockquote>
+<p><strong>Lưu ý:</strong> Trên <code>A8-3</code>, ở trạng thái bền $V_{E,\text{bền}} + V_{BE} \approx 4{,}06\text{ V}$, trong khi ngay tại $P_{1} = 0$ thế tĩnh base <code>T1</code> cao nhất chỉ là $V_{Th1} = 2{,}625\text{ V}$. Do đó biên độ xung kích tối thiểu cần đạt $\Delta V_{\text{kích}} \ge 4{,}055 - 2{,}625 = 1{,}43\text{ V}$ (và tăng tới $3{,}52\text{ V}$ khi $P_{1} = 100\text{ k}\Omega$). Theo tính toán này, bước thực hành yêu cầu đặt biên độ máy phát $500\text{ mV}$ rồi vặn $P_{1}$ không đủ biên độ để kích lật <code>T1</code>.</p>
+</blockquote>
+<h2>5. Ví dụ số</h2>
+<p><strong>Ví dụ 1 — Đa hài đợi BJT <code>A8-3</code> ($V_{CC} = 12\text{ V}$, $R_{1} = 20\text{ k}\Omega$, $R_{2} = 5{,}6\text{ k}\Omega$, $R_{3} = R_{6} = 1{,}5\text{ k}\Omega$, $R_{4} = 560\text{ }\Omega$, $R_{5} = 22\text{ k}\Omega$, $C_{2} = 0{,}1\ \mu\text{F}$, $\beta = 200$, đặt $P_{1} = 0$):</strong></p>
+<ul>
+<li><strong>Trạng thái bền (1):</strong>
+  <div class="math-khoi">$$V_{E,\text{bền}} = \frac{11{,}8/1{,}5 + 11{,}3/22}{1/0{,}56 + 1/1{,}5 + 1/22} \approx 3{,}36\text{ V}, \qquad V_{B2,\text{bền}} = 3{,}36 + 0{,}70 = 4{,}06\text{ V}.$$</div></li>
+<li><strong>Trạng thái chuẩn bền (<code>T1</code> dẫn tích cực, $V_{Th1} = 12 \times \frac{5{,}6}{25{,}6} = 2{,}625\text{ V}$, $R_{Th1} = 20 \parallel 5{,}6 = 4{,}38\text{ k}\Omega$):</strong><ul>
+<li>Theo (2): $I_{C1} = \frac{200(2{,}625 - 0{,}70)}{4375 + 201 \times 560} \approx 3{,}29\text{ mA}$, $V_{E,\text{chb}} = 3{,}31\text{ mA} \times 560\text{ }\Omega \approx 1{,}85\text{ V}$, $v_{C1,\infty} = 12 - 1{,}5 \times 3{,}29 \approx 7{,}06\text{ V}$ (khẳng định <code>T1</code> ở vùng tích cực).</li>
+<li>Bước nhảy tại $t = 0^{+}$ theo (3): $\Delta v_{C1} = \frac{3{,}292 - (12 - 4{,}055)/22}{1/1{,}5 + 1/22} \approx 4{,}12\text{ V} \implies v_{C1}(0^{+}) \approx 7{,}88\text{ V}$ và $v_{B2}(0^{+}) = 4{,}055 - 4{,}116 \approx -0{,}061\text{ V} \approx 0\text{ V}$.</li>
+<li>Hằng số thời gian hiệu dụng $\tau_{\text{eff}} = (1{,}5 + 22)\text{ k}\Omega \times 0{,}1\ \mu\text{F} = 2{,}35\text{ ms}$, ngưỡng mở lại <code>T2</code> là $V_{B2,\text{mở}} = 1{,}853 + 0{,}70 = 2{,}55\text{ V}$.</li>
+<li>Độ rộng xung chuẩn bền theo (4):
+<div class="math-khoi">$$t_{x} = 2{,}35\,\ln\!\left(\frac{12 - (-0{,}061)}{12 - 2{,}553}\right) \approx 0{,}574\text{ ms}, \qquad k = \frac{t_{x}}{R_{5}C_{2}} = \frac{0{,}574}{2{,}20} \approx 0{,}261.$$</div></li>
+<li>Biên độ kích tối thiểu cần thiết: $\Delta V_{\text{kích}} = 4{,}055 - 2{,}625 = 1{,}43\text{ V}$.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Ví dụ 2 — Đa hài đợi KĐTT <code>A8-4</code> (3 hàng bảng <code>A8-B2</code>, với $V_{\text{sat}} = 11\text{ V} \Rightarrow \Delta V = 22\text{ V}$, $V_{E} = 0{,}750\text{ V}$, $R_{Th} = 16{,}88\text{ k}\Omega$, $\ln(\Delta V/V_{E}) = \ln(22/0{,}75) \approx 3{,}379$):</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Cấu hình bảng <code>A8-B2</code></th>
+<th>$V_{\text{in}}(A)$ ngưỡng</th>
+<th>$V(E)$</th>
+<th>$R_{\text{tổng}} = R_{Th}+R_{4}+P_{1}$</th>
+<th>$C$</th>
+<th>Dự đoán $t_{x}$ theo (7)</th>
+<th>$V_{o}(C)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P1 min</code>, $C_{3}$</td>
+<td>$\approx 0{,}75\text{ V}$</td>
+<td>$0{,}750\text{ V}$</td>
+<td>$21{,}6\text{ k}\Omega$</td>
+<td>$3{,}3\text{ nF}$</td>
+<td>$241\ \mu\text{s}$</td>
+<td>$-11\text{ V}$</td>
+</tr>
+<tr>
+<td><code>P1 max</code>, $C_{3}$</td>
+<td>$\approx 0{,}75\text{ V}$</td>
+<td>$0{,}750\text{ V}$</td>
+<td>$121{,}6\text{ k}\Omega$</td>
+<td>$3{,}3\text{ nF}$</td>
+<td>$1{,}36\text{ ms}$</td>
+<td>$-11\text{ V}$</td>
+</tr>
+<tr>
+<td><code>P1 max</code>, $C_{2} \parallel C_{3}$ (<code>J1</code>)</td>
+<td>$\approx 0{,}75\text{ V}$</td>
+<td>$0{,}750\text{ V}$</td>
+<td>$121{,}6\text{ k}\Omega$</td>
+<td>$13{,}3\text{ nF}$</td>
+<td>$5{,}46\text{ ms}$</td>
+<td>$-11\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6. Sai lầm thường gặp</h2>
+<ul>
+<li><strong>Cho rằng <code>T1</code> trên <code>A8-3</code> bão hòa như đa hài kinh điển rồi tính sai $t_{x} \approx 1{,}5\text{ ms}$:</strong> Do phân áp $R_{1}+P_{1}, R_{2}$ chỉ đặt $V_{B1} \le 2{,}625\text{ V}$ và có trở emitter chung $R_{4} = 560\text{ }\Omega$, <code>T1</code> làm việc ở vùng tích cực với bước nhảy collector chỉ $\approx 4{,}1\text{ V}$, cho $t_{x} \approx 0{,}57\text{ ms}$ ($k \approx 0{,}26 &lt; 0{,}693$) — không bị chia tần ở $1\text{ kHz}$.</li>
+<li><strong>Bỏ quên nội trở nguồn $R_{Th} = 16{,}88\text{ k}\Omega$ của cầu $R_{2}, R_{3}$ khi tính <code>A8-4</code> ở <code>P1 min</code>:</strong> Nếu chỉ lấy $R_{4} = 4{,}7\text{ k}\Omega$, kết quả $t_{x}$ sẽ sai hụt gần $4{,}6$ lần vì $R_{Th} = 16{,}88\text{ k}\Omega$ nối nối tiếp trực tiếp với $R_{4} + P_{1}$.</li>
+<li><strong>Giữ nguyên tần số máy phát $1\text{ kHz}$ khi đo hàng 2 và hàng 3 bảng <code>A8-B2</code> trên <code>A8-4</code>:</strong> Do $t_{x} \approx 1{,}36\text{ ms}$ và $5{,}46\text{ ms}$ lớn hơn chu kỳ $1\text{ ms}$, mạch sẽ bỏ xung (chia tần); cần hạ tần số xung kích để đo rõ từng xung đơn.</li>
+<li><strong>Tưởng biên độ xung vào càng lớn thì xung ra càng rộng:</strong> Trong đa hài đợi, biên độ xung kích chỉ cần vượt ngưỡng khởi động; độ rộng $t_{x}$ hoàn toàn do mạng $RC$ định thời bên trong quyết định.</li>
+</ul><section class="nguoc"><h2>Liên quan (8)</h2><ul><li><a href="../bai/8/A8-3_ly_thuyet.html" class="wiki" data-id="bai/8/A8-3_ly_thuyet">A8-3 · Mạch đa hài đợi dùng BJT</a></li><li><a href="../bai/8/A8-4_ly_thuyet.html" class="wiki" data-id="bai/8/A8-4_ly_thuyet">A8-4 · Mạch đa hài đợi dùng KĐTT</a></li><li><a href="BJT_lam_khoa.html" class="wiki" data-id="Khai niem/BJT_lam_khoa">BJT làm khóa chuyển mạch điện tử</a></li><li><a href="../bai/8/2_van_dap.html" class="wiki" data-id="bai/8/2_van_dap">Câu 2-Bài 8 · Vấn đáp · Đa hài đợi dùng BJT</a></li><li><a href="Da_hai_BJT.html" class="wiki" data-id="Khai niem/Da_hai_BJT">Mạch đa hài tự dao động dùng BJT</a></li><li><a href="Da_hai_KDTT.html" class="wiki" data-id="Khai niem/Da_hai_KDTT">Mạch đa hài tự dao động dùng KĐTT</a></li><li><a href="Qua_do_RC.html" class="wiki" data-id="Khai niem/Qua_do_RC">Quá độ RC</a></li><li><a href="Tu_dien_va_cuon_cam.html" class="wiki" data-id="Khai niem/Tu_dien_va_cuon_cam">Tụ điện và cuộn cảm</a></li></ul></section></article></main></div>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../";</script>
+<script src="../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

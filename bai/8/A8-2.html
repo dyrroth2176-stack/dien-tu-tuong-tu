@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A8-2 · Mạch đa hài tự dao động dùng KĐTT (nguồn đơn)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A8-2 · Mạch đa hài tự dao động dùng KĐTT (nguồn đơn)</h1>
+<blockquote>
+<p>Bo AE-108 · mảng <code>A8-2</code> · Câu đề cương: Không có câu đề cương riêng (liên hệ đối chiếu với <code>A8-1</code> và <code>A6-4</code>)</p>
+<p>Mảng mạch <code>A8-2</code> (<code>OPAMP BASED MULTIVIBRATOR</code>) là bộ tạo xung vuông tự dao động chỉ dùng một vi mạch khuếch đại thuật toán <code>LM741</code> kết hợp nhánh hồi tiếp dương (Trigger Schmitt) và nhánh nạp – xả $RC$ hồi tiếp âm. Khác với sơ đồ nguồn đối xứng kinh điển trong sách giáo khoa, mạch trên bo <code>AE-108</code> chạy <strong>nguồn đơn $+12\text{ V}$ và <code>GND</code></strong>, sử dụng cầu phân áp $100\text{ k}\Omega$–$100\text{ k}\Omega$ để tạo điểm giữa ảo $+6\text{ V}$.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A8-2_bo.png" target="_blank"><img src="hinh/A8-2_bo.png" alt="Mảng mạch A8-2 trên bo thực nghiệm"></a><figcaption>Mảng mạch A8-2 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 8).</figcaption></figure>
+<p>Mảng <code>A8-2</code> chia thành hai khối phối hợp quanh <code>IC1 = LM741</code>: cầu chia áp <code>R1, R2</code> kết hợp <code>R3</code> tạo bộ so sánh hai ngưỡng trễ quanh điểm giữa ảo tại chân <code>3</code>, còn <code>R4 + P1</code> và <code>C2</code> (song song <code>C1</code> qua <code>J1</code>) tạo mạch nạp – xả định thời tại chân <code>2</code>.</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A8-2" src="hinh/A8-2_so_do.svg" /></p>
+<h3>1.2 Sơ đồ khối</h3>
+<p><img alt="Sơ đồ khối A8-2" src="hinh/A8-2_khoi.svg" /></p>
+<h3>1.3 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt / jumper</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+12V</code>, <code>GND</code></td>
+<td>Hai chốt nguồn bên phải</td>
+<td><code>+12V</code> nối đầu trên <code>R1</code> và chân <code>7</code> (<code>V+</code>) của <code>IC1</code>; <code>GND</code> nối thanh đất dưới gồm đầu dưới <code>R2</code>, <code>C1</code>, <code>C2</code> và chân <code>4</code> (<code>V−</code>) của <code>IC1</code></td>
+</tr>
+<tr>
+<td><code>R1</code> (<code>100K</code>), <code>R2</code> (<code>100K</code>)</td>
+<td>Hai đầu</td>
+<td><code>R1</code> nối từ <code>+12V</code> xuống điểm giữa; <code>R2</code> nối từ điểm giữa xuống <code>GND</code>. Đường dây từ điểm giữa nhảy qua cột <code>J1–C1</code> và cột <code>C2</code> để nối trực tiếp vào chân <code>3</code> (<code>+</code>) của <code>IC1</code> và đầu trái <code>R3</code></td>
+</tr>
+<tr>
+<td><code>R3</code> (<code>4K7</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trái nối chân <code>3</code> (<code>+</code>) và điểm giữa <code>R1–R2</code>; đầu phải nối chung với chân <code>6</code> (<code>OUT</code>) và đầu phải <code>P1</code></td>
+</tr>
+<tr>
+<td><code>R4</code> (<code>1K</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trái nối nút chân <code>2</code> (<code>−</code>), đầu trên <code>J1</code> và đầu trên <code>C2</code>; đầu phải nối đầu trái biến trở <code>P1</code></td>
+</tr>
+<tr>
+<td><code>P1</code> (<code>10K</code>)</td>
+<td>Đầu trái, con chạy, đầu phải</td>
+<td>Đầu trái nối đầu phải <code>R4</code>; con chạy nối chập với đầu phải rồi nối (nhảy qua dây <code>+12V</code>→chân <code>7</code>) vào dây chân <code>6</code> (<code>OUT</code>)</td>
+</tr>
+<tr>
+<td><code>J1</code>, <code>C1</code> (<code>0.1u</code>), <code>C2</code> (<code>10n</code>)</td>
+<td>Tụ định thời</td>
+<td><code>C2</code> nối cố định giữa chân <code>2</code> (<code>−</code>) và <code>GND</code>. <code>J1</code> nối giữa chân <code>2</code> (<code>−</code>) và đầu trên <code>C1</code> (đầu dưới <code>C1</code> xuống <code>GND</code>). Đóng <code>J1</code> mắc <code>C1 // C2</code></td>
+</tr>
+<tr>
+<td><code>IC1</code> (<code>LM741</code>)</td>
+<td>Chân <code>2, 3, 4, 6, 7</code></td>
+<td>Chân <code>2</code> (<code>−</code>) $\to R_{4}, C_{2}, J_{1}$; chân <code>3</code> (<code>+</code>) $\to R_{1}, R_{2}, R_{3}$; chân <code>4</code> $\to$ <code>GND</code>; chân <code>7</code> $\to$ <code>+12V</code>; chân <code>6</code> $\to$ <code>OUT</code>, <code>R3</code>, <code>P1</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Dòng hướng dẫn đầu mục 2 trong tài liệu thực hành (<code>trang 9</code>) in nhầm tên bản mạch thành <code>A9-2</code>; mã sơ đồ đúng trên bo <code>AE-108</code> là <code>A8-2</code> (không có chốt nguồn <code>-12V</code>).</p>
+</blockquote>
+<h3>1.4 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IC1</code></td>
+<td><a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a> (DIP-8)</td>
+<td>Bộ so sánh trễ hai ngưỡng lật giữa hai mức bão hòa $V_{OH}$ và $V_{OL}$</td>
+<td>Dòng vào chân <code>2</code> chỉ cỡ $80\text{ nA}$ không làm sai lệch dòng nạp tụ; độ lợi $A_{VOL} \approx 2 \times 10^{5}$ cho cạnh chuyển mạch dứt khoát</td>
+</tr>
+<tr>
+<td>$R_{1}, R_{2}$</td>
+<td>$100\text{ k}\Omega$</td>
+<td>Cầu phân áp tạo điểm tựa một chiều giữa nguồn $V_{m} = +6{,}00\text{ V}$</td>
+<td>Giá trị $100\text{ k}\Omega$ giữ dòng tĩnh qua cầu chia áp chỉ $60\ \mu\text{A}$ và cho $R_{Th} = 50\text{ k}\Omega \gg R_{3} = 4{,}7\text{ k}\Omega$</td>
+</tr>
+<tr>
+<td>$R_{3}$</td>
+<td>$4{,}7\text{ k}\Omega$</td>
+<td>Điện trở hồi tiếp dương nối từ <code>OUT</code> về chân <code>3</code> (<code>+</code>)</td>
+<td>Tạo hệ số hồi tiếp lớn $\beta = \frac{R_{Th}}{R_{Th}+R_{3}} \approx 0{,}914$, tách hai ngưỡng lật ra sát hai biên bão hòa ($1{,}89\text{ V}$ và $10{,}11\text{ V}$)</td>
+</tr>
+<tr>
+<td>$R_{4}$</td>
+<td>$1{,}0\text{ k}\Omega$</td>
+<td>Điện trở giới hạn nối tiếp với <code>P1</code> trong nhánh định thời</td>
+<td>Ngăn tụ ngắn mạch trực tiếp vào chân <code>6</code> của <code>LM741</code> khi vặn $P_{1} = 0\ \Omega$, giữ tần số cực đại nằm quanh vùng chục kilohertz</td>
+</tr>
+<tr>
+<td><code>P1</code></td>
+<td>$0\text{–}10\text{ k}\Omega$</td>
+<td>Biến trở điều chỉnh liên tục điện trở nạp – xả $R = R_{4} + P_{1}$</td>
+<td>Thay đổi $R$ theo tỷ lệ $11{:}1$ ($1{,}0\text{ k}\Omega$ tới $11{,}0\text{ k}\Omega$), chỉnh tần số mịn gấp $11$ lần</td>
+</tr>
+<tr>
+<td>$C_{2}, C_{1}$</td>
+<td>$10\text{ nF}$, $0{,}1\ \mu\text{F}$</td>
+<td>Tụ tích điện tạo điện áp tam giác – hàm mũ ở chân <code>2</code>; <code>J1</code> ghép <code>C1 // C2</code></td>
+<td>Hở <code>J1</code> ($10\text{ nF}$) đo dải $1{,}46\text{–}16{,}1\text{ kHz}$; đóng <code>J1</code> ($110\text{ nF}$) hạ tần số đúng $11$ lần xuống vùng $133\text{ Hz}$ để quan sát rõ ảnh hưởng tụ và <code>SR</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<ol>
+<li><strong>Cấp nguồn đơn <code>+12V</code> và <code>GND</code> cho mảng <code>A8-2</code>:</strong> Không cần nguồn âm. <em>Lý do:</em> Chân <code>4</code> của <code>IC1</code> đã nối <code>GND</code> trên bo và cầu $R_{1}, R_{2}$ tự nâng mức tựa lên $+6{,}0\text{ V}$.</li>
+<li><strong>Đấu dao động ký ở chế độ ghép <code>DC</code>:</strong> Nối <code>CH1</code> vào <code>OUT</code>, nối <code>CH2</code> vào chân <code>2</code> (<code>−</code>) hoặc chân <code>3</code> (<code>+</code>) trực tiếp trên chân IC / đầu linh kiện tương ứng; kẹp mass hai que đo vào <code>GND</code>. <em>Lý do:</em> Toàn bộ tín hiệu dao động trên bo dịch dương quanh $+6\text{ V}$; ghép <code>DC</code> giúp đọc đúng các mức $V_{OH}, V_{OL}, V_{+H}, V_{+L}$.</li>
+<li><strong>Thao tác theo 3 cấu hình đo:</strong><ul>
+<li>Để hở <code>J1</code> ($C = C_{2} = 10\text{ nF}$): vặn <code>P1</code> về cực tiểu (<code>min</code>, nối tắt <code>P1</code>) đo biên độ, tần số tại <code>OUT</code> và chân <code>2</code>; sau đó vặn <code>P1</code> về cực đại (<code>max</code>) và đo lại cả chân <code>3</code>.</li>
+<li>Giữ <code>P1</code> ở <code>max</code>, đóng jumper <code>J1</code> ($C = C_{1} + C_{2} = 110\text{ nF}$) và đo lại chu kỳ, tần số để đối chiếu. <em>Lý do:</em> Tách riêng tác động của $R$ (bước 3–4) và tác động của $C$ (bước 5) lên chu kỳ $T$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Lý thuyết tổng quát được trình bày trong <a href="../../Khai%20niem/Da_hai_KDTT.html" class="wiki" data-id="Khai niem/Da_hai_KDTT">Mạch đa hài tự dao động dùng KĐTT</a> và <a href="../../Khai%20niem/Trigger_Schmitt.html" class="wiki" data-id="Khai niem/Trigger_Schmitt">Trigger Schmitt</a>. Vì bo <code>A8-2</code> cấp <strong>nguồn đơn $+12\text{ V}$</strong>, không áp dụng trực tiếp công thức $T = 2RC\ln(1 + 2R_{1}/R_{2})$ của nguồn đối xứng mà phải quy đổi cầu $R_{1}, R_{2}$ bằng <a href="../../Khai%20niem/Mach_tuong_duong_Thevenin.html" class="wiki" data-id="Khai niem/Mach_tuong_duong_Thevenin">mạch tương đương Thevenin</a> để tìm điểm giữa ảo:</p>
+<div class="math-khoi">$$
+V_{m} = V_{CC}\frac{R_{2}}{R_{1}+R_{2}} = 6{,}00\text{ V}, \qquad R_{Th} = R_{1}\parallel R_{2} = 50{,}0\text{ k}\Omega, \qquad \beta = \frac{R_{Th}}{R_{Th} + R_{3}} = \frac{50}{54{,}7} \approx 0{,}9141.
+$$</div>
+<p>Áp dụng <a href="../../Khai%20niem/Nguyen_ly_xep_chong.html" class="wiki" data-id="Khai niem/Nguyen_ly_xep_chong">nguyên lý xếp chồng</a> tại chân <code>3</code>, hai ngưỡng chuyển trạng thái quanh $V_{m}$ là:</p>
+<div class="math-khoi">$$
+V_{+H} = V_{m} + \beta\,(V_{OH} - V_{m}), \qquad V_{+L} = V_{m} - \beta\,(V_{m} - V_{OL}).
+$$</div>
+<ul>
+<li>
+<p><strong>Đường đi dòng điện trong hai nửa chu kỳ:</strong></p>
+<ul>
+<li><em>Khi <code>OUT</code> ở mức cao ($V_{O} = V_{OH}$):</em> dòng nạp đi từ chân <code>6</code> của <code>IC1</code> $\to P_{1} \to R_{4} \to$ nút chân <code>2</code> (<code>−</code>) $\to$ tụ $C_{2}$ (và $C_{1}$ nếu đóng <code>J1</code>) $\to$ <code>GND</code>, kéo $v_{-}$ tăng theo quy luật <a href="../../Khai%20niem/Qua_do_RC.html" class="wiki" data-id="Khai niem/Qua_do_RC">quá độ RC</a> hướng về $V_{OH}$. Đồng thời một dòng hồi tiếp dương nhỏ đi từ chân <code>6</code> $\to R_{3} \to$ chân <code>3</code> $\to$ chia qua $R_{1}, R_{2}$. Vừa lúc $v_{-} &gt; V_{+H}$, <code>IC1</code> lật xuống mức thấp $V_{OL}$.</li>
+<li><em>Khi <code>OUT</code> ở mức thấp ($V_{O} = V_{OL}$):</em> chiều dòng đảo ngược; tụ phóng từ bản trên (chân <code>2</code>) qua $R_{4}$ và $P_{1}$ vào chân <code>6</code> của <code>IC1</code> thoát xuống chân <code>4</code> (<code>GND</code>) cho tới khi $v_{-} &lt; V_{+L}$ thì mạch lật trở lại $V_{OH}$.</li>
+</ul>
+</li>
+<li>
+<p><strong>Giới hạn của <code>LM741</code> trên nguồn đơn $+12\text{ V}$ (theo datasheet Texas Instruments <code>SNOSC25</code>):</strong></p>
+<ul>
+<li><em>Biên độ lối ra ($V_{OM}$):</em> <code>LM741</code> không có tầng ra rail-to-rail; với nguồn $\pm 15\text{ V}$ và tải $R_{L} \ge 2\text{ k}\Omega$, $V_{OM}$ điển hình cách mỗi thanh nguồn $2\text{ V}$ (tối thiểu $5\text{ V}$; với $R_{L} \ge 10\text{ k}\Omega$ điển hình cách $1\text{ V}$, tối thiểu $3\text{ V}$). Do đó ở nguồn đơn $0\text{–}12\text{ V}$, ngõ ra chỉ đạt $V_{OL} \approx 1{,}5\text{–}2{,}0\text{ V}$ và $V_{OH} \approx 10{,}0\text{–}10{,}5\text{ V}$.</li>
+<li><em>Dải điện áp đồng pha lối vào ($V_{ICR}$):</em> Theo TI <code>SNOSC25</code>, $V_{ICR}$ điển hình cách mỗi thanh nguồn $2\text{ V}$ (tối thiểu $3\text{ V}$), tương ứng dải $[2\text{ V},\, 10\text{ V}]$ (bảo đảm $[3\text{ V},\, 9\text{ V}]$) trên nguồn $0\text{–}12\text{ V}$. Hai ngưỡng $V_{+L} \approx 1{,}89\text{ V}$ và $V_{+H} \approx 10{,}11\text{ V}$ nằm sát mép dải đồng pha của <code>LM741</code>; nếu độ lệch bão hòa hai phía không đối xứng hoàn toàn, chu kỳ lấp đầy sẽ lệch nhẹ khỏi $50\%$.</li>
+<li><em>Giới hạn <a href="../../Khai%20niem/Toc_do_bien_thien.html" class="wiki" data-id="Khai niem/Toc_do_bien_thien">tốc độ biến thiên</a> ($\text{SR} \approx 0{,}5\text{ V}/\mu\text{s}$):</em> Mỗi lần đảo cạnh $9\text{ V}$ mất $18{,}0\ \mu\text{s}$, làm xung vuông ở <code>P1 min</code> bị vát thành hình thang và tần số thực giảm rõ rệt.</li>
+</ul>
+</li>
+</ul>
+<p><img alt="Dạng sóng tính toán cho mạch A8-2" src="hinh/A8-2_dang_song.svg" /></p>
+<p><em>Hình 1. Dạng sóng tính toán cho mảng <code>A8-2</code> ($V_{OH} = 10{,}5\text{ V}, V_{OL} = 1{,}5\text{ V}, V_{m} = 6{,}0\text{ V}$): (a) Sóng ra, ngưỡng chân <code>3</code> và tụ chân <code>2</code> tại <code>P1 max</code>, hở <code>J1</code> ($1{,}46\text{ kHz}$); (b) Tại <code>P1 min</code>, tốc độ biến thiên $0{,}5\text{ V}/\mu\text{s}$ của <code>LM741</code> làm sóng ra thành hình thang và kéo dài chu kỳ so với lý tưởng $62{,}1\ \mu\text{s}$; (c) Đóng <code>J1</code> ở <code>P1 max</code> tăng chu kỳ $11$ lần lên $7{,}51\text{ ms}$; (d) Đồ thị tần số theo <code>P1</code> và <code>J1</code>.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> Nguồn đơn $V_{CC} = 12{,}0\text{ V}$, $R_{1} = R_{2} = 100\text{ k}\Omega$, $R_{3} = 4{,}7\text{ k}\Omega$, $R_{4} = 1{,}0\text{ k}\Omega$, $P_{1} = 0\text{–}10\text{ k}\Omega$, $C_{2} = 10\text{ nF}$, $C_{1} = 0{,}1\ \mu\text{F}$; giả thiết mức bão hòa đối xứng quanh $V_{m} = 6{,}00\text{ V}$ của <code>LM741</code> là $V_{OH} = 10{,}5\text{ V}$ và $V_{OL} = 1{,}5\text{ V}$ ($\Delta V_{O} = 9{,}0\text{ V}$).</p>
+<ul>
+<li><strong>Ngưỡng điện áp tại chân <code>3</code> (<code>+</code>):</strong>
+  <div class="math-khoi">$$V_{+H} = 6{,}00 + 0{,}9141 \times (10{,}5 - 6{,}00) = 10{,}11\text{ V}, \qquad V_{+L} = 6{,}00 - 0{,}9141 \times (6{,}00 - 1{,}50) = 1{,}89\text{ V}.$$</div>
+  Độ rộng trễ $\Delta V_{\text{trễ}} = V_{+H} - V_{+L} = 8{,}23\text{ V}$.</li>
+<li><strong>Chu kỳ và tần số dao động:</strong> Khi $V_{OH} - V_{m} = V_{m} - V_{OL}$, chu kỳ không phụ thuộc biên độ bão hòa:
+  <div class="math-khoi">$$T = 2RC\,\ln\!\left(\frac{1 + \beta}{1 - \beta}\right) = 2RC\,\ln\!\left(1 + \frac{2R_{Th}}{R_{3}}\right) = 6{,}207\,RC \qquad (R = R_{4} + P_{1}).$$</div></li>
+</ul>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Cấu hình thí nghiệm</th>
+<th>$R = R_{4} + P_{1}$</th>
+<th>Điện dung $C$</th>
+<th>$RC$</th>
+<th>$T$ lý tưởng</th>
+<th>$f$ lý tưởng</th>
+<th>Biên độ đỉnh–đỉnh <code>OUT</code> / chân <code>2</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P1 min</code>, hở <code>J1</code></td>
+<td>$1{,}0\text{ k}\Omega$</td>
+<td>$10\text{ nF}$</td>
+<td>$10{,}0\ \mu\text{s}$</td>
+<td>$62{,}1\ \mu\text{s}$ <em>(thực tế lớn hơn do <code>SR</code>)</em></td>
+<td>$16{,}1\text{ kHz}$ <em>(thực tế thấp hơn)</em></td>
+<td>$9{,}0\text{ V}_{pp}$ (hình thang, cạnh $18\ \mu\text{s}$) / $8{,}23\text{ V}_{pp}$</td>
+</tr>
+<tr>
+<td><code>P1 max</code>, hở <code>J1</code></td>
+<td>$11{,}0\text{ k}\Omega$</td>
+<td>$10\text{ nF}$</td>
+<td>$0{,}110\text{ ms}$</td>
+<td>$0{,}683\text{ ms}$</td>
+<td>$1{,}46\text{ kHz}$</td>
+<td>$9{,}0\text{ V}_{pp}$ ($1{,}5\text{–}10{,}5\text{ V}$) / $8{,}23\text{ V}_{pp}$ ($1{,}89\text{–}10{,}11\text{ V}$)</td>
+</tr>
+<tr>
+<td><code>P1 max</code>, đóng <code>J1</code></td>
+<td>$11{,}0\text{ k}\Omega$</td>
+<td>$110\text{ nF}$</td>
+<td>$1{,}21\text{ ms}$</td>
+<td>$7{,}51\text{ ms}$</td>
+<td>$133\text{ Hz}$</td>
+<td>$9{,}0\text{ V}_{pp}$ ($1{,}5\text{–}10{,}5\text{ V}$) / $8{,}23\text{ V}_{pp}$ ($1{,}89\text{–}10{,}11\text{ V}$)</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Nếu mức bão hòa thực tế lệch nhẹ, chẳng hạn $V_{OH} = 10{,}5\text{ V}$ và $V_{OL} = 2{,}0\text{ V}$, thì $V_{+L}$ tăng lên $2{,}34\text{ V}$, $t_{H} = 3{,}04\,RC$ hơi ngắn hơn $t_{L} = 3{,}16\,RC$, tạo xung hơi lệch đối xứng).</em></p>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên dao động ký (<code>OUT</code>, chân <code>2</code>, chân <code>3</code>)</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đứt hở điện trở $R_{1}$ hoặc $R_{2} = 100\text{ k}\Omega$</td>
+<td>Lối ra kẹt cứng ở mức bão hòa ($V_{OL} \approx 1{,}5\text{ V}$ nếu đứt <code>R1</code>, $V_{OH} \approx 10{,}5\text{ V}$ nếu đứt <code>R2</code>), ngừng dao động</td>
+<td>Điểm tựa chân <code>3</code> bị kéo sát <code>GND</code> hoặc <code>+12V</code>; tụ chân <code>2</code> nạp phóng không vượt qua được ngưỡng bị đẩy ra ngoài dải $V_{OL}\text{–}V_{OH}$</td>
+</tr>
+<tr>
+<td>Đứt hở hoặc nối tắt $R_{3} = 4{,}7\text{ k}\Omega$</td>
+<td>Nếu đứt <code>R3</code>: chân <code>3</code> đứng yên ở $+6{,}0\text{ V}$, mất vòng trễ, mạch dao động tự kích yếu hoặc nhiễu tần cao. Nếu nối tắt <code>R3</code>: chân <code>3</code> kẹt hẳn vào <code>OUT</code>, mạch kẹt một mức</td>
+<td>Đứt <code>R3</code> làm mất hồi tiếp dương ($\beta = 0$, không còn trễ Schmitt); nối tắt <code>R3</code> làm $\beta = 1$, hai ngưỡng trùng với mức bão hòa $V_{OH}, V_{OL}$</td>
+</tr>
+<tr>
+<td>Nối tắt <code>R4</code> ($1\text{ k}\Omega$) khi đang vặn <code>P1</code> về <code>min</code></td>
+<td>Dạng sóng bị bẹp thành tam giác/sin biên độ nhỏ quanh $+6\text{ V}$, tầng ra <code>LM741</code> bị hạn dòng quá tải</td>
+<td>Tụ $C_{2}$ nối thẳng từ chân <code>2</code> sang <code>OUT</code> tạo phản hồi tụ trực tiếp mà không có trở hạn dòng, làm sụt áp ngõ ra</td>
+</tr>
+<tr>
+<td>Đặt ghép <code>AC</code> trên kênh đo <code>OUT</code> và chân <code>3</code></td>
+<td>Cả hai sóng dao động đối xứng quanh $0\text{ V}$ ($\pm 4{,}5\text{ V}$ và $\pm 4{,}1\text{ V}$), tưởng nhầm mạch chạy nguồn đối xứng</td>
+<td>Tụ ghép <code>AC</code> của dao động ký loại bỏ mức nền DC $+6{,}0\text{ V}$</td>
+</tr>
+<tr>
+<td>Cấp ngược cực nguồn <code>+12V</code> và <code>GND</code></td>
+<td>Ngõ ra đứng im, <code>LM741</code> nóng nhanh</td>
+<td>Vi mạch phân cực ngược các diode nền bên trong chip, dẫn dòng lớn qua thanh nguồn</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 2 (<code>trang 10</code>):</strong> <em>"Vẽ giản đồ hình thành xung của mạch trong đó biểu diễn: dạng xung tại lối vào chân 2, dạng xung ra tại OUT."</em><ul>
+<li><strong>Trả lời:</strong> Điện áp chân <code>2</code> biến thiên theo các cung hàm mũ dạng răng cưa cong nằm gọn giữa hai ngưỡng $V_{+L} \approx 1{,}89\text{ V}$ và $V_{+H} \approx 10{,}11\text{ V}$. Khi chân <code>2</code> đang tăng từ $1{,}89\text{ V}$ lên $10{,}11\text{ V}$, ngõ ra <code>OUT</code> giữ mức cao $V_{OH} \approx 10{,}5\text{ V}$; vừa chạm $10{,}11\text{ V}$, <code>OUT</code> lật xuống mức thấp $V_{OL} \approx 1{,}5\text{ V}$ và chân <code>2</code> chuyển sang giảm hàm mũ xuống $1{,}89\text{ V}$.</li>
+</ul>
+</li>
+<li><strong>Mục 2 (<code>trang 10</code>):</strong> <em>"Tính toán giá trị điện áp tại chân 3 trong hai trường hợp khi lối ra ở mức cao và mức thấp. So sánh giá trị tính toán với các giá trị ngưỡng thay đổi tín hiệu chân 2. Giải thích vai trò mạch R2, R3."</em><ul>
+<li><strong>Trả lời:</strong> Với $V_{OH} = 10{,}5\text{ V}$ và $V_{OL} = 1{,}5\text{ V}$, công thức Thevenin – xếp chồng cho hai ngưỡng tại chân <code>3</code> là $V_{+H} = 10{,}11\text{ V}$ và $V_{+L} = 1{,}89\text{ V}$ — trùng khớp đúng với hai đỉnh trên và dưới của điện áp tụ trên chân <code>2</code> vì mạch chỉ đổi trạng thái tại đúng giao điểm $v_{-} = v_{+}$. Về vai trò linh kiện: $R_{1}$ và $R_{2}$ ($100\text{ k}\Omega$) tạo điểm giữa ảo $+6{,}0\text{ V}$ làm chuẩn tham chiếu cho chế độ nguồn đơn; $R_{3} = 4{,}7\text{ k}\Omega$ khép vòng hồi tiếp dương từ <code>OUT</code> về chân <code>3</code> để tạo độ trễ hai ngưỡng tách biệt giúp mạch dao động ổn định.</li>
+</ul>
+</li>
+<li><strong>Mục 2 (<code>trang 10</code>):</strong> <em>"So sánh giá trị nhận được với bước 3 và 4. Giải thích vai trò mạch R4 + P1. C (C2 hoặc C1 // C2)."</em><ul>
+<li><strong>Trả lời:</strong> Từ <code>P1 min</code> (bước 3, $R = 1\text{ k}\Omega$) sang <code>P1 max</code> (bước 4, $R = 11\text{ k}\Omega$), chu kỳ tăng lên rất mạnh (về lý thuyết gấp $11$ lần, từ $62{,}1\ \mu\text{s}$ lên $0{,}683\text{ ms}$; thực tế ở <code>P1 min</code> chu kỳ đã bị giãn sẵn do <code>SR</code> nên tỷ số đo thực tế hơi nhỏ hơn $11$). Khi đóng <code>J1</code> (bước 5), $C = C_{1} + C_{2} = 110\text{ nF}$ tăng gấp $11$ lần so với $10\text{ nF}$ nên chu kỳ tăng đúng $11$ lần lên $7{,}51\text{ ms}$ ($f = 133\text{ Hz}$). Cụm $R_{4} + P_{1}$ và $C$ hợp thành nhánh hồi tiếp âm định thời nạp – xả quyết định trực tiếp chu kỳ $T = 6{,}207\,(R_{4}+P_{1})C$ (trong đó $R_{4}$ bảo vệ chân <code>6</code> khi <code>P1 = 0</code>).</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<p>Không có câu đề cương riêng; nội dung <code>A8-2</code> bổ trợ trực tiếp cho bài toán so sánh đa hài BJT ↔ KĐTT (liên quan <code>Câu 1-Bài 8</code> ở <a href="A8-1_ly_thuyet.html" class="wiki" data-id="bai/8/A8-1_ly_thuyet">A8-1</a>) và ứng dụng mạch trễ hồi tiếp dương của <a href="../../Khai%20niem/Trigger_Schmitt.html" class="wiki" data-id="Khai niem/Trigger_Schmitt">Trigger Schmitt</a> (<code>Câu 1-Bài 6</code>).</p>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao không thể áp dụng công thức $T \approx 2{,}2\,RC$ trong phần lý thuyết slide vào bo <code>A8-2</code> dù trên bo cũng có $R_{1} = R_{2} = 100\text{ k}\Omega$?</strong><ul>
+<li>Thứ nhất, công thức $2{,}2\,RC$ ứng với trường hợp $\beta = 0{,}5$, tức hai điện trở tạo hệ số hồi tiếp có giá trị bằng nhau ($R_{\text{đất}} = R_{\text{hồi tiếp}}$). Trên <code>A8-2</code>, $R_{1}$ và $R_{2}$ hợp thành cầu chia áp nguồn đơn có nội trở $R_{Th} = 50\text{ k}\Omega$, ghép với điện trở hồi tiếp dương riêng là $R_{3} = 4{,}7\text{ k}\Omega$, cho $\beta = 0{,}914$ và hệ số chu kỳ tới $6{,}21\,RC$ — lớn gấp $2{,}83$ lần so với $2{,}2\,RC$.</li>
+<li><em>Từ khóa cần nói:</em> nguồn đơn, cầu chia áp $R_{1}\parallel R_{2} = 50\text{ k}\Omega$, $R_{3} = 4{,}7\text{ k}\Omega$, $\beta = 0{,}914$, hệ số $6{,}21$.</li>
+</ul>
+</li>
+<li><strong>Nếu thay <code>LM741</code> trên <code>A8-2</code> bằng một KĐTT rail-to-rail chạy nguồn $+12\text{ V}$ thì tần số ở <code>P1 max</code> có thay đổi đáng kể không?</strong><ul>
+<li>Ở <code>P1 max</code> ($1{,}46\text{ kHz}$), chu kỳ lý tưởng phụ thuộc chủ yếu vào tỷ số $\beta = 0{,}914$ chứ không phụ thuộc biên độ đỉnh $V_{OH}, V_{OL}$ (vì chúng triệt tiêu khi đối xứng quanh $V_{m} = 6\text{ V}$). Tuy nhiên, KĐTT rail-to-rail mở rộng biên độ ra lên sát $0\text{–}12\text{ V}$ và nếu có Slew Rate cao hơn sẽ triệt tiêu hiện tượng biến dạng hình thang ở <code>P1 min</code>.</li>
+<li><em>Từ khóa cần nói:</em> biên độ bão hòa triệt tiêu khỏi $T$, đối xứng quanh $V_{m}$, Slew Rate ở <code>P1 min</code>.</li>
+</ul>
+</li>
+<li><strong>Vì sao tại <code>P1 min</code> (nối tắt <code>P1</code>), sóng ra trên <code>OUT</code> không còn vuông sắc nét mà trở thành hình thang và tần số thực đo thấp hơn $16{,}1\text{ kHz}$?</strong><ul>
+<li>Ở <code>P1 min</code>, tổng trở định thời chỉ còn $R_{4} = 1\text{ k}\Omega$, cho nửa chu kỳ lý tưởng $31{,}0\ \mu\text{s}$. Trong khi đó <code>LM741</code> có tốc độ biến thiên điển hình chỉ $\text{SR} = 0{,}5\text{ V}/\mu\text{s}$, nên riêng thời gian để ngõ ra đảo hết biên độ $9\text{ V}$ đã mất $18\ \mu\text{s}$ — chiếm hơn nửa độ rộng xung, làm sườn dốc nghiêng thành hình thang và làm tụ nạp chậm lại.</li>
+<li><em>Từ khóa cần nói:</em> tốc độ biến thiên $\text{SR} = 0{,}5\text{ V}/\mu\text{s}$, thời gian đảo cạnh $18\ \mu\text{s}$, xung hình thang.</li>
+</ul>
+</li>
+<li><strong>Muốn chỉnh <code>A8-2</code> thành mạch phát xung vuông có chu kỳ lấp đầy khác $50\%$ (ví dụ $70\%$) mà không đổi nguồn $+12\text{ V}$ thì mắc thêm linh kiện gì?</strong><ul>
+<li>Mắc song song với nhánh $R_{4} + P_{1}$ hai đường điện trở khác giá trị có gắn hai diode ngược chiều nhau: một diode cho dòng nạp đi qua nhánh $R_{\text{nạp}}$, diode còn lại cho dòng xả đi qua nhánh $R_{\text{xả}}$. Khi đó $t_{H} \propto R_{\text{nạp}}C$ và $t_{L} \propto R_{\text{xả}}C$ độc lập nhau.</li>
+<li><em>Từ khóa cần nói:</em> tách nhánh nạp và nhánh xả bằng hai diode ngược chiều, hai điện trở khác nhau.</li>
+</ul>
+</li>
+<li><strong>Nếu nối thêm một tụ $10\ \mu\text{F}$ song song với $R_{2}$ để lọc nhiễu nguồn cho điểm giữa ảo $V_{m}$, mạch có chạy ổn định hơn không?</strong><ul>
+<li>Không, mạch sẽ hỏng nguyên lý dao động hoặc chạy hoàn toàn khác! Tụ song song $R_{2}$ sẽ nối ngắn mạch AC chân <code>3</code> xuống đất, triệt tiêu bước nhảy hồi tiếp dương qua $R_{3}$ trong mỗi lần chuyển mạch, khiến hai ngưỡng $V_{+H}$ và $V_{+L}$ sập về sát $+6\text{ V}$ và mạch mất vòng trễ.</li>
+<li><em>Từ khóa cần nói:</em> nối tắt AC hồi tiếp dương, triệt tiêu vòng trễ Schmitt, mất ổn định dao động.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Lỗi in mã mạch trong tài liệu (<code>trang 9</code>):</strong> Bước đầu mục 2 ghi <em>"Cấp nguồn +12V cho mảng sơ đồ A9-2"</em>; cần đọc đúng là <strong><code>A8-2</code></strong>.</li>
+<li><strong>Giới hạn tham số giả thiết cho <code>LM741</code> nguồn đơn:</strong> Do datasheet TI <code>SNOSC25</code> đặc trưng hóa <code>LM741</code> ở nguồn $\pm 15\text{ V}$, hai mức $V_{OH} = 10{,}5\text{ V}$ và $V_{OL} = 1{,}5\text{ V}$ là giả thiết xấp xỉ đối xứng hợp lý khi chạy nguồn đơn $+12\text{ V}$. Trên IC thực tế tại phòng thí nghiệm, mức thấp $V_{OL}$ có thể dao động trong khoảng $1{,}3\text{–}2{,}2\text{ V}$ tùy tải đầu ra và từng con IC, làm tỷ lệ lấp đầy lệch nhẹ khỏi $50\%$ vài phần trăm.</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 8</h2><ul><li><a href="A8-1.html" class="wiki" data-id="bai/8/A8-1_ly_thuyet">A8-1 · Mạch đa hài tự dao động dùng BJT</a></li><li><strong class="hien-mach">A8-2 · Mạch đa hài tự dao động dùng KĐTT (nguồn đơn)</strong></li><li><a href="A8-3.html" class="wiki" data-id="bai/8/A8-3_ly_thuyet">A8-3 · Mạch đa hài đợi dùng BJT</a></li><li><a href="A8-4.html" class="wiki" data-id="bai/8/A8-4_ly_thuyet">A8-4 · Mạch đa hài đợi dùng KĐTT</a></li><li><a href="A8-5.html" class="wiki" data-id="bai/8/A8-5_ly_thuyet">A8-5 · Mạch tạo xung răng cưa</a></li><li><a href="A8-6.html" class="wiki" data-id="bai/8/A8-6_ly_thuyet">A8-6 · Máy phát hàm dùng KĐTT</a></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

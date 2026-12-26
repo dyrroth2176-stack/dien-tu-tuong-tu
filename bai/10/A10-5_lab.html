@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A10-5 · Lab · Bộ điều tần xung dùng vi mạch IC LM555</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="10/A10-5"><h1>A10-5 · Lab · Bộ điều tần xung dùng vi mạch IC LM555</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#10/A10-5">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-110 · mảng <code>A10-5</code> · Câu đề cương: Câu 4-10 (<code>Câu 4-Bài 10</code>)</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A10-5_ly_thuyet.html" class="wiki" data-id="bai/10/A10-5_ly_thuyet">Lý thuyết A10-5</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A10-5_bo.png" target="_blank"><img src="hinh/A10-5_bo.png" alt="Mảng mạch A10-5 trên bo thực nghiệm"></a><figcaption>Mảng mạch A10-5 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC <strong><code>+5V</code></strong>, máy phát tín hiệu, dao động ký hai kênh, dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Kiểm tra đúng nguồn <strong><code>+5V</code></strong> (không cắm <code>+12V</code>) trước khi nối vào chốt <code>+5V</code> của <code>A10-5</code>. Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất nguồn <code>+5V</code>, máy phát và dao động ký nối chung hai chốt <code>GND</code> của mảng <code>A10-5</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> đặt chế độ ghép <strong><code>DC</code></strong>; khi chưa có tín hiệu, đặt vệt hai kênh trùng vạch giữa màn ($0\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hệ số que đo cài trên máy khớp với que đang dùng (<code>1:1</code> hoặc <code>1:10</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát (tạm ngắt khỏi <code>IN</code>): sóng sin, tần số $200\text{ Hz}\text{–}1{,}00\text{ kHz}$ (chọn $1{,}00\text{ kHz}$), biên độ <strong>$5{,}00\text{ V}_{pp}$</strong> ($\pm 2{,}50\text{ V}$).</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Kiểm tra dao động nghỉ của LM555 (chân 5 để hở)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Để hở chốt <code>IN</code> (chân 5 <code>CONT</code> ở điện thế nghỉ $\frac{2}{3}V_{CC} \approx 3{,}33\text{ V}$); nối <code>CH2</code> (ghép <code>DC</code>) tới <code>OUT</code> – <code>GND</code>, rồi cấp nguồn <code>+5V</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Quan sát xung vuông ra tại <code>OUT</code>: phải thấy mức thấp $V_{OL} \approx 0{,}25\text{ V}$, mức cao $V_{OH} \approx 3{,}6\text{–}4{,}0\text{ V}$, thời gian cao $t_{H} \approx 47{,}83\ \mu\text{s}$, thấp $t_{L} \approx 20{,}79\ \mu\text{s}$, chu kỳ $T_{0} \approx 68{,}62\ \mu\text{s}$ ($f_{0} \approx 14{,}57\text{ kHz}$). Ghi vào Bảng 1.</li>
+</ul>
+<h3>2.2 Điều tần bằng sóng sin vào chân 5 (mục 5 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; nối máy phát sin ($200\text{ Hz}\text{–}1{,}00\text{ kHz}$, $5{,}00\text{ V}_{pp}$) vào <code>IN</code> – <code>GND</code> và đồng thời vào <code>CH1</code>; bật nguồn, đặt <strong>trigger theo <code>CH1</code></strong>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Chế độ không DC offset (theo bài đo chuẩn):</strong> giữ <code>CH1</code>, <code>CH2</code> ghép <code>DC</code>. Phải thấy biên độ xung vuông tại <code>OUT</code> giữ cố định; trong bán kỳ âm của <code>CH1</code> ($v_{\text{mf}} \le -0{,}05\text{ V}$), $V_{C5} \le 0\text{ V}$ nên mạch <strong>ngừng dao động</strong> (<code>OUT</code> giữ mức thấp $\approx 0{,}25\text{ V}$); chỉ ở bán kỳ dương, mạch phát thành <strong>chùm xung</strong> có tần số cao nhất gần điểm qua $0$ ($40{,}2\text{ kHz}$ tại $+0{,}50\text{ V}$) và thưa dần tới đỉnh $+2{,}50\text{ V}$ ($20{,}4\text{ kHz}$). Ghi vào Bảng 2.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Đối chứng chế độ FM liên tục (nếu máy phát có DC offset):</strong> giảm biên độ sin xuống $2{,}00\text{ V}_{pp}$ ($\pm 1{,}00\text{ V}$) và cộng DC offset khoảng $+3{,}33\text{ V}$ để $V_{C5} \in [2{,}30;\, 4{,}30]\text{ V}$; phải thấy xung vuông xuất hiện liên tục cả hai bán kỳ ($22{,}09\text{ kHz}$ tại đáy, $8{,}50\text{ kHz}$ tại đỉnh) trong khi biên độ xung giữ nguyên không đổi, ghi vào Bảng 1.</li>
+</ul>
+<p><img alt="Đặc tuyến điều tần f(V_C5) và dạng sóng xung chùm vs FM liên tục của A10-5" src="hinh/A10-5_dang_song.svg" /></p>
+<p><em>Đặc tuyến tần số $f(V_{C5})$ (a), thời gian $t_{H}, t_{L}$ theo $V_{C5}$ (b), chế độ chùm xung với sin $5\text{ V}_{pp}$ không offset (c) và FM liên tục khi cộng DC offset $+3{,}33\text{ V}$ (d) của mảng <code>A10-5</code>.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị lý tưởng lấy từ Lý thuyết mục 4 (<code>+5V</code>, $R_{1} = 3{,}9\text{ k}\Omega$, $R_{2} = 3{,}0\text{ k}\Omega$, $C_{1} = 10\text{ nF}$, $t_{L} = 20{,}79\ \mu\text{s}$, $R_{\text{ng}} = 50\ \Omega$).</p>
+<p><strong>Bảng 1 — Chế độ nghỉ và điều tần liên tục theo điện áp chân 5 $V_{C5}$</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{C5}$ (V)</th>
+<th>$t_{H}$ lý tưởng ($\mu\text{s}$)</th>
+<th>Số đo cao (us)</th>
+<th>$T$ lý tưởng ($\mu\text{s}$)</th>
+<th>Số đo chu kỳ (us)</th>
+<th>$f$ lý tưởng (kHz)</th>
+<th>Số đo tần số (kHz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$2{,}00$</td>
+<td>19,85</td>
+<td></td>
+<td>40,64</td>
+<td></td>
+<td>24,61</td>
+<td></td>
+</tr>
+<tr>
+<td>$2{,}30$</td>
+<td>24,47</td>
+<td></td>
+<td>45,26</td>
+<td></td>
+<td>22,09</td>
+<td></td>
+</tr>
+<tr>
+<td>$3{,}33$ (nghỉ, hở <code>IN</code>)</td>
+<td>47,83</td>
+<td></td>
+<td>68,62</td>
+<td></td>
+<td>14,57</td>
+<td></td>
+</tr>
+<tr>
+<td>$4{,}00$</td>
+<td>75,80</td>
+<td></td>
+<td>96,60</td>
+<td></td>
+<td>10,35</td>
+<td></td>
+</tr>
+<tr>
+<td>$4{,}30$</td>
+<td>96,81</td>
+<td></td>
+<td>117,6</td>
+<td></td>
+<td>8,50</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2 — Chế độ chùm xung khi cấp sin $5{,}00\text{ V}_{pp}$ không DC offset vào <code>IN</code></strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Điện áp máy phát $v_{\text{mf}}$ (V)</th>
+<th>$V_{C5}$ dự đoán (V)</th>
+<th>Số đo chân 5 (V)</th>
+<th>$f$ dự đoán (kHz)</th>
+<th>Số đo tần số (kHz)</th>
+<th>Trạng thái <code>OUT</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$+0{,}50$ (gần qua $0$)</td>
+<td>0,542</td>
+<td></td>
+<td>40,2</td>
+<td></td>
+<td>Chùm xung dày nhất</td>
+</tr>
+<tr>
+<td>$+1{,}50$ (giữa sườn)</td>
+<td>1,527</td>
+<td></td>
+<td>29,0</td>
+<td></td>
+<td>Chùm xung giữa sườn</td>
+</tr>
+<tr>
+<td>$+2{,}50$ (đỉnh dương)</td>
+<td>2,512</td>
+<td></td>
+<td>20,4</td>
+<td></td>
+<td>Chùm xung thưa nhất</td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng vào <code>IN</code> ($5{,}00\text{ V}_{pp}$, $1{,}00\text{ kHz}$)</td>
+<td><code>CH1</code>, <code>DC</code></td>
+<td>$1\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Đỉnh $\pm 2{,}50\text{ V}$ cách vạch giữa $2{,}50$ ô ($5{,}00$ ô dọc); $1$ chu kỳ $1{,}00\text{ ms}$ chiếm $5{,}00$ ô ngang (với $200\text{ Hz}$ dùng <code>1 ms/div</code>: $5{,}00$ ô)</td>
+</tr>
+<tr>
+<td>Xung nghỉ tại <code>OUT</code> (hở <code>IN</code>)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$1\text{ V/div}$, $10\ \mu\text{s/div}$</td>
+<td>$V_{OL} \approx 0{,}25\text{ V}$ ở $+0{,}25$ ô, $V_{OH} \approx 3{,}80\text{ V}$ ở $+3{,}80$ ô; $T_{0} = 68{,}62\ \mu\text{s}$ chiếm $6{,}86$ ô ngang ($t_{H} = 4{,}78$ ô, $t_{L} = 2{,}08$ ô)</td>
+</tr>
+<tr>
+<td>Chùm xung <code>OUT</code> (sin $5{,}00\text{ V}_{pp}$)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$1\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Bán kỳ dương $0{,}50\text{ ms}$ chiếm $2{,}50$ ô ngang gồm chùm xung cao $+3{,}80$ ô; bán kỳ âm phẳng ở $+0{,}25$ ô (ở <code>10 µs/div</code>: $2{,}49\text{–}4{,}90$ ô/xung)</td>
+</tr>
+<tr>
+<td>Chế độ có offset $+3{,}33\text{ V}$ ($2{,}00\text{ V}_{pp}$)</td>
+<td><code>CH1</code>, <code>DC</code></td>
+<td>$2\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Đỉnh $+4{,}33\text{ V}$ cách vạch giữa $2{,}17$ ô, <code>CH2</code> phát xung liên tục cả hai bán kỳ</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chỉ có chùm xung ở bán kỳ dương và tắt ở bán kỳ âm</td>
+<td>Bình thường khi cấp sin $5{,}00\text{ V}_{pp}$ không offset trực tiếp vào chân 5; muốn FM liên tục cần giảm biên độ $\le 2{,}00\text{ V}_{pp}$ và cộng DC offset $+3{,}33\text{ V}$</td>
+</tr>
+<tr>
+<td>Mạch kẹt mức cao cố định ở chỏm dương</td>
+<td>DC offset cộng đỉnh dương làm $V_{C5} \ge +5{,}0\text{ V}$ → giảm offset hoặc biên độ vào</td>
+</tr>
+<tr>
+<td><code>OUT</code> nằm chết ở $0\text{ V}$ ngay cả khi hở <code>IN</code></td>
+<td>Kiểm tra nguồn <code>+5V</code> và <code>GND</code> đã cấp đúng cực chưa</td>
+</tr>
+<tr>
+<td>Chùm xung trượt liên tục, khó quan sát độ thưa–dày</td>
+<td>Trigger đang đặt theo <code>CH2</code> → chuyển trigger về <code>CH1</code> (<code>IN</code>)</td>
+</tr>
+<tr>
+<td>Biên độ ra chạm $+5{,}0\text{ V}$ hoặc sụt áp mạnh khi có tải</td>
+<td>Kiểm tra <code>IC1</code> có đúng loại lưỡng cực <code>LM555</code> không (bản CMOS <code>LMC555</code> có dòng ra yếu hơn)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt $C_{1}$, hở $R_{1}$/$R_{2}$, chân 4 hở hoặc nối đất): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 4-10 (<code>Câu 4-Bài 10</code>) — khảo sát điều tần xung dùng <code>LM555</code> trên <code>A10-5</code>.</strong> Cấp nguồn <strong><code>+5V</code></strong> – <code>GND</code> cho <code>A10-5</code>. Để hở <code>IN</code> trước để chỉ cho cán bộ xung vuông tự dao động nghỉ $f_{0} \approx 14{,}57\text{ kHz}$ tại <code>OUT</code> (<code>CH2</code>, ghép <code>DC</code>). Sau đó đặt máy phát sin $200\text{ Hz}\text{–}1{,}00\text{ kHz}$, $5{,}00\text{ V}_{pp}$, nối vào <code>IN</code> và <code>CH1</code> (trigger theo <code>CH1</code>), chỉ cho cán bộ thấy: (1) biên độ xung ra ở chân 3 giữ nguyên không đổi ($\approx 0{,}25\text{–}3{,}8\text{ V}$); (2) tần số xung giảm khi điện áp chân 5 tăng và chế độ sin không offset tạo chùm xung ở bán kỳ dương (có thể bật DC offset $+3{,}33\text{ V}$ và giảm biên độ xuống $\le 2\text{ V}_{pp}$ để cho thấy FM liên tục).</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Chốt <code>IN</code> nối trực tiếp vào chân 5 (<code>CONT</code>, $R_{\text{Th5}} \approx 3{,}33\text{ k}\Omega \gg 50\ \Omega$) không qua tụ ghép chặn DC, nên điện áp một chiều của máy phát áp thẳng lên ngưỡng so sánh trên.</li>
+<li>Do $t_{L} = R_{2}C_{1}\ln 2 \approx 20{,}79\ \mu\text{s}$ không đổi trong khi $t_{H}$ biến thiên theo $V_{C5}$, phép điều tần ở chân 5 đi kèm biến thiên hệ số lấp đầy $D$.</li>
+<li>Điện áp hở mạch chân 5 của <code>LM555</code> ở $+5\text{ V}$ phân tán trong khoảng $2{,}6\text{–}4{,}0\text{ V}$ (điển hình $3{,}33\text{ V}$ theo datasheet TI <code>SNAS548D</code>), cộng dung sai $R_{1}, R_{2}, C_{1}$, nên tần số nghỉ thực tế có thể lệch nhẹ quanh $14{,}57\text{ kHz}$.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

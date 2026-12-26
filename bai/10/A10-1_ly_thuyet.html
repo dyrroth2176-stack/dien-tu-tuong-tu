@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A10-1 · Bộ điều biên AM dùng diode có mạch cộng hưởng lối ra</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A10-1 · Bộ điều biên AM dùng diode có mạch cộng hưởng lối ra</h1>
+<blockquote>
+<p>Bo AE-110 · mảng <code>A10-1</code> · Câu đề cương: Câu 1-Bài 10 (phối hợp <a href="A10-3_ly_thuyet.html" class="wiki" data-id="bai/10/A10-3_ly_thuyet">A10-3</a>)</p>
+<p>Mảng mạch <code>A10-1</code> tạo sóng <a href="../../Khai%20niem/Dieu_bien_AM.html" class="wiki" data-id="Khai niem/Dieu_bien_AM">điều biên AM</a> theo phương pháp thụ động hoàn toàn (không cần nguồn nuôi một chiều) bằng cách cộng nối tiếp sóng mang cao tần (<code>CARRIER FREQUENCY</code>) và tín hiệu âm tần (<code>TONE SIGNAL</code>) qua hai biến áp vào để đặt lên phần tử phi tuyến là diode xung <code>D1</code> (<code>1N4148</code>), rồi dùng khung <a href="../../Khai%20niem/Cong_huong_LC.html" class="wiki" data-id="Khai niem/Cong_huong_LC">cộng hưởng LC</a> song song <code>TF3</code>–$C_{1}$ tách lọc lấy sóng điều biên ra chốt <code>AM OUT</code>. Cấu trúc trộn tần thụ động dùng diode là nền tảng của các bộ trộn tần và điều chế tín hiệu cao tần đơn giản trong máy phát tín hiệu chuẩn và bộ thu phát vô tuyến.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A10-1_bo.png" target="_blank"><img src="hinh/A10-1_bo.png" alt="Mảng mạch A10-1 trên bo thực nghiệm"></a><figcaption>Mảng mạch A10-1 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 10).</figcaption></figure>
+<p>Mảng <code>A10-1</code> gồm ba khối phối hợp liên tiếp từ trái sang phải: hai biến áp ghép và cộng tín hiệu đầu vào (<code>TF1</code>, <code>TF2</code>), nhánh trộn phi tuyến (<code>D1</code>, $R_{1}$), và khung cộng hưởng lọc chọn tần đầu ra ($C_{1} \parallel \text{TF3}$).</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A10-1" src="hinh/A10-1_so_do.svg" /></p>
+<h3>1.2 Sơ đồ khối</h3>
+<p><img alt="Sơ đồ khối A10-1" src="hinh/A10-1_khoi.svg" /></p>
+<h3>1.3 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt / jumper</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chốt <code>TONE SIGNAL</code></td>
+<td>Ngõ vào âm tần</td>
+<td>Đầu trên cuộn sơ cấp (trái) của biến áp <code>TF1</code></td>
+</tr>
+<tr>
+<td>Chốt <code>GND</code> (dưới <code>TF1</code>)</td>
+<td>Đất ngõ vào âm tần</td>
+<td>Đầu dưới cuộn sơ cấp (trái) của biến áp <code>TF1</code></td>
+</tr>
+<tr>
+<td><code>TF1</code></td>
+<td>Cuộn sơ cấp / thứ cấp</td>
+<td>Sơ cấp nối <code>TONE SIGNAL</code> – <code>GND</code>; thứ cấp có đầu dưới nối thanh <code>GND</code> phải, đầu trên nối tiếp sang đầu trái cuộn thứ cấp <code>TF2</code></td>
+</tr>
+<tr>
+<td>Chốt <code>CARRIER FREQUENCY</code></td>
+<td>Ngõ vào sóng mang cao tần</td>
+<td>Đầu trái cuộn sơ cấp (trên) của biến áp <code>TF2</code></td>
+</tr>
+<tr>
+<td>Chốt <code>GND</code> (phải <code>TF2</code>)</td>
+<td>Đất ngõ vào sóng mang</td>
+<td>Đầu phải cuộn sơ cấp (trên) của biến áp <code>TF2</code></td>
+</tr>
+<tr>
+<td><code>TF2</code></td>
+<td>Cuộn sơ cấp / thứ cấp</td>
+<td>Sơ cấp nối <code>CARRIER FREQUENCY</code> – <code>GND</code>; thứ cấp có đầu trái nối đầu trên thứ cấp <code>TF1</code>, đầu phải nối anode diode <code>D1</code></td>
+</tr>
+<tr>
+<td><code>D1</code> (<code>1N4148</code>)</td>
+<td>Anode (trái) / Cathode (phải)</td>
+<td>Anode nối đầu phải cuộn thứ cấp <code>TF2</code>; cathode (đầu vạch đen) nối đầu trên điện trở $R_{1}$</td>
+</tr>
+<tr>
+<td>$R_{1}$ ($100\ \Omega$)</td>
+<td>Trên / dưới</td>
+<td>Đầu trên nối cathode <code>D1</code>; đầu dưới nối nút chung đầu trên tụ $C_{1}$ và đầu trên cuộn sơ cấp <code>TF3</code></td>
+</tr>
+<tr>
+<td>$C_{1}$ ($220\text{ pF}$)</td>
+<td>Trên / dưới</td>
+<td>Đầu trên nối đầu dưới $R_{1}$ và sơ cấp <code>TF3</code>; đầu dưới nối thanh đất chung tới chốt <code>GND</code> góc dưới-phải</td>
+</tr>
+<tr>
+<td><code>TF3</code></td>
+<td>Cuộn sơ cấp / thứ cấp</td>
+<td>Sơ cấp nối song song $C_{1}$ (trên tới $R_{1}$, dưới tới thanh <code>GND</code>); thứ cấp có đầu trên nối <code>AM OUT</code>, đầu dưới nối thanh <code>GND</code></td>
+</tr>
+<tr>
+<td>Chốt <code>AM OUT</code></td>
+<td>Ngõ ra sóng điều biên</td>
+<td>Đầu trên cuộn thứ cấp (phải) của biến áp <code>TF3</code></td>
+</tr>
+<tr>
+<td>Chốt <code>GND</code> (dưới-phải)</td>
+<td>Đất đầu ra chung</td>
+<td>Nối thanh đất của đầu dưới thứ cấp <code>TF1</code>, đầu dưới $C_{1}$, đầu dưới sơ cấp và thứ cấp <code>TF3</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Trên ảnh mặt bo <code>A10-1</code>, không in trị số điện cảm $L$, hệ số phẩm chất $Q$ hay tỷ số vòng dây của ba biến áp <code>TF1</code>, <code>TF2</code>, <code>TF3</code>; vì vậy tần số cộng hưởng thực tế của khung <code>TF3</code>–$C_{1}$ phải xác định bằng phép quét tần số trên bàn thí nghiệm.</p>
+</blockquote>
+<h3>1.4 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TF1</code></td>
+<td>Biến áp âm tần</td>
+<td>Cách ly một chiều, ghép tín hiệu điều chế thấp tần (<code>TONE SIGNAL</code>) nối tiếp với cuộn thứ cấp <code>TF2</code></td>
+<td>Cho phép cộng đại số $v_{m}(t) + v_{c}(t)$ trực tiếp trên cùng một vòng dây thứ cấp mà hai máy phát vẫn chung <code>GND</code></td>
+</tr>
+<tr>
+<td><code>TF2</code></td>
+<td>Biến áp cao tần</td>
+<td>Ghép sóng mang (<code>CARRIER FREQUENCY</code>) và đặt tổng $v_{c}(t) + v_{m}(t)$ lên diode <code>D1</code></td>
+<td>Truyền tốt dải cao tần hàng trăm $\text{kHz}$ đến $\text{MHz}$, cho phép đảo cặp chốt vào HF để chọn cực tính thuận lợi nhất</td>
+</tr>
+<tr>
+<td><code>D1</code></td>
+<td><a href="../../Linh%20kien/1N4148.html" class="wiki" data-id="Linh kien/1N4148">1N4148</a> (Si)</td>
+<td>Phần tử phi tuyến trộn tần tạo sóng hài tích tần số $f_{c} \pm f_{m}$ từ tổng $v_{c} + v_{m}$</td>
+<td>Diode chuyển mạch nhanh có $C_{d} \le 4\text{ pF}$ và <a href="../../Khai%20niem/Thoi_gian_phuc_hoi_nguoc.html" class="wiki" data-id="Khai niem/Thoi_gian_phuc_hoi_nguoc">thời gian phục hồi ngược</a> $t_{rr} \le 4\text{ ns}$, đóng cắt sắc nét ở tần số sóng mang cao tần mà không bị trễ dung kháng như <code>1N4001</code></td>
+</tr>
+<tr>
+<td>$R_{1}$</td>
+<td>$100\ \Omega$</td>
+<td>Điện trở hạn dòng xung qua <code>D1</code> và giảm mức tải nặng của diode trực tiếp lên khung cộng hưởng <code>TF3</code>–$C_{1}$</td>
+<td>Giá trị nhỏ giúp biên độ kích khung <code>TF3</code>–$C_{1}$ không bị suy hao quá mức, nhưng đủ lớn so với nội trở động $r_{d}$ của <code>1N4148</code> để tránh giảm mạnh hệ số phẩm chất $Q$ khi <code>D1</code> dẫn</td>
+</tr>
+<tr>
+<td>$C_{1}$</td>
+<td>$220\text{ pF}$</td>
+<td>Tụ điện của khung <a href="../../Khai%20niem/Cong_huong_LC.html" class="wiki" data-id="Khai niem/Cong_huong_LC">cộng hưởng LC</a> song song với cuộn sơ cấp <code>TF3</code></td>
+<td>Kết hợp với điện cảm sơ cấp <code>TF3</code> (cỡ vài trăm $\mu\text{H}$) đặt tần số cộng hưởng $f_{0}$ vào dải sóng mang trung tần/cao tần ($500\text{ kHz}\text{–}1\text{ MHz}$), đủ lớn hơn điện dung ký sinh dây dẫn ($\sim 10\text{ pF}$) và đủ nhỏ để dải thông $BW = f_{0}/Q$ rộng hơn $2f_{m}$</td>
+</tr>
+<tr>
+<td><code>TF3</code></td>
+<td>Biến áp cao tần</td>
+<td>Cuộn sơ cấp tạo khung lọc cộng hưởng song song $C_{1}$; cuộn thứ cấp ghép tín hiệu AM cách ly DC ra <code>AM OUT</code></td>
+<td>Chọn lọc riêng cụm phổ $[f_{c} - f_{m},\; f_{c} + f_{m}]$ và dập tắt âm tần gốc $f_{m}$ cùng các họa ba $2f_{c}, 3f_{c}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<ol>
+<li><strong>Không cấp nguồn một chiều:</strong> Kiểm tra bảng mạch <code>A10-1</code> không có chốt <code>+12V</code> hay <code>+5V</code>. <em>Lý do:</em> Mạch trộn phi tuyến dùng diode làm việc thụ động hoàn toàn bằng năng lượng của hai máy phát tín hiệu.</li>
+<li><strong>Đặt que đo dao động ký ở nấc <code>10X</code>:</strong> Nối <code>CH2</code> tới chốt <code>AM OUT</code> (mass vào <code>GND</code>), chuyển cả hai kênh sang chế độ ghép <code>AC</code>. <em>Lý do:</em> Que đo <code>1X</code> có điện dung cáp khoảng $100\text{ pF}$, nếu ghép qua biến áp <code>TF3</code> sẽ mắc song song thêm vào $C_{1} = 220\text{ pF}$ làm trôi lệch tần số cộng hưởng $f_{0}$ đi hàng chục phần trăm.</li>
+<li><strong>Dò đường cong cộng hưởng bằng máy phát cao tần (HF):</strong> Đặt máy phát HF ở chế độ sóng sin, biên độ $1\text{ V}_{pp}$, nối vào chốt <code>CARRIER FREQUENCY</code> – <code>GND</code> (để hở <code>TONE SIGNAL</code>). Quét chậm tần số HF để tìm đỉnh biên độ lớn nhất trên <code>AM OUT</code> (tại $f_{0}$), tăng dần biên độ vào HF tới mức lớn nhất mà sóng ra còn hình sin tròn đẹp không méo đỉnh; đo và vẽ đường cong biên độ theo tần số để xác định $f_{0}$. <em>Lý do:</em> Phải đặt sóng mang đúng đỉnh $f_{0}$ thì khung <code>TF3</code>–$C_{1}$ mới lọc đối xứng hai dải biên và cho biên độ ra cực đại.</li>
+<li><strong>Cấp tín hiệu điều chế âm tần (LF) và quan sát sóng AM:</strong> Giữ tần số HF tại $f_{0}$. Đặt máy phát LF ở chế độ sóng sin, $f_{m} = 500\text{ Hz}\text{–}1\text{ kHz}$, biên độ $1\text{ V}_{pp}$, nối vào <code>TONE SIGNAL</code> – <code>GND</code> và đưa đồng thời vào <code>CH1</code> để làm nguồn đồng bộ (trigger). Chỉnh biên độ hai máy phát để thu được sóng AM rõ nét không méo dạng; nếu tín hiệu ra yếu hoặc méo, có thể thử đảo hai chốt cắm đầu vào HF (<code>CARRIER FREQUENCY</code> và <code>GND</code> của <code>TF2</code>). <em>Lý do:</em> Đồng bộ theo kênh 1 ($f_{m}$) giúp đường bao đứng yên trên màn hình, còn việc đảo dây sơ cấp <code>TF2</code> đổi pha tương đối của sóng mang và tách nhiễu vòng đất.</li>
+<li><strong>Khảo sát ảnh hưởng của biên độ và tần số:</strong> Thay đổi biên độ LF và HF để quan sát sự thay đổi của chỉ số điều chế $m$; giữ nguyên điều chế rồi dịch tần số HF lệch khỏi $f_{0}$ để đối chiếu với đường cong cộng hưởng vừa đo.</li>
+<li><strong>Phối hợp giải điều biên với <a href="A10-3_ly_thuyet.html" class="wiki" data-id="bai/10/A10-3_ly_thuyet">A10-3</a> (theo Câu 1-Bài 10):</strong> Khi cần khảo sát giải điều biên ngay trên <code>A10-1</code>, nối <code>AM OUT</code> (<code>A10-1</code>) sang <code>AM SIGNAL IN</code> (<code>A10-3</code>) và nối chung <code>GND</code>, quan sát <code>SIGNAL OUT</code> trên dao động ký (tăng biên độ HF đủ lớn sao cho đỉnh sóng vào <code>A10-3</code> vượt ngưỡng mở $0{,}6\text{–}0{,}7\text{ V}$ của cặp <code>1N4148</code>).</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Cơ sở lý thuyết về phổ ba vạch và chỉ số điều chế nằm trong <a href="../../Khai%20niem/Dieu_bien_AM.html" class="wiki" data-id="Khai niem/Dieu_bien_AM">Điều biên AM</a>, còn nguyên lý trộn tần phi tuyến bậc hai kết hợp khung lọc chọn tần được thiết lập trong <a href="../../Khai%20niem/Mach_dieu_bien.html" class="wiki" data-id="Khai niem/Mach_dieu_bien">Mạch điều biên</a>. Áp dụng trực tiếp lên cấu trúc thụ động của <code>A10-1</code>:</p>
+<ul>
+<li><strong>Cộng điện áp hai tín hiệu:</strong> Cuộn thứ cấp <code>TF1</code> (từ <code>GND</code> lên <code>TF2</code>) mắc nối tiếp với cuộn thứ cấp <code>TF2</code>, đặt tổng điện áp $v_{\Sigma}(t) = v_{c}(t) + v_{m}(t)$ trực tiếp lên cực anode của diode <code>D1</code>.</li>
+<li><strong>Trộn phi tuyến không thiên áp DC (chế độ B/C):</strong> Khác với mạch dùng nguồn thiên áp $E_{0}$ trong lý thuyết, trên <code>A10-1</code> diode <code>D1</code> không có phân cực một chiều. Theo <a href="../../Khai%20niem/Phuong_trinh_Shockley.html" class="wiki" data-id="Khai niem/Phuong_trinh_Shockley">phương trình Shockley</a>, <code>D1</code> chỉ dẫn từng xung dòng ngắn mỗi khi đỉnh dương của $v_{c}(t) + v_{m}(t)$ vượt qua ngưỡng thuận $V_{D,\text{on}} \approx 0{,}6\text{–}0{,}7\text{ V}$ của <code>1N4148</code>. Khi $v_{m}(t)$ đi lên bán kỳ dương, góc dẫn và đỉnh xung dòng qua <code>D1</code> tăng lên; khi $v_{m}(t)$ đi xuống bán kỳ âm, góc dẫn và đỉnh xung dòng co lại.</li>
+<li><strong>Đường đi dòng điện và lọc cộng hưởng:</strong> Khi <code>D1</code> dẫn thuận, dòng xung đi từ thanh <code>GND</code> $\to$ cuộn thứ cấp <code>TF1</code> $\to$ cuộn thứ cấp <code>TF2</code> $\to$ <code>D1</code> $\to R_{1} \to$ khung song song $C_{1} \parallel \text{TF3} \to$ <code>GND</code>. Trong các khoảng <code>D1</code> khóa, năng lượng điện–từ tiếp tục luân chuyển trong vòng kín $C_{1} \leftrightarrow \text{TF3}$, lấp đầy cả bán kỳ âm để tái tạo sóng cao tần đối xứng có biên độ đường bao bám theo $v_{m}(t)$ và cảm ứng sang cuộn thứ cấp ra chốt <code>AM OUT</code>. Khung <code>TF3</code>–$C_{1}$ cộng hưởng tại $f_{0} = f_{c}$ cho <a href="../../Khai%20niem/Tro_khang_xoay_chieu.html" class="wiki" data-id="Khai niem/Tro_khang_xoay_chieu">trở kháng</a> thuần trở cực đại $R_{p} = Q\,X_{0}$ với cụm phổ $[f_{c} - f_{m},\; f_{c} + f_{m}]$, đồng thời nối tắt các thành phần DC, âm tần $f_{m}$ và họa ba $2f_{c}, 3f_{c}$ xuống đất.</li>
+</ul>
+<p><img alt="Đặc tuyến cộng hưởng, sóng AM và phổ ba vạch của A10-1" src="hinh/A10-1_dang_song.svg" /></p>
+<p><em>Hình 1. Tính toán lý thuyết cho mảng <code>A10-1</code> ($C_{1} = 220\text{ pF}$, giả thiết điện cảm sơ cấp <code>TF3</code> bằng $115\ \mu\text{H}$): (a) Đường cong cộng hưởng chọn lọc tần số với $f_{0} \approx 1001\text{ kHz}$ tại $Q = 15$ (đỏ) và $Q = 5$ (xanh đứt); (b) Sóng điều biên chuẩn $m = 0{,}60$ với $V_{\max} = 1{,}60\,V_{c}$, $V_{\min} = 0{,}40\,V_{c}$; (c) Hiện tượng quá điều chế $m = 1{,}30$ gây đảo pha $180^{\circ}$ tại điểm thắt eo; (d) Phổ ba vạch $f_{c} - f_{m}$, $f_{c}$, $f_{c} + f_{m}$ chiếm băng thông $BW_{\text{AM}} = 2f_{m} = 2{,}0\text{ kHz}$.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> Tín hiệu âm tần $f_{m} = 1{,}00\text{ kHz}$; do tài liệu không ghi điện cảm cuộn sơ cấp <code>TF3</code>, sử dụng cùng giả thiết minh họa với ghi chú <a href="../../Khai%20niem/Cong_huong_LC.html" class="wiki" data-id="Khai niem/Cong_huong_LC">Cộng hưởng LC</a>: $L_{\text{TF3}} = 115\ \mu\text{H}$, tỷ số biến áp $1{:}1$, điện dung khung $C_{1} = 220\text{ pF}$, hệ số phẩm chất có tải $Q = 15$ (đối chứng $Q = 5$); bỏ qua sụt áp ngưỡng nhỏ trong bảng biên độ chuẩn hóa.</p>
+<h3>4.1 Thông số khung cộng hưởng <code>TF3</code>–$C_{1}$ (bước dò cộng hưởng HF)</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Đại lượng</th>
+<th>Công thức</th>
+<th>Giá trị dự đoán ($Q = 15$)</th>
+<th>Đối chứng tải nặng ($Q = 5$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tần số cộng hưởng $f_{0}$</td>
+<td>$\dfrac{1}{2\pi\sqrt{L_{\text{TF3}}C_{1}}}$</td>
+<td>$1000{,}6\text{ kHz}$ ($\approx 1{,}00\text{ MHz}$)</td>
+<td>$1000{,}6\text{ kHz}$</td>
+</tr>
+<tr>
+<td>Trở kháng đặc trưng $X_{0}$</td>
+<td>$\sqrt{L_{\text{TF3}}/C_{1}}$</td>
+<td>$723{,}0\ \Omega$</td>
+<td>$723{,}0\ \Omega$</td>
+</tr>
+<tr>
+<td>Trở kháng đỉnh khung $R_{p}$</td>
+<td>$Q\,X_{0}$</td>
+<td>$10{,}85\text{ k}\Omega$</td>
+<td>$3{,}615\text{ k}\Omega$</td>
+</tr>
+<tr>
+<td>Băng thông $-3\text{ dB}$ ($BW$)</td>
+<td>$f_{0}/Q$</td>
+<td>$66{,}7\text{ kHz}$</td>
+<td>$200{,}1\text{ kHz}$</td>
+</tr>
+<tr>
+<td>Mức nén hài bậc hai tại $2f_{0}$</td>
+<td>$\dfrac{1}{\sqrt{1 + [Q(2 - 0{,}5)]^{2}}}$</td>
+<td>$0{,}0444$ ($-27{,}1\text{ dB}$)</td>
+<td>$0{,}132$ ($-17{,}6\text{ dB}$)</td>
+</tr>
+<tr>
+<td>Lệch tần số khi dùng que <code>10X</code> ($+12\text{ pF}$)</td>
+<td>$f_{0}\text{ với } C_{1}+12\text{ pF}$</td>
+<td>$974{,}4\text{ kHz}$ (tụt $2{,}62\%$)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Lệch tần số khi dùng que <code>1X</code> ($+100\text{ pF}$)</td>
+<td>$f_{0}\text{ với } C_{1}+100\text{ pF}$</td>
+<td>$829{,}7\text{ kHz}$ (tụt $17{,}1\%$)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2 Chỉ số điều chế, biên độ đường bao và hiệu suất (giả thiết $V_{c,\text{out}} = 1{,}00\text{ V}$, $f_{m} = 1{,}0\text{ kHz}$)</h3>
+<p>Áp dụng $m = \frac{V_{\max} - V_{\min}}{V_{\max} + V_{\min}}$, biên độ mỗi dải biên $V_{\text{USB}} = V_{\text{LSB}} = \frac{m}{2}V_{c}$, băng thông $BW_{\text{AM}} = 2f_{m} = 2{,}0\text{ kHz}$ và hiệu suất $\eta = \frac{m^{2}}{2 + m^{2}}$:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Chỉ số điều chế $m$</th>
+<th>Đỉnh đường bao $V_{\max}$ (V)</th>
+<th>Đáy đường bao $V_{\min}$ (V)</th>
+<th>Biên độ dải biên $V_{\text{USB}}, V_{\text{LSB}}$ (V)</th>
+<th>Hiệu suất mang tin $\eta$ (%)</th>
+<th>Trạng thái sóng AM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0{,}30$ ($30\%$)</td>
+<td>$1{,}30$</td>
+<td>$0{,}70$</td>
+<td>$0{,}15$</td>
+<td>$4{,}31$</td>
+<td>Điều chế nông, công suất dải biên rất nhỏ</td>
+</tr>
+<tr>
+<td>$0{,}60$ ($60\%$)</td>
+<td>$1{,}60$</td>
+<td>$0{,}40$</td>
+<td>$0{,}30$</td>
+<td>$15{,}25$</td>
+<td>Điều chế chuẩn, đường bao sin sạch</td>
+</tr>
+<tr>
+<td>$0{,}80$ ($80\%$)</td>
+<td>$1{,}80$</td>
+<td>$0{,}20$</td>
+<td>$0{,}40$</td>
+<td>$24{,}24$</td>
+<td>Điều chế sâu, tách sóng rõ</td>
+</tr>
+<tr>
+<td>$1{,}00$ ($100\%$)</td>
+<td>$2{,}00$</td>
+<td>$0{,}00$</td>
+<td>$0{,}50$</td>
+<td>$33{,}33$</td>
+<td>Thắt eo chạm $0\text{ V}$, hiệu suất cực đại</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên dao động ký (<code>AM OUT</code>)</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đặt biên độ máy phát HF quá nhỏ (dưới $\sim 1\text{ V}_{pp}$ với biến áp $1{:}1$)</td>
+<td>Tín hiệu ra rất yếu hoặc gần như bằng $0\text{ V}$</td>
+<td>Mạch không có thiên áp DC, nên điện áp đỉnh $V_{c} = 0{,}5\text{ V}$ chưa vượt hẳn ngưỡng mở thuận $\approx 0{,}6\text{–}0{,}7\text{ V}$ của diode silic <code>1N4148</code></td>
+</tr>
+<tr>
+<td>Đặt tần số máy phát HF lệch xa đỉnh cộng hưởng $f_{0}$ (ví dụ lệch quá $\pm BW/2 = \pm 33{,}3\text{ kHz}$)</td>
+<td>Biên độ sóng mang giảm mạnh (dưới $70{,}7\%$ tại biên $-3\text{ dB}$), đường bao bị méo dạng</td>
+<td>Khung <code>TF3</code>–$C_{1}$ rơi ra khỏi đỉnh thuần trở, làm suy giảm sóng mang không đều giữa hai dải biên $f_{c} - f_{m}$ và $f_{c} + f_{m}$</td>
+</tr>
+<tr>
+<td>Đẩy biên độ máy phát LF (<code>TONE</code>) quá lớn vượt quá vùng tuyến tính của diode</td>
+<td>Sóng AM bị thắt eo cắt ngang và đảo pha ($m &gt; 1$), hoặc dẹt phẳng một phía</td>
+<td>Trong bán kỳ âm sâu của $v_{m}$, tổng $v_{c} + v_{m}$ tụt dưới ngưỡng dẫn của <code>D1</code> khiến diode tắt hẳn một đoạn chu kỳ âm tần (quá điều chế)</td>
+</tr>
+<tr>
+<td>Nối tắt (chập) diode <code>D1</code></td>
+<td>Thấy dạng sóng gần như chỉ là sóng mang $f_{c}$ biên độ không đổi (không điều biên theo $f_{m}$)</td>
+<td>Mất phần tử phi tuyến; $v_{c} + v_{m}$ chỉ là phép cộng tuyến tính và khung LC ở <code>TF3</code> lọc bỏ $f_{m}$, chỉ giữ lại $f_{c}$ đơn thuần</td>
+</tr>
+<tr>
+<td>Đứt hở mạch <code>D1</code> hoặc $R_{1} = 100\ \Omega$</td>
+<td>Đường tín hiệu trên <code>AM OUT</code> phẳng lì tại $0\text{ V}$</td>
+<td>Vòng dòng thứ cấp <code>TF1</code>–<code>TF2</code> tới khung cộng hưởng <code>TF3</code>–$C_{1}$ bị ngắt hở hoàn toàn</td>
+</tr>
+<tr>
+<td>Hở mạch tụ $C_{1} = 220\text{ pF}$ (hoặc thay bằng tụ hỏng hở)</td>
+<td>Sóng ra chứa đầy gai xung nhọn méo dạng và lẫn nền âm tần</td>
+<td>Mất khung cộng hưởng lọc hài; các xung dòng chỉnh lưu nửa sóng từ <code>D1</code> truyền thẳng sang <code>TF3</code> mà không được tích trữ dao động sin</td>
+</tr>
+<tr>
+<td>Dùng que đo dao động ký ở nấc <code>1X</code> thay vì <code>10X</code></td>
+<td>Đỉnh cộng hưởng dịch xuống thấp hơn đáng kể ($\approx 17\%$ với biến áp $1{:}1$)</td>
+<td>Điện dung cáp que đo <code>1X</code> ($\sim 100\text{ pF}$) ghép song song vào khung $C_{1} = 220\text{ pF}$ làm tăng tổng điện dung cộng hưởng</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Câu hỏi 1 (trang 166):</strong> <em>"Vẽ đường cong cộng hưởng của mạch. Ghi lại giá trị tần số cộng hưởng."</em><ul>
+<li><strong>Trả lời:</strong> Khi quét tần số máy phát HF (không cấp LF), biên độ đỉnh–đỉnh tại <code>AM OUT</code> đạt cực đại tại tần số cộng hưởng $f_{0} = \frac{1}{2\pi\sqrt{L_{\text{TF3}}C_{1}}}$, hai bên đỉnh dốc xuống đối xứng dạng hình chuông theo hàm $|Z(f)|/R_{p} = \bigl[1 + Q^{2}(f/f_{0} - f_{0}/f)^{2}\bigr]^{-1/2}$. Ghi nhận số đo $f_{0}$ tại đỉnh cực đại đó (dải vài trăm $\text{kHz}$ đến $\sim 1\text{ MHz}$) cùng hai tần số biên $f_{1}, f_{2}$ ở mức $0{,}707\,V_{\max}$ để suy ra $BW = f_{2} - f_{1}$ và $Q = f_{0}/BW$.</li>
+</ul>
+</li>
+<li><strong>Câu hỏi 2 (trang 166):</strong> <em>"Thay đổi biên độ của các máy phát để nhận các giá trị hệ số điều chế m khác nhau với điều kiện sóng ra không bị méo dạng, nhận xét kết quả."</em><ul>
+<li><strong>Trả lời:</strong> Tăng biên độ âm tần $V_{m}$ (<code>TONE</code>) trong khi giữ nguyên sóng mang $V_{c}$ (<code>CARRIER</code>) làm độ sâu điều chế $m = (A - B)/(A + B)$ tăng tỷ lệ thuận ($m \le 1$), giúp phần mang tin tức nổi bật hơn nhưng nếu vượt quá ngưỡng tuyến tính sẽ gây thắt eo quá điều chế ($m &gt; 1$) và méo bậc ba. Ngược lại, tăng $V_{c}$ giúp <code>D1</code> mở sâu hơn vào vùng dẫn và giảm $m$ (tăng biên độ đỉnh chung), nhưng tăng quá cao sẽ làm bão hòa hoặc méo đỉnh khung cộng hưởng.</li>
+</ul>
+</li>
+<li><strong>Câu hỏi 3 (trang 166):</strong> <em>"Thay đổi tần số của máy phát HF, quan sát và giải thích kết quả dựa trên đường đặc tuyến cộng hưởng vừa thu được ở trên."</em><ul>
+<li><strong>Trả lời:</strong> Khi dịch tần số HF $f_{c}$ lệch khỏi đỉnh $f_{0}$ sang sườn trái hoặc sườn phải của đường cong cộng hưởng, biên độ sóng AM tại <code>AM OUT</code> giảm rõ rệt theo quy luật $|Z(f)|$; đồng thời hai dải biên $f_{c} - f_{m}$ và $f_{c} + f_{m}$ rơi vào hai độ cao khác nhau trên sườn dốc cộng hưởng, tạo ra méo biên độ không đối xứng và chuyển đổi một phần điều biên thành điều pha ký sinh.</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3><p class="sang-van-dap">Mạch này dùng cho <a target="_top" href="../../index.html#b10/c1/van_dap">Câu 1-Bài 10</a>. Đề và phần trả lời xem ở chế độ Vấn đáp.</p><h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao trên <code>A10-1</code> phải dùng diode xung <code>1N4148</code> chứ không dùng diode chỉnh lưu nguồn <code>1N4001</code>/<code>1N4007</code> như Bài 1?</strong><ul>
+<li>Ở tần số sóng mang hàng trăm $\text{kHz}$ tới $1\text{ MHz}$, chu kỳ chỉ khoảng $1\text{–}2\ \mu\text{s}$. Diode <code>1N4001</code> có thời gian phục hồi ngược $t_{rr}$ vài microgiây và điện dung tiếp giáp hàng chục $\text{pF}$, nên không kịp khóa ở nửa chu kỳ âm và làm ngắn mạch khung cộng hưởng; ngược lại <code>1N4148</code> có $t_{rr} \le 4\text{ ns}$ và $C_{d} \le 4\text{ pF}$, đóng cắt sạch ở cao tần.</li>
+<li><em>Từ khóa cần nói:</em> thời gian phục hồi ngược $t_{rr} \le 4\text{ ns}$, điện dung tiếp giáp $C_{d} \le 4\text{ pF}$, chu kỳ sóng mang cao tần.</li>
+</ul>
+</li>
+<li><strong>Nếu bỏ hẳn khung cộng hưởng (tháo $C_{1} = 220\text{ pF}$ hoặc thay <code>TF3</code> bằng điện trở thuần) thì có thu được sóng AM không?</strong><ul>
+<li>Không thu được sóng AM chuẩn. Nếu không có khung cộng hưởng chọn tần, phổ sau diode vẫn còn nguyên tín hiệu âm tần $f_{m}$, hài $2f_{m}$ và sóng mang bội $2f_{c}, 3f_{c}$ với biên độ lớn; chỉ khi đi qua bộ lọc thông dải $C_{1} \parallel \text{TF3}$ cộng hưởng tại $f_{c}$, các thành phần ngoài băng thông mới bị triệt tiêu để còn lại đúng ba vạch $f_{c}, f_{c} \pm f_{m}$.</li>
+<li><em>Từ khóa cần nói:</em> lọc thông dải, triệt âm tần $f_{m}$ và hài bậc cao $2f_{c}$, dao động tự do lấp nửa chu kỳ âm.</li>
+</ul>
+</li>
+<li><strong>Vì sao khi nối thẳng <code>A10-1</code> sang <code>A10-3</code>, đôi lúc thấy tín hiệu tách sóng yếu hơn hẳn so với khi dùng <code>A10-2</code>?</strong><ul>
+<li><code>A10-1</code> là mạch thụ động không có khuếch đại công suất và bị sụt áp trên <code>D1</code>, $R_{1}$ và tổn hao biến áp; nếu biên độ đỉnh tại thứ cấp <code>TF1</code> của <code>A10-3</code> nhỏ hơn ngưỡng mở $\approx 0{,}6\text{–}0{,}7\text{ V}$ của cặp <code>1N4148</code>, diode tách sóng rơi vào vùng phi tuyến yếu (tách sóng tín hiệu nhỏ bậc hai) làm méo và suy giảm mạnh tín hiệu ra. Muốn giải điều biên tốt sau <code>A10-1</code>, phải tăng biên độ máy phát HF hoặc khuếch đại trung gian như mạch transistor <code>A10-2</code>.</li>
+<li><em>Từ khóa cần nói:</em> mạch thụ động, sụt áp ngưỡng $0{,}6\text{–}0{,}7\text{ V}$ của <code>1N4148</code>, tách sóng tín hiệu lớn so với tín hiệu nhỏ.</li>
+</ul>
+</li>
+<li><strong>Điện trở $R_{1} = 100\ \Omega$ nối tiếp sau <code>D1</code> đóng vai trò gì về mặt chất lượng khung cộng hưởng?</strong><ul>
+<li>Khi <code>D1</code> mở dẫn, nội trở động nhỏ của diode và trở cuộn dây <code>TF1</code>–<code>TF2</code> sẽ mắc nối tiếp với $R_{1}$ song song vào khung <code>TF3</code>–$C_{1}$. Nhờ có $R_{1} = 100\ \Omega$ kìm dòng xung và tăng trở kháng nhánh nguồn trong phần dẫn, hệ số phẩm chất có tải $Q_{\text{tải}}$ của khung cộng hưởng không bị sụt quá mạnh và dòng qua <code>D1</code> được giới hạn an toàn.</li>
+<li><em>Từ khóa cần nói:</em> giảm hiệu ứng tải (damping) lên khung LC, bảo toàn hệ số phẩm chất $Q$, hạn dòng đỉnh <code>D1</code>.</li>
+</ul>
+</li>
+<li><strong>Làm sao biết đang xảy ra quá điều chế ($m &gt; 1$) trên màn hình dao động ký và hậu quả lên mạch tách sóng <code>A10-3</code> là gì?</strong><ul>
+<li>Trên dao động ký theo thời gian, quá điều chế biểu hiện bằng đoạn đường bao thắt ngang chạm trục $0\text{ V}$ rồi phồng ngược lên thành các bướu nhỏ (sóng cao tần bị đảo pha $180^{\circ}$ tại giao điểm). Nếu đưa sóng này vào tách sóng đường bao <code>A10-3</code>, bộ chỉnh lưu chỉ bám theo $|1 + m\cos(\omega_{m}t)|$, làm nửa đỉnh âm bị lật ngược lên thành gợn méo nặng không thể khôi phục nguyên bản.</li>
+<li><em>Từ khóa cần nói:</em> đảo pha $180^{\circ}$, đường bao giao cắt, tách sóng trị tuyệt đối $|1 + m\cos\omega_{m}t|$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Thông số chưa ghi trên bo và tài liệu:</strong> Trên bo <code>A10-1</code> không ghi điện cảm $L$, tỷ số vòng dây hay hệ số phẩm chất $Q$ của ba biến áp <code>TF1</code>, <code>TF2</code>, <code>TF3</code>. Mọi giá trị số trong mục 4.1 về tần số $f_{0} = 1{,}00\text{ MHz}$ và $BW = 66{,}7\text{ kHz}$ là ước lượng dựa trên giả thiết $L_{\text{TF3}} = 115\ \mu\text{H}$ và $Q = 15$; trên bàn thí nghiệm phải đo $f_{0}$ thực tế bằng bước quét tần số HF.</li>
+<li><strong>Lưu ý quy trình phối hợp trong Câu 1-Bài 10:</strong> Trong tài liệu thực hành (trang 167), mục 3 trình bày bài đo <code>A10-3</code> nối sau mạch điều biên transistor <code>A10-2</code>, nhưng đề cương Câu 1-Bài 10 yêu cầu khảo sát <code>A10-1</code> phối hợp với <code>A10-3</code>; khi ghép <code>A10-1</code> $\to$ <code>A10-3</code>, cần chú ý tăng mức ra HF đủ lớn để biên độ sóng AM thắng ngưỡng dẫn của diode tách sóng trên <code>A10-3</code>.</li>
+<li><strong>Ý nghĩa thao tác đảo hai chốt đầu vào HF (trang 166):</strong> Việc hoán đổi hai chốt <code>CARRIER FREQUENCY</code> và <code>GND</code> ở cuộn sơ cấp <code>TF2</code> làm đảo cực tính $180^{\circ}$ của sóng mang thứ cấp (hữu ích nếu nguồn HF không đối xứng hoặc bị ghép dung ký sinh qua lõi biến áp), tuy nhiên cần bảo đảm máy phát HF cách ly đất hoặc không gây ngắn mạch qua đường <code>GND</code> chung của bo.</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 10</h2><ul><li><strong class="hien-mach">A10-1 · Bộ điều biên AM dùng diode có mạch cộng hưởng lối ra</strong></li><li><a href="A10-2.html" class="wiki" data-id="bai/10/A10-2_ly_thuyet">A10-2 · Bộ điều biên AM dùng transistor</a></li><li><a href="A10-3.html" class="wiki" data-id="bai/10/A10-3_ly_thuyet">A10-3 · Mạch giải điều chế biên độ (tách sóng đường bao toàn sóng)</a></li><li><a href="A10-4.html" class="wiki" data-id="bai/10/A10-4_ly_thuyet">A10-4 · Bộ điều tần FM dùng transistor</a></li><li><a href="A10-5.html" class="wiki" data-id="bai/10/A10-5_ly_thuyet">A10-5 · Bộ điều tần xung dùng vi mạch IC LM555</a></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

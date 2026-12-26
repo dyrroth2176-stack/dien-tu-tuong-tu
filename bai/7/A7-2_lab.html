@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A7-2 · Lab · Mạch dao động LC ba điểm điện dung (Colpitts)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="7/A7-2"><h1>A7-2 · Lab · Mạch dao động LC ba điểm điện dung (Colpitts)</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#7/A7-2">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-107 · mảng <code>A7-2</code> · Câu đề cương: Câu 3-Bài 7</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A7-2_ly_thuyet.html" class="wiki" data-id="bai/7/A7-2_ly_thuyet">Lý thuyết A7-2</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A7-2_bo.png" target="_blank"><img src="hinh/A7-2_bo.png" alt="Mảng mạch A7-2 trên bo thực nghiệm"></a><figcaption>Mảng mạch A7-2 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC $+12\text{ V}$, đồng hồ vạn năng số, dao động ký (bắt buộc que đo <code>1:10</code>), dây nối.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây. Kiểm tra đúng cực $+12\text{ V}$ và <code>GND</code> trước khi nối mảng <code>A7-2</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Jumper <code>J1</code> mở.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Kẹp đất dao động ký nối chốt <code>GND</code> của mảng <code>A7-2</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đặt kênh <code>CH1</code> ở chế độ ghép <code>AC</code>; <strong>gạt que đo sang nấc <code>1:10</code></strong> và cài hệ số <code>10X</code> trên dao động ký (không dùng nấc <code>1:1</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đặt biến trở <code>P1</code> quanh vị trí giữa trước khi cấp nguồn.</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Kiểm tra chế độ một chiều cho <code>T1</code> (<code>C535</code>) (mục 2 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ <code>J1</code> mở, cấp nguồn $+12\text{ V}$ cho mảng <code>A7-2</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Dùng đồng hồ số thang DC đo điện áp rơi trên $R_{2}$ ($V(R_{2})$, giữa cực base <code>T1</code> và <code>GND</code>) và điện áp $V_{E}$ trên $R_{3} = 1\text{ k}\Omega$, suy ra $I_{E} = V_{E}/1\text{ k}\Omega$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Chỉnh <code>P1</code>: tài liệu ghi mốc $V(R_{2}) = 7{,}3\text{ V}$ ($I_{E} \approx 6{,}65\text{ mA}$); nếu bo dùng đúng $R_{1} = R_{2} = 10\text{ k}\Omega$, chỉnh về vùng <code>P1</code> nhỏ cho tối đa $V(R_{2}) \approx 5{,}79\text{ V}$ ($I_{E} \approx 5{,}14\text{ mA}$); ghi vào Bảng 1.</li>
+</ul>
+<h3>2.2 Khảo sát dao động khi ngắt <code>J1</code> và đóng <code>J1</code> (mục 2 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ <code>J1</code> mở; nối <code>CH1</code> (<code>AC</code>, que <code>1:10</code>) vào <code>OUT</code> và <code>GND</code>, đặt thang thời gian $0{,}5\ \mu\text{s/div}$ (hoặc $1\ \mu\text{s/div}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Chỉnh nhẹ <code>P1</code> để xuất hiện sóng sin tròn không méo dạng; phải thấy chu kỳ $T \approx 2{,}28\ \mu\text{s}$ ($f_{0} \approx 438{,}1\text{ kHz}$, dải sai số $L_{1} \pm 10\%$ là $417{,}7\text{–}461{,}8\text{ kHz}$). Tính $F = 1/T$ và ghi vào Bảng 2.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; cắm jumper <code>J1</code> (mắc $C_{4} = 330\text{ pF}$ song song $C_{2}$), bật nguồn $+12\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tinh chỉnh lại <code>P1</code> nếu cần để sóng sin hết méo; phải thấy chu kỳ tăng lên $T&#x27; \approx 2{,}55\ \mu\text{s}$ và tần số giảm còn $f_{0}&#x27; \approx 391{,}8\text{ kHz}$ (dải sai số $373{,}6\text{–}413{,}0\text{ kHz}$). Tính $F&#x27; = 1/T&#x27;$ và ghi vào Bảng 2.</li>
+</ul>
+<p><img alt="Dạng sóng và dải sai số tần số A7-2" src="hinh/A7-2_dang_song.svg" /></p>
+<p><em>Dạng sóng sin dự đoán tại <code>OUT</code> và miền biến thiên tần số theo dung sai $L_{1}$ ($\pm 10\%$) trên mảng <code>A7-2</code>: (a) ngắt <code>J1</code> ($438{,}1\text{ kHz}$) so với đóng <code>J1</code> ($391{,}8\text{ kHz}$); (b) dải tần số theo $L_{1} = 1{,}0\text{ mH} \pm 10\%$.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị lý tưởng lấy từ Lý thuyết mục 4 ($V_{CC} = 12{,}0\text{ V}$, <code>T1 = 2SC535</code> với $V_{BE} = 0{,}65\text{ V}$, $\beta = 120$, $L_{1} = 1{,}0\text{ mH}$ danh định, $C_{2} = C_{4} = 330\text{ pF}$, $C_{3} = 220\text{ pF}$).</p>
+<p><strong>Bảng 1 — Chế độ một chiều trên bo (<code>J1</code> mở, $R_{1} = R_{2} = 10\text{ k}\Omega$, $R_{3} = 1\text{ k}\Omega$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Chế độ thiết lập</th>
+<th style="text-align: right;">$V(R_{2})$ lý tưởng (V)</th>
+<th>Số đo $V(R_{2})$ (V)</th>
+<th style="text-align: right;">$I_{E}$ lý tưởng (mA)</th>
+<th>Số đo $I_{E}$ (mA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P1</code> $= 50\text{ k}\Omega$ (<code>MAX</code>)</td>
+<td style="text-align: right;">1,64</td>
+<td></td>
+<td style="text-align: right;">0,994</td>
+<td></td>
+</tr>
+<tr>
+<td><code>P1</code> $= 0\ \Omega$ (<code>MIN</code>)</td>
+<td style="text-align: right;">5,79</td>
+<td></td>
+<td style="text-align: right;">5,14</td>
+<td></td>
+</tr>
+<tr>
+<td>Mốc tài liệu (khi $R_{2} &gt; R_{1}$)</td>
+<td style="text-align: right;">7,30</td>
+<td></td>
+<td style="text-align: right;">6,65</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2 — Chu kỳ và tần số dao động khi ngắt và đóng <code>J1</code> ($L_{1} = 1{,}0\text{ mH}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Trạng thái <code>J1</code></th>
+<th style="text-align: right;">$C_{\text{tđ}}$ (pF)</th>
+<th style="text-align: right;">$T_{0}$ lý tưởng ($\mu\text{s}$)</th>
+<th>Số đo ($\mu\text{s}$)</th>
+<th style="text-align: right;">$f_{0}$ lý tưởng (kHz)</th>
+<th>Số đo (kHz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ngắt <code>J1</code></td>
+<td style="text-align: right;">$132$</td>
+<td style="text-align: right;">2,28</td>
+<td></td>
+<td style="text-align: right;">438,1</td>
+<td></td>
+</tr>
+<tr>
+<td>Đóng <code>J1</code></td>
+<td style="text-align: right;">$165$</td>
+<td style="text-align: right;">2,55</td>
+<td></td>
+<td style="text-align: right;">391,8</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Với sai số $\pm 10\%$ của cuộn cảm $L_{1}$, dải tần số dự đoán là $417{,}7\text{–}461{,}8\text{ kHz}$ (ngắt <code>J1</code>) và $373{,}6\text{–}413{,}0\text{ kHz}$ (đóng <code>J1</code>).</p>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn ($8 \times 10$ ô, vạch giữa là $0\text{ V}$ AC)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng ra <code>OUT</code> (biên độ)</td>
+<td><code>CH1</code>, <code>AC</code> (que <code>1:10</code>)</td>
+<td>$2\text{ V/div}$</td>
+<td>Với $V_{pp} = 7{,}0\text{ V}$ ($\pm 3{,}5\text{ V}$) chiếm $3{,}50$ ô dọc ($\pm 1{,}75$ ô); hạ thang $1\text{ V/div}$ nếu biên độ nhỏ hơn</td>
+</tr>
+<tr>
+<td>Ngắt <code>J1</code> ($438{,}1\text{ kHz}$)</td>
+<td><code>CH1</code>, <code>AC</code></td>
+<td>$0{,}5\ \mu\text{s/div}$ (hoặc $1\ \mu\text{s/div}$)</td>
+<td>$1$ chu kỳ $2{,}28\ \mu\text{s}$ chiếm $4{,}57$ ô ngang ở $0{,}5\ \mu\text{s/div}$ ($2{,}28$ ô ở $1\ \mu\text{s/div}$)</td>
+</tr>
+<tr>
+<td>Đóng <code>J1</code> ($391{,}8\text{ kHz}$)</td>
+<td><code>CH1</code>, <code>AC</code></td>
+<td>$0{,}5\ \mu\text{s/div}$ (hoặc $1\ \mu\text{s/div}$)</td>
+<td>$1$ chu kỳ $2{,}55\ \mu\text{s}$ chiếm $5{,}10$ ô ngang ở $0{,}5\ \mu\text{s/div}$ ($2{,}55$ ô ở $1\ \mu\text{s/div}$)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đo $V(R_{2})$ và $V_{E}$ ở mục 2.1 bằng đồng hồ vạn năng số thang DC $20\text{ V}$.</p>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tần số tụt xuống vùng $330\text{–}360\text{ kHz}$ hoặc tắt hẳn dao động</td>
+<td>Que đo đang ở nấc <code>1:1</code> ($C_{\text{que}} \approx 100\text{ pF}$) → gạt ngay sang nấc <code>1:10</code> và cài <code>10X</code> trên máy</td>
+</tr>
+<tr>
+<td>Không vặn được $V(R_{2})$ lên $7{,}3\text{ V}$ dù vặn hết <code>P1</code></td>
+<td>Bình thường khi bo lắp $R_{1} = R_{2} = 10\text{ k}\Omega$ (giới hạn trên $\approx 5{,}79\text{ V}$) → chỉnh <code>P1</code> dựa theo độ tròn sóng sin</td>
+</tr>
+<tr>
+<td>Tần số nhảy chập chờn giữa $\sim 438\text{ kHz}$ và $\sim 392\text{ kHz}$</td>
+<td>Chân jumper <code>J1</code> tiếp xúc lỏng → cắm chặt lại <code>J1</code></td>
+</tr>
+<tr>
+<td>Sóng bị xén méo hai đầu hoặc quá yếu</td>
+<td><code>P1</code> chỉnh sát cực tiểu (bão hòa) hoặc sát cực đại ($I_{E} &lt; 1\text{ mA}$) → xoay chậm <code>P1</code> về vùng sóng sin trơn</td>
+</tr>
+<tr>
+<td>Biên độ trên màn lệch $10$ lần</td>
+<td>Hệ số <code>1X</code>/<code>10X</code> cài trên dao động ký chưa khớp với nấc trên que</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt $C_{1}$, $C_{2}$, $C_{3}$ hoặc thay nhầm transistor <code>C535</code>): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 3-Bài 7 — mạch dao động Colpitts và điều kiện dao động.</strong> Cấp $+12\text{ V}$ và <code>GND</code> cho <code>A7-2</code>, để hở <code>J1</code>. Đo nhanh $V(R_{2})$ và $V_{E}$ kiểm tra điểm tĩnh của <code>T1</code> (<code>C535</code>). Đặt <code>CH1</code> ghép <code>AC</code>, <strong>que <code>1:10</code></strong>, nối <code>OUT</code> với thang $0{,}5\ \mu\text{s/div}$, xoay <code>P1</code> thu sóng sin sạch. Chỉ cho cán bộ chu kỳ và tần số khi ngắt <code>J1</code> ($T \approx 2{,}28\ \mu\text{s}$, $f \approx 438{,}1\text{ kHz}$), rồi tắt nguồn, đóng <code>J1</code>, bật nguồn để chỉ tần số giảm khoảng $10{,}6\%$ xuống $f&#x27; \approx 391{,}8\text{ kHz}$ ($T&#x27; \approx 2{,}55\ \mu\text{s}$) do $C_{\text{tđ}}$ tăng từ $132$ lên $165\text{ pF}$. Nêu rõ vai trò $C_{1}$ nối đất AC cho base, cầu chia $C_{2}$–$C_{3}$ trích hồi tiếp về emitter.</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Transistor cao tần <code>2SC535</code> có giới hạn $I_{C,\max} = 20\text{ mA}$, $P_{C,\max} = 100\text{ mW}$ (nhỏ hơn nhiều <code>2SC1815</code>); không vặn thử mạnh gây quá dòng hay chập cuộn $L_{1}$.</li>
+<li>Bắt buộc dùng que đo <code>1:10</code> vì điện dung khung chỉ $132\text{–}165\text{ pF}$.</li>
+<li>Tài liệu ghi $V(R_{2}) = 7{,}3\text{ V}$, nhưng với $R_{1} = R_{2} = 10\text{ k}\Omega$ in trên bo, điện áp này tối đa đạt $\approx 5{,}79\text{ V}$ (Lý thuyết mục 8). Trên bo in thiếu thành <code>COLPIT</code> và có một chữ <code>V</code> nhỏ cạnh <code>R2</code> không nối mạch nào.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

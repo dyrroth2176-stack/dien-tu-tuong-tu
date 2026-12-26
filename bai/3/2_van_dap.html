@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 2-Bài 3 · Khảo sát mạch khuếch đại vi sai</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Câu 2-Bài 3 · Vấn đáp</div><h1>Khảo sát mạch khuếch đại vi sai</h1><ul class="de-cau"><li><b>a)</b> Phần thực hành: khảo sát mạch khuếch đại vi sai trong sơ đồ A3-2.</li><li><b>b)</b> Giải thích nguyên lý hoạt động của mạch, vai trò các linh kiện trong mạch và cách xác định thế offset lối vào, ra?</li><li><b>c)</b> Câu hỏi tùy chọn của cán bộ hỏi thi.</li></ul><p class="mach-cau">Mạch trên bo: <a target="_top" href="../../index.html#b3/A3-2a/ly_thuyet">A3-2a · Khuếch đại vi sai dùng BJT</a>. Lý thuyết của mạch xem ở chế độ Lý thuyết.</p></section><article>
+<blockquote>
+<p>Mạch <code>A3-2a</code> · <a href="A3-2a_ly_thuyet.html" class="wiki" data-id="bai/3/A3-2a_ly_thuyet">Lý thuyết A3-2a</a> · <a href="A3-2a_lab.html" class="wiki" data-id="bai/3/A3-2a_lab">Lab A3-2a</a></p>
+</blockquote>
+<h2>1. Ý chính</h2>
+<ul>
+<li>Nửa trái mảng <code>A3-2</code> (để hở <code>C1–B4</code>) là tầng <a href="../../Khai%20niem/Khuech_dai_vi_sai.html" class="wiki" data-id="Khai niem/Khuech_dai_vi_sai">khuếch đại vi sai</a> đối xứng <code>T1–T2</code>, dùng để khuếch đại hiệu điện áp $v_{id} = v_{1} - v_{2}$ và triệt tiêu nhiễu đồng pha $v_{ic} = (v_{1} + v_{2})/2$.</li>
+<li>Với tín hiệu vi sai, nút emitter chung đứng yên làm <a href="../../Khai%20niem/Dat_ao.html" class="wiki" data-id="Khai niem/Dat_ao">đất ảo</a> xoay chiều nên <code>C1</code>, <code>C2</code> ngược pha $180^{\circ}$ ($|A_{dm}| = 93{,}0$ ở <code>J1</code>); với tín hiệu đồng pha, trở đuôi nhân đôi thành $2R_{EE}$ nên hai collector cùng pha và bị nén mạnh.</li>
+<li>Thay trở đuôi $R_{4} = 4{,}7\text{ k}\Omega$ (<code>J1</code>) bằng <a href="../../Khai%20niem/Nguon_dong_guong_dong.html" class="wiki" data-id="Khai niem/Nguon_dong_guong_dong">nguồn dòng</a> <code>T3</code> (<code>J2</code>, $I_{EE} \approx 1{,}50\text{ mA}$) nâng nội trở động đuôi lên $R_{o3} \approx 4{,}22\text{ M}\Omega$, đẩy <a href="../../Khai%20niem/CMRR.html" class="wiki" data-id="Khai niem/CMRR">CMRR</a> đơn cực từ $219$ lần ($46{,}8\text{ dB}$) lên cận dưới $1\,548$ lần ($63{,}8\text{ dB}$, mô hình đầy đủ $101{,}7\text{ dB}$).</li>
+<li>Sự bất đối xứng linh kiện tạo thế offset lối ra $V_{OD}(0)$ khi $V_{1} = V_{2} = 0$; chỉnh biến trở <code>P1</code> hoặc <code>P2</code> của khối <code>VDC SOURCES</code> đưa $V_{OD}$ về $0\text{ V}$ để đọc thế offset lối vào $V_{OS}$.</li>
+<li>Đặc tuyến truyền đạt DC tuân theo hàm $\tanh(V_{ID}/2V_{T})$, tuyến tính trong $|V_{ID}| \lesssim 20\text{ mV}$ và bão hòa ở $\pm 4{,}80\text{ V}$ (<code>J1</code>) từ $|V_{ID}| \ge 150\text{ mV}$.</li>
+</ul>
+<h2>2. a) Phần thực hành</h2>
+<p>Làm và nói theo thứ tự:</p>
+<ol>
+<li>Cấp nguồn $\pm 12\text{ V}$ và <code>GND</code> cho mảng <code>A3-2</code>; kiểm tra hở hoàn toàn <code>C1–B4</code>, mở <code>J4</code>, <code>J5</code> và vặn hai núm <code>P1</code>, <code>P2</code> của khối <code>VDC SOURCES</code> về <code>MIN</code>.</li>
+<li><strong>Đo DC và offset (<code>J1</code> đóng, <code>J2</code> mở):</strong> Nối <code>V1–A1</code>, <code>V2–A2</code>, đặt DVM thang <code>DCV</code> giữa <code>C1</code> (<code>+</code>) và <code>C2</code> (<code>−</code>); chỉnh <code>V1 = V2 = 0</code> đọc thế offset ra $V_{OD}(0)$, tăng nhẹ biến trở phía collector cao hơn cho tới khi $V_{OD} = 0{,}00\text{ V}$ để đọc thế base $V_{OS}$, sau đó giữ luân phiên một ngõ ở $0\text{ V}$ và tăng ngõ kia tới $200\text{ mV}$ để ghi đặc tuyến bão hòa quanh $\pm 4{,}80\text{ V}$.</li>
+<li><strong>Đo độ lợi vi sai $A_{dm}$ (<code>J1</code> đóng):</strong> Tắt nguồn, tháo <code>V1, V2</code> và DVM, cắm dây nối <code>IN2–GND</code> để nối đất AC cho <code>A2</code> qua $C_{2}$; phát sóng sin $1\text{ kHz}$, $20{,}0\text{ mV}_{pp}$ vào <code>IN1</code> và đặt <code>CH1</code> (<code>C1</code>), <code>CH2</code> (<code>C2</code>) ghép <strong><code>AC</code></strong>: phải thấy hai sóng sin ngược pha $180^{\circ}$, khoảng $0{,}930\text{ V}_{pp}$ mỗi kênh ($v_{od} \approx 1{,}86\text{ V}_{pp}$, $|A_{dm}| \approx 93{,}0$).</li>
+<li><strong>Đo đồng pha $A_{cm}$ và $CMRR$ (<code>J1</code> đóng):</strong> Tắt nguồn, <strong>tháo dây <code>IN2–GND</code></strong>, nối chập <code>IN1–IN2</code>, tăng máy phát lên $2{,}00\text{ V}_{pp}$: phải thấy sóng tại <code>C1</code>, <code>C2</code> cùng pha $0^{\circ}$, khoảng $0{,}425\text{ V}_{pp}$ ($|A_{cm,\text{đơn}}| \approx 0{,}212$, $CMRR_{\text{đơn}} \approx 219$).</li>
+<li><strong>Đổi sang nguồn dòng <code>T3</code>:</strong> Tắt nguồn, mở <code>J1</code>, đóng <code>J2</code>; lặp lại hai bước đo AC để chỉ $|A_{dm}| \approx 57{,}8$ ($0{,}578\text{ V}_{pp}$/kênh) và sóng đồng pha sụt về gần $0$ dù tăng vào lên $2{,}00\text{–}4{,}00\text{ V}_{pp}$.</li>
+</ol>
+<p>Thao tác chi tiết: <a href="A3-2a_lab.html" class="wiki" data-id="bai/3/A3-2a_lab">Lab A3-2a</a> mục 6.</p>
+<h2>3. b) Trả lời mẫu</h2>
+<h3>3.1 Nguyên lý</h3>
+<p>Cặp đối xứng <code>T1–T2</code> dùng chung dòng đuôi $I_{EE}$ qua $R_{4} = 4{,}7\text{ k}\Omega$ (<code>J1</code>) hoặc nguồn dòng <code>T3</code> (<code>J2</code>). Với tín hiệu vi sai ($v_{1} - v_{2}$), hai dòng biến thiên trái dấu nên nút emitter chung là đất ảo xoay chiều, còn <code>C1</code>, <code>C2</code> ngược pha $180^{\circ}$ ($|A_{dm}| = g_{m1}R_{C}$). Với tín hiệu đồng pha ($v_{1} = v_{2}$), trở đuôi nhân đôi thành $2R_{EE}$; thay bằng <code>T3</code> có nội trở động $R_{o3}$ lớn nén sâu $A_{cm}$ và tăng mạnh $CMRR$. Khi $V_{1} = V_{2} = 0$, bất đối xứng linh kiện tạo offset ra $V_{OD}(0)$; tăng <code>P1</code> hoặc <code>P2</code> phía collector cao hơn cho $V_{OD} = 0\text{ V}$ để đọc offset vào $V_{OS}$.</p>
+<h3>3.2 Vai trò linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Vai trò</th>
+<th>Bỏ đi hoặc thay đổi thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code>, <code>T2</code> (<a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a>)</td>
+<td>Cặp BJT tạo hai nhánh đối xứng của cầu vi sai</td>
+<td>Lệch thông số $V_{BE}, h_{FE}$ làm tăng $V_{OS}$ và giảm cân bằng cầu</td>
+</tr>
+<tr>
+<td>$R_{2}, R_{3}$ ($2\text{ k}\Omega$)</td>
+<td>Hai trở tải collector biến đổi dòng thành áp ra <code>C1, C2</code></td>
+<td>Dung sai giữa $R_{2}$ và $R_{3}$ tạo thêm offset DC tại <code>C1–C2</code></td>
+</tr>
+<tr>
+<td>$R_{1}, R_{8}$ ($1\text{ k}\Omega$)</td>
+<td>Dẫn dòng thiên áp base xuống <code>GND</code> và chia tải <code>VDC SOURCES</code></td>
+<td>Đứt một trở làm mất cân bằng thiên áp DC và trôi mạnh $V_{OD}(0)$</td>
+</tr>
+<tr>
+<td>$C_{1}, C_{2}$ ($22\ \mu\text{F}$) &amp; <code>IN2–GND</code></td>
+<td>Chặn DC từ máy phát; ghép AC cho <code>IN1</code> và nối đất AC <code>A2</code></td>
+<td>Quên tháo <code>IN2–GND</code> khi chập <code>IN1–IN2</code> làm ngắn mạch máy phát xuống <code>GND</code></td>
+</tr>
+<tr>
+<td><code>J1</code>, $R_{4}$ ($4{,}7\text{ k}\Omega$)</td>
+<td>Đặt dòng đuôi $I_{EE} \approx 2{,}40\text{ mA}$ kiểu điện trở thuần</td>
+<td>Mở cả <code>J1</code> và <code>J2</code> làm $I_{EE} = 0$, cả <code>T1</code> và <code>T2</code> tắt khóa hoàn toàn</td>
+</tr>
+<tr>
+<td><code>J2</code>, <code>T3</code> (<code>2SC1815</code>), $R_{5}$ ($4{,}7\text{ k}\Omega$)</td>
+<td>Nguồn dòng đuôi nội trở động $R_{o3} \approx 4{,}22\text{ M}\Omega$</td>
+<td>Đóng chung <code>J1</code> và <code>J2</code> làm $R_{4}$ mắc song song $R_{o3}$, đánh mất $CMRR$ cao</td>
+</tr>
+<tr>
+<td>$R_{6}$ ($5\text{ k}\Omega$), $R_{7}$ ($2{,}7\text{ k}\Omega$)</td>
+<td>Phân áp từ <code>GND</code> xuống $-12\text{ V}$ đặt áp base cố định cho <code>T3</code></td>
+<td>Thay đổi $R_{6}$ làm dịch mức $I_{EE}$, $\lvert A_{dm}\rvert$ và giới hạn đồng pha âm</td>
+</tr>
+<tr>
+<td><code>VDC SOURCES</code> (<code>P1, P2</code>, $R_{9}, R_{10}$)</td>
+<td>Tạo áp DC $V_{1}, V_{2}$ quét đặc tuyến DC và bù $V_{OS}$</td>
+<td>Không chỉnh được về $0\text{ V}$ khi chưa vặn <code>P1, P2</code> về sát <code>MIN</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tín hiệu thu được</h3>
+<p>Đặc tuyến DC có dạng $-\tanh$, tuyến tính trong $|V_{ID}| \lesssim 20\text{ mV}$ và bão hòa từ $|V_{ID}| \ge 150\text{ mV}$. Sóng AC tại <code>C1</code>, <code>C2</code> ngược pha $180^{\circ}$ khi đo vi sai và cùng pha $0^{\circ}$ khi đo đồng pha:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Thông số</th>
+<th><code>J1</code> ($R_{4} = 4{,}7\text{ k}\Omega$)</th>
+<th><code>J2</code> (<code>T3</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$I_{EE}$ / $V_{C1,2}$ / bão hòa</td>
+<td>$2{,}40\text{ mA}$ / $+9{,}60\text{ V}$ / $\pm 4{,}80\text{ V}$</td>
+<td>$1{,}50\text{ mA}$ / $+10{,}50\text{ V}$ / $\pm 2{,}99\text{ V}$</td>
+</tr>
+<tr>
+<td>$\lvert A_{dm}\rvert$ ($v_{od}$ ở $20{,}0\text{ mV}_{pp}$)</td>
+<td>$93{,}0$ ($1{,}86\text{ V}_{pp}$)</td>
+<td>$57{,}8$ ($1{,}16\text{ V}_{pp}$)</td>
+</tr>
+<tr>
+<td>$\lvert A_{cm,\text{đơn}}\rvert$ / $CMRR_{\text{đơn}}$</td>
+<td>$0{,}212$ / $219$ ($46{,}8\text{ dB}$)</td>
+<td>$2{,}37 \times 10^{-4}$ / $1{,}22 \times 10^{5}$</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Đặc tuyến truyền đạt DC và dạng sóng vi sai, đồng pha của A3-2a" src="hinh/A3-2a_dac_tuyen.svg" /></p>
+<h3>3.4 Công thức viết lên giấy</h3>
+<ul>
+<li>Chế độ vi sai và đặc tuyến DC: $|A_{dm}| = g_{m1}R_{C}$, $V_{OD} = -I_{EE}R_{C}\tanh\!\left(\dfrac{V_{ID}}{2V_{T}}\right) = A_{dm}(V_{ID} - V_{OS})$ ($R_{C} = R_{2} = R_{3}$, $V_{OS}$ là offset vào).</li>
+<li>Chế độ đồng pha và $CMRR$ đơn cực: $|A_{cm,\text{đơn}}| = \dfrac{g_{m1}R_{C}}{1 + 2g_{m1}R_{EE}} \approx \dfrac{R_{C}}{2R_{EE}}$, $CMRR_{\text{đơn}} = \left|\dfrac{A_{d,\text{đơn}}}{A_{cm,\text{đơn}}}\right| \approx g_{m1}R_{EE}$ ($R_{EE} = R_{4}$ hoặc $R_{o3}$).</li>
+<li>Nguồn dòng <code>T3</code>: $I_{EE} = \dfrac{\beta}{\beta + 1}\dfrac{V_{BB3} + V_{EE} - V_{BE}}{R_{5} + R_{B3}/(\beta + 1)}$, $R_{o3} = r_{o3}\!\left(1 + \dfrac{\beta R_{5}}{R_{5} + r_{\pi 3} + R_{B3}}\right)$ ($r_{o3} = V_{A}/I_{EE}$).</li>
+</ul>
+<h2>4. c) Câu hỏi thêm của cán bộ</h2><p class="goi-y">Tự trả lời trước, rồi bấm vào câu hỏi để xem đáp án.</p>
+<details class="hoi"><summary>Vì sao không thay $R_{4} = 4{,}7\text{ k}\Omega$ bằng điện trở thuần $1\text{ M}\Omega$ để tăng CMRR mà phải lắp nguồn dòng T3?</summary><div class="dap">
+<p>Nếu dùng điện trở thuần $R_{EE} = 1\text{ M}\Omega$ mà vẫn giữ dòng tĩnh $I_{EE} = 1{,}50\text{ mA}$, theo định luật Ohm sẽ cần nguồn âm $V_{EE} \approx 1\,500\text{ V}$ không khả thi trên mạch thực. Nguồn dòng <code>T3</code> hoạt động ở vùng tích cực thuận tách rời sụt áp DC nhỏ ($11{,}3\text{ V}$ trên <code>T3</code> và $R_{5}$) khỏi điện trở động xoay chiều lớn $R_{o3} = 4{,}22\text{ M}\Omega$.</p>
+<p><strong>Từ khóa:</strong> điện trở tĩnh DC vs điện trở động $dv/di$, giới hạn nguồn $-12\text{ V}$, $R_{o3} = 4{,}22\text{ M}\Omega$.</p>
+</div></details><details class="hoi"><summary>Khối VDC SOURCES chỉ phát điện áp dương ($0\text{–}11{,}88\text{ V}$); làm sao quét được cả hai nhánh $V_{ID} &gt; 0$ và $V_{ID} &lt; 0$?</summary><div class="dap">
+<p>Vì điện áp vào vi sai là hiệu $V_{ID} = V_{1} - V_{2}$, nên chỉ cần giữ <code>V2 = 0 V</code> rồi tăng <code>V1</code> để quét nhánh dương ($V_{ID} &gt; 0$), sau đó trả <code>V1 = 0 V</code> và tăng <code>V2</code> để quét nhánh âm ($V_{ID} &lt; 0$). Nhờ tải $R_{1} = R_{8} = 1\text{ k}\Omega$ đè lên chiết áp $10\text{ k}\Omega$, ở nửa hành trình áp ra chỉ đạt $1{,}69\text{ V}$, giúp vặn tinh từng milivôn quanh $0\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> hiệu $V_{1} - V_{2}$, luân phiên giữ một kênh $0\text{ V}$, tải $R_{1} = 1\text{ k}\Omega$ nén thang chỉnh.</p>
+</div></details><details class="hoi"><summary>Ở vùng bão hòa (tăng $V_{1} &gt; 2\text{ V}$ khi $V_{2} = 0\text{ V}$), đường đặc tuyến của J1 và J2 có nằm ngang giống nhau không?</summary><div class="dap">
+<p>Không. Với <code>J1</code> ($R_{4} = 4{,}7\text{ k}\Omega$), khi <code>T1</code> dẫn hết dòng đuôi, thế emitter bám theo $V_{E} = V_{1} - 0{,}7\text{ V}$ nên dòng $I_{EE} = (V_{1} + 11{,}3)/4{,}7\text{ k}\Omega$ tiếp tục tăng tuyến tính làm $|V_{OD}|$ vẫn dốc nhẹ. Với <code>J2</code>, nguồn dòng <code>T3</code> giữ $I_{EE}$ cố định tại $1{,}50\text{ mA}$ nên đoạn bão hòa nằm ngang phẳng ở $\pm 2{,}99\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> $V_{E}$ bám $V_{1}$, $I_{EE}$ tăng ở <code>J1</code>, <code>T3</code> khóa hằng $1{,}50\text{ mA}$ ở <code>J2</code>.</p>
+</div></details><details class="hoi"><summary>Khi đo $A_{dm}$ chỉ đưa tín hiệu vào IN1 và nối đất AC cho A2, mạch có chạy vi sai thuần túy không và vì sao vẫn đo đúng?</summary><div class="dap">
+<p>Không thuần túy, vì $v_{1} = v_{\text{in}}, v_{2} = 0$ tách thành thành phần vi sai $v_{id} = v_{\text{in}}$ cộng với thành phần đồng pha $v_{ic} = v_{\text{in}}/2$. Tuy nhiên do $CMRR \gg 1$ ($|A_{cm}| \ll |A_{dm}|$), thành phần đồng pha trên mỗi collector nhỏ hơn nhiều lần và tự triệt tiêu khi lấy hiệu $v_{od} = v_{C1} - v_{C2}$, nên kết quả $|A_{dm}|$ vẫn chính xác.</p>
+<p><strong>Từ khóa:</strong> $v_{ic} = v_{\text{in}}/2$, tỷ số $CMRR$ lớn, phép trừ hai cực khử đồng pha.</p>
+</div></details><details class="hoi"><summary>Nếu tăng biên độ sóng đồng pha $v_{ic}$ khi đóng J2 lên $12\text{ V}_{pp}$ ($\pm 6\text{ V}$), dạng sóng ra bị ảnh hưởng gì ở bán kỳ âm?</summary><div class="dap">
+<p>Cực emitter của <code>T3</code> đang cố định ở $V_{E3} = -4{,}93\text{ V}$. Khi đỉnh âm $v_{ic}$ xuống thấp hơn khoảng $-4{,}0\text{ V}$, nút emitter chung tụt dưới $-4{,}7\text{ V}$ ép $V_{CE3} &lt; 0{,}3\text{ V}$, đẩy <code>T3</code> vào bão hòa khiến $R_{o3}$ sụp đổ và làm méo mạnh đáy âm sóng ra.</p>
+<p><strong>Từ khóa:</strong> điện áp tuân thủ, $V_{E3} = -4{,}93\text{ V}$, <code>T3</code> bão hòa, giới hạn dải đồng pha âm.</p>
+</div></details><details class="hoi"><summary>Vì sao tính $CMRR$ ở J1 bằng $|A_{dm}| / |A_{cm,\text{đơn}}|$ lại ra $438$ thay vì $219$?</summary><div class="dap">
+<p>Phép đo $A_{dm} = v_{od}/v_{id}$ lấy tín hiệu ra <strong>hai cực</strong> ($|A_{dm}| = 93{,}0$), còn phép đo $A_{cm} = v_{oc}/v_{ic}$ lấy trung bình <strong>đơn cực</strong> ($|A_{cm,\text{đơn}}| = 0{,}212$). Để tử và mẫu cùng quy chiếu lối ra đơn cực phải lấy $|A_{d,\text{đơn}}| = 46{,}5$, cho $CMRR_{\text{đơn}} = 46{,}5 / 0{,}212 \approx 219$ (chênh $438$ đúng gấp đôi, tức $+6\text{ dB}$).</p>
+<p><strong>Từ khóa:</strong> lối ra hai cực vs đơn cực, hệ số $\frac{1}{2}$, chênh lệch $+6\text{ dB}$.</p>
+</div></details><details class="hoi"><summary>Nhẩm nhanh thế tĩnh $V_{C1}$ khi đóng J1 và suy ra offset vào $|V_{OS}|$ khi thu được $V_{OD}(0) = 48{,}1\text{ mV}$?</summary><div class="dap">
+<p>Với <code>J1</code>, $I_{EE} = \frac{12 - 0{,}70}{4{,}7\text{ k}\Omega} \approx 2{,}40\text{ mA}$, chia đôi cho mỗi nhánh $I_{C1} = 1{,}20\text{ mA}$ nên $V_{C1} = 12 - 1{,}20 \times 2{,}0 = +9{,}60\text{ V}$. Từ $|A_{dm}| = 93{,}0$, offset lối vào quy đổi bằng $|V_{OS}| = \frac{48{,}1\text{ mV}}{93{,}0} \approx 0{,}517\text{ mV}$.</p>
+<p><strong>Từ khóa:</strong> $I_{EE} = 2{,}40\text{ mA}$, $V_{C1} = +9{,}60\text{ V}$, $|V_{OS}| = |V_{OD}(0)| / |A_{dm}|$.</p>
+</div></details><details class="hoi"><summary>Nếu cắm đóng đồng thời cả hai jumper J1 và J2 thì dòng đuôi và CMRR thay đổi thế nào?</summary><div class="dap">
+<p>Tổng dòng đuôi tăng vọt lên $I_{EE} \approx 3{,}90\text{ mA}$ làm thế tĩnh hai collector tụt xuống $V_{C1,2} \approx +8{,}10\text{ V}$. Đồng thời trở thuần $R_{4} = 4{,}7\text{ k}\Omega$ mắc song song với $R_{o3} = 4{,}22\text{ M}\Omega$ kéo trở đuôi tương đương xuống còn $4{,}70\text{ k}\Omega$, làm $CMRR$ tụt về ngang mức <code>J1</code>.</p>
+<p><strong>Từ khóa:</strong> song song $R_{4} \parallel R_{o3} \approx 4{,}70\text{ k}\Omega$, tăng $I_{EE} = 3{,}90\text{ mA}$, mất tác dụng nguồn dòng.</p>
+</div></details><details class="hoi"><summary>Nếu quên cấp nguồn $-12\text{ V}$ hoặc mở cả J1 lẫn J2 thì điện thế tại C1, C2 và $V_{OD}$ bằng bao nhiêu?</summary><div class="dap">
+<p>Đường dòng đuôi xuống thanh nguồn âm bị hở nên $I_{EE} = 0$, cả hai transistor <code>T1</code> và <code>T2</code> khóa tắt hoàn toàn. Hai cực collector <code>C1</code> và <code>C2</code> đều treo bằng $+12{,}0\text{ V}$, hiệu $V_{OD} = 0\text{ V}$ và không có tín hiệu AC ở lối ra.</p>
+<p><strong>Từ khóa:</strong> $I_{EE} = 0$, khóa tắt <code>T1–T2</code>, $V_{C1} = V_{C2} = +12{,}0\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Nếu quên tháo dây C1–B4 trong lúc đo riêng tầng vi sai A3-2a thì kết quả tại C1 bị lệch thế nào?</summary><div class="dap">
+<p>Tiếp giáp E–B của transistor PNP <code>T4</code> nối từ $+12\text{ V}$ sẽ ghim thế tĩnh tại <code>C1</code> vọt lên khoảng $+11{,}3\text{ V}$, lệch hẳn so với <code>C2</code> ($+9{,}60\text{ V}$). Ngoài ra trở vào của <code>T4</code> tải nặng nút <code>C1</code> làm biên độ sóng AC trên <code>C1</code> nhỏ hơn hẳn <code>C2</code>.</p>
+<p><strong>Từ khóa:</strong> ghim áp tiếp giáp E–B <code>T4</code>, $V_{C1} \approx +11{,}3\text{ V}$, bất đối xứng tải <code>C1–C2</code>.</p>
+</div></details><details class="hoi"><summary>Vì sao phải dùng DVM thang DCV đo giữa C1–C2 ở mục 2.1, còn khi đo $A_{dm}$ bắt buộc chuyển dao động ký sang ghép AC?</summary><div class="dap">
+<p>Ở mục 2.1, đặt hai que DVM (thang <code>20 V DC</code> hoặc <code>2 V DC</code>) trực tiếp giữa <code>C1</code> và <code>C2</code> đọc thẳng hiệu $V_{OD}$ mà không bị sai số do trừ tay hai mức tĩnh lớn; còn $V_{1}, V_{2}$ tại <code>A1, A2</code> đọc bằng thang <code>200 mV DC</code> / <code>2 V DC</code>. Sang đo AC ở mục 2.2, hai collector mang thế tĩnh $+9{,}60\text{ V}$ (<code>J1</code>) hoặc $+10{,}50\text{ V}$ (<code>J2</code>), nên phải ghép <code>AC</code> trên <code>CH1, CH2</code> ở thang $0{,}2\text{ V/div}$ để tia sóng không vọt khỏi mép trên màn hình.</p>
+<p><strong>Từ khóa:</strong> DVM vi sai <code>C1–C2</code>, thế tĩnh $+9{,}60\text{ V}$ / $+10{,}50\text{ V}$, bắt buộc ghép <code>AC</code>.</p>
+</div></details><details class="hoi"><summary>Khi chuyển sang đo đồng pha mà mất sạch tín hiệu ở cả IN1 lẫn C1, C2, hoặc không thấy sóng khi nối J2 thì kiểm gì?</summary><div class="dap">
+<p>Mất sạch tín hiệu cả ở <code>IN1</code> là do quên tháo dây <code>IN2–GND</code> trước khi nối chập <code>IN1–IN2</code>, làm ngắn mạch đầu ra máy phát xuống đất. Không thấy sóng đồng pha là do biên độ máy phát còn ở $20{,}0\text{ mV}_{pp}$ (với <code>J1</code> chỉ ra $4{,}25\text{ mV}_{pp}$, với <code>J2</code> chìm hẳn dưới nhiễu nền), cần tăng máy phát lên $2{,}00\text{–}4{,}00\text{ V}_{pp}$.</p>
+<p><strong>Từ khóa:</strong> quên rút <code>IN2–GND</code>, ngắn mạch máy phát, tăng $v_{ic} = 2{,}00\text{–}4{,}00\text{ V}_{pp}$.</p>
+</div></details><details class="hoi"><summary>Chốt J3 trên bo mạch in A3-2 nối đi đâu, và vì sao đo $A_{dm}$ phải cắm dây IN2–GND thay vì nối thẳng J3 xuống GND?</summary><div class="dap">
+<p>Trên mạch in <code>A3-2</code>, <code>J3</code> là chốt đơn nối trực tiếp về <code>A2</code> (base <code>T2</code>), còn <code>IN2</code> nằm phía sau tụ $C_{2} = 22\ \mu\text{F}$. Nếu nối <code>IN2–GND</code> (để trống <code>J3</code>), <code>A2</code> chỉ nối đất về mặt xoay chiều qua $C_{2}$ ($X_{C} = 7{,}23\ \Omega$ ở $1\text{ kHz}$) mà vẫn giữ nguyên đối xứng trở base DC $R_{8} = R_{1} = 1\text{ k}\Omega$.</p>
+<p><strong>Từ khóa:</strong> <code>J3</code> nối nút <code>A2</code>, <code>IN2</code> sau tụ $C_{2}$, giữ đối xứng DC qua $R_{8}$.</p>
+</div></details><details class="hoi"><summary>So sánh nguồn dòng T3 trên bo A3-2 với mạch gương dòng Hình 3.6 trong tài liệu?</summary><div class="dap">
+<p>Hình 3.6 dùng thêm một transistor mắc kiểu diode cùng loại sát cạnh <code>T3</code> để tự động bù trôi nhiệt $-2\text{ mV}/^{\circ}\text{C}$ của $V_{BE}$. Trên bo thực tế <code>A3-2</code>, nhánh diode đó được thay bằng cầu phân áp $R_{7} = 2{,}7\text{ k}\Omega$ và biến trở tinh chỉnh $R_{6} = 5\text{ k}\Omega$ ($V_{BB3} = -4{,}21\text{ V}$), mất khả năng tự bù nhiệt hoàn toàn nhưng giúp chỉnh tay dòng tĩnh và giữ điện trở emitter $R_{5} = 4{,}7\text{ k}\Omega$ ổn định dòng.</p>
+<p><strong>Từ khóa:</strong> thiếu BJT mắc diode, phân áp $R_{6}$–$R_{7}$, bù nhiệt vs chỉnh tay.</p>
+</div></details><details class="hoi"><summary>Cặp T1, T2 và T3 dùng linh kiện gì, nhận biết thứ tự chân ra sao và vì sao lắp cùng mã vẫn có thế offset $V_{OS}$?</summary><div class="dap">
+<p>Cả ba transistor đều là <code>2SC1815</code> (NPN, vỏ TO-92): nhìn mặt phẳng in chữ với chân hướng xuống từ trái qua phải là <strong><code>E – C – B</code></strong>, giới hạn $V_{CEO} = 50\text{ V}$, $I_{C,\max} = 150\text{ mA}$, $h_{FE}$ phân bố rộng $70\text{–}700$. Dù cùng mã linh kiện, hai BJT rời không nằm chung một đế bán dẫn nên luôn chênh lệch nhỏ về $V_{BE}$, $h_{FE}$ cùng dung sai giữa $R_{2}$ và $R_{3}$, tạo ra $V_{OS}$ và $V_{OD}(0) \neq 0$.</p>
+<p><strong>Từ khóa:</strong> <code>2SC1815</code>, thứ tự chân <code>E – C – B</code>, lệch $V_{BE}$ và $h_{FE}$, dung sai $R_{2}$–$R_{3}$.</p>
+</div></details><details class="hoi"><summary>Khi đo đặc tuyến DC mục <code>2.1.1</code>, nếu cắm nhầm hai dây <code>V1</code>, <code>V2</code> từ <code>VDC SOURCES</code> vào <code>IN1</code>, <code>IN2</code> thay vì <code>A1</code>, <code>A2</code> thì hiện tượng gì xảy ra?</summary><div class="dap">
+<p>Các chốt <code>IN1</code>, <code>IN2</code> nằm phía trước hai tụ ghép $C_{1} = C_{2} = 22\ \mu\text{F}$ nên điện áp một chiều từ <code>V1</code>, <code>V2</code> bị chặn hoàn toàn, không tới được hai cực base <code>T1</code>, <code>T2</code>. Khi đó thế tĩnh tại <code>A1</code>, <code>A2</code> vẫn giữ ở $0\text{ V}$ qua $R_{1}, R_{8}$ và hiệu thế $V_{OD}$ giữ nguyên mức $V_{OD}(0)$ không đổi dù vặn <code>P1</code>, <code>P2</code>.</p>
+<p><strong>Từ khóa:</strong> tụ ghép $C_{1}, C_{2}$ chặn DC, phải cắm <code>V1–A1</code>, <code>V2–A2</code>.</p>
+</div></details><details class="hoi"><summary>Tại sao bảng tính lý thuyết khi đóng <code>J2</code> dự đoán $CMRR_{\text{đơn}} \approx 101{,}7\text{ dB}$, nhưng trên bo thật thường chỉ đạt cỡ $65\text{–}80\text{ dB}$?</summary><div class="dap">
+<p>Thứ nhất, ở tần số đo $1\text{ kHz}$, điện dung ký sinh tại nút emitter chung và tụ $C_{ob}$ của <code>T3</code> làm giảm trở kháng động thực tế xuống thấp hơn $R_{o3} = 4{,}22\text{ M}\Omega$. Thứ hai, dung sai giữa $R_{2}$–$R_{3}$ và sai lệch thông số giữa hai BJT rời rạc <code>T1</code>, <code>T2</code> gây bất đối xứng, chuyển hóa một phần tín hiệu đồng pha thành vi sai nên làm giảm $CMRR$ thực tế.</p>
+<p><strong>Từ khóa:</strong> điện dung ký sinh ở $1\text{ kHz}$, bất đối xứng $R_{2}$–$R_{3}$ và <code>T1–T2</code>, chuyển hóa đồng pha sang vi sai.</p>
+</div></details><h2>5. Lỗi hay gặp khi trả lời</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nói sai</th>
+<th>Nói đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Nguồn dòng <code>T3</code> có điện trở một chiều DC bằng $4{,}22\text{ M}\Omega$"</td>
+<td>$4{,}22\text{ M}\Omega$ là điện trở động xoay chiều $dv/di$; sụt áp DC chỉ khoảng $11{,}3\text{ V}$</td>
+</tr>
+<tr>
+<td>"Nút emitter chung luôn là đất ảo ở cả chế độ đồng pha"</td>
+<td>Chỉ là đất ảo với tín hiệu vi sai; ở chế độ đồng pha nút này nhấp nhô theo $v_{ic}$</td>
+</tr>
+<tr>
+<td>"Tính $CMRR$ bằng công thức $10\log_{10}(\lvert A_{d}\rvert/\lvert A_{cm}\rvert)$"</td>
+<td>Vì $A_{d}, A_{cm}$ là tỷ số điện áp nên bắt buộc dùng $20\log_{10}$</td>
+</tr>
+<tr>
+<td>"Đo $A_{cm}$ vẫn giữ nguyên biên độ vào $20{,}0\text{ mV}_{pp}$ như đo $A_{dm}$"</td>
+<td>Phải tăng $v_{ic}$ lên $2{,}00\text{–}4{,}00\text{ V}_{pp}$ vì $\lvert A_{cm}\rvert &lt; 1$ nhỏ hơn nhiều $A_{dm}$</td>
+</tr>
+<tr>
+<td>"Tài liệu mục <code>2.1.1</code> hỏi khoảng $V_{1}, V_{2}$ để $A_{dm}$ không đổi là vùng bão hòa"</td>
+<td>Tuyến tính ($\lvert V_{ID}\rvert \lesssim 20\text{ mV}$) mới có $A_{dm}$ không đổi; vùng bão hòa ($\lvert V_{ID}\rvert \ge 150\text{ mV}$) thì $V_{OD}$ không đổi ($A_{dm} \to 0$)</td>
+</tr>
+</tbody>
+</table></div></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

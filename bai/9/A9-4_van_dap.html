@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A9-4 · Mạch điều khiển đồng bộ Thyristor theo góc pha</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A9-4</div><h1>A9-4 · Mạch điều khiển đồng bộ Thyristor theo góc pha</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b9/A9-4/ly_thuyet">A9-4 · Mạch điều khiển đồng bộ Thyristor theo góc pha</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-9-2">Câu 2-Bài 9</h4>
+<blockquote>
+<p><strong>Câu 2-Bài 9</strong><br>
+a) Phần thực hành: Khảo sát sơ đồ mạch điều khiển Thyristor trong sơ đồ A9-4.<br>
+b) Giải thích hoạt động của sơ đồ và tín hiệu tại các điểm đo.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp nguồn $+12\text{ V}$ cho <code>A9-1</code>, $\pm 12\text{ V}$ cho <code>A9-4</code>; nối <code>OUT1</code> (<code>A9-1</code>) $\to$ <code>IN2</code> (<code>A9-4</code>); đóng <code>J1</code>.</li>
+<li>Cấp nguồn xoay chiều $\sim 9\text{ V}-0\text{ V}$ ($50\text{ Hz}$) vào <code>VAC1–VAC2</code> của <code>A9-1</code>; cấp sóng vuông $1\text{ kHz}, 5\text{ V}$ vào <code>CTRL</code> (<code>CLTR</code>) của <code>A9-4</code>.</li>
+<li>Nối mạch công suất: <code>H–G</code> và <code>I–K</code> tới <code>THYRYSTOR</code> (<code>A9-5</code>), <code>K–VAC2</code>, <code>A–L2</code> và <code>L1–VAC1</code> qua bóng đèn tải <code>A9-3</code>.</li>
+<li>Dùng dao động ký (ghép <code>DC</code>, đất tại <code>VAC2</code>/<code>GND</code>) lần lượt đo và vẽ giản đồ xung đồng bộ tại $7$ điểm <code>IN1</code>, <code>A</code>, <code>B</code>, <code>C</code>, <code>CTRL</code>, <code>D</code>, <code>E</code>; vặn <code>P1</code> trong vùng có hiệu lực ($0 \dots 3{,}6\text{ V}$) để quan sát góc cắt $\alpha$ và độ sáng đèn thay đổi.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích hoạt động của sơ đồ và tín hiệu tại $7$ điểm đo:</strong><ul>
+<li><em>Nguyên lý toàn hệ thống:</em> Mạch chuyển điện áp lưới sin $50\text{ Hz}$ thành xung đồng bộ cách ly qua opto (<code>A9-1</code>), tạo xung răng cưa tựa trên điểm qua không (<code>T1, T2, C1</code>), so sánh với ngưỡng <code>P1</code> tại <code>LM311</code> để ấn định góc mở $\alpha$, trộn cổng băm $1\text{ kHz}$ (<code>T3, T4</code>) truyền qua biến áp xung <code>TF1</code> kích mở <code>SCR</code> từ $\alpha$ tới $\pi$ (SCR tự khóa tại $\pi$ khi dòng về dưới $I_{H}$).</li>
+<li><em>Tín hiệu tại $7$ điểm đo:</em>
+1. <strong><code>IN1</code> (<code>VAC1–VAC2</code>):</strong> Sóng sin $50\text{ Hz}$, $9\text{ V}_{\text{rms}}$ (đỉnh $\pm 12{,}73\text{ V}$).
+2. <strong><code>A</code> (<code>OUT1 = IN2</code>):</strong> Xung vuông $50\text{ Hz}$ đồng bộ lưới: mức thấp $\approx 0{,}25\text{ V}$ trong bán kỳ dương (<code>4N35</code> dẫn) và mức cao ghim ở $\approx 0{,}70\text{ V}$ do tiếp giáp <code>B–E</code> của <code>T2</code> trong bán kỳ âm.
+3. <strong><code>B</code> (tụ $C_{1}$):</strong> Xung răng cưa $50\text{ Hz}$ nạp tuyến tính từ $0{,}1\text{ V}$ lên $\approx 3{,}4\text{–}4{,}1\text{ V}$ suốt bán kỳ dương nhờ nguồn dòng <code>T1</code>, rồi xả nhanh về $0{,}1\text{ V}$ trong bán kỳ âm qua <code>T2</code>.
+4. <strong><code>C</code> (chân $7$ <code>LM311</code>):</strong> Xung vuông góc mở: mức thấp $0{,}2\text{ V}$ khi $V_{B} &lt; V_{\text{chuẩn}}$ ($0 \to \alpha$) và nhảy lên $+9{,}6\text{ V}$ (hoặc $+12\text{ V}$ khi mở <code>J1</code>) trong khoảng $[\alpha, \pi]$.
+5. <strong><code>CTRL</code> (<code>CLTR</code>):</strong> Chuỗi xung vuông tần số $1\text{ kHz}$, biên độ $5\text{ V}$ cấp từ máy phát hàm.
+6. <strong><code>D</code> (collector <code>T4</code>, bo in <code>C</code>):</strong> Bình thường ở $+12\text{ V}$; trong cửa sổ $[\alpha, \pi]$ xuất hiện chùm xung sập xuống $0{,}2\text{ V}$ ở tần số $1\text{ kHz}$ (mỗi sườn lên có gai tự cảm kẹp tại $+12{,}8\text{ V}$).
+7. <strong><code>E</code> (Anode <code>SCR</code>):</strong> Hiển thị điện áp $v_{AK}(\theta)$ của SCR: bám theo sườn sin dương từ $0 \to \alpha$, sập đứng xuống $\approx 1{,}0\text{ V}$ suốt khoảng dẫn $[\alpha, \pi]$, và vẽ trọn nửa sin âm từ $\pi \to 2\pi$ khi SCR khóa ngược.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao không nối thẳng đầu ra <code>C</code> của <code>LM311</code> qua biến áp xung <code>TF1</code> tới cổng <code>SCR</code> mà phải băm thêm xung $1\text{ kHz}$ qua <code>CTRL</code> và <code>T3</code>?</strong><ul>
+<li>Cửa sổ <code>VC</code> kéo dài nhiều mili-giây ở $50\text{ Hz}$; nếu cấp trực tiếp xung vuông dài như vậy vào cuộn sơ cấp chỉ $3\text{ mH}$ của biến áp xung <code>TF1</code>, từ thông lõi sắt nhanh chóng bão hòa chỉ sau vài chục micro-giây ($\tau_{L} = L/R_{9} \approx 13{,}6\ \mu\text{s}$), làm điện áp cảm ứng thứ cấp tắt lịm và dòng qua <code>T4</code> tăng vọt. Băm thành chùm xung ngắn $1\text{ kHz}$ giúp <code>TF1</code> truyền liên tiếp các xung mồi nhọn sang cổng <code>G–K</code> suốt $[\alpha, \pi]$ mà không bão hòa từ, đồng thời đảm bảo kích chắc chắn ngay cả khi tải có tính cảm kháng nhẹ.</li>
+<li><em>Từ khóa cần nói:</em> bão hòa lõi từ <code>TF1</code> ($3\text{ mH}$), hằng số $L/R_{9}$, truyền xung cao tần $1\text{ kHz}$, duy trì kích liên tiếp.</li>
+</ul>
+</li>
+<li><strong>Vì sao khi xoay <code>P1</code> từ <code>MIN</code> đến <code>MAX</code>, đèn chỉ thay đổi độ sáng ở khoảng $1/3$ đầu tiên của núm vặn rồi tắt hẳn ở toàn bộ $2/3$ còn lại?</strong><ul>
+<li>Do trên bo <code>A9-4</code> linh kiện <code>D2</code> là LED ($V_{\text{LED}} \approx 1{,}8\text{–}2{,}0\text{ V}$), dòng nạp từ <code>T1</code> chỉ khoảng $75\text{–}90\ \mu\text{A}$ nên đỉnh răng cưa <code>VB</code> sau $10\text{ ms}$ chỉ đạt $\approx 3{,}4\text{–}4{,}1\text{ V}$. Trong khi đó cầu chia áp $R_{3} = 1\text{ k}\Omega$ và $P_{1} = 10\text{ k}\Omega$ quét điện áp chuẩn từ $0$ tới $10{,}91\text{ V}$. Khi vặn <code>P1</code> vượt quá $\approx 35\%$ hành trình, $V_{\text{chuẩn}} &gt; V_{B,\text{đỉnh}}$ nên <code>LM311</code> không bao giờ lật mức cao.</li>
+<li><em>Từ khóa cần nói:</em> LED <code>D2</code> $1{,}9\text{ V}$, $I_{C1} \approx 83\ \mu\text{A}$, đỉnh răng cưa $\approx 3{,}6\text{ V}$, ngưỡng <code>P1</code> tới $10{,}9\text{ V}$.</li>
+</ul>
+</li>
+<li><strong>Tại sao điện áp <code>VA</code> đo tại <code>OUT1</code> của <code>A9-1</code> lại giảm từ $12\text{ V}$ xuống chỉ còn $\approx 0{,}7\text{ V}$ ngay khi cắm dây sang <code>IN2</code> của <code>A9-4</code>?</strong><ul>
+<li>Chốt <code>IN2</code> nối trực tiếp vào cực base của <code>T2</code> (<code>C828</code>) mà không có điện trở nối tiếp riêng ở đầu <code>IN2</code>. Khi <code>4N35</code> tắt ở bán kỳ âm, điện trở kéo $R_{2} = 220\text{ k}\Omega$ trong <code>A9-1</code> đóng vai trò trở hạn dòng bơm $51{,}4\ \mu\text{A}$ vào tiếp giáp <code>B–E</code> của <code>T2</code>, làm tiếp giáp này dẫn thuận và ghim chặt điện thế điểm <code>A</code> ở $V_{BE2} \approx 0{,}70\text{ V}$ (đúng bằng nhãn <code>0.7V</code> trên giản đồ lý thuyết).</li>
+<li><em>Từ khóa cần nói:</em> nối thẳng base <code>T2</code>, ghim áp $V_{BE} \approx 0{,}7\text{ V}$, $R_{2} = 220\text{ k}\Omega$ hạn dòng.</li>
+</ul>
+</li>
+<li><strong>Diode <code>D3</code> (<code>1N4007</code>) mắc song song với cuộn sơ cấp <code>TF1</code> có tác dụng gì, và vì sao nó đặc biệt quan trọng với transistor <code>T4</code> (<code>2SD468</code>)?</strong><ul>
+<li>Theo định luật cảm ứng điện từ $v_{L} = L\,\frac{di}{dt}$, mỗi khi <code>T4</code> ngắt dòng đột ngột ở tần số $1\text{ kHz}$, cuộn dây $3\text{ mH}$ của <code>TF1</code> sinh ra xung tự cảm dương lớn tại collector <code>T4</code>. Trong khi đó <code>2SD468</code> có giới hạn đánh thủng $V_{CEO}$ chỉ $20\text{ V}$ (cách mức nguồn $+12\text{ V}$ vỏn vẹn $8\text{ V}$). <code>D3</code> mở thuận lập tức khi collector <code>T4</code> vượt $+12{,}8\text{ V}$ để xả năng lượng từ trường qua vòng kín, bảo vệ <code>T4</code> khỏi đánh thủng.</li>
+<li><em>Từ khóa cần nói:</em> suất điện động tự cảm $L\,di/dt$, giới hạn $V_{CEO} = 20\text{ V}$ của <code>2SD468</code>, kẹp ở $\approx 12{,}8\text{ V}$.</li>
+</ul>
+</li>
+<li><strong>Hình dạng sóng quan sát ở điểm <code>E</code> (Anode SCR) khác gì với điện áp thực tế đặt lên bóng đèn tải <code>LAMP</code>?</strong><ul>
+<li>Trên mạch, chân <code>K</code> nối đất chung <code>VAC2</code>, nên điểm <code>E</code> đo hiệu điện thế $v_{AK}(\theta)$ trên khóa SCR: khi SCR dẫn ($\alpha \to \pi$), <code>VE</code> sập về $\approx 1\text{ V}$ và trong bán kỳ âm ($\pi \to 2\pi$), <code>VE</code> hiện trọn nửa sin âm. Điện áp thực trên đèn <code>LAMP</code> là phần bù $v_{\text{đèn}}(\theta) = v_{AC}(\theta) - v_{AK}(\theta)$, tức bằng $0\text{ V}$ ở mọi nơi trừ phần chỏm sin dương từ $\alpha$ tới $\pi$ lúc đèn sáng.</li>
+<li><em>Từ khóa cần nói:</em> $v_{AK}$ trên khóa SCR, $v_{\text{đèn}} = v_{AC} - v_{AK}$, phần bù nửa sin dương $[\alpha, \pi]$.</li>
+</ul>
+</li>
+<li><strong>Chỉnh góc mở $\alpha = 90^{\circ}$ (giảm một nửa thời gian dẫn của bán kỳ dương) thì công suất cấp cho đèn giảm bao nhiêu phần trăm? Nếu muốn điều khiển cả hai nửa chu kỳ như Triac thì khối <code>A9-1</code> và <code>A9-4</code> cần sửa thế nào?</strong><ul>
+<li>Tại $\alpha = 90^{\circ}$, đường cong $P(\alpha)$ hoàn toàn đối xứng nên công suất đèn giảm đúng $50{,}0\%$ ($0{,}844\text{ W}$ trên $1{,}688\text{ W}$); nhưng nếu chỉnh từ $60^{\circ}$ sang $120^{\circ}$ thì công suất sụt mạnh từ $80{,}45\%$ xuống chỉ còn $19{,}55\%$. Để điều khiển toàn sóng bằng Triac, phần đồng bộ <code>A9-1</code> phải phát hiện điểm qua không ở <em>cả hai</em> bán kỳ (ví dụ dùng cầu diode trước LED hoặc hai LED ngược chiều) để reset răng cưa với tần số $100\text{ Hz}$ thay vì $50\text{ Hz}$.</li>
+<li><em>Từ khóa cần nói:</em> $50{,}0\%$ tại $90^{\circ}$, tính phi tuyến đường cong công suất, đồng bộ $100\text{ Hz}$ hai nửa chu kỳ cho Triac.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

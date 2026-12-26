@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A6-3 · Bộ so sánh điện áp dùng KĐTT và vi mạch LM311</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A6-3</div><h1>A6-3 · Bộ so sánh điện áp dùng KĐTT và vi mạch LM311</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b6/A6-3/ly_thuyet">A6-3 · Bộ so sánh điện áp dùng KĐTT và vi mạch LM311</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<p>Không có câu đề cương riêng; mảng <code>A6-3</code> là bài thực hành đối chứng trực tiếp làm nền tảng cho <code>Câu 1-Bài 6</code> trên <a href="A6-4_ly_thuyet.html#câu-1-bài-6" class="wiki" data-id="bai/6/A6-4_ly_thuyet">mảng Trigger Schmitt A6-4</a> (lý thuyết chi tiết xem thêm ở <a href="../../Khai%20niem/Bo_so_sanh.html" class="wiki" data-id="Khai niem/Bo_so_sanh">bộ so sánh</a>).</p>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao trên bo <code>A6-3</code>, <code>LM311</code> vừa nối cả <code>+12V</code>, <code>-12V</code> lẫn <code>GND</code>, trong khi ngõ ra <code>OUT C1</code> lại không xuống tới $-10{,}8\text{ V}$ như <code>LM741</code>?</strong><ul>
+<li>Nguồn $\pm 12\text{ V}$ (chân $8$ và $4$) nuôi tầng khuếch đại vi sai đầu vào của <code>LM311</code> để so sánh được tín hiệu sin âm–dương tới $\pm 10\text{ V}$, còn chân $1$ (emitter của transistor đầu ra) được nhà thiết kế nối cố định xuống <code>GND</code> ($0\text{ V}$). Vì vậy khi transistor dẫn bão hòa, nó chỉ kéo <code>OUT C1</code> về sát $0{,}15\text{ V}$ chứ không về $-12\text{ V}$, rất tiện ghép trực tiếp vào cổng logic số nếu đổi nguồn kéo lên của $R_{3}$ sang $+5\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> tầng vào lưỡng cực $\pm 12\text{ V}$, cực thu hở chân $7$, chân $1$ <code>EMITTER</code> nối <code>GND</code>.</li>
+</ul>
+</li>
+<li><strong>Tại sao không được lắp tụ bù như <code>LM741</code> vào trong <code>LM311</code>, và ngược lại tại sao không dùng <code>LM311</code> thay <code>LM741</code> cho mạch khuếch đại đảo ở Bài 5?</strong><ul>
+<li><code>LM741</code> cần tụ bù $30\text{ pF}$ để giữ ổn định (dự trữ pha $&gt; 45^{\circ}$) khi mắc hồi tiếp âm, nhưng chính tụ bù này khóa cứng dòng nạp làm sườn xung bị giới hạn ở $0{,}5\text{ V}/\mu\text{s}$. Trái lại, <code>LM311</code> bỏ tụ bù để đạt tốc độ lật hàng trăm nano-giây cho chế độ vòng hở, nên nếu mắc hồi tiếp âm tuyến tính sẽ lập tức tự kích dao động cao tần.</li>
+<li><em>Từ khóa cần nói:</em> tụ bù nội $30\text{ pF}$, Slew Rate vs ổn định vòng kín, tự kích khi hồi tiếp âm.</li>
+</ul>
+</li>
+<li><strong>Khi xoay <code>P1</code> sao cho $V_{E}$ tiến sát $+2{,}50\text{ V}$ (bằng đỉnh sin $5\text{ V}_{\text{pp}}$), vì sao <code>OUT C2</code> (<code>LM741</code>) tắt tín hiệu sớm hơn <code>OUT C1</code> (<code>LM311</code>)?</strong><ul>
+<li>Khi $V_{E} = 2{,}48\text{ V}$ (chỉ kém đỉnh sin $20\text{ mV}$), khoảng thời gian mà sóng sin $1\text{ kHz}$ nằm phía trên ngưỡng chỉ còn khoảng $40\text{ }\mu\text{s}$. Vì <code>LM741</code> mất $43{,}2\text{ }\mu\text{s}$ mới leo hết từ $-10{,}8\text{ V}$ lên $+10{,}8\text{ V}$ (cộng thêm trễ thoát bão hòa), xung ra <code>OUT C2</code> bị teo thấp dần rồi mất hẳn, trong khi <code>LM311</code> chỉ cần dưới $0{,}3\text{ }\mu\text{s}$ nên vẫn vọt đủ lên $+12\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> thời gian đỉnh sin vượt ngưỡng, Slew Rate $0{,}5\text{ V}/\mu\text{s}$, suy giảm xung hẹp.</li>
+</ul>
+</li>
+<li><strong>Trên bo <code>A6-3</code>, giả sử chọn điện trở kéo lên $R_{3}$ quá lớn (ví dụ $470\text{ k}\Omega$) hoặc quá nhỏ (ví dụ $100\text{ }\Omega$) thì xảy ra hiện tượng gì?</strong><ul>
+<li>Nếu $R_{3} = 470\text{ k}\Omega$, kết hợp với điện dung ký sinh nút mạch + que đo $25\text{ pF}$ sẽ tạo hằng số thời gian $\tau = 11{,}75\text{ }\mu\text{s}$ (mặt tăng $t_{r} \approx 25{,}8\text{ }\mu\text{s}$), đánh mất hoàn toàn ưu thế tốc độ của <code>LM311</code>. Ngược lại, nếu $R_{3} = 100\text{ }\Omega$, khi ở mức Thấp chân $7$ phải gánh dòng $I_{\text{sink}} \approx 118\text{ mA}$ vượt mức giới hạn $50\text{ mA}$ của <code>LM311</code>, gây tăng $V_{OL}$ và quá nhiệt hỏng IC.</li>
+<li><em>Từ khóa cần nói:</em> hằng số thời gian $R_{3}C_{\text{nút}}$, sườn lên chậm, quá dòng $I_{\text{sink}} &gt; 50\text{ mA}$.</li>
+</ul>
+</li>
+<li><strong>Nếu tín hiệu sin ở <code>IN A</code> có lẫn nhiễu biên độ $20\text{ mV}$ chồng lên khi đi qua ngưỡng $V_{E} = 0\text{ V}$, ngõ ra nào bị rung gai nhiều hơn (<code>LM741</code> hay <code>LM311</code>) và khắc phục thế nào?</strong><ul>
+<li>Kênh <strong><code>LM311</code> (<code>OUT C1</code>) bị rung gai dữ dội hơn</strong> chính vì nó quá nhanh nên kịp phản ứng với từng lần nhiễu cắt qua ngưỡng $0\text{ V}$ trong vài micro-giây giao điểm, còn <code>LM741</code> chậm hơn nên lọc bớt một phần nhiễu siêu nhanh nhưng vẫn méo cạnh. Cách khắc phục triệt để là chuyển sang mạch <a href="../../Khai%20niem/Trigger_Schmitt.html" class="wiki" data-id="Khai niem/Trigger_Schmitt">Trigger Schmitt</a> có hồi tiếp dương như mảng <code>A6-4</code> để tách thành hai ngưỡng lệch nhau.</li>
+<li><em>Từ khóa cần nói:</em> rung nhiễu tại ngưỡng đơn, đáp ứng nhanh của <code>LM311</code>, hồi tiếp dương tạo trễ.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

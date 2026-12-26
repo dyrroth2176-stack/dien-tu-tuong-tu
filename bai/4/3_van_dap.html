@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 3-Bài 4 · Khảo sát mạch khóa nối tiếp (A4-2) hoặc song song (A4-3) sử dụng JFET</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Câu 3-Bài 4 · Vấn đáp</div><h1>Khảo sát mạch khóa nối tiếp (A4-2) hoặc song song (A4-3) sử dụng JFET</h1><ul class="de-cau"><li><b>a)</b> Phần thực hành: khảo sát mạch khóa nối tiếp (A4-2) hoặc song song (A4-3) sử dụng JFET</li><li><b>b)</b> Giải thích nguyên lý hoạt động của mạch, vai trò các linh kiện trong mạch và tín hiệu lối ra.</li><li><b>c)</b> Câu hỏi tùy chọn của cán bộ hỏi thi.</li></ul><p class="mach-cau">Mạch trên bo: <a target="_top" href="../../index.html#b4/A4-2/ly_thuyet">A4-2 · Khóa tương tự nối tiếp dùng JFET</a> hoặc <a target="_top" href="../../index.html#b4/A4-3/ly_thuyet">A4-3 · Khóa tương tự song song dùng JFET</a>. Lý thuyết của mạch xem ở chế độ Lý thuyết.</p></section><article>
+<blockquote>
+<p>Mạch <code>A4-2</code>, <code>A4-3</code> · <a href="A4-2_ly_thuyet.html" class="wiki" data-id="bai/4/A4-2_ly_thuyet">Lý thuyết A4-2</a> · <a href="A4-3_ly_thuyet.html" class="wiki" data-id="bai/4/A4-3_ly_thuyet">Lý thuyết A4-3</a> · <a href="A4-2_lab.html" class="wiki" data-id="bai/4/A4-2_lab">Lab A4-2</a> · <a href="A4-3_lab.html" class="wiki" data-id="bai/4/A4-3_lab">Lab A4-3</a></p>
+</blockquote>
+<h2>1. Ý chính</h2>
+<ul>
+<li>Khóa tương tự dùng <a href="../../Khai%20niem/JFET.html" class="wiki" data-id="Khai niem/JFET">JFET</a> <code>2SK30A</code> dẫn hai chiều không có điện áp lệch tiếp giáp: khóa <strong>đóng</strong> khi $V_{GS} \approx 0\text{ V}$ (vùng ohmic $r_{\text{on}} \approx 417\ \Omega$, lưu ý tài liệu in nhầm "$V_{GS} &gt; 0$") và khóa <strong>mở</strong> khi $V_{GS} &lt; V_{P}$.</li>
+<li><strong>Khóa nối tiếp <code>A4-2</code></strong> đặt <code>T1</code> trên đường tín hiệu (<code>IN A</code> $\to R_{1} = 2{,}2\text{ k}\Omega \to$ <code>T1</code> $\to$ <code>OUT C</code> tải $R_{3} = 1{,}5\text{ k}\Omega$): khóa mở cắt về $0{,}00\text{ V}$, khóa đóng truyền $0{,}364\,V_{\text{in}}$ ($1{,}46\text{ V}$ ở $4{,}0\text{ V}$).</li>
+<li><strong>Khóa song song <code>A4-3</code></strong> mắc <code>T1</code> rẽ từ <code>OUTC</code> xuống <code>GND</code> sau $R_{1} = 6{,}8\text{ k}\Omega$: ngược pha <code>CTRL</code>, khóa mở đạt $0{,}993\,V_{\text{in}}$ ($3{,}97\text{ V}$ ở $4{,}0\text{ V}$), khóa đóng còn mức dư $0{,}058\,V_{\text{in}}$ ($0{,}231\text{ V}$).</li>
+<li>Mạch điều khiển cổng dùng <code>D1</code> (<code>1N4148</code>) truyền xung âm và chặn xung dương <code>CTRL</code>, $C_{1} = 0{,}1\ \mu\text{F}$ tăng tốc chuyển mạch, <code>D2</code> bảo vệ cực cổng.</li>
+<li>Khi nối đất <code>IN A</code>, <code>A4-2</code> (đóng <code>J1</code>) xuất hiện <strong>bậc thế đế âm</strong> $0{,}130\,V_{G}$ qua cầu $R_{2}$–$R_{3}$ kèm gai sườn; <code>A4-3</code> chỉ có gai nhọn điện dung qua $C_{gd}$.</li>
+</ul>
+<h2>2. a) Phần thực hành</h2>
+<p>Làm và nói theo thứ tự (tùy nhánh cán bộ chỉ định):</p>
+<ol>
+<li><strong>Nhánh nối tiếp <code>A4-2</code> — đo DC:</strong> mở <code>J1</code>, nối chốt <code>V</code> tới <code>-12V</code>, đưa DC $0{,}5\text{–}5{,}0\text{ V}$ vào <code>IN A</code> và chỉ <code>OUT C</code> bằng $0{,}00\text{ V}$ (khóa mở). Tháo <code>-12V</code> khỏi <code>V</code>, đóng <code>J1</code>: chỉ $V_{\text{out}}$ tăng tuyến tính khoảng $0{,}364\,V_{\text{in}}$ ($1{,}46\text{ V}$ ở $4{,}0\text{ V}$).</li>
+<li><strong>Nhánh nối tiếp <code>A4-2</code> — đo AC và thế đế:</strong> cấp <code>~9V</code> ($50\text{ Hz}$, <code>~0V</code> nối <code>GND</code>) vào <code>IN A</code>, xung vuông $1\text{ kHz}$ cực đại vào <code>CTRL</code>, nối <code>CH1</code> (<code>IN A</code>) và <code>CH2</code> (<code>OUT C</code>) ghép <code>DC</code>. Với <code>J1</code> đóng (tháo dây chốt <code>V</code>) chỉ sóng sin bị băm $1\text{ kHz}$ (bao hình $\pm 4{,}64\text{ V}$); nối đất <code>IN A</code> chỉ bậc thế đế âm ($-0{,}561\text{ V}$ hoặc $-1{,}21\text{ V}$) kèm gai sườn.</li>
+<li><strong>Nhánh song song <code>A4-3</code> — đo DC:</strong> cấp $+4{,}0\text{ V}$ vào <code>IN A</code>, xung vuông $1\text{ kHz}$, $\pm 5\text{ V}$ vào <code>CTRL</code>; nối <code>CH1</code> (<code>CTRL</code> rồi <code>IN A</code>), <code>CH2</code> (<code>OUTC</code>) ghép <code>DC</code>. Chỉ xung ra ngược pha <code>CTRL</code>: mức cao $+3{,}97\text{ V}$, mức thấp dư $+0{,}231\text{ V}$ (biên độ $3{,}74\text{ V}$).</li>
+<li><strong>Nhánh song song <code>A4-3</code> — thế đế và AC:</strong> nối đất <code>IN A</code> chỉ các gai nhọn ngắn ở sườn xung <code>CTRL</code> (không có bậc áp); cấp <code>~9V</code> ($50\text{ Hz}$) vào <code>IN A</code> chỉ bán kỳ dương băm sạch tới $+12{,}64\text{ V}$, bán kỳ âm méo khi dưới $-1{,}80\text{ V}$.</li>
+</ol>
+<p>Thao tác chi tiết: <a href="A4-2_lab.html" class="wiki" data-id="bai/4/A4-2_lab">Lab A4-2</a> mục 6 và <a href="A4-3_lab.html" class="wiki" data-id="bai/4/A4-3_lab">Lab A4-3</a> mục 6.</p>
+<h2>3. b) Trả lời mẫu</h2>
+<h3>3.1 Nguyên lý</h3>
+<p>Hai mạch dùng kênh dẫn đối xứng của <code>2SK30A</code> làm <a href="../../Khai%20niem/FET_lam_khoa.html" class="wiki" data-id="Khai niem/FET_lam_khoa">khóa tương tự</a>: đóng ($r_{\text{on}} = |V_{P}|/(2I_{DSS})$) khi $V_{GS} \approx 0\text{ V}$ (tài liệu ghi nhầm "$V_{GS} &gt; 0$") và mở khi $V_{GS} &lt; V_{P}$. Trên <strong><code>A4-2</code> (nối tiếp)</strong>, khi <code>V</code> $= -12\text{ V}$ (<code>J1</code> mở) hoặc <code>CTRL</code> âm (<code>D1</code> dẫn), <code>T1</code> ngắt nên $R_{3}$ kéo <code>OUT C</code> về $0\text{ V}$; khi đóng <code>J1</code> và <code>CTRL</code> dương (<code>D1</code> khóa), $R_{2}$ giữ $V_{GS} = 0$ để <code>T1</code> truyền qua chia áp $R_{3}/(R_{1} + r_{\text{on}} + R_{3})$. Trên <strong><code>A4-3</code> (song song)</strong>, khi <code>CTRL</code> âm (<code>T1</code> ngắt), tín hiệu qua $R_{1}$ ra thẳng <code>OUTC</code>; khi <code>CTRL</code> dương (<code>T1</code> dẫn), <code>T1</code> rẽ dòng xuống đất còn mức dư $V_{\text{in}}r_{\text{on}}/(R_{1} + r_{\text{on}})$. Nối đất <code>IN A</code>, <code>A4-2</code> có bậc thế đế qua $R_{2}$–$R_{3}$ kèm gai; <code>A4-3</code> chỉ có gai qua $C_{gd}$.</p>
+<h3>3.2 Vai trò linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Vai trò</th>
+<th>Bỏ đi hoặc thay đổi thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code> (<code>2SK30A</code>)</td>
+<td>Khóa nối tiếp (<code>A4-2</code>) hoặc khóa rẽ xuống <code>GND</code> (<code>A4-3</code>)</td>
+<td>Đứt/chập <code>T1</code>: <code>A4-2</code> mất dẫn hoặc thông luôn; <code>A4-3</code> hết băm xung</td>
+</tr>
+<tr>
+<td>$R_{1}$ ($2{,}2\text{ k}\Omega$ / $6{,}8\text{ k}\Omega$)</td>
+<td>Hạn dòng giữ vùng ohmic; chia áp với tải (<code>A4-2</code>) hoặc $r_{\text{on}}$ (<code>A4-3</code>)</td>
+<td>Chập $R_{1}$ trên <code>A4-3</code>: nguồn vào ngắn thẳng vào <code>T1</code>, không kéo thấp được</td>
+</tr>
+<tr>
+<td>$R_{3}$ ($1{,}5\text{ k}\Omega$, <code>A4-2</code>)</td>
+<td>Tải cố định kéo <code>OUT C</code> về $0\text{ V}$ khi ngắt</td>
+<td>Đứt $R_{3}$: khóa đóng vọt lên $0{,}997\,V_{\text{in}}$ và thế đế điện dung tăng</td>
+</tr>
+<tr>
+<td>$R_{2}$ ($10\text{ k}\Omega$), <code>J1</code> (<code>A4-2</code>)</td>
+<td>Nối <code>G</code> theo <code>S</code> ($V_{GS} = 0$) khi đóng <code>J1</code>, hoặc đưa <code>-12V</code> khi mở</td>
+<td>Đóng <code>J1</code> khi <code>V</code> nối <code>-12V</code>: ghim <code>OUT C</code> ở $-12\text{ V}$. Mở cả hai: cổng trôi</td>
+</tr>
+<tr>
+<td><code>D1</code> (<code>1N4148</code>)</td>
+<td>Cho xung âm <code>CTRL</code> kéo <code>G</code> ngắt <code>T1</code>, chặn xung dương giữ $V_{GS} \approx 0$</td>
+<td>Nối tắt <code>D1</code>: xung dương <code>CTRL</code> làm cổng dẫn thuận, tràn sang lối ra</td>
+</tr>
+<tr>
+<td>$C_{1}$ ($0{,}1\ \mu\text{F}$)</td>
+<td>Tụ tăng tốc song song <code>D1</code>, truyền nhanh sườn xung $1\text{ kHz}$</td>
+<td>Hở $C_{1}$: chuyển mạch chậm hơn và mất tự dịch mức với xung đơn cực</td>
+</tr>
+<tr>
+<td><code>D2</code> (<code>1N4148</code>)</td>
+<td>Diode bảo vệ cực cổng giữa <code>G</code> và <code>GND</code></td>
+<td>Nếu cathode ở <code>G</code> (như hình in bo): kẹp $V_{G} \approx -0{,}7\text{ V}$, khóa không ngắt hết</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tín hiệu thu được</h3>
+<p>Với mẫu $I_{DSS} = 3{,}00\text{ mA}$, $V_{P} = -2{,}50\text{ V}$ ($r_{\text{on}} = 416{,}7\ \Omega$): <code>A4-2</code> ngắt về $0{,}00\text{ V}$ và truyền $0{,}364\,V_{\text{in}}$; <code>A4-3</code> ngược pha <code>CTRL</code>, chuyển giữa $0{,}993\,V_{\text{in}}$ và $0{,}058\,V_{\text{in}}$:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo ($4{,}0\text{ V}$ / <code>~9V</code>)</th>
+<th>Nối tiếp <code>A4-2</code></th>
+<th>Song song <code>A4-3</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DC $4{,}0\text{ V}$ mở / đóng</td>
+<td>$0{,}00\text{ V}$ / $1{,}46\text{ V}$</td>
+<td>$3{,}97\text{ V}$ / $0{,}231\text{ V}$</td>
+</tr>
+<tr>
+<td>Nối đất <code>IN A</code> (thế đế)</td>
+<td>Bậc $-0{,}561\text{ V}$ ($\pm 5\text{ V}$) + gai</td>
+<td>Chỉ gai nhọn sườn xung</td>
+</tr>
+<tr>
+<td>AC <code>~9V</code> băm $1\text{ kHz}$</td>
+<td>Bao $\pm 4{,}64\text{ V}$; <code>V = -12V</code> lọt $-1{,}18\text{ V}$</td>
+<td>Dương $+12{,}64\text{ V}$; âm méo dưới $-1{,}80\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Đặc tuyến DC và dạng sóng đóng cắt AC trên A4-2" src="hinh/A4-2_dang_song.svg" /></p>
+<p><img alt="Dạng sóng đóng cắt và quan hệ biên độ Bảng A4-B6 trên A4-3" src="hinh/A4-3_dang_song.svg" /></p>
+<h3>3.4 Công thức viết lên giấy</h3>
+<ul>
+<li>Trở kênh đóng và điều kiện mở khóa: $r_{\text{on}} = \dfrac{|V_{P}|}{2I_{DSS}}$, khóa ngắt khi $V_{G} &lt; V_{\min} - |V_{P}|$ ($V_{\min}$: mức thấp nhất của tín hiệu vào).</li>
+<li>Khóa nối tiếp <code>A4-2</code>: $V_{\text{out,đóng}} = V_{\text{in}}\dfrac{R_{3}}{R_{1} + r_{\text{on}} + R_{3}}$, $V_{\text{out,mở}} \approx 0$; thế đế trở <code>J1</code>: $V_{\text{đế}} = V_{G}\dfrac{R_{3}}{R_{2} + R_{3}}$.</li>
+<li>Khóa song song <code>A4-3</code>: $V_{\text{out,mở}} = V_{\text{in}}\dfrac{R_{\text{osc}}}{R_{1} + R_{\text{osc}}}$, $V_{\text{out,đóng}} \approx V_{\text{in}}\dfrac{r_{\text{on}}}{R_{1} + r_{\text{on}}}$ ($R_{\text{osc}}$: trở vào dao động ký).</li>
+</ul>
+<h2>4. c) Câu hỏi thêm của cán bộ</h2><p class="goi-y">Tự trả lời trước, rồi bấm vào câu hỏi để xem đáp án.</p>
+<details class="hoi"><summary>Tài liệu lý thuyết ghi khóa JFET đóng khi "$V_{GS} &gt; 0$" — phát biểu này có chính xác không?</summary><div class="dap">
+<p>Chính xác về mặt vật lý phải là <strong>$V_{GS} \approx 0\text{ V}$</strong> (không vượt quá khoảng $+0{,}5\text{ V}$). Ngay tại $V_{GS} = 0\text{ V}$, kênh N-JFET đã mở rộng tối đa; nếu đặt $V_{GS} &gt; +0{,}6\text{ V}$, tiếp giáp p-n cổng–kênh dẫn thuận làm dòng điều khiển chảy sang đường tín hiệu và phá hỏng tính cách ly của khóa.</p>
+<p><strong>Từ khóa:</strong> $V_{GS} \approx 0\text{ V}$, không vượt $+0{,}5\text{ V}$, diode <code>D1</code> chặn xung dương.</p>
+</div></details><details class="hoi"><summary>Vì sao trên <code>A4-2</code> khi khóa đóng (<code>J1</code> nối), $V_{\text{out}}$ chỉ đạt khoảng $36{,}4\%$ của $V_{\text{in}}$ chứ không gần bằng $V_{\text{in}}$?</summary><div class="dap">
+<p>Trên bo <code>A4-2</code>, điện trở tải $R_{3} = 1{,}5\text{ k}\Omega$ hàn cố định từ <code>OUT C</code> xuống <code>GND</code>. Khi <code>T1</code> đóng, $R_{1} = 2{,}2\text{ k}\Omega$, $r_{\text{on}} \approx 417\ \Omega$ và $R_{3} = 1{,}5\text{ k}\Omega$ tạo thành bộ chia áp chỉ đưa ra tỉ lệ $\frac{1{,}5}{2{,}2 + 0{,}42 + 1{,}5} = 0{,}3644$ ($36{,}4\%$ của $V_{\text{in}}$).</p>
+<p><strong>Từ khóa:</strong> tải cố định $R_{3} = 1{,}5\text{ k}\Omega$, bộ chia áp $R_{3}/(R_{1} + r_{\text{on}} + R_{3})$.</p>
+</div></details><details class="hoi"><summary>"Thế đế truyền qua" (pedestal) khi nối đất <code>IN A</code> sinh ra từ đâu và khác nhau thế nào giữa <code>A4-2</code> với <code>A4-3</code>?</summary><div class="dap">
+<p>Trên <code>A4-2</code> khi đóng <code>J1</code>, <code>CTRL</code> âm vừa tạo một <strong>bậc áp vuông âm</strong> suốt nửa chu kỳ khóa mở qua cầu phân áp $R_{2}$–$R_{3}$ ($0{,}1304\,V_{G}$), vừa phun gai nhọn qua $C_{gs}, C_{gd}$ và $C_{1}$. Trên <code>A4-3</code> không có nhánh điện trở nối <code>G</code> với <code>OUTC</code>, nên khi nối đất <code>IN A</code> chỉ xuất hiện các gai nhọn hẹp hai cực tính ở hai sườn xung <code>CTRL</code> do $C_{gd}$ xả qua $R_{1} = 6{,}8\text{ k}\Omega$.</p>
+<p><strong>Từ khóa:</strong> phân áp $R_{2}$–$R_{3}$ qua <code>J1</code> (<code>A4-2</code>), gai điện dung $C_{gd}$ (<code>A4-3</code>).</p>
+</div></details><details class="hoi"><summary>Vì sao khi cấp AC <code>~9V</code> trên <code>A4-2</code> với <code>V</code> $= -12\text{ V}$ vẫn có chỏm âm lọt ra, còn trên <code>A4-3</code> bán kỳ âm bị méo?</summary><div class="dap">
+<p>Nguồn <code>~9V</code> hiệu dụng có biên độ đỉnh $\pm 12{,}73\text{ V}$. Trên <code>A4-2</code> khi $V_{G} = -12{,}0\text{ V}$ và $|V_{P}| = 2{,}50\text{ V}$, khóa chỉ ngắt khi $v_{\text{in}} &gt; -9{,}50\text{ V}$, nên phần đáy âm sâu tới $-12{,}73\text{ V}$ lọt ra chỏm âm $-1{,}18\text{ V}$. Trên <code>A4-3</code> khi <code>CTRL</code> giữ $V_{G} = -4{,}30\text{ V}$, ngay khi $v_{\text{in}} &lt; -1{,}80\text{ V}$ thì cực <code>D</code> âm hơn <code>S</code>, hai cực hoán đổi vai trò làm <code>T1</code> mở dẫn lại và cắt méo bán kỳ âm.</p>
+<p><strong>Từ khóa:</strong> đỉnh $\pm 12{,}73\text{ V}$, ngưỡng $V_{G} - V_{P}$, hoán đổi <code>D</code>–<code>S</code>.</p>
+</div></details><details class="hoi"><summary>Vai trò của jumper <code>J1</code> trên <code>A4-2</code> là gì? Vì sao không nối thẳng đầu phải $R_{2}$ xuống <code>GND</code>?</summary><div class="dap">
+<p><code>J1</code> nối $R_{2} = 10\text{ k}\Omega$ từ <code>G</code> tới cực nguồn <code>S</code> (<code>OUT C</code>) để $V_{G}$ bám theo $V_{S}$ giữ $V_{GS} = 0\text{ V}$ trên toàn dải tín hiệu. Nếu nối $R_{2}$ xuống <code>GND</code> ($V_{G} = 0\text{ V}$), khi $V_{\text{in}} = +5{,}0\text{ V}$ nâng $V_{S}$ lên dương thì $V_{GS} = -V_{S}$ sẽ tự bóp kín kênh dẫn gây méo; lưu ý không bao giờ đóng <code>J1</code> khi <code>V</code> đang cắm <code>-12V</code> vì sẽ nối thẳng <code>-12V</code> vào <code>OUT C</code> và $R_{3}$ (dòng $8{,}0\text{ mA}$).</p>
+<p><strong>Từ khóa:</strong> nối cổng theo nguồn, giữ $V_{GS} = 0$, cấm đóng <code>J1</code> cùng <code>V = -12V</code>.</p>
+</div></details><details class="hoi"><summary>Nếu nối tắt <code>D1</code>, tháo $C_{1} = 0{,}1\ \mu\text{F}$, hoặc <code>D2</code> lắp theo chiều cathode ở <code>G</code> thì mạch thế nào?</summary><div class="dap">
+<p>Nối tắt <code>D1</code> làm bán kỳ dương <code>CTRL</code> đi thẳng vào <code>G</code>, phân cực thuận tiếp giáp cổng–kênh và tràn sang <code>OUT</code>. Tháo $C_{1}$ làm sườn chuyển mạch chậm hơn và mất tác dụng dịch mức nếu <code>CTRL</code> là xung đơn cực dương. Nếu <code>D2</code> hàn đúng chiều cathode ở <code>G</code> (như hình in mặt bo <code>A4-2</code>/<code>A4-3</code>), <code>D2</code> dẫn kẹp $V_{G} \approx -0{,}70\text{ V}$ ở bán kỳ âm khiến khóa không ngắt hết mẫu <code>2SK30A</code> có $|V_{P}| &gt; 0{,}7\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> <code>D1</code> chặn xung dương, $C_{1}$ tăng tốc, <code>D2</code> kẹp $-0{,}70\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Vì sao trên <code>A4-3</code> chọn $R_{1} = 6{,}8\text{ k}\Omega$ lớn gấp ba lần $R_{1} = 2{,}2\text{ k}\Omega$ của <code>A4-2</code>, và điều gì xảy ra nếu đứt $R_{3}$ trên <code>A4-2</code>?</summary><div class="dap">
+<p>Trên <code>A4-3</code>, áp dư lúc đóng tỉ lệ với $r_{\text{on}}/(R_{1} + r_{\text{on}})$: nếu dùng $2{,}2\text{ k}\Omega$ mức dư còn tới $15{,}9\%$, tăng $R_{1}$ lên $6{,}8\text{ k}\Omega$ kéo mức dư xuống $5{,}8\%$ mà mức mở trên tải $1\text{ M}\Omega$ vẫn đạt $99{,}3\%$. Trên <code>A4-2</code>, nếu đứt $R_{3} = 1{,}5\text{ k}\Omega$, tải tăng lên $1\text{ M}\Omega$ khiến mức đóng vọt lên $0{,}997\,V_{\text{in}}$ còn sườn tắt chậm và gai thế đế lớn hơn.</p>
+<p><strong>Từ khóa:</strong> mức dư $r_{\text{on}}/(R_{1} + r_{\text{on}})$, giảm xuống $5{,}8\%$, đứt $R_{3}$.</p>
+</div></details><details class="hoi"><summary>Với $I_{DSS} = 3{,}00\text{ mA}$, $V_{P} = -2{,}50\text{ V}$ và $V_{\text{in}} = +4{,}0\text{ V}$, tính nhẩm $r_{\text{on}}$ và điện áp thấp dư trên <code>A4-3</code>?</summary><div class="dap">
+<p>Trở kênh đóng bằng $r_{\text{on}} = \frac{2{,}50}{2 \times 3{,}00\text{ mA}} = 416{,}7\ \Omega$. Trên <code>A4-3</code> với $R_{1} = 6{,}8\text{ k}\Omega$, tỉ số chia áp lúc khóa đóng khoảng $416{,}7 / (6800 + 416{,}7) = 0{,}0577$, nên với $V_{\text{in}} = 4{,}0\text{ V}$ mức thấp dư bằng $4{,}0 \times 0{,}0577 = 0{,}231\text{ V}$ (còn mức cao là $3{,}97\text{ V}$).</p>
+<p><strong>Từ khóa:</strong> $r_{\text{on}} = |V_{P}|/(2I_{DSS})$, chia áp $r_{\text{on}}/(R_{1} + r_{\text{on}})$, mức dư $0{,}231\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Tính nhẩm bậc thế đế thuần trở trên <code>A4-2</code> khi $R_{2} = 10\text{ k}\Omega$, $R_{3} = 1{,}5\text{ k}\Omega$ và điện áp cổng $V_{G} = -4{,}30\text{ V}$?</summary><div class="dap">
+<p>Khi khóa mở có <code>J1</code> đóng, dòng điều khiển chạy qua cầu $R_{2} = 10\text{ k}\Omega$ và $R_{3} = 1{,}5\text{ k}\Omega$ cho tỉ số $\frac{1{,}5}{10 + 1{,}5} = 0{,}1304$. Nhân với $V_{G} = -4{,}30\text{ V}$ (ứng với xung <code>CTRL</code> $\pm 5\text{ V}$ sụt $0{,}7\text{ V}$ qua <code>D1</code>), bậc thế đế âm đạt $-0{,}561\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> tỉ số $R_{3}/(R_{2} + R_{3}) = 0{,}1304$, thế đế $-0{,}561\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Vì sao phải đặt <code>CH1, CH2</code> ghép <code>DC</code> và đổi thang thời gian từ <code>5 ms/div</code> sang <code>0,5 ms/div</code> khi quan sát sóng băm <code>~9V</code>?</summary><div class="dap">
+<p>Ghép <code>DC</code> mới giữ đúng vạch tham chiếu $0\text{ V}$ để phân biệt mức tắt $0{,}00\text{ V}$, mức dư $+0{,}231\text{ V}$ và bậc thế đế âm $-0{,}561\text{ V}$ (ghép <code>AC</code> dịch xung cân đối quanh $0\text{ V}$ làm mất thông tin mức DC). Khi băm sóng <code>~9V</code> ($50\text{ Hz}$, chu kỳ $20\text{ ms}$) bằng xung $1\text{ kHz}$ (chu kỳ $1\text{ ms}$), thang <code>5 ms/div</code> làm các xung dính đặc; giảm về <code>0,5 ms/div</code> ($2{,}00$ ô một chu kỳ băm) mới tách rõ từng xung.</p>
+<p><strong>Từ khóa:</strong> ghép <code>DC</code> đọc mức $0\text{ V}$, mức dư $0{,}231\text{ V}$, thang <code>0,5 ms/div</code>.</p>
+</div></details><details class="hoi"><summary>Trên <code>A4-3</code> thấy <code>OUTC</code> nằm lì ở mức thấp $\approx 0{,}23\text{ V}$ không lên xung, hoặc trên <code>A4-2</code> <code>OUT C</code> bị ghim $-12\text{ V}$: kiểm tra gì?</summary><div class="dap">
+<p>Trên <code>A4-3</code>, mức thấp liên tục xảy ra khi quên nối <code>CTRL</code> (JFET thường dẫn nên luôn đóng), máy phát đang xuất xung đơn cực dương $0\text{–}5\text{ V}$ (không kéo cổng xuống âm), hoặc <code>D2</code> ghim $V_{G} \approx -0{,}7\text{ V}$ nên khóa không mở hết. Trên <code>A4-2</code>, <code>OUT C</code> bị ghim cứng $-12\text{ V}$ là do đang đóng <code>J1</code> trong khi vẫn nối chốt <code>V</code> tới <code>-12V</code> — phải rút ngay dây <code>-12V</code>.</p>
+<p><strong>Từ khóa:</strong> quên <code>CTRL</code>, xung đơn cực $0\text{–}5\text{ V}$, đóng <code>J1</code> cùng <code>V = -12V</code>.</p>
+</div></details><details class="hoi"><summary>So sánh ưu nhược điểm giữa khóa nối tiếp <code>A4-2</code> và khóa song song <code>A4-3</code>?</summary><div class="dap">
+<p>Khóa nối tiếp <code>A4-2</code> cho mức tắt sát $0{,}00\text{ V}$ tuyệt đối khi khóa mở (cách ly tốt), nhưng khi đóng chịu điện trở kênh $r_{\text{on}}$ nối tiếp và phải mắc <code>J1</code>–$R_{2}$ kéo thế cổng chạy theo $V_{S}$. Khóa song song <code>A4-3</code> có cực <code>S</code> nối đất nên mạch cổng đơn giản và truyền $99{,}3\%$ khi mở, nhưng khi đóng không kéo về $0\text{ V}$ tuyệt đối mà còn áp dư $5{,}8\%$.</p>
+<p><strong>Từ khóa:</strong> cách ly $0\text{ V}$ (<code>A4-2</code>), áp dư khi đóng (<code>A4-3</code>), cực nguồn nối đất.</p>
+</div></details><details class="hoi"><summary>Vì sao khóa tương tự cho tín hiệu xoay chiều dùng JFET <code>2SK30A</code> mà không dùng BJT hay MOSFET <code>BS170</code>?</summary><div class="dap">
+<p>BJT bão hòa luôn có điện áp lệch $V_{CE,\text{sat}}$ và không đối xứng hai chiều cho tín hiệu AC, trong khi kênh JFET là thanh bán dẫn thuần trở đi qua đúng gốc $(0\text{ V};\; 0\text{ mA})$. Với <code>BS170</code>, dù trở kênh chỉ $1{,}8\ \Omega$ cho tín hiệu DC dương (dư $0{,}026\%$ trên <code>A4-3</code>), nhưng diode ký sinh thân–máng hướng từ <code>S</code> lên <code>D</code> sẽ dẫn thuận ở toàn bộ bán kỳ âm ($v_{\text{in}} &lt; -0{,}7\text{ V}$) làm mất nửa sóng âm.</p>
+<p><strong>Từ khóa:</strong> không offset $V_{CE,\text{sat}}$, dẫn hai chiều, diode thân <code>BS170</code>.</p>
+</div></details><details class="hoi"><summary>Nhận diện cực tính vỏ thủy tinh <code>1N4148</code> (<code>D1, D2</code>) và thứ tự chân <code>2SK30A</code> thế nào? Trên <code>A4-2</code>/<code>A4-3</code> đảo <code>D</code> và <code>S</code> có được không?</summary><div class="dap">
+<p><code>1N4148</code> đóng vỏ thủy tinh DO-35 (chịu $V_{RRM} = 100\text{ V}$, $t_{rr} \le 4\text{ ns}$): đầu có vòng đai đen là <strong>cathode</strong>, đầu còn lại là <strong>anode</strong>; tránh bẻ gập chân sát vỏ thủy tinh giòn. <code>2SK30A</code> nhìn mặt vát từ trái sang phải là <strong><code>D – S – G</code></strong>; do kênh dẫn JFET tín hiệu nhỏ đối xứng nên <code>D</code> và <code>S</code> có thể dẫn hai chiều trong mạch khóa, nhưng chân <code>G</code> bắt buộc giữ đúng chân 3 bên phải.</p>
+<p><strong>Từ khóa:</strong> vòng đen cathode <code>1N4148</code>, <code>D – S – G</code>, kênh đối xứng hai chiều.</p>
+</div></details><details class="hoi"><summary>Nếu cấp xung điều khiển <code>CTRL</code> đơn cực dương $0 \dots +5\text{ V}$ (không có mức âm) thì <code>A4-2</code> hoặc <code>A4-3</code> có đóng mở được không?</summary><div class="dap">
+<p>Nếu <code>D2</code> bỏ trống hoặc hàn cathode ở <code>G</code>, xung đơn cực $0 \dots +5\text{ V}$ không làm <code>D1</code> dẫn để kéo <code>G</code> xuống âm nên khóa luôn đóng. Chỉ khi <code>D2</code> lắp hướng cathode xuống <code>GND</code> (anode ở <code>G</code>), tụ $C_{1} = 0{,}1\ \mu\text{F}$ cùng <code>D2</code> mới tạo thành mạch dịch mức âm kéo $V_{G}$ xuống $\approx -4{,}30\text{ V}$ ở mức $0\text{ V}$ của <code>CTRL</code>.</p>
+<p><strong>Từ khóa:</strong> xung đơn cực $0\text{–}5\text{ V}$, mạch dịch mức $C_{1}$–<code>D2</code>, $V_{G} \approx -4{,}30\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Khi tăng tần số xung <code>CTRL</code> lên $500\text{ kHz}$ trên <code>A4-3</code>, vì sao sườn lên (lúc khóa mở) lại cong tròn chậm hơn hẳn sườn xuống (lúc khóa đóng)?</summary><div class="dap">
+<p>Khi <code>T1</code> ngắt (sườn lên tại <code>OUTC</code>), điện dung tải $C_{\text{tải}}$ (~$100\text{ pF}$) phải nạp qua $R_{1} = 6{,}8\text{ k}\Omega$ với hằng số thời gian $R_{1}C_{\text{tải}} \approx 0{,}68\ \mu\text{s}$ (chiếm phần lớn nửa chu kỳ $1\ \mu\text{s}$). Ngược lại khi <code>T1</code> dẫn (sườn xuống), $C_{\text{tải}}$ xả nhanh qua nhánh song song $R_{1} \parallel r_{\text{on}}$ nhỏ hơn gần hai mươi lần nên sườn xuống dốc đứng hơn hẳn.</p>
+<p><strong>Từ khóa:</strong> hằng số thời gian sườn lên $0{,}68\ \mu\text{s}$, xả nhanh qua $r_{\text{on}}$.</p>
+</div></details><details class="hoi"><summary>Nếu trên bo lắp mẫu <code>2SK30A</code> có $|V_{P}| = 5{,}0\text{ V}$ (vẫn nằm trong dải $-0{,}4\text{–}-5{,}0\text{ V}$ của hãng) và điều khiển bằng <code>CTRL</code> $\pm 5\text{ V}$, khóa có ngắt được hoàn toàn không?</summary><div class="dap">
+<p>Không. Với <code>CTRL</code> $= -5{,}0\text{ V}$ sụt $0{,}70\text{ V}$ qua <code>D1</code>, điện áp đặt vào cổng chỉ đạt $V_{G} = -4{,}30\text{ V}$. Vì $V_{G} = -4{,}30\text{ V} &gt; V_{P} = -5{,}0\text{ V}$ ngay cả khi $V_{\text{in}} = 0\text{ V}$, kênh <code>T1</code> không bao giờ bị thắt kín hoàn toàn và vẫn rò tín hiệu ra lối ra.</p>
+<p><strong>Từ khóa:</strong> tán xạ $|V_{P}|$ tới $5{,}0\text{ V}$, $V_{G} = -4{,}30\text{ V} &gt; V_{P}$, khóa không ngắt hết.</p>
+</div></details><details class="hoi"><summary>Vì sao tài liệu quy định tín hiệu vào <code>IN A</code> phải có tần số thấp hơn nhiều tần số xung điều khiển <code>CTRL</code> (ví dụ $50\text{ Hz}$ so với $1\text{ kHz}$)?</summary><div class="dap">
+<p>Băm tín hiệu tương tự thực chất là phép lấy mẫu điều biên xung ở tần số $f_{\text{CTRL}}$ ($1\text{ kHz}$). Khi $f_{\text{in}} \ll f_{\text{CTRL}}$ (như $50\text{ Hz}$ có $20$ xung băm trong một chu kỳ), đường bao các lát xung tái hiện trung thực sóng vào; nếu $f_{\text{in}}$ tiến gần hoặc vượt $f_{\text{CTRL}}/2$ sẽ xảy ra hiện tượng chồng phổ (aliasing) làm biến dạng hoàn toàn đường bao.</p>
+<p><strong>Từ khóa:</strong> điều kiện $f_{\text{in}} \ll f_{\text{CTRL}}$, lấy mẫu, tránh chồng phổ (aliasing).</p>
+</div></details><h2>5. Lỗi hay gặp khi trả lời</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nói sai</th>
+<th>Nói đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Khóa JFET đóng khi $V_{GS} &gt; 0\text{ V}$"</td>
+<td>Khóa đóng khi $V_{GS} \approx 0\text{ V}$ (không vượt $+0{,}5\text{ V}$ để tránh dẫn thuận cổng–kênh)</td>
+</tr>
+<tr>
+<td>"Khóa song song <code>A4-3</code> kéo $V_{\text{out}}$ về đúng $0\text{ V}$ khi đóng"</td>
+<td>Còn áp dư $V_{\text{in}}\frac{r_{\text{on}}}{R_{1} + r_{\text{on}}}$ ($\approx 0{,}231\text{ V}$ ở $4{,}0\text{ V}$) vì $r_{\text{on}} &gt; 0$</td>
+</tr>
+<tr>
+<td>"Trên <code>A4-2</code> khóa đóng thì $V_{\text{out}} \approx V_{\text{in}}$"</td>
+<td>Do tải cố định $R_{3} = 1{,}5\text{ k}\Omega$ nối <code>OUT C</code> xuống đất nên chỉ đạt $0{,}364\,V_{\text{in}}$</td>
+</tr>
+<tr>
+<td>"Hai mạch <code>A4-2</code> và <code>A4-3</code> đóng mở cùng pha theo <code>CTRL</code>"</td>
+<td><code>CTRL</code> âm làm mở khóa (ngắt <code>T1</code>): <code>A4-2</code> ra $0\text{ V}$ còn <code>A4-3</code> ra mức cao $V_{\text{in}}$ (ngược pha nhau)</td>
+</tr>
+<tr>
+<td>"Thế đế truyền qua trên <code>A4-2</code> và <code>A4-3</code> giống hệt nhau"</td>
+<td><code>A4-2</code> có thêm bậc vuông âm qua $R_{2}$–$R_{3}$ (<code>J1</code> đóng); <code>A4-3</code> chỉ có gai nhọn qua $C_{gd}$</td>
+</tr>
+</tbody>
+</table></div></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

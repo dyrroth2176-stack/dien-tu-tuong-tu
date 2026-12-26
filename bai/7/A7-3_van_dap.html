@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A7-3 · Mạch dao động thạch anh 4 MHz</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A7-3</div><h1>A7-3 · Mạch dao động thạch anh 4 MHz</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b7/A7-3/ly_thuyet">A7-3 · Mạch dao động thạch anh 4 MHz</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<blockquote>
+<p><strong>Không có câu đề cương riêng:</strong> Tài liệu ôn tập không bố trí một câu thi tách biệt cho sơ đồ <code>A7-3</code>, tuy nhiên nội dung về độ ổn định tần số của thạch anh liên hệ trực tiếp với các câu hỏi dao động LC (<code>A7-1</code>, <code>A7-2</code> ở Câu 1, Câu 3-Bài 7) và mạch dao động dịch pha (<code>A7-5</code> ở <a href="A7-5_ly_thuyet.html" class="wiki" data-id="bai/7/A7-5_ly_thuyet">Câu 4-Bài 7</a>), đồng thời thường được cán bộ hỏi thêm khi so sánh ba họ dao động RC – LC – thạch anh.</p>
+</blockquote>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao mạch dao động thạch anh <code>A7-3</code> có độ ổn định tần số cao hơn hẳn mạch LC (<code>A7-1</code>, <code>A7-2</code>) và mạch RC (<code>A7-4</code>, <code>A7-5</code>)?</strong><ul>
+<li>Hệ số phẩm chất của tinh thể thạch anh đạt $Q = 10^{4}\text{–}10^{5}$, cao hơn khung LC khoảng $1000$ lần và hơn mạch RC hơn $10^{5}$ lần. Độ dốc đường pha $\frac{d\varphi}{d\omega}$ quanh tần số cộng hưởng tỉ lệ thuận với $Q$, nên khi transistor hoặc nguồn làm lệch pha $\Delta\varphi_{A}$, tần số chỉ cần dịch đi một phần cực nhỏ ($\frac{\Delta f}{f_{0}} \approx \frac{\Delta\varphi_{A}}{2Q} \sim 10^{-7}$) là bù lại đủ góc pha $2k\pi$.</li>
+<li><em>Từ khóa cần nói:</em> hệ số phẩm chất $Q = 10^{4}\text{–}10^{5}$, độ dốc pha dựng đứng, công thức $\Delta f / f_{0} \approx \Delta\varphi / (2Q)$.</li>
+</ul>
+</li>
+<li><strong>Thạch anh có mấy tần số cộng hưởng? Khe tần số nằm giữa hai tần số đó có tính chất điện kháng gì?</strong><ul>
+<li>Thạch anh có hai tần số cộng hưởng sát nhau: cộng hưởng nối tiếp $f_{q} = \frac{1}{2\pi\sqrt{L_{q}C_{q}}}$ (khi $Z_{q}$ nhỏ nhất gần $r_{q}$) và cộng hưởng song song $f_{p} \approx f_{q}(1 + \frac{C_{q}}{2C_{p}})$ (khi $Z_{q} \to \infty$). Trong khe hẹp $f_{q} &lt; f &lt; f_{p}$, điện kháng tương đương mang tính cảm kháng dương ($X_{q} &gt; 0$), còn ngoài khoảng này mang tính dung kháng.</li>
+<li><em>Từ khóa cần nói:</em> cộng hưởng nối tiếp $f_{q}$, cộng hưởng song song $f_{p}$, vùng cảm kháng giữa $[f_{q}, f_{p}]$.</li>
+</ul>
+</li>
+<li><strong>Trong sơ đồ bo <code>A7-3</code>, tinh thể <code>XT</code> nối thẳng từ collector về base mà không có biến áp đảo pha như hình lý thuyết 7.8; vậy điều kiện pha $360^{\circ}$ được thỏa mãn bằng cách nào?</strong><ul>
+<li>Tầng CE <code>T1</code> đóng góp $180^{\circ}$ đảo pha. Khi làm việc trong khe cảm kháng $[f_{q}, f_{p}]$, thạch anh đóng vai trò một phần tử cảm kháng kết hợp với điện dung vào $C_{\pi}$ tại base, điện dung ký sinh cực collector và dây đo tạo thành mạng dịch pha $\pi$ (cấu trúc Pierce) bổ sung góc dịch pha dương $180^{\circ}$ còn lại ở lân cận $4\text{ MHz}$.</li>
+<li><em>Từ khóa cần nói:</em> vùng cảm kháng $[f_{q}, f_{p}]$, điện dung ký sinh $C_{\pi}$ và $C_{\text{ra}}$, cơ chế dịch pha kiểu Pierce.</li>
+</ul>
+</li>
+<li><strong>Vì sao khi lấy tín hiệu ở chốt <code>OUT C</code> trên <code>A7-3</code> phải gạt dao động ký sang ghép <code>AC</code> và que <code>1:10</code>?</strong><ul>
+<li>Thứ nhất, <code>OUT C</code> nối thẳng vào collector của <code>T1</code> không qua tụ ghép nên có áp tĩnh DC $\approx +8{,}5\text{ V}$; ghép <code>AC</code> giữ sóng xoay chiều $4\text{ MHz}$ nằm giữa màn hình. Thứ hai, que <code>1:10</code> giảm điện dung đầu que xuống $\approx 12\text{ pF}$ thay vì $\approx 100\text{ pF}$ ở nấc <code>1:1</code>, tránh làm ngắn mạch cao tần tại collector.</li>
+<li><em>Từ khóa cần nói:</em> không có tụ chặn DC ở <code>OUT C</code>, áp tĩnh $+8{,}5\text{ V}$, dung kháng que đo ở $4\text{ MHz}$.</li>
+</ul>
+</li>
+<li><strong>Nếu tháo thạch anh <code>4 MHz</code> trên <code>A7-3</code> và thay bằng một điện trở $50\ \Omega$ (đúng bằng $r_{q}$), mạch có dao động ở $4\text{ MHz}$ nữa không?</strong><ul>
+<li>Không. Thay bằng điện trở thuần $50\ \Omega$ thì hồi tiếp từ collector về base ở mọi tần số đều thuần thực không đảo pha, cộng với phép đảo $180^{\circ}$ của tầng CE biến thành <strong>hồi tiếp âm</strong> toàn dải tần (tương tự điện trở hồi tiếp $R_{2}$ trên <a href="A7-5_ly_thuyet.html" class="wiki" data-id="bai/7/A7-5_ly_thuyet">mạch <code>A7-5</code></a>), không thể tự phát dao động sin.</li>
+<li><em>Từ khóa cần nói:</em> mất phần tử cảm kháng chọn tần, hồi tiếp âm thuần trở, tổng pha $180^{\circ}$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

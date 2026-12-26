@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<script>if (window.top !== window) document.documentElement.className = "nhung";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khuếch đại dùng FET (CS, CD, CG) — Thư viện Điện tử tương tự</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<header><button id="nut-ben" aria-label="Mở danh mục">☰</button><a class="logo" href="../thu_vien.html">Điện tử tương tự</a>
+<input id="tim" type="search" placeholder="Tìm khái niệm…" autocomplete="off"><div id="ket-qua"></div></header>
+<div class="khung"><aside id="ben"><nav><a class="muc-lon" href="../thu_vien.html">Thư viện</a><details open><summary>Khái niệm <span class='dem'>75</span></summary><ul><li><a href="../Khai%20niem/Anh_huong_nhiet_do_diode.html">Ảnh hưởng của nhiệt độ lên diode</a></li><li><a href="../Khai%20niem/BJT_lam_khoa.html">BJT làm khóa chuyển mạch điện tử</a></li><li><a href="../Khai%20niem/Bo_chia_ap.html">Bộ chia áp</a></li><li><a href="../Khai%20niem/Bo_cong.html">Bộ cộng điện áp (Mạch lấy tổng đại số)</a></li><li><a href="../Khai%20niem/Ghep_quang.html">Bộ ghép quang</a></li><li><a href="../Khai%20niem/Bo_logarit_ham_mu.html">Bộ lôgarit và hàm mũ</a></li><li><a href="../Khai%20niem/Bo_so_sanh.html">Bộ so sánh</a></li><li><a href="../Khai%20niem/Bo_tich_phan.html">Bộ tích phân</a></li><li><a href="../Khai%20niem/Bo_tru.html">Bộ trừ điện áp (Mạch khuếch đại hiệu)</a></li><li><a href="../Khai%20niem/Bo_vi_phan.html">Bộ vi phân</a></li><li><a href="../Khai%20niem/Chinh_luu.html">Chỉnh lưu</a></li><li><a href="../Khai%20niem/Cong_huong_LC.html">Cộng hưởng LC</a></li><li><a href="../Khai%20niem/Dac_tuyen_BJT.html">Đặc tuyến BJT</a></li><li><a href="../Khai%20niem/Dap_ung_tan_so.html">Đáp ứng tần số của bộ khuếch đại</a></li><li><a href="../Khai%20niem/Dat_ao.html">Đất ảo</a></li><li><a href="../Khai%20niem/Decibel.html">Decibel</a></li><li><a href="../Khai%20niem/Diem_lam_viec_duong_tai.html">Điểm làm việc và đường tải</a></li><li><a href="../Khai%20niem/Dien_tro_dong.html">Điện trở động của diode</a></li><li><a href="../Khai%20niem/Dieu_bien_AM.html">Điều biên AM</a></li><li><a href="../Khai%20niem/Dieu_khien_pha.html">Điều khiển pha</a></li><li><a href="../Khai%20niem/Dieu_kien_dao_dong.html">Điều kiện dao động</a></li><li><a href="../Khai%20niem/Dieu_tan_FM.html">Điều tần FM</a></li><li><a href="../Khai%20niem/Dinh_luat_Kirchhoff.html">Định luật Kirchhoff</a></li><li><a href="../Khai%20niem/Dinh_luat_Ohm.html">Định luật Ohm</a></li><li><a href="../Khai%20niem/LED.html">Diode phát quang (LED)</a></li><li><a href="../Khai%20niem/FET_lam_khoa.html">FET làm khóa tương tự</a></li><li><a href="../Khai%20niem/Ghep_tang.html">Ghép tầng trong bộ khuếch đại nhiều tầng</a></li><li><a href="../Khai%20niem/CMRR.html">Hệ số nén tín hiệu đồng pha (CMRR)</a></li><li><a href="../Khai%20niem/Hoi_tiep_am.html">Hồi tiếp âm trong mạch khuếch đại</a></li><li><a href="../Khai%20niem/Khuech_dai_CB.html">Khuếch đại Base chung (CB)</a></li><li><a href="../Khai%20niem/Khuech_dai_CC.html">Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</a></li><li><a href="../Khai%20niem/Khuech_dai_dao.html">Khuếch đại đảo dùng KĐTT</a></li><li><a href="../Khai%20niem/Khuech_dai_FET.html" class=hien>Khuếch đại dùng FET (CS, CD, CG)</a></li><li><a href="../Khai%20niem/Khuech_dai_CE.html">Khuếch đại Emitter chung (CE)</a></li><li><a href="../Khai%20niem/KD_khong_dao_va_lap_lai.html">Khuếch đại không đảo và bộ lặp lại điện thế</a></li><li><a href="../Khai%20niem/KDTT_ly_tuong.html">Khuếch đại thuật toán lý tưởng</a></li><li><a href="../Khai%20niem/Khuech_dai_vi_sai.html">Khuếch đại vi sai dùng BJT</a></li><li><a href="../Khai%20niem/Loc_RC_bac_mot.html">Lọc RC bậc một</a></li><li><a href="../Khai%20niem/Loc_tu_gon_song.html">Lọc tụ gợn sóng</a></li><li><a href="../Khai%20niem/Da_hai_doi.html">Mạch đa hài đợi</a></li><li><a href="../Khai%20niem/Da_hai_BJT.html">Mạch đa hài tự dao động dùng BJT</a></li><li><a href="../Khai%20niem/Da_hai_KDTT.html">Mạch đa hài tự dao động dùng KĐTT</a></li><li><a href="../Khai%20niem/Dao_dong_LC.html">Mạch dao động LC</a></li><li><a href="../Khai%20niem/Dao_dong_RC.html">Mạch dao động RC</a></li><li><a href="../Khai%20niem/Mach_dich_muc.html">Mạch dịch mức</a></li><li><a href="../Khai%20niem/Mach_dieu_bien.html">Mạch điều biên</a></li><li><a href="../Khai%20niem/Mach_han_che_bien_do.html">Mạch hạn chế biên độ</a></li><li><a href="../Khai%20niem/Xung_rang_cua.html">Mạch tạo xung răng cưa</a></li><li><a href="../Khai%20niem/Mach_tuong_duong_Thevenin.html">Mạch tương đương Thevenin</a></li><li><a href="../Khai%20niem/May_phat_ham.html">Máy phát hàm dùng KĐTT</a></li><li><a href="../Khai%20niem/Mo_hinh_gan_dung_diode.html">Mô hình gần đúng diode</a></li><li><a href="../Khai%20niem/Mo_hinh_tin_hieu_nho_BJT.html">Mô hình tín hiệu nhỏ BJT</a></li><li><a href="../Khai%20niem/Nguon_dong_guong_dong.html">Nguồn dòng và gương dòng BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_BJT.html">Nguyên lý BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_xep_chong.html">Nguyên lý xếp chồng</a></li><li><a href="../Khai%20niem/On_ap_Zener.html">Ổn áp dùng diode Zener</a></li><li><a href="../Khai%20niem/Phan_cuc_BJT.html">Phân cực BJT</a></li><li><a href="../Khai%20niem/Phuong_trinh_Shockley.html">Phương trình Shockley</a></li><li><a href="../Khai%20niem/Qua_do_RC.html">Quá độ RC</a></li><li><a href="../Khai%20niem/Sai_so_DC_KDTT.html">Sai số một chiều (DC) của KĐTT: Điện áp lệch và dòng phân cực</a></li><li><a href="../Khai%20niem/Tach_song_duong_bao.html">Tách sóng đường bao</a></li><li><a href="../Khai%20niem/Thach_anh.html">Thạch anh và mạch dao động thạch anh</a></li><li><a href="../Khai%20niem/Thoi_gian_phuc_hoi_nguoc.html">Thời gian phục hồi ngược</a></li><li><a href="../Khai%20niem/Thyristor.html">Thyristor (SCR)</a></li><li><a href="../Khai%20niem/Tich_he_so_dai_thong.html">Tích hệ số khuếch đại – dải thông (GBW)</a></li><li><a href="../Khai%20niem/Tiep_giap_pn.html">Tiếp giáp p-n</a></li><li><a href="../Khai%20niem/Toc_do_bien_thien.html">Tốc độ biến thiên cực đại (Slew Rate)</a></li><li><a href="../Khai%20niem/MOSFET.html">Transistor trường cực cổng cách ly (MOSFET)</a></li><li><a href="../Khai%20niem/JFET.html">Transistor trường tiếp giáp (JFET)</a></li><li><a href="../Khai%20niem/Tri_hieu_dung_va_trung_binh.html">Trị hiệu dụng và giá trị trung bình</a></li><li><a href="../Khai%20niem/Triac.html">Triac</a></li><li><a href="../Khai%20niem/Trigger_Schmitt.html">Trigger Schmitt</a></li><li><a href="../Khai%20niem/Tro_khang_xoay_chieu.html">Trở kháng xoay chiều</a></li><li><a href="../Khai%20niem/Tu_dien_va_cuon_cam.html">Tụ điện và cuộn cảm</a></li><li><a href="../Khai%20niem/IC_555.html">Vi mạch định thời IC 555</a></li></ul></details><details><summary>Linh kiện <span class='dem'>17</span></summary><ul><li><a href="../Linh%20kien/1N4001.html">1N4001 — Diode chỉnh lưu tiếp mặt Silic công dụng chung</a></li><li><a href="../Linh%20kien/1N4007.html">1N4007 — Diode chỉnh lưu tiếp mặt Silic điện áp ngược cao</a></li><li><a href="../Linh%20kien/1N4148.html">1N4148 — Diode chuyển mạch nhanh tín hiệu nhỏ Silic</a></li><li><a href="../Linh%20kien/2SA1015.html">2SA1015 — Transistor lưỡng cực BJT loại PNP tần số âm tần</a></li><li><a href="../Linh%20kien/2SC1815.html">2SC1815 — Transistor lưỡng cực BJT loại NPN tần số âm tần</a></li><li><a href="../Linh%20kien/2SC535.html">2SC535 — Transistor lưỡng cực BJT loại NPN cao tần VHF</a></li><li><a href="../Linh%20kien/2SC828.html">2SC828 — Transistor lưỡng cực BJT loại NPN tín hiệu nhỏ và chuyển mạch</a></li><li><a href="../Linh%20kien/2SD468.html">2SD468 — Transistor lưỡng cực BJT loại NPN khuếch đại công suất tần số thấp</a></li><li><a href="../Linh%20kien/2SK30A.html">2SK30A — Transistor trường tiếp giáp N-JFET tín hiệu nhỏ tạp âm thấp</a></li><li><a href="../Linh%20kien/4N35.html">4N35 — Vi mạch ghép quang LED hồng ngoại – Phototransistor NPN</a></li><li><a href="../Linh%20kien/BS170.html">BS170 — Transistor trường N-MOSFET kênh cảm ứng tín hiệu nhỏ</a></li><li><a href="../Linh%20kien/BT136.html">BT136 — Triac cổng nhạy 4 góc phần tư 4 A</a></li><li><a href="../Linh%20kien/BT151.html">BT151 — Thyristor (SCR) công suất trung bình 12 A</a></li><li><a href="../Linh%20kien/BZX55C8V2.html">BZX55C8V2 — Diode Zener ổn áp 8,2 V – 500 mW</a></li><li><a href="../Linh%20kien/LM311.html">LM311 — Vi mạch so sánh điện áp vi sai chuyên dụng</a></li><li><a href="../Linh%20kien/LM555.html">LM555 — Vi mạch định thời đa năng (Timer 555)</a></li><li><a href="../Linh%20kien/LM741.html">LM741 — Bộ khuếch đại thuật toán đa dụng</a></li></ul></details><a class="muc-lon" href="../index.html#/bai">Bài học</a><ul class="bai"><li><a href="../index.html#/bai/1">Bài 1</a></li><li><a href="../index.html#/bai/2">Bài 2</a></li><li><a href="../index.html#/bai/3">Bài 3</a></li><li><a href="../index.html#/bai/4">Bài 4</a></li><li><a href="../index.html#/bai/5">Bài 5</a></li><li><a href="../index.html#/bai/6">Bài 6</a></li><li><a href="../index.html#/bai/7">Bài 7</a></li><li><a href="../index.html#/bai/8">Bài 8</a></li><li><a href="../index.html#/bai/9">Bài 9</a></li><li><a href="../index.html#/bai/10">Bài 10</a></li></ul></nav></aside><main><article><h1>Khuếch đại dùng FET (CS, CD, CG)</h1>
+<blockquote>
+<p><strong>Khuếch đại dùng FET</strong> khai thác sự biến thiên dòng kênh dẫn $I_{D}$ theo điện áp cổng–nguồn $V_{GS}$ trong vùng bão hòa (thắt kênh) để biến một dao động điện áp nhỏ ở đầu vào thành tín hiệu lớn hơn hoặc có trở kháng phù hợp hơn ở đầu ra. Thước đo trung tâm quyết định khả năng khuếch đại của mọi tầng FET là <strong>độ hỗ dẫn $g_{m}$</strong> — độ dốc tiếp tuyến của đặc tuyến truyền đạt tại điểm làm việc tĩnh $Q$. Ghi chú này thống nhất toàn bộ bốn mảng mạch khuếch đại của Bài 4 trên bo <code>AE-104</code>: nguồn chung (<code>A4-1</code> dùng <a href="JFET.html" class="wiki" data-id="Khai niem/JFET">JFET</a>, <code>A4-4</code> dùng <a href="MOSFET.html" class="wiki" data-id="Khai niem/MOSFET">MOSFET</a>), máng chung (<code>A4-5</code>) và cổng chung (<code>A4-6</code>), trực tiếp trả lời Câu 1, 2 và 4 của Bài 4 trong đề cương vấn đáp.</p>
+</blockquote>
+<div class="math-khoi">$$
+\boxed{\;g_{m} = \left.\frac{\partial I_{D}}{\partial V_{GS}}\right|_{Q} = \begin{cases} g_{m0}\!\left(1 - \dfrac{V_{GS}}{V_{P}}\right), &amp; g_{m0} = -\dfrac{2\,I_{DSS}}{V_{P}} &amp; (\text{JFET / D-MOSFET}) \\[8pt] k_{n}\,(V_{GS} - V_{\text{th}}) = \sqrt{2\,k_{n}\,I_{D}} = \dfrac{2\,I_{D}}{V_{GS} - V_{\text{th}}} &amp; &amp; (\text{E-MOSFET}) \end{cases}\;}
+$$</div>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu</th>
+<th>Ý nghĩa</th>
+<th>Đơn vị</th>
+<th>Giá trị gặp trong bài</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$g_{m}$</td>
+<td>Hỗ dẫn (transconductance) tín hiệu nhỏ tại điểm làm việc $Q$</td>
+<td>$\text{S}, \text{mS}$ ($\text{mA/V}$)</td>
+<td><code>2SK30A</code> &amp; <code>BS170</code> ở $1\text{–}2\text{ mA}$: $1{,}5\text{–}4{,}0\text{ mS}$</td>
+</tr>
+<tr>
+<td>$g_{m0}$</td>
+<td>Hỗ dẫn cực đại của JFET tại $V_{GS} = 0\text{ V}$</td>
+<td>$\text{mS}$</td>
+<td><code>2SK30A</code> (Toshiba): $\ge 1{,}2\text{ mS}$ (điển hình $2\text{–}4\text{ mS}$)</td>
+</tr>
+<tr>
+<td>$r_{d}$</td>
+<td>Điện trở động đầu ra cực máng–nguồn ($1/\lambda I_{D}$)</td>
+<td>$\text{k}\Omega$</td>
+<td>$50\text{–}200\text{ k}\Omega$ (thường $\gg R_{D}$)</td>
+</tr>
+<tr>
+<td>$R_{D}, R_{S}$</td>
+<td>Điện trở tải xoay chiều ở nhánh máng và nhánh nguồn</td>
+<td>$\Omega, \text{k}\Omega$</td>
+<td><code>A4-1, A4-4</code>: biến trở $0{,}1\text{–}10{,}1\text{ k}\Omega$; <code>A4-5</code>: $2\text{ k}\Omega$; <code>A4-6</code>: $1{,}2\text{ k}\Omega$</td>
+</tr>
+<tr>
+<td>$A_{v}, R_{\text{in}}, R_{\text{out}}$</td>
+<td>Hệ số khuếch đại điện áp, tổng trở vào và tổng trở ra của tầng</td>
+<td>lần, $\Omega, \text{k}\Omega$</td>
+<td>CS: $|A_{v}| \sim 3\text{–}15$; CD: $A_{v} \sim 0{,}7\text{–}0{,}9$; CG: $A_{v} \sim +2\text{–}5$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>1. Hình dung vật lý</h2>
+<p>Hãy hình dung transistor FET trong vùng bão hòa như <strong>một chiếc van nước điều khiển bằng tay gạt không ma sát</strong>:</p>
+<ul>
+<li>Góc xoay của tay gạt là điện áp $v_{gs}$: vì cực cổng cách điện (MOSFET) hoặc phân cực ngược (JFET), tay gạt nhẹ bẫng, gần như <strong>không tốn lực đẩy dòng điện đầu vào</strong> ($i_{g} = 0$).</li>
+<li>Mỗi milivôn nhích nhẹ tay gạt $\Delta V_{GS}$ sẽ làm lưu lượng nước qua ống máng thay đổi một lượng $\Delta I_{D} = g_{m}\,\Delta V_{GS}$. Như vậy <strong>độ hỗ dẫn $g_{m}$ chính là "độ nhạy cơ khí" của van</strong> (tính bằng bao nhiêu $\text{mA}$ dòng máng đổi lấy $1\text{ V}$ áp cổng). Nhìn trên đồ thị Hình 1a của ghi chú <a href="JFET.html" class="wiki" data-id="Khai niem/JFET">JFET</a>, vì đường truyền đạt $I_{D}(V_{GS})$ uốn cong dạng parabol chứ không thẳng, nên <strong>điểm làm việc $Q$ dịch lên vùng dòng $I_{D}$ càng cao thì tiếp tuyến càng dốc ($g_{m}$ càng lớn)</strong>; ngược lại nếu đặt $Q$ sát ngưỡng khóa kênh ($I_{D} \to 0$), đường cong nằm bẹt ra làm $g_{m} \to 0$ và mạch mất sạch khả năng khuếch đại!</li>
+<li>Ba kiểu mắc mạch đơn giản là ba cách chọn cực nào của chiếc van đứng yên làm mốc đất xoay chiều:<ol>
+<li><strong>Nguồn chung (CS):</strong> Giữ cố định chân nguồn <code>S</code>, lắc tay gạt <code>G</code> và hứng áp biến thiên trên trở tải máng <code>D</code> $\implies$ khuếch đại áp mạnh và <strong>đảo pha</strong>.</li>
+<li><strong>Máng chung (CD — lặp cực nguồn):</strong> Giữ cố định đầu máng <code>D</code> ở <code>+12V</code>, lắc tay gạt <code>G</code> thì chân nguồn <code>S</code> tự động chạy đuổi sát theo tay gạt $\implies$ độ lợi áp xấp xỉ $+1$, <strong>trở vào cực cao – trở ra nhỏ</strong> làm tầng đệm.</li>
+<li><strong>Cổng chung (CG):</strong> Giữ cố định tay gạt <code>G</code>, bơm tín hiệu thẳng vào chân nguồn <code>S</code> (như đẩy ngược đáy van) và lấy áp ra ở đầu máng <code>D</code> $\implies$ trở vào rất nhỏ, khuếch đại áp <strong>cùng pha</strong> và không bị điện dung hồi tiếp cổng–máng cản trở ở cao tần.</li>
+</ol>
+</li>
+</ul>
+<h2>2. Thiết lập</h2>
+<p><strong>Bước 1 — Suy dẫn công thức độ hỗ dẫn $g_{m}$ từ đạo hàm đặc tuyến tĩnh.</strong>
+Khi chồng một tín hiệu xoay chiều biên độ nhỏ $v_{gs}$ lên điện áp phân cực tĩnh $V_{GSQ}$ (theo <a href="Nguyen_ly_xep_chong.html" class="wiki" data-id="Khai niem/Nguyen_ly_xep_chong">nguyên lý xếp chồng</a> tuyến tính hóa quanh điểm $Q$), khai triển bậc nhất dòng tổng $i_{D} = I_{DQ} + i_{d}$ cho $i_{d} \approx g_{m}\,v_{gs}$ với $g_{m} = \left.\frac{\partial I_{D}}{\partial V_{GS}}\right|_{Q}$:</p>
+<ol>
+<li><strong>Đối với JFET (và D-MOSFET):</strong> Đạo hàm $I_{D} = I_{DSS}\left(1 - \frac{V_{GS}}{V_{P}}\right)^{2}$ theo $V_{GS}$:
+   <div class="math-khoi">$$
+   g_{m} = 2\,I_{DSS}\left(1 - \frac{V_{GS}}{V_{P}}\right)\!\left(-\frac{1}{V_{P}}\right) = g_{m0}\left(1 - \frac{V_{GS}}{V_{P}}\right) = g_{m0}\sqrt{\frac{I_{D}}{I_{DSS}}}, \qquad g_{m0} = -\frac{2\,I_{DSS}}{V_{P}} = \frac{2\,I_{DSS}}{|V_{P}|} \tag{1}
+   $$</div>
+   <em>(Kiểm tra dấu: với JFET kênh N như <code>2SK30A</code>, $V_{P} &lt; 0$ nên dấu trừ phía trước biến $g_{m0} &gt; 0$; khi $V_{GS}$ càng âm tiến về $V_{P}$ thì nhân tử $(1 - V_{GS}/V_{P})$ giảm tuyến tính từ $1$ về $0$).</em></li>
+<li><strong>Đối với E-MOSFET:</strong> Đạo hàm $I_{D} = \frac{1}{2}k_{n}(V_{GS} - V_{\text{th}})^{2}$ theo $V_{GS}$, rồi rút $(V_{GS} - V_{\text{th}}) = \sqrt{2I_{D}/k_{n}}$ để thu được bộ ba biểu thức tương đương (khớp trang 58 slide Bài 4):
+   <div class="math-khoi">$$
+   g_{m} = k_{n}\,(V_{GS} - V_{\text{th}}) = \sqrt{2\,k_{n}\,I_{D}} = \frac{2\,I_{D}}{V_{GS} - V_{\text{th}}} \tag{2}
+   $$</div></li>
+</ol>
+<p><strong>Bước 2 — Giải mạch tương đương tín hiệu nhỏ cho sơ đồ Nguồn chung CS (<code>A4-1</code>, <code>A4-4</code>).</strong>
+Ở tần số âm tần trung bình ($1\text{ kHz}$), coi các tụ ghép $C_{1}$ ngắn mạch xoay chiều và thanh nguồn một chiều <code>+12V</code> nối đất xoay chiều. Cực nguồn nối đất ($v_{s} = 0 \implies v_{gs} = v_{\text{in}}$). Vì $i_{g} = 0$, tổng trở vào chỉ do mạng điện trở phân cực ngoài quyết định: $R_{\text{in}} = R_{3}$ (trên <code>A4-1</code>) hoặc $R_{\text{in}} = R_{1} \parallel R_{2}$ (trên <code>A4-4</code>). Tại cực máng, nguồn dòng $g_{m}v_{gs}$ hút dòng từ nút ra xuống đất qua $R_{D} \parallel r_{d}$; theo <a href="Dinh_luat_Ohm.html" class="wiki" data-id="Khai niem/Dinh_luat_Ohm">định luật Ohm</a>:</p>
+<div class="math-khoi">$$
+v_{\text{out}} = -i_{d}\,(R_{D} \parallel r_{d}) = -g_{m}\,(R_{D} \parallel r_{d})\,v_{\text{in}} \implies A_{v,\text{CS}} = \frac{v_{\text{out}}}{v_{\text{in}}} = -g_{m}\,(R_{D} \parallel r_{d}) \approx -g_{m}\,R_{D} \tag{3}
+$$</div>
+<p>Dấu trừ khẳng định sóng ra tại <code>OUT/C</code> <strong>ngược pha $180^{\circ}$</strong> với sóng vào tại <code>IN/A</code>. Tổng trở ra nhìn từ cực máng là $R_{\text{out,CS}} = R_{D} \parallel r_{d} \approx R_{D}$.</p>
+<p><strong>Bước 3 — Giải sơ đồ Máng chung CD / lặp cực nguồn (<code>A4-5</code>).</strong>
+Trên <code>A4-5</code>, cực máng nối thẳng <code>+12V</code> ($v_{d} = 0$), tín hiệu vào cực cổng ($v_{g} = v_{\text{in}}$) và tín hiệu ra lấy trên điện trở nguồn $R_{S} = R_{6} = 2\text{ k}\Omega$ ($v_{s} = v_{\text{out}}$). Hiệu thế điều khiển thực sự giữa cổng và nguồn bị giảm bởi <a href="Hoi_tiep_am.html" class="wiki" data-id="Khai niem/Hoi_tiep_am">hồi tiếp âm</a> nối tiếp điện áp $100\%$: $v_{gs} = v_{g} - v_{s} = v_{\text{in}} - v_{\text{out}}$. Áp dụng <a href="Dinh_luat_Kirchhoff.html" class="wiki" data-id="Khai niem/Dinh_luat_Kirchhoff">định luật Kirchhoff</a> tại nút nguồn (bỏ qua $r_{d} \gg R_{S}$):</p>
+<div class="math-khoi">$$
+v_{\text{out}} = i_{d}\,R_{S} = g_{m}\,(v_{\text{in}} - v_{\text{out}})\,R_{S} \implies v_{\text{out}}\,(1 + g_{m}\,R_{S}) = g_{m}\,R_{S}\,v_{\text{in}} \implies A_{v,\text{CD}} = \frac{g_{m}\,R_{S}}{1 + g_{m}\,R_{S}} \tag{4}
+$$</div>
+<p>Tổng trở vào vẫn rất lớn $R_{\text{in,CD}} = R_{4} \parallel R_{5}$. Để tìm tổng trở ra $R_{\text{out,CD}}$, nối tắt nguồn tín hiệu ($v_{g} = 0 \implies v_{gs} = -v_{s}$); khi đặt áp thử $v_{s}$ vào nút ra, dòng hút ngược vào cực nguồn transistor là $-i_{d} = -g_{m}(-v_{s}) = g_{m}v_{s}$, tức nhìn vào cực nguồn tương đương một điện trở $1/g_{m}$ mắc song song với $R_{S}$:</p>
+<div class="math-khoi">$$
+R_{\text{out,CD}} = R_{S} \parallel \frac{1}{g_{m}} = \frac{R_{S}}{1 + g_{m}\,R_{S}} \tag{5}
+$$</div>
+<p><strong>Bước 4 — Giải sơ đồ Cổng chung CG (<code>A4-6</code>).</strong>
+Trên <code>A4-6</code>, tụ $C_{2} = 4{,}7\text{ }\mu\text{F}$ nối tắt cực cổng xuống đất xoay chiều ($v_{g} = 0$), tín hiệu đưa qua $C_{1} = 1\text{ }\mu\text{F}$ vào cực nguồn ($v_{s} = v_{\text{in}}$), nên $v_{gs} = v_{g} - v_{s} = -v_{\text{in}}$. Dòng máng xoay chiều $i_{d} = g_{m}v_{gs} = -g_{m}v_{\text{in}}$ chảy từ dưới lên vào cực máng (tức đẩy dòng ra phía tải máng $R_{D} = R_{11} = 1{,}2\text{ k}\Omega$), cho điện áp ra <strong>cùng pha</strong> với đầu vào:</p>
+<div class="math-khoi">$$
+v_{\text{out}} = -i_{d}\,R_{D} = -\bigl(-g_{m}\,v_{\text{in}}\bigr)\,R_{D} = +g_{m}\,R_{D}\,v_{\text{in}} \implies A_{v,\text{CG}} = +g_{m}\,R_{D} \tag{6}
+$$</div>
+<p>Tại nút nguồn vào, nguồn tín hiệu vừa phải cấp dòng $v_{\text{in}}/R_{8}$ qua trở nguồn $R_{8} = 220\text{ }\Omega$, vừa phải hút dòng $-i_{d} = g_{m}v_{\text{in}}$ từ kênh transistor đổ xuống, nên tổng dòng vào là $i_{\text{in}} = v_{\text{in}}\left(\frac{1}{R_{8}} + g_{m}\right)$, kéo tổng trở vào tụt xuống rất thấp:</p>
+<div class="math-khoi">$$
+R_{\text{in,CG}} = R_{8} \parallel \frac{1}{g_{m}} \tag{7}
+$$</div>
+<h2>Đường đi của dòng điện</h2>
+<ul>
+<li><strong>Sơ đồ CS (<code>A4-1</code>, <code>A4-4</code>):</strong> Dòng tĩnh $I_{DQ}$ đi từ <code>+12V</code> qua nhánh trở máng (<code>P2 + R4</code> hoặc <code>R3 + P1</code>) và đồng hồ <code>mA</code> vào <code>D</code>, qua kênh dẫn xuống <code>S</code> về đất. Khi nửa chu kỳ dương của sóng xoay chiều đi qua tụ ghép $C_{1}$ vào cực <code>G</code> (không tốn dòng kênh cổng), $v_{gs}$ tăng làm kênh mở rộng hơn, kéo thêm dòng xoay chiều $i_{d}$ rút từ nút <code>OUT/C</code> qua kênh xuống đất — sụt áp trên trở máng tăng lên làm thế tại <code>OUT/C</code> chúi xuống âm (đảo pha).</li>
+<li><strong>Sơ đồ CD (<code>A4-5</code>):</strong> Dòng kênh dẫn đi trực tiếp từ thanh <code>+12V</code> vào cực <code>D</code> của <code>BS170</code>, ra khỏi cực <code>S</code>, rẽ một phần xoay chiều ra tải ngoài tại <code>OUT/C</code> và phần chính đi qua đồng hồ <code>mA</code> nối tiếp $R_{6} = 2\text{ k}\Omega$ xuống đất <code>GND</code>.</li>
+<li><strong>Sơ đồ CG (<code>A4-6</code>):</strong> Dòng tĩnh chảy từ <code>+12V</code> qua $R_{11} = 1{,}2\text{ k}\Omega \to \text{mA} \to \text{D} \to \text{S} \to R_{8} = 220\text{ }\Omega \to \text{GND}$. Với tín hiệu xoay chiều, khi nguồn tín hiệu nâng thế tại chốt <code>IN/A</code> (qua $C_{1}$ vào cực <code>S</code>) tăng lên, hiệu thế $v_{gs}$ giảm làm kênh dẫn khép bớt lại; dòng rút từ <code>+12V</code> qua $R_{11}$ giảm đi khiến điện thế tại cực máng <code>OUT/C</code> dâng cao lên <strong>cùng pha</strong> với lối vào, trong khi cực <code>G</code> đứng yên ở thế đất xoay chiều nhờ dòng nạp xả thoát qua tụ $C_{2} = 4{,}7\text{ }\mu\text{F}$.</li>
+</ul>
+<h2>3. Đọc hiểu</h2>
+<h3>3.1. Bảng so sánh 3 sơ đồ khuếch đại FET (trả lời Câu 4b-Bài 4 Đề cương)</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Đặc trưng</th>
+<th>Nguồn chung CS (<code>A4-1</code>, <code>A4-4</code>)</th>
+<th>Máng chung CD (<code>A4-5</code>)</th>
+<th>Cổng chung CG (<code>A4-6</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tương ứng bên BJT</strong></td>
+<td><a href="Khuech_dai_CE.html" class="wiki" data-id="Khai niem/Khuech_dai_CE">Khuếch đại CE</a> (<code>A2-2</code>)</td>
+<td><a href="Khuech_dai_CC.html" class="wiki" data-id="Khai niem/Khuech_dai_CC">Khuếch đại CC</a> (<code>A2-3</code>)</td>
+<td><a href="Khuech_dai_CB.html" class="wiki" data-id="Khai niem/Khuech_dai_CB">Khuếch đại CB</a> (<code>A2-4</code>)</td>
+</tr>
+<tr>
+<td><strong>Cực vào / Cực ra</strong></td>
+<td>Vào <code>G</code> / Ra <code>D</code> (<code>S</code> chung)</td>
+<td>Vào <code>G</code> / Ra <code>S</code> (<code>D</code> chung AC)</td>
+<td>Vào <code>S</code> / Ra <code>D</code> (<code>G</code> chung AC)</td>
+</tr>
+<tr>
+<td><strong>Độ lợi áp $A_{v}$</strong></td>
+<td>$-g_{m}(R_{D} \parallel r_{d})$ (lớn hơn $1$)</td>
+<td>$\dfrac{g_{m}R_{S}}{1 + g_{m}R_{S}} &lt; 1$ (gần $1$)</td>
+<td>$+g_{m}(R_{D} \parallel r_{d})$ (lớn hơn $1$)</td>
+</tr>
+<tr>
+<td><strong>Quan hệ pha vào–ra</strong></td>
+<td><strong>Ngược pha ($180^{\circ}$)</strong></td>
+<td><strong>Cùng pha ($0^{\circ}$)</strong></td>
+<td><strong>Cùng pha ($0^{\circ}$)</strong></td>
+</tr>
+<tr>
+<td><strong>Tổng trở vào $R_{\text{in}}$</strong></td>
+<td>Rất lớn ($R_{G}$ phân cực: trăm $\text{k}\Omega\text{–}\text{M}\Omega$)</td>
+<td>Rất lớn ($R_{G}$ phân cực: trăm $\text{k}\Omega\text{–}\text{M}\Omega$)</td>
+<td><strong>Nhỏ</strong> ($R_{S} \parallel \dfrac{1}{g_{m}}$: trăm $\Omega$)</td>
+</tr>
+<tr>
+<td><strong>Tổng trở ra $R_{\text{out}}$</strong></td>
+<td>Trung bình – lớn ($\approx R_{D}$, vài $\text{k}\Omega$)</td>
+<td><strong>Nhỏ</strong> ($R_{S} \parallel \dfrac{1}{g_{m}}$, vài trăm $\Omega$)</td>
+<td>Trung bình – lớn ($\approx R_{D}$, vài $\text{k}\Omega$)</td>
+</tr>
+<tr>
+<td><strong>Ứng dụng điển hình</strong></td>
+<td>Tầng khuếch đại áp chủ lực cho nguồn nội trở cao (micro, đầu dò)</td>
+<td>Tầng đệm phối hợp trở kháng cao xuống thấp (buffer)</td>
+<td>Khuếch đại cao tần VHF/UHF (không bị tụ Miller), phối hợp cáp $50\text{–}75\text{ }\Omega$</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.2. So sánh trực diện FET và BJT (trả lời câu hỏi trang 62 slide Bài 4)</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tiêu chí vật lý</th>
+<th>Transistor trường FET (<code>2SK30A</code>, <code>BS170</code>)</th>
+<th>Transistor lưỡng cực BJT (<code>C1815</code>, <code>2N3904</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Đại lượng điều khiển</strong></td>
+<td><strong>Điều khiển bằng điện áp</strong> ($V_{GS}$) qua điện trường</td>
+<td><strong>Điều khiển bằng dòng điện</strong> ($I_{B}$) hoặc áp thuận $V_{BE}$</td>
+</tr>
+<tr>
+<td><strong>Loại hạt dẫn tham gia</strong></td>
+<td><strong>Đơn cực</strong> (chỉ $1$ loại hạt đa số: electron hoặc lỗ trống)</td>
+<td><strong>Lưỡng cực</strong> (cả hạt đa số và hạt thiểu số khuếch tán)</td>
+</tr>
+<tr>
+<td><strong>Tổng trở vào riêng</strong></td>
+<td>Cực lớn: $10^{9}\text{–}10^{10}\text{ }\Omega$ (JFET), $10^{12}\text{–}10^{14}\text{ }\Omega$ (MOSFET)</td>
+<td>Thấp: $r_{\pi} = \beta/g_{m}$ chỉ cỡ $1\text{–}5\text{ k}\Omega$</td>
+</tr>
+<tr>
+<td><strong>Hỗ dẫn $g_{m}$ ở cùng dòng $I$</strong></td>
+<td><strong>Thấp hơn nhiều:</strong> tỉ lệ với $\sqrt{I_{D}}$ (cỡ $1\text{–}4\text{ mS}$ ở $1\text{–}2\text{ mA}$)</td>
+<td><strong>Rất cao:</strong> $g_{m} = I_{C}/V_{T}$ tỉ lệ bậc nhất với $I_{C}$ ($\approx 38{,}7\text{ mS}$ mỗi $1\text{ mA}$!)</td>
+</tr>
+<tr>
+<td><strong>Độ lợi áp $1$ tầng đơn</strong></td>
+<td>Vừa phải ($|A_{v}| \sim 5\text{–}15$ trên bo <code>AE-104</code>)</td>
+<td>Rất lớn ($|A_{v}| \sim 50\text{–}200$ trên bo <code>AE-102</code>)</td>
+</tr>
+<tr>
+<td><strong>Độ ổn định nhiệt</strong></td>
+<td>Tốt: ở dòng lớn độ linh động $\mu(T)$ giảm làm $I_{D}$ tự giảm khi nóng</td>
+<td>Kém hơn: $I_{C}$ tăng mạnh theo nhiệt độ, dễ trôi nhiệt (thermal runaway)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3. Ảnh hưởng của điểm làm việc tĩnh $Q$ lên dạng sóng ra (Câu 1b &amp; 2b-Bài 4)</h3>
+<p>Khi chỉnh <code>P1</code>, <code>P2</code> trên <code>A4-1</code> hoặc <code>P1</code> trên <code>A4-4</code> để dời <a href="Diem_lam_viec_duong_tai.html" class="wiki" data-id="Khai niem/Diem_lam_viec_duong_tai">điểm làm việc và đường tải</a>:</p>
+<ul>
+<li><strong>Điểm $Q$ quá gần vùng ngắt ($I_{DQ}$ quá nhỏ, $V_{DSQ}$ sát $+12\text{ V}$):</strong> Hỗ dẫn $g_{m} \propto \sqrt{I_{DQ}}$ tụt thấp làm biên độ ra suy yếu; khi biên độ sóng vào tăng (tới $300\text{–}500\text{ mV}$ trong Bảng <code>A4-B3</code>, <code>A4-B7</code>), nửa chu kỳ âm của sóng vào đẩy $v_{GS}$ tụt dưới ngưỡng khóa ($V_{P}$ hoặc $V_{\text{th}}$) khiến transistor tắt dòng, <strong>xén phẳng đỉnh dương</strong> của sóng ra tại $+12\text{ V}$!</li>
+<li><strong>Điểm $Q$ quá thấp sát vùng tuyến tính ($V_{DSQ}$ nhỏ gần $V_{DS,\text{sat}}$):</strong> Nửa chu kỳ dương của sóng vào đẩy điểm làm việc vượt qua ranh giới parabol sang vùng ohmic, làm <strong>bẹt và xén đỉnh âm</strong> của sóng ra.</li>
+<li><strong>Điểm $Q$ tối ưu:</strong> Chỉnh trở máng sao cho $V_{DSQ}$ nằm khoảng giữa khoảng chạy tuyến tính $\bigl[\,V_{DS,\text{sat}};\; V_{DD}\,\bigr]$ (cỡ $6\text{–}7\text{ V}$ với nguồn $+12\text{ V}$) để hai biên trên – dưới đối xứng, cho dải động không méo cực đại.</li>
+</ul>
+<h2>4. Phạm vi / giới hạn</h2>
+<ol>
+<li><strong>Méo hài bậc hai khi biên độ tín hiệu vào lớn ($&gt; 100\text{–}200\text{ mV}$):</strong> Phép xấp xỉ tuyến tính $i_{d} \approx g_{m}v_{gs}$ chỉ đúng khi biên độ xoay chiều nhỏ hơn nhiều so với độ mở quá ngưỡng ($|v_{gs}| \ll |V_{GSQ} - V_{P}|$ hoặc $V_{OV}$). Vì đặc tuyến gốc là hàm bình phương, nếu đưa $v_{\text{in}} = V_{m}\sin\omega t$ biên độ lớn (như các cột $300\text{–}500\text{ mV}$ ở Bảng <code>A4-B3</code>, <code>A4-B7</code>), khai triển chính xác cho thêm số hạng $\frac{1}{2}k_{n}v_{gs}^{2} = \frac{1}{4}k_{n}V_{m}^{2}(1 - \cos 2\omega t)$ làm nửa chu kỳ dẫn mạnh phình to hơn nửa chu kỳ dẫn yếu (méo bất đối xứng ngay cả trước khi chạm ngưỡng xén!).</li>
+<li><strong>Suy giảm độ lợi ở tần số thấp và tần số cao (<a href="Dap_ung_tan_so.html" class="wiki" data-id="Khai niem/Dap_ung_tan_so">đáp ứng tần số</a> ở Bảng <code>A4-B4</code>, <code>A4-B8</code>):</strong><ul>
+<li>Ở tần số rất thấp ($f &lt; f_{L} = \frac{1}{2\pi R_{\text{in}}C_{1}}$): dung kháng của tụ ghép $C_{1}$ tăng lớn tạo bộ chia áp làm tụt biên độ vào cổng (trên <code>A4-1</code>, $f_{L} = \frac{1}{2\pi \times 10^{6} \times 0{,}22 \times 10^{-6}} \approx 0{,}72\text{ Hz}$; trên <code>A4-6</code>, vì $R_{\text{in}} \approx 135\text{ }\Omega$ rất nhỏ nên với $C_{1} = 1\text{ }\mu\text{F}$ tần số cắt dưới bị đẩy vọt lên tới $\sim 1{,}18\text{ kHz}$!).</li>
+<li>Ở tần số cao: điện dung cổng–máng $C_{gd}$ trong tầng CS đảo pha bị nhân lên $(1 + |A_{v}|)$ lần theo hiệu ứng Miller, cộng với điện dung dây đo dao động ký làm độ lợi rơi với tốc độ $-20\text{ dB/decade}$.</li>
+</ul>
+</li>
+</ol>
+<h2>5. Ví dụ số</h2>
+<p><strong>Ví dụ 1 — Đối chiếu độ hỗ dẫn và hệ số khuếch đại tầng CS trên <code>A4-1</code> (<code>2SK30A</code>), <code>A4-4</code> (<code>BS170</code>) và BJT.</strong></p>
+<ul>
+<li><strong>Mảng <code>A4-1</code> (JFET <code>2SK30A</code>, $I_{DSS} = 4{,}0\text{ mA}, V_{P} = -2{,}5\text{ V}$):</strong>
+  Theo (1), hỗ dẫn cực đại tại $V_{GS} = 0$ là $g_{m0} = -\frac{2 \times 4{,}0\text{ mA}}{-2{,}5\text{ V}} = 3{,}20\text{ mS}$. Tại điểm làm việc $V_{GSQ} = -0{,}75\text{ V}$ ($I_{DQ} = 1{,}96\text{ mA}$):
+  <div class="math-khoi">$$g_{m,\text{JFET}} = 3{,}20 \times \left(1 - \frac{-0{,}75}{-2{,}5}\right) = 3{,}20 \times 0{,}70 = 2{,}24\text{ mS}.$$</div>
+  Với tải máng $R_{D} = 3{,}0\text{ k}\Omega$ (coi $r_{d} \gg R_{D}$), hệ số khuếch đại áp theo (3) là $A_{v,\text{A4-1}} = -2{,}24 \times 3{,}0 = -6{,}72\text{ lần}$; ứng với sóng vào biên độ $100\text{ mV}$, biên độ sóng ra tại <code>OUT/C</code> đạt $672\text{ mV}$ (ngược pha).
+  Để so sánh trực tiếp với BJT ở cùng dòng tĩnh $I_{C} = 1{,}96\text{ mA}$ ($V_{T} = 25{,}85\text{ mV}$): hỗ dẫn BJT đạt $g_{m,\text{BJT}} = \frac{1{,}96}{0{,}02585} \approx 75{,}82\text{ mS}$, <strong>cao gấp $33{,}85$ lần</strong> hỗ dẫn của JFET!</li>
+<li><strong>Mảng <code>A4-4</code> (E-MOSFET <code>BS170</code>, $V_{\text{th}} = 2{,}00\text{ V}, k_{n} = 4{,}0\text{ mA/V}^{2}$):</strong>
+  Tại $V_{GSQ} = 2{,}9333\text{ V}$ ($V_{OV} = 0{,}9333\text{ V}, I_{DQ} = 1{,}742\text{ mA}$) và $R_{D} = 3{,}444\text{ k}\Omega$ (đặt $V_{DSQ} = 6{,}0\text{ V}$):
+  <div class="math-khoi">$$g_{m,\text{MOS}} = 4{,}0 \times 0{,}9333 \approx 3{,}733\text{ mS} \implies A_{v,\text{A4-4}} = -3{,}733 \times 3{,}444 \approx -12{,}86\text{ lần}.$$</div>
+  Tổng trở vào xoay chiều của <code>A4-4</code> là $R_{\text{in}} = R_{1} \parallel R_{2} = 680 \parallel 220 \approx 166{,}22\text{ k}\Omega$. Khi nối máy phát hàm có nội trở $R_{s} = 50\text{ }\Omega$ (phép đo so sánh có tải/không tải ở trang 67 slide Bài 4), phần trăm sụt biên độ tại lối vào <code>IN</code> theo <a href="Bo_chia_ap.html" class="wiki" data-id="Khai niem/Bo_chia_ap">bộ chia áp</a> chỉ là:
+  <div class="math-khoi">$$\Delta\% = \frac{50}{166\,222 + 50} \times 100\% \approx 0{,}030\% \quad (\text{gần như bằng } 0\%\text{ trên dao động ký!}).$$</div></li>
+</ul>
+<p><strong>Ví dụ 2 — Tính thông số thực nghiệm trên sơ đồ CD (<code>A4-5</code>) và sơ đồ CG (<code>A4-6</code>) dùng <code>BS170</code>.</strong>
+Giữ nguyên mẫu <code>BS170</code> có $V_{\text{th}} = 2{,}00\text{ V}, k_{n} = 4{,}0\text{ mA/V}^{2}$ và cầu chia áp cổng $680\text{ k}\Omega / 220\text{ k}\Omega$ ($V_{G} = 2{,}9333\text{ V}$):</p>
+<ul>
+<li><strong>Trên mảng lặp cực nguồn <code>A4-5</code> ($R_{S} = R_{6} = 2{,}0\text{ k}\Omega$):</strong>
+  Vì cực nguồn không nối đất mà có thế $V_{S} = I_{D}R_{6}$, điện áp quá ngưỡng $u = V_{GS} - V_{\text{th}}$ thỏa mãn $u = (V_{G} - V_{\text{th}}) - \frac{1}{2}k_{n}R_{6}u^{2} \implies 4{,}0\,u^{2} + u - 0{,}9333 = 0$. Giải phương trình bậc hai lấy nghiệm dương:
+  <div class="math-khoi">$$u = \frac{-1 + \sqrt{1 + 16 \times 0{,}9333}}{8} \approx 0{,}3740\text{ V} \implies I_{DQ} = 2{,}0 \times 0{,}3740^{2} \approx 0{,}280\text{ mA},\;\; g_{m} = 4{,}0 \times 0{,}3740 \approx 1{,}496\text{ mS}.$$</div>
+  Theo (4) và (5), hệ số truyền đạt áp và tổng trở ra của tầng <code>A4-5</code> là:
+  <div class="math-khoi">$$A_{v,\text{CD}} = \frac{1{,}496 \times 2{,}0}{1 + 1{,}496 \times 2{,}0} \approx +0{,}750, \qquad R_{\text{out,CD}} = 2000 \parallel \frac{1000}{1{,}496} \approx 501\text{ }\Omega.$$</div></li>
+<li><strong>Trên mảng cổng chung <code>A4-6</code> ($R_{8} = 220\text{ }\Omega = 0{,}22\text{ k}\Omega,\; R_{11} = 1{,}2\text{ k}\Omega$):</strong>
+  Phương trình tự phân cực qua $R_{8}$ là $0{,}44\,u^{2} + u - 0{,}9333 = 0 \implies u \approx 0{,}7109\text{ V}$, cho $I_{DQ} \approx 1{,}011\text{ mA}$ và $g_{m} = 4{,}0 \times 0{,}7109 \approx 2{,}844\text{ mS}$. Theo (6) và (7):
+  <div class="math-khoi">$$A_{v,\text{CG}} = +2{,}844 \times 1{,}2 \approx +3{,}41\text{ lần (cùng pha)}, \qquad R_{\text{in,CG}} = 220 \parallel \frac{1000}{2{,}844} \approx 135{,}3\text{ }\Omega.$$</div>
+  Lưu ý thực hành cực kỳ quan trọng: với $R_{\text{in,CG}} \approx 135{,}3\text{ }\Omega$ nối sau tụ $C_{1} = 1\text{ }\mu\text{F}$, tần số cắt dưới của <code>A4-6</code> theo <a href="Loc_RC_bac_mot.html" class="wiki" data-id="Khai niem/Loc_RC_bac_mot">lọc RC bậc một</a> lên tới $f_{L} = \frac{1}{2\pi \times 135{,}3 \times 10^{-6}} \approx 1{,}18\text{ kHz}$ (nên nếu phát sóng ở $1\text{ kHz}$ độ lợi bị hụt nhẹ do tụ $C_{1}$, cần đo ở $5\text{–}10\text{ kHz}$ mới đạt đúng giá trị dải giữa $+3{,}41$!).</li>
+</ul>
+<h2>6. Sai lầm thường gặp</h2>
+<ul>
+<li><strong>Tưởng tầng lặp cực nguồn CD (<code>A4-5</code>) phải có $A_{v} \approx 0{,}99$ giống lặp emitter BJT:</strong> Ở BJT có $g_{m} \sim 40\text{ mS}$ nên $g_{m}R_{E} \sim 80 \implies A_{v} \approx 80/81 \approx 0{,}99$. Trái lại ở FET, $g_{m}$ nhỏ hơn hàng chục lần (chỉ $1{,}5\text{–}3\text{ mS}$), nên tích $g_{m}R_{6} \approx 3$ và giá trị đo được trên Bảng <code>A4-B9</code> nằm quanh $0{,}70\text{–}0{,}85$ là <strong>hoàn toàn chuẩn xác</strong>, không phải mạch lắp sai!</li>
+<li><strong>Quên dấu trừ ở CS hoặc thêm nhầm dấu trừ vào CG:</strong> Tầng CS (<code>A4-1, A4-4</code>) <strong>đảo pha</strong> ($A_{v} &lt; 0$), còn cả tầng CD (<code>A4-5</code>) lẫn tầng CG (<code>A4-6</code>) đều <strong>không đảo pha</strong> ($A_{v} &gt; 0$).</li>
+<li><strong>Nhầm tổng trở vào của sơ đồ cổng chung CG (<code>A4-6</code>) là rất lớn vì dùng MOSFET:</strong> Chỉ khi đưa tín hiệu vào cực cổng <code>G</code> (như CS và CD) thì tổng trở vào mới lớn cỡ hàng trăm $\text{k}\Omega\text{–}\text{M}\Omega$. Ở sơ đồ CG, cực <code>G</code> đã bị khóa xuống đất xoay chiều, còn tín hiệu bơm thẳng vào cực nguồn <code>S</code> nên nhìn thấy điện trở động $1/g_{m} \sim 300\text{ }\Omega$ mắc song song $R_{8} = 220\text{ }\Omega$ — trở vào chỉ hơn một trăm ôm!</li>
+<li><strong>Đọc trực tiếp biên độ hiển thị trên màn hình máy phát hàm làm $V_{\text{in}}$ cho mảng <code>A4-6</code>:</strong> Vì $R_{\text{in,CG}} \approx 135\text{ }\Omega$ khá gần nội trở $50\text{ }\Omega$ của máy phát (và dung kháng $X_{C1} = 159\text{ }\Omega$ ở $1\text{ kHz}$), biên độ thực tế tới cực nguồn thấp hơn hẳn biên độ không tải của máy phát; bắt buộc phải đọc $V_{\text{in}}$ trực tiếp từ kênh 1 của dao động ký kẹp tại chốt đo vào trên bo.</li>
+</ul><section class="nguoc"><h2>Liên quan (9)</h2><ul><li><a href="../Linh%20kien/2SK30A.html" class="wiki" data-id="Linh kien/2SK30A">2SK30A — Transistor trường tiếp giáp N-JFET tín hiệu nhỏ tạp âm thấp</a></li><li><a href="../bai/4/A4-1_ly_thuyet.html" class="wiki" data-id="bai/4/A4-1_ly_thuyet">A4-1 · Khuếch đại JFET cực nguồn chung (CS)</a></li><li><a href="../bai/4/A4-4_ly_thuyet.html" class="wiki" data-id="bai/4/A4-4_ly_thuyet">A4-4 · Khuếch đại MOSFET cực nguồn chung (CS)</a></li><li><a href="../bai/4/A4-5_ly_thuyet.html" class="wiki" data-id="bai/4/A4-5_ly_thuyet">A4-5 · Khuếch đại MOSFET cực máng chung (CD)</a></li><li><a href="../bai/4/A4-6_ly_thuyet.html" class="wiki" data-id="bai/4/A4-6_ly_thuyet">A4-6 · Khuếch đại MOSFET cực cổng chung (CG)</a></li><li><a href="../Linh%20kien/BS170.html" class="wiki" data-id="Linh kien/BS170">BS170 — Transistor trường N-MOSFET kênh cảm ứng tín hiệu nhỏ</a></li><li><a href="../bai/4/2_van_dap.html" class="wiki" data-id="bai/4/2_van_dap">Câu 2-Bài 4 · Vấn đáp · Khuếch đại MOSFET cực nguồn chung</a></li><li><a href="../bai/4/4_van_dap.html" class="wiki" data-id="bai/4/4_van_dap">Câu 4-Bài 4 · Vấn đáp · Khuếch đại MOSFET máng chung và ba sơ đồ CS, CD, CG</a></li><li><a href="MOSFET.html" class="wiki" data-id="Khai niem/MOSFET">Transistor trường cực cổng cách ly (MOSFET)</a></li></ul></section></article></main></div>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../";</script>
+<script src="../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

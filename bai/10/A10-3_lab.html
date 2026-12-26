@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A10-3 · Lab · Mạch giải điều chế biên độ (tách sóng đường bao toàn sóng)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="10/A10-3"><h1>A10-3 · Lab · Mạch giải điều chế biên độ (tách sóng đường bao toàn sóng)</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#10/A10-3">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-110 · mảng <code>A10-3</code></p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A10-3_ly_thuyet.html" class="wiki" data-id="bai/10/A10-3_ly_thuyet">Lý thuyết A10-3</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A10-3_bo.png" target="_blank"><img src="hinh/A10-3_bo.png" alt="Mảng mạch A10-3 trên bo thực nghiệm"></a><figcaption>Mảng mạch A10-3 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> mạch điều biên nguồn <a href="A10-2_lab.html" class="wiki" data-id="bai/10/A10-2_lab">A10-2</a> (hoặc <a href="A10-1_lab.html" class="wiki" data-id="bai/10/A10-1_lab">A10-1</a>), hai máy phát tín hiệu và nguồn <code>+12V</code> (nếu dùng <code>A10-2</code>), dao động ký hai kênh (que đo <code>1:10</code>), dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Mảng <code>A10-3</code> thụ động (không cấp nguồn DC); luôn tắt nguồn nuôi của mạch điều biên nguồn (<code>+12V</code> của <code>A10-2</code>) và máy phát trước khi nối dây. Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối chung chốt <code>GND</code> của <code>A10-3</code> với <code>GND</code> của mạch điều biên nguồn và kẹp đất dao động ký.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đặt cả <code>CH1</code> và <code>CH2</code> ban đầu ở chế độ ghép <strong><code>DC</code></strong>; khi chưa có tín hiệu, đặt vệt hai kênh trùng vạch giữa màn ($0\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Gạt que đo <code>CH2</code> sang nấc <code>1:10</code> và cài đúng hệ số <code>10X</code> trên dao động ký (tránh tụ cáp <code>1X</code> $\sim 100\text{ pF}$ làm tăng $\tau = R_{1}C_{1}$ thêm $21{,}3\%$).</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Giải điều chế sóng AM từ A10-2 hoặc A10-1 (mục 3 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Dựng sẵn sóng AM chuẩn trên <a href="A10-2_lab.html" class="wiki" data-id="bai/10/A10-2_lab">A10-2</a> (hoặc <a href="A10-1_lab.html" class="wiki" data-id="bai/10/A10-1_lab">A10-1</a> với biên độ HF đủ lớn): kiểm tra <code>AM OUT</code> có biên độ đỉnh tối thiểu $\ge 1\text{ V}$ và chưa quá điều chế ($m &lt; 1$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; nối dây từ <code>AM OUT</code> của mạch điều biên sang <code>AM SIGNAL IN</code> của <code>A10-3</code> và nối chung <code>GND</code> hai mảng, rồi bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối <code>CH1</code> với tín hiệu âm tần gốc (<code>TONE SIGNAL</code>, $f_{m} = 1{,}00\text{ kHz}$) để làm nguồn <strong>trigger theo <code>CH1</code></strong>; nối <code>CH2</code> (que <code>10X</code>, ghép <strong><code>DC</code></strong>) tới <code>SIGNAL OUT</code> – <code>GND</code> của <code>A10-3</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Quan sát ở chế độ <code>DC</code>:</strong> phải thấy tại <code>SIGNAL OUT</code> là sóng sin âm tần <strong>cực tính âm</strong> nằm hoàn toàn dưới vạch $0\text{ V}$ và <strong>đảo pha $180^{\circ}$</strong> so với <code>CH1</code> (minh họa $V_{c,\text{sec}} = 2{,}50\text{ V}, m = 0{,}60$: đỉnh âm $-3{,}30\text{ V}$, đáy âm $-0{,}30\text{ V}$, mức DC $-1{,}80\text{ V}$, biên độ $V_{pp,m} = 3{,}00\text{ V}_{pp}$). Ghi vào Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Quan sát ở chế độ <code>AC</code>:</strong> chuyển <code>CH2</code> sang ghép <code>AC</code>; phải thấy thành phần DC âm bị chặn lại, sóng âm tần đối xứng quanh vạch $0\text{ V}$ ($3{,}00\text{ V}_{pp}$), cùng tần số $f_{m}$ với <code>CH1</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tăng dần tần số âm tần $f_{m}$ ở các mức chỉ số điều chế $m$ cao để kiểm tra ngưỡng xuất hiện méo cắt đường chéo (sườn đi lên về $0\text{ V}$ bị duỗi thẳng), ghi ngưỡng $f_{m,\max}$ vào Bảng 2.</li>
+</ul>
+<p><img alt="Dạng sóng tách sóng đường bao, giới hạn méo cắt chéo và đáp ứng lọc của A10-3" src="hinh/A10-3_dang_song.svg" /></p>
+<p><em>Sóng ra cực tính âm tại <code>SIGNAL OUT</code> khi ghép <code>DC</code> và méo cắt đường chéo (a), đường biên $\tau_{\max}(m)$ (b) và đáp ứng mắt lọc $R_{1} \parallel C_{1}$ (c) của mảng <code>A10-3</code>.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 ($R_{1} = 33\text{ k}\Omega$, $C_{1} = 470\text{ pF} \implies \tau = 15{,}51\ \mu\text{s}$, $f_{c,\text{lọc}} = 10{,}26\text{ kHz}$; $V_{D,\text{on}} = 0{,}70\text{ V}$).</p>
+<p><strong>Bảng 1 — Điện áp tại <code>SIGNAL OUT</code> khi ghép <code>DC</code> (giả thiết $V_{c,\text{sec}} = 2{,}50\text{ V}, m = 0{,}60$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Đại lượng tại <code>SIGNAL OUT</code></th>
+<th>Dự đoán (V)</th>
+<th>Số đo (V)</th>
+<th>Ghi chú đọc trên <code>CH2</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đỉnh âm (tương ứng đỉnh bao $4{,}00\text{ V}$)</td>
+<td>-3,30</td>
+<td></td>
+<td>Điểm xuống sâu nhất dưới vạch $0\text{ V}$</td>
+</tr>
+<tr>
+<td>Đáy âm (tương ứng đáy bao $1{,}00\text{ V}$)</td>
+<td>-0,30</td>
+<td></td>
+<td>Điểm gần vạch $0\text{ V}$ nhất</td>
+</tr>
+<tr>
+<td>Thành phần một chiều $V_{\text{DC}}$</td>
+<td>-1,80</td>
+<td></td>
+<td>Trung bình giữa đỉnh âm và đáy âm</td>
+</tr>
+<tr>
+<td>Biên độ âm tần đỉnh–đỉnh $V_{pp,m}$</td>
+<td>3,00</td>
+<td></td>
+<td>Chênh lệch đỉnh–đáy (đọc ở <code>DC</code> hay <code>AC</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2 — Ngưỡng tần số âm tần $f_{m,\max}$ tránh méo cắt đường chéo ($\tau = 15{,}51\ \mu\text{s}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Chỉ số điều chế $m$</th>
+<th>$\tau_{\max}$ ở $1\text{ kHz}$ ($\mu\text{s}$)</th>
+<th>$f_{m,\max}$ dự đoán (kHz)</th>
+<th>Số đo (kHz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0{,}30$</td>
+<td>$506{,}1$</td>
+<td>32,6</td>
+<td></td>
+</tr>
+<tr>
+<td>$0{,}60$</td>
+<td>$212{,}2$</td>
+<td>13,7</td>
+<td></td>
+</tr>
+<tr>
+<td>$0{,}80$</td>
+<td>$119{,}4$</td>
+<td>7,70</td>
+<td></td>
+</tr>
+<tr>
+<td>$0{,}95$</td>
+<td>$52{,}3$</td>
+<td>3,37</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng vào <code>AM OUT</code> từ <code>A10-2</code> ($m = 0{,}60$)</td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>$2\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>$A = 8{,}00\text{ V}_{pp}$ chiếm $4{,}00$ ô dọc; $B = 2{,}00\text{ V}_{pp}$ chiếm $1{,}00$ ô dọc; $1$ chu kỳ $1{,}00\text{ ms}$ chiếm $5{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td><code>SIGNAL OUT</code> ở chế độ <strong><code>DC</code></strong></td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$1\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Đỉnh âm ở $-3{,}30$ ô, đáy âm ở $-0{,}30$ ô, mức DC ở $-1{,}80$ ô; biên độ $3{,}00\text{ V}_{pp}$ chiếm $3{,}00$ ô dọc; $1$ chu kỳ $1{,}00\text{ ms}$ chiếm $5{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td><code>SIGNAL OUT</code> ở chế độ <strong><code>AC</code></strong></td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>$1\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Sóng sin đối xứng quanh vạch giữa ($\pm 1{,}50$ ô, tổng $3{,}00$ ô dọc), ngược pha <code>CH1</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Đọc các mức đỉnh âm, đáy âm bằng con trỏ đo điện áp nếu máy có; không có thì đếm ô từ vạch giữa $0\text{ V}$ nhân với thang V/div.</p>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng tách được nằm toàn bộ phía dưới vạch $0\text{ V}$</td>
+<td>Bình thường khi ghép <code>DC</code> do hai cathode nối <code>GND</code>; chuyển <code>CH2</code> sang <code>AC</code> để đưa về quanh $0\text{ V}$</td>
+</tr>
+<tr>
+<td>Sóng ra cực nhỏ hoặc mất đoạn đáy đường bao</td>
+<td>Biên độ sóng AM vào quá yếu ($&lt; 0{,}7\text{ V}$, thường gặp khi nối sau <code>A10-1</code>) → tăng mức HF ở <code>A10-1</code> hoặc chuyển sang dùng <code>A10-2</code></td>
+</tr>
+<tr>
+<td>Đáy sóng tách được có bướu phụ lật ngược</td>
+<td>Mạch điều biên phía trước đang bị quá điều chế ($m &gt; 1$) → giảm biên độ <code>TONE SIGNAL</code></td>
+</tr>
+<tr>
+<td><code>SIGNAL OUT</code> bằng $0\text{ V}$ hoặc toàn nhiễu</td>
+<td>Kiểm tra dây nối chung <code>GND</code> giữa mạch phát AM và <code>A10-3</code>; kiểm tra dây <code>AM OUT</code> $\to$ <code>AM SIGNAL IN</code></td>
+</tr>
+<tr>
+<td>Hình sóng chạy trôi không đứng yên</td>
+<td>Trigger đang đặt theo <code>CH2</code> → chuyển trigger về <code>CH1</code> (<code>TONE SIGNAL</code>)</td>
+</tr>
+<tr>
+<td>Biên độ hiển thị sai gấp $10$ lần</td>
+<td>Hệ số que đo cài trên máy khác với nấc gạt trên que</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt <code>D1</code>/<code>D2</code>, hở $C_{1}$, đứt $R_{1}$): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p>Mạch không có câu đề cương riêng; thường được hỏi kèm <strong>Câu 1-Bài 10</strong> (<a href="A10-1_lab.html" class="wiki" data-id="bai/10/A10-1_lab">Lab A10-1</a>) và <strong>Câu 2-Bài 10</strong> (<a href="A10-2_lab.html" class="wiki" data-id="bai/10/A10-2_lab">Lab A10-2</a>). Khi thực hiện phần giải điều biên, giữ nguyên mạch điều biên đã chỉnh sạch ($m &lt; 1$, biên độ đỉnh $\ge 1\text{ V}$), nối <code>AM OUT</code> sang <code>AM SIGNAL IN</code> của <code>A10-3</code> và nối chung <code>GND</code>; nối <code>CH1</code> vào <code>TONE SIGNAL</code> (trigger <code>CH1</code>) và <code>CH2</code> (que <code>10X</code>) vào <code>SIGNAL OUT</code> — bật ghép <code>DC</code> để chỉ cực tính âm của bộ tách sóng toàn sóng trên bo, rồi chuyển <code>AC</code> để chỉ rõ sóng âm tần khôi phục cùng tần số và ngược pha $180^{\circ}$ với <code>CH1</code>.</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Cấu hình hai cathode của <code>D1, D2</code> nối <code>GND</code> và điểm giữa <code>TF1</code> nối <code>SIGNAL OUT</code> cho điện áp giải điều chế <strong>cực tính âm</strong> khi đo ở <code>DC</code>; đây là thiết kế đúng của bo <code>A10-3</code>.</li>
+<li>Tài liệu mục 3 (trang 167) ghép <code>A10-3</code> sau <code>A10-2</code>, còn Câu 1-Bài 10 ghép <code>A10-3</code> sau <code>A10-1</code>; do <code>A10-1</code> thụ động nên phải tăng mức HF đủ lớn để thắng ngưỡng dẫn <code>1N4148</code>.</li>
+<li>Thông số biến áp <code>TF1</code> không in trên bo; các số $-3{,}30\text{ V}$, $-0{,}30\text{ V}$, $-1{,}80\text{ V}$ ở Bảng 1 tính theo giả thiết minh họa $V_{c,\text{sec}} = 2{,}50\text{ V}, m = 0{,}60$.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

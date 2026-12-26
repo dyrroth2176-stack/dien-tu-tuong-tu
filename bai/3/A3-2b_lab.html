@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A3-2b · Lab · Bộ khuếch đại thuật toán lắp trên transistor rời rạc</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="3/A3-2b"><h1>A3-2b · Lab · Bộ khuếch đại thuật toán lắp trên transistor rời rạc</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#3/A3-2b">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-103 · mảng <code>A3-2</code> (toàn mảng, nối <code>C1–B4</code>) · Câu đề cương: Câu 3-Bài 3</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A3-2b_ly_thuyet.html" class="wiki" data-id="bai/3/A3-2b_ly_thuyet">Lý thuyết A3-2b</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A3-2b_bo.png" target="_blank"><img src="hinh/A3-2b_bo.png" alt="Mảng mạch A3-2b trên bo thực nghiệm"></a><figcaption>Mảng mạch A3-2b trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> máy phát tín hiệu ($50\text{ Hz}\text{–}1\text{ MHz}$), dao động ký hai kênh, nguồn DC đối xứng $\pm 12\text{ V}$, dây đo và dây nối mạch.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tháo hết dây nối từ khối <code>VDC SOURCES</code> (<code>V1</code>, <code>V2</code> để trống).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Mở <code>J1</code>, đóng <code>J2</code> (chọn nguồn dòng <code>T3</code>); cắm dây nối chốt <strong><code>C1–B4</code></strong> để ghép tầng vi sai sang tầng <code>T4</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Để trống <code>IN2</code> và <code>GND</code> cạnh <code>J3</code>; dùng chốt đơn <code>J3</code> (nối với <code>A2</code> trên bo) để cắm sang <code>J4</code> hoặc <code>J5</code> — không nối <code>J3</code> hay <code>IN2</code> xuống <code>GND</code> khi đo vòng kín.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Cấp nguồn $+12\text{ V}$, $-12\text{ V}$ và <code>GND</code> vào đúng chốt của mảng <code>A3-2</code> (giữ công tắc tắt tới khi nối xong dây đo).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất que đo dao động ký nối chốt <code>GND</code> trên mảng <code>A3-2</code>; đặt <code>CH1</code>, <code>CH2</code> ghép <code>AC</code>, chỉnh vệt về vạch giữa màn; kiểm tra hệ số que đo ($1{:}1$ hoặc $1{:}10$) khớp cài đặt trên máy.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát: sóng sin, $f = 1\text{ kHz}$, biên độ $\pm 10\text{ mV}$ ($20{,}0\text{ mV}_{pp}$) đọc trên <code>CH1</code>.</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Kiểm tra hở vòng và đo vòng kín <code>J4</code> ($5{,}1\text{ k}\Omega$, mục 3.1 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối máy phát ($1\text{ kHz}$, $20{,}0\text{ mV}_{pp}$) và <code>CH1</code> vào <code>IN1</code>; nối <code>CH2</code> vào <code>OUT C</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Thử hở vòng (tùy chọn):</strong> khi chưa cắm <code>J3–J4</code> hay <code>J3–J5</code>, bật nguồn sẽ thấy <code>OUT C</code> bị xén thành xung vuông kịch nguồn ($\approx \pm 10\text{–}11\text{ V}$, biên độ $20\text{–}22\text{ V}_{pp}$) do độ lợi vòng hở lớn ($A_{0} \approx 1\,500$); tắt nguồn trước khi nối hồi tiếp.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Đóng hồi tiếp <code>J4</code>:</strong> cắm dây nối từ chốt đơn <code>J3</code> (nút <code>A2</code>) sang <code>J4</code> ($R_{11} = 5{,}1\text{ k}\Omega$); giữ <code>IN2</code> hở hoàn toàn. Bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Phải thấy sóng sin sạch tại <code>OUT C</code> cùng pha ($0^{\circ}$) với <code>IN1</code>, biên độ khoảng $122\text{ mV}_{pp}$ ($A_{f4} \approx 6{,}08$ lần). Ghi số liệu tại $1\text{ kHz}$ vào Bảng 1, 2.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Chuyển que <code>CH2</code> (giữ ghép <code>AC</code>, thang nhạy $1\text{–}2\text{ mV/div}$) đo lần lượt tại <code>C1</code> và <code>C2</code>: phải thấy tín hiệu nhỏ hơn nhiều so với lúc hở vòng (từ phần nhỏ mV đến vài mV) và <code>C1</code> không đối xứng với <code>C2</code> do <code>C1</code> gánh tải <code>B4</code>.</li>
+</ul>
+<h3>2.2 Đo đáp ứng tần số với <code>J4</code> và <code>J5</code> (<code>Bảng A3-B3</code>, mục 3.3 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Trả <code>CH2</code> về <code>OUT C</code> (giữ dây <code>J3–J4</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Lần lượt đặt $10$ điểm tần số: $0{,}05;\, 0{,}10;\, 0{,}50;\, 1;\, 10;\, 50;\, 100;\, 200;\, 500$ và $1\,000\text{ kHz}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Ở <strong>mỗi điểm tần số</strong>, kiểm tra và chỉnh lại máy phát để <code>CH1</code> tại <code>IN1</code> luôn giữ đúng $20{,}0\text{ mV}_{pp}$, rồi đọc $V_{\text{out}}$ trên <code>CH2</code> ghi vào Bảng 1 (<code>J4</code>): phải thấy sóng giữ phẳng quanh $120\text{–}122\text{ mV}_{pp}$ tới $10\text{ kHz}$, giảm còn khoảng $91{,}6\text{ mV}_{pp}$ ở $100\text{ kHz}$ và $13{,}9\text{ mV}_{pp}$ ở $1\,000\text{ kHz}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; tháo dây <code>J3–J4</code>, cắm dây <strong><code>J3–J5</code></strong> ($R_{12} = 100\text{ k}\Omega$); giữ <code>IN2</code> hở. Bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tại $1\text{ kHz}$ ($V_{\text{in}1} = 20{,}0\text{ mV}_{pp}$), phải thấy <code>OUT C</code> vọt lên khoảng $1\,875\text{ mV}_{pp}$ ($1{,}88\text{ V}_{pp}$, $A_{f5} \approx 93{,}8$ lần).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Quét đủ $10$ điểm tần số trên (luôn chỉnh lại <code>CH1</code> = $20{,}0\text{ mV}_{pp}$ tại mỗi điểm) và ghi vào Bảng 1 (<code>J5</code>): phải thấy <code>OUT C</code> suy giảm rõ ngay từ $10\text{ kHz}$ ($1\,123\text{ mV}_{pp}$) xuống $139\text{ mV}_{pp}$ ở $100\text{ kHz}$ và trùng về $13{,}9\text{ mV}_{pp}$ ở $1\,000\text{ kHz}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Xác định hai tần số cắt $-3\text{ dB}$ ($f_{H4}$, $f_{H5}$ nơi $V_{\text{out}}$ giảm còn $0{,}707$ lần mức dải giữa) và ghi vào Bảng 2.</li>
+</ul>
+<p><img alt="Đáp ứng tần số Bode và biên độ sóng ra Bảng A3-B3 của A3-2b" src="hinh/A3-2b_dac_tuyen.svg" /></p>
+<p><em>Đồ thị Bode và biên độ sóng ra $V_{\text{out}}$ dự đoán theo tần số cho cấu hình <code>J4</code> ($5{,}1\text{ k}\Omega$) và <code>J5</code> ($100\text{ k}\Omega$).</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 ($\pm 12{,}0\text{ V}$, <code>C1–B4</code> nối, <code>J2</code> đóng, <code>IN2</code> hở, $A_{0} = 1\,500$, $C_{3} = 3{,}3\text{ nF}$, $V_{\text{in}1} = 20{,}0\text{ mV}_{pp}$).</p>
+<p><strong>Bảng 1 — Đáp ứng tần số <code>Bảng A3-B3</code> (giữ $V_{\text{in}1} = 20{,}0\text{ mV}_{pp}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Tần số $f$ (kHz)</th>
+<th style="text-align: right;"><code>J4</code> ($R_{11} = 5{,}1\text{ k}\Omega$*) dự đoán ($\text{mV}_{pp}$)</th>
+<th>Số đo <code>J4</code> ($\text{mV}_{pp}$)</th>
+<th style="text-align: right;"><code>J5</code> ($R_{12} = 100\text{ k}\Omega$) dự đoán ($\text{mV}_{pp}$)</th>
+<th>Số đo <code>J5</code> ($\text{mV}_{pp}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">$0{,}05$</td>
+<td style="text-align: right;">120</td>
+<td></td>
+<td style="text-align: right;">1873</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$0{,}10$</td>
+<td style="text-align: right;">121</td>
+<td></td>
+<td style="text-align: right;">1888</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$0{,}50$</td>
+<td style="text-align: right;">122</td>
+<td></td>
+<td style="text-align: right;">1888</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$1$</td>
+<td style="text-align: right;">122</td>
+<td></td>
+<td style="text-align: right;">1875</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$10$</td>
+<td style="text-align: right;">121</td>
+<td></td>
+<td style="text-align: right;">1123</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$50$</td>
+<td style="text-align: right;">111</td>
+<td></td>
+<td style="text-align: right;">276</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$100$</td>
+<td style="text-align: right;">91,6</td>
+<td></td>
+<td style="text-align: right;">139</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$200$</td>
+<td style="text-align: right;">60,5</td>
+<td></td>
+<td style="text-align: right;">69,7</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$500$</td>
+<td style="text-align: right;">27,2</td>
+<td></td>
+<td style="text-align: right;">27,9</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$1000$</td>
+<td style="text-align: right;">13,9</td>
+<td></td>
+<td style="text-align: right;">13,9</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>*Tài liệu in nhầm tiêu đề nửa trên <code>Bảng A3-B3</code> là $10\text{ k}\Omega$; giá trị hàn trên bo là $R_{11} = 5{,}1\text{ k}\Omega$.</em></p>
+<p><strong>Bảng 2 — Độ lợi dải giữa và tần số cắt $-3\text{ dB}$</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Cấu hình</th>
+<th style="text-align: right;">$A_{f}$ dự đoán (lần)</th>
+<th>Số đo (lần)</th>
+<th style="text-align: right;">$f_{H,f}$ dự đoán (kHz)</th>
+<th>Số đo (kHz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hồi tiếp mạnh <code>J4</code> ($R_{11} = 5{,}1\text{ k}\Omega$)</td>
+<td style="text-align: right;">6,08</td>
+<td></td>
+<td style="text-align: right;">115</td>
+<td></td>
+</tr>
+<tr>
+<td>Hồi tiếp yếu <code>J5</code> ($R_{12} = 100\text{ k}\Omega$)</td>
+<td style="text-align: right;">94,6</td>
+<td></td>
+<td style="text-align: right;">7,37</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn ($8$ ô dọc $\times$ $10$ ô ngang)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vào <code>IN1</code> (mọi tần số)</td>
+<td><code>CH1</code>, <code>AC</code></td>
+<td>$5\text{ mV/div}$</td>
+<td>$20{,}0\text{ mV}_{pp}$ chiếm $4{,}00$ ô dọc</td>
+</tr>
+<tr>
+<td>Trục thời gian quét tần số</td>
+<td><code>CH1</code>, <code>CH2</code></td>
+<td>$5\text{ ms}$; $0{,}2\text{ ms}$; $2\ \mu\text{s}$; $0{,}2\ \mu\text{s/div}$</td>
+<td>$1$ chu kỳ chiếm $4{,}00$ ô ($50\text{ Hz}$); $5{,}00$ ô ($1\text{ kHz}$, $100\text{ kHz}$, $1\text{ MHz}$)</td>
+</tr>
+<tr>
+<td><code>OUT C</code> hở vòng (<code>J4, J5</code> hở)</td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>$5\text{ V/div}$</td>
+<td>Sóng vuông bão hòa $\pm 10\text{ V}$ ($20{,}0\text{ V}_{pp}$) chiếm $4{,}00$ ô dọc</td>
+</tr>
+<tr>
+<td><code>OUT C</code> với <code>J4</code> ($0{,}05\text{–}100\text{ kHz}$)</td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>$20\text{ mV/div}$</td>
+<td>$122\text{ mV}_{pp}$ ($1\text{ kHz}$) chiếm $6{,}10$ ô; $91{,}6\text{ mV}_{pp}$ ($100\text{ kHz}$) chiếm $4{,}58$ ô</td>
+</tr>
+<tr>
+<td><code>OUT C</code> với <code>J5</code> ($0{,}05\text{–}10\text{ kHz}$)</td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>$0{,}5\text{ V/div}$</td>
+<td>$1{,}88\text{ V}_{pp}$ ($1\text{ kHz}$) chiếm $3{,}75$ ô; $1{,}12\text{ V}_{pp}$ ($10\text{ kHz}$) chiếm $2{,}25$ ô</td>
+</tr>
+<tr>
+<td><code>OUT C</code> vùng cắt cao ($500\text{–}1000\text{ kHz}$)</td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>$5\text{ mV/div}$ (tăng từ $50\text{ mV/div}$ ở <code>J5</code> $100\text{ kHz}$)</td>
+<td>$139\text{ mV}_{pp}$ (<code>J5</code> $100\text{ kHz}$) chiếm $2{,}78$ ô; $13{,}9\text{ mV}_{pp}$ ($1\text{ MHz}$) chiếm $2{,}78$ ô</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không có tín hiệu tại <code>OUT C</code> (vạch phẳng $0\text{ V}$)</td>
+<td>Chưa cắm dây <code>C1–B4</code>; thiếu nguồn $\pm 12\text{ V}$; mở cả <code>J1</code> lẫn <code>J2</code></td>
+</tr>
+<tr>
+<td>Sóng ra xén thành xung vuông bão hòa $\pm 10\text{–}11\text{ V}$ ở $20\text{ mV}_{pp}$</td>
+<td>Chưa nối <code>J3–J4</code>/<code>J3–J5</code> (đang hở vòng); cắm nhầm <code>J3</code> xuống <code>GND</code>; nối nhầm <code>C2–B4</code></td>
+</tr>
+<tr>
+<td>Độ lợi <code>J4</code> vọt lên hàng trăm lần và xén đỉnh từ $1\text{ kHz}$ trở lên</td>
+<td>Đang cắm dây nối <code>IN2–GND</code> làm $C_{2} = 22\ \mu\text{F}$ nối tắt hồi tiếp AC → rút dây ở <code>IN2</code></td>
+</tr>
+<tr>
+<td>Độ lợi <code>J4</code> thấp hơn $6$ nhiều</td>
+<td>Đang cắm đồng thời cả <code>J4</code> và <code>J5</code> → chỉ nối một nhánh</td>
+</tr>
+<tr>
+<td>Điểm đo cao tần ($\ge 100\text{ kHz}$) lệch khỏi quy luật giảm $-20\text{ dB/decade}$</td>
+<td>Quên chỉnh lại biên độ máy phát giữ <code>CH1</code> = $20{,}0\text{ mV}_{pp}$ ở từng tần số</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (chập hoặc đứt <code>D1–D2</code>, hở tụ $C_{3}$): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 3-Bài 3 — khảo sát KĐTT rời rạc và hai mức hồi tiếp <code>J4</code> / <code>J5</code>.</strong> Cấp $\pm 12\text{ V}$, mở <code>J1</code>, đóng <code>J2</code>, nối <code>C1–B4</code>, giữ <code>IN2</code> hở; phát sin $1\text{ kHz}$, $20{,}0\text{ mV}_{pp}$ vào <code>IN1</code>, hai kênh ghép <code>AC</code>. (1) Nối <code>J3–J4</code> ($R_{11} = 5{,}1\text{ k}\Omega$): chỉ sóng ra cùng pha tại <code>OUT C</code> ($\approx 122\text{ mV}_{pp}$, $A_{f4} \approx 6{,}08$), đưa <code>CH2</code> sang <code>C1</code>, <code>C2</code> chỉ tín hiệu nhỏ và bất đối xứng. (2) Tắt nguồn, đổi <code>J3–J4</code> sang <code>J3–J5</code> ($R_{12} = 100\text{ k}\Omega$): chỉ sóng ra tăng lên $\approx 1{,}88\text{ V}_{pp}$ ($A_{f5} \approx 94{,}6$). (3) Tăng tần số lên $50\text{–}100\text{ kHz}$: cho thấy <code>J5</code> sụt biên độ sớm ($f_{H5} \approx 7{,}37\text{ kHz}$) còn <code>J4</code> giữ dải thông rộng hơn ($f_{H4} \approx 115\text{ kHz}$).</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li><strong>Cách cắm chốt <code>J3</code> trên bo <code>A3-2</code>:</strong> Tài liệu viết nối <code>J3</code> để nối đất AC cho ngõ vào <code>IN2</code> qua $C_{2}$; tuy nhiên trên mạch in của bo, chốt đơn <code>J3</code> nối thẳng với <code>A2</code> (đối diện <code>J4</code> và <code>J5</code>), còn <code>IN2</code> nằm phía sau tụ $C_{2} = 22\ \mu\text{F}$. Khi đo vòng kín, cắm dây <strong><code>J3–J4</code></strong> hoặc <strong><code>J3–J5</code></strong>, giữ <code>IN2</code> hở và không cắm <code>J3</code> hay <code>IN2</code> xuống <code>GND</code> (nối <code>J3–GND</code> làm chập <code>A2</code> xuống đất thành hở vòng; nối <code>IN2–GND</code> nối tắt hồi tiếp AC từ trên $7{,}2\text{ Hz}$).</li>
+<li>Tài liệu ghi thiếu mục <code>3.2</code> (nhảy từ <code>3.1</code> sang <code>3.3</code>) và in nhầm $10\text{ k}\Omega$ ở nửa trên <code>Bảng A3-B3</code> (thực tế là $5{,}1\text{ k}\Omega$).</li>
+<li>Vị trí biến trở tinh chỉnh $R_{6}$ và phân hạng $\beta$ từng transistor có thể làm $f_{H4}, f_{H5}, A_{f5}$ lệch $\pm 20\text{–}30\%$ so với bảng, nhưng dải thông của <code>J4</code> luôn rộng hơn <code>J5</code> nhiều lần.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

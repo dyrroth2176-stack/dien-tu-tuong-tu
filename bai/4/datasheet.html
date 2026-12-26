@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datasheet linh kiện — Bài 4: Transistor trường FET và khóa chuyển mạch dùng FET</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>Datasheet linh kiện — Bài 4: Transistor trường FET và khóa chuyển mạch dùng FET</h1>
+<blockquote>
+<p>Tổng hợp linh kiện bán dẫn và vi mạch trên bo thực hành <code>AE-104</code>.</p>
+</blockquote>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu trên bo</th>
+<th>Mảng mạch</th>
+<th>Mã linh kiện</th>
+<th>Loại &amp; vai trò</th>
+<th>Thẻ thông số</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code></td>
+<td><code>A4-1</code>, <code>A4-2</code>, <code>A4-3</code></td>
+<td><code>K30A</code> (<code>2SK30A</code>)</td>
+<td>Transistor trường tiếp giáp N-JFET — tầng khuếch đại cực nguồn chung CS (<code>A4-1</code>), khóa tương tự nối tiếp (<code>A4-2</code>) và song song (<code>A4-3</code>)</td>
+<td><a href="../../Linh%20kien/2SK30A.html" class="wiki" data-id="Linh kien/2SK30A">2SK30A</a></td>
+</tr>
+<tr>
+<td><code>D1</code>, <code>D2</code></td>
+<td><code>A4-2</code>, <code>A4-3</code></td>
+<td><code>1N4148</code></td>
+<td>Diode chuyển mạch nhanh Silic — định hướng và kẹp mức xung điều khiển <code>CTRL</code> vào cực cổng của JFET</td>
+<td><a href="../../Linh%20kien/1N4148.html" class="wiki" data-id="Linh kien/1N4148">1N4148</a></td>
+</tr>
+<tr>
+<td><code>T1</code></td>
+<td><code>A4-4</code>, <code>A4-5</code>, <code>A4-6</code></td>
+<td><code>BS170</code></td>
+<td>Transistor trường N-MOSFET kênh cảm ứng — tầng khuếch đại cực nguồn chung CS (<code>A4-4</code>), máng chung CD (<code>A4-5</code>) và cổng chung CG (<code>A4-6</code>)</td>
+<td><a href="../../Linh%20kien/BS170.html" class="wiki" data-id="Linh kien/BS170">BS170</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Lưu ý nhận diện chân và giới hạn an toàn</h2>
+<ul>
+<li><strong>KHÔNG nhầm chân giữa <code>2SK30A</code> và <code>BS170</code> trên cùng bo <code>AE-104</code>:</strong> Cả hai cùng dùng vỏ nhựa TO-92, nhìn mặt vát phẳng hướng chân xuống từ trái sang phải nhưng thứ tự chân khác nhau:<ul>
+<li><strong><code>2SK30A</code> (<code>K30A</code>):</strong> <strong>Drain (<code>D</code>) – Source (<code>S</code>) – Gate (<code>G</code>)</strong> (cực cổng nằm ở chân phải).</li>
+<li><strong><code>BS170</code>:</strong> <strong>Drain (<code>D</code>) – Gate (<code>G</code>) – Source (<code>S</code>)</strong> (cực cổng nằm ở chân giữa).</li>
+</ul>
+</li>
+<li><strong>Giới hạn phân cực cổng JFET <code>2SK30A</code> (<code>A4-1</code>):</strong> <code>A4-1</code> dùng nguồn đôi $\pm 12\text{ V}$. Khi mở <code>J3</code> và đóng <code>J1, J2</code>, chỉ vặn biến trở <code>P1</code> trong miền điện áp âm ($V_{GS} \le 0\text{ V}$); nếu vặn sang miền dương vượt $+0{,}5\text{ V}$, tiếp giáp cổng–nguồn sẽ dẫn thuận làm mất tổng trở vào cao.</li>
+<li><strong>Bảo vệ tĩnh điện và điện áp cổng MOSFET <code>BS170</code> (<code>A4-4</code>–<code>A4-6</code>):</strong> Các mảng MOSFET chỉ dùng nguồn đơn $+12\text{ V}$ (không cấp $-12\text{ V}$). Lớp ôxit cổng của <code>BS170</code> có giới hạn chịu áp $V_{GSS} = \pm 20\text{ V}$ và nhạy cảm với phóng tĩnh điện (ESD); luôn xả tĩnh điện cơ thể vào cọc <code>GND</code> trước khi chạm vào chân linh kiện hoặc đầu cắm cực cổng.</li>
+<li><strong>Chốt đo dòng <code>mA</code> mắc nối tiếp:</strong> Trên các mảng <code>A4-1</code>, <code>A4-4</code>, <code>A4-5</code>, <code>A4-6</code>, cặp chốt <code>mA</code> nằm nối tiếp trực tiếp trên đường dẫn dòng máng–nguồn; nếu không cắm ampe kế hoặc dây nối tắt vào cặp chốt <code>mA</code>, mạch sẽ bị hở hoàn toàn ($I_{D} = 0$).</li>
+</ul></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

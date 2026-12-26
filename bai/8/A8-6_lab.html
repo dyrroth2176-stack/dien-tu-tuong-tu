@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A8-6 · Lab · Máy phát hàm dùng KĐTT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="8/A8-6"><h1>A8-6 · Lab · Máy phát hàm dùng KĐTT</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#8/A8-6">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-108 · mảng <code>A8-6</code> · Câu đề cương: Câu 4-Bài 8</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A8-6_ly_thuyet.html" class="wiki" data-id="bai/8/A8-6_ly_thuyet">Lý thuyết A8-6</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A8-6_bo.png" target="_blank"><img src="hinh/A8-6_bo.png" alt="Mảng mạch A8-6 trên bo thực nghiệm"></a><figcaption>Mảng mạch A8-6 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC đối xứng $\pm 12\text{ V}$, dao động ký hai kênh, dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Kiểm tra đúng cực $+12\text{ V}$, $-12\text{ V}$ và <code>GND</code> của mảng <code>A8-6</code>. Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Xoay cả hai biến trở <code>P1</code> (<code>AMP</code>) và <code>P2</code> (<code>FREQ</code>) về vị trí <strong>giữa</strong> ($50\%$ hành trình).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất nguồn và mass hai que đo dao động ký nối chung chốt <code>GND</code> của mảng <code>A8-6</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> đặt chế độ ghép <code>DC</code>; khi chưa nối tín hiệu, đặt vệt hai kênh trùng vạch giữa màn ($0\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hệ số que đo cài trên máy khớp với que đang dùng ($1{:}1$ hoặc $1{:}10$).</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Khảo sát tại vị trí giữa và biến thiên <code>P1</code> (<code>AMP</code>) (mục 6 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Cấp nguồn $\pm 12\text{ V}$ và <code>GND</code> cho <code>A8-6</code>; nối <code>CH1</code> vào chốt <code>01</code> (sóng vuông, $5\text{ V/div}$) và <code>CH2</code> vào chốt <code>02</code> (sóng tam giác, $2\text{ V/div}$), cả hai kênh ghép <code>DC</code>, quét ngang $2\text{ ms/div}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Với <code>P1</code> giữa và <code>P2</code> giữa: đo biên độ đỉnh $\lvert V(01)\rvert$, $V_{m}(02)$ và nửa chu kỳ $t_{x}$ (thời gian một sườn dốc tam giác), tính $f = 1/(2t_{x})$ ghi vào hàng 1 Bảng 1. Phải thấy <code>01</code> đạt $\pm 8{,}96\text{ V}$ ($17{,}9\text{ V}_{pp}$), <code>02</code> đạt $\pm 4{,}07\text{ V}$ ($8{,}15\text{ V}_{pp}$), $f \approx 120{,}6\text{ Hz}$, đỉnh tam giác <code>02</code> trùng đúng cạnh lật của <code>01</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> (Tùy chọn theo tài liệu) Chuyển que <code>CH2</code> chạm chân <code>3</code> (<code>+</code>) của <code>IC1</code>; phải thấy xung vuông ngưỡng $\pm 4{,}07\text{ V}$ đồng pha với <code>01</code> (ngược pha chân <code>6</code> <code>IC1</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ nguyên <code>P2</code> ở giữa, vặn <code>P1</code> (<code>AMP</code>) về <code>MIN</code>, đo và ghi hàng 2 Bảng 1; phải thấy biên độ <code>01</code> giảm còn $2{,}95\text{ V}$ và <code>02</code> còn $1{,}34\text{ V}$, trong khi tần số vẫn giữ nguyên $120{,}6\text{ Hz}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ nguyên <code>P2</code> ở giữa, vặn <code>P1</code> (<code>AMP</code>) lên <code>MAX</code>, chuyển <code>CH2</code> sang $5\text{ V/div}$, đo và ghi hàng 3 Bảng 1; phải thấy <code>01</code> bị cắt phẳng bão hòa ở $\pm 11{,}0\text{ V}$, <code>02</code> tăng lên $\pm 8{,}05\text{ V}$ và tần số <strong>sụt xuống $74{,}9\text{ Hz}$</strong>.</li>
+</ul>
+<h3>2.2 Khảo sát biến thiên <code>P2</code> (<code>FREQ</code>) (mục 6 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Trả <code>P1</code> (<code>AMP</code>) về vị trí giữa (<code>CH2</code> về $2\text{ V/div}$); vặn <code>P2</code> (<code>FREQ</code>) về <code>MIN</code> (nếu tần số đổi chiều ngược nhãn, xem mục 7), đo và ghi hàng 4 Bảng 1; phải thấy $t_{x} \approx 2{,}01\text{ ms}$ ($f \approx 249{,}0\text{ Hz}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ <code>P1</code> ở giữa, vặn <code>P2</code> (<code>FREQ</code>) sang <code>MAX</code>, đo và ghi hàng 5 Bảng 1; phải thấy $t_{x} \approx 6{,}28\text{ ms}$ ($f \approx 79{,}6\text{ Hz}$) còn biên độ <code>01</code> ($8{,}96\text{ V}$) và <code>02</code> ($4{,}07\text{ V}$) hầu như không đổi.</li>
+</ul>
+<p><img alt="Dạng sóng tính toán cho mạch A8-6" src="hinh/A8-6_dang_song.svg" /></p>
+<p><em>Dạng sóng tính toán cho mảng <code>A8-6</code>: (a) <code>P1</code> giữa, <code>P2</code> giữa ($120{,}6\text{ Hz}$); (b) <code>P1 max</code>, <code>P2</code> giữa (<code>IC2</code> bão hòa $\pm 11\text{ V}$, $74{,}9\text{ Hz}$); (c) biên độ và tần số khi quét <code>AMP</code>; (d) tần số và $t_{x}$ khi quét <code>FREQ</code>.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 ($\pm 12{,}0\text{ V}$, $V_{\text{sat}} = \pm 11{,}0\text{ V}$, vị trí giữa ứng $x = 0{,}5$). Các cột điện áp ghi theo <strong>biên độ đỉnh</strong> tính từ vạch $0\text{ V}$ (nhân $2$ để ra $V_{pp}$).</p>
+<p><strong>Bảng 1 — Kết quả <code>Bảng A8-B3</code> theo vị trí <code>P1</code> (<code>AMP</code>) và <code>P2</code> (<code>FREQ</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Vị trí <code>P1</code>, <code>P2</code></th>
+<th>$\lvert V(01)\rvert$ dự đoán (V)</th>
+<th>Số đo <code>01</code> (V)</th>
+<th>$V_{m}(02)$ dự đoán (V)</th>
+<th>Số đo <code>02</code> (V)</th>
+<th>$t_{x}$ dự đoán (ms)</th>
+<th>Số đo $t_{x}$ (ms)</th>
+<th>$f$ dự đoán (Hz)</th>
+<th>Số đo $f$ (Hz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P1</code> giữa, <code>P2</code> giữa</td>
+<td>8,96</td>
+<td></td>
+<td>4,07</td>
+<td></td>
+<td>4,14</td>
+<td></td>
+<td>120,6</td>
+<td></td>
+</tr>
+<tr>
+<td><code>P1 min</code>, <code>P2</code> giữa</td>
+<td>2,95</td>
+<td></td>
+<td>1,34</td>
+<td></td>
+<td>4,14</td>
+<td></td>
+<td>120,6</td>
+<td></td>
+</tr>
+<tr>
+<td><code>P1 max</code>, <code>P2</code> giữa</td>
+<td>11,0</td>
+<td></td>
+<td>8,05</td>
+<td></td>
+<td>6,67</td>
+<td></td>
+<td>74,9</td>
+<td></td>
+</tr>
+<tr>
+<td><code>P1</code> giữa, <code>P2 min</code></td>
+<td>8,96</td>
+<td></td>
+<td>4,07</td>
+<td></td>
+<td>2,01</td>
+<td></td>
+<td>249,0</td>
+<td></td>
+</tr>
+<tr>
+<td><code>P1</code> giữa, <code>P2 max</code></td>
+<td>8,96</td>
+<td></td>
+<td>4,07</td>
+<td></td>
+<td>6,28</td>
+<td></td>
+<td>79,6</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01</code> vuông (<code>P1</code> giữa / <code>max</code>)</td>
+<td><code>CH1</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$</td>
+<td><code>P1</code> giữa: $\pm 8{,}96\text{ V}$ ở $\pm 1{,}79$ ô ($3{,}58$ ô $V_{pp}$); <code>P1 max</code>: $\pm 11{,}0\text{ V}$ ở $\pm 2{,}20$ ô ($4{,}40$ ô $V_{pp}$)</td>
+</tr>
+<tr>
+<td><code>01</code> vuông (<code>P1 min</code>)</td>
+<td><code>CH1</code>, <code>DC</code></td>
+<td>$2\text{ V/div}$</td>
+<td>$\pm 2{,}95\text{ V}$ ở $\pm 1{,}48$ ô ($2{,}95$ ô $V_{pp}$)</td>
+</tr>
+<tr>
+<td><code>02</code> tam giác (<code>P1</code> giữa / <code>min</code>)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$2\text{ V/div}$</td>
+<td><code>P1</code> giữa: $\pm 4{,}07\text{ V}$ ở $\pm 2{,}04$ ô ($4{,}08$ ô $V_{pp}$); <code>P1 min</code>: $\pm 1{,}34\text{ V}$ ở $\pm 0{,}67$ ô</td>
+</tr>
+<tr>
+<td><code>02</code> tam giác (<code>P1 max</code>)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$</td>
+<td>$\pm 8{,}05\text{ V}$ ở $\pm 1{,}61$ ô ($3{,}22$ ô $V_{pp}$)</td>
+</tr>
+<tr>
+<td>Quét ngang (<code>P2</code> giữa và <code>P2 max</code>)</td>
+<td><code>CH1</code>, <code>CH2</code></td>
+<td>$2\text{ ms/div}$</td>
+<td><code>P1</code> giữa, <code>P2</code> giữa: $t_{x} = 2{,}07$ ô, $T = 4{,}14$ ô; <code>P1 max</code>: $t_{x} = 3{,}34$ ô, $T = 6{,}67$ ô; <code>P2 max</code>: $t_{x} = 3{,}14$ ô, $T = 6{,}28$ ô</td>
+</tr>
+<tr>
+<td>Quét ngang (<code>P2 min</code>)</td>
+<td><code>CH1</code>, <code>CH2</code></td>
+<td>$1\text{ ms/div}$</td>
+<td>$t_{x} = 2{,}01\text{ ms}$ chiếm $2{,}01$ ô; $1$ chu kỳ $4{,}02\text{ ms}$ chiếm $4{,}02$ ô</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cả <code>01</code> và <code>02</code> đứng im kẹt sát $\pm 11\text{ V}$</td>
+<td>Kiểm tra cấp đủ cả $+12\text{ V}$, $-12\text{ V}$ và <code>GND</code> chưa</td>
+</tr>
+<tr>
+<td>Sóng bị cắt một phía hoặc lệch hẳn khỏi vạch $0\text{ V}$</td>
+<td>Thiếu một nhánh nguồn ($+12\text{ V}$ hoặc $-12\text{ V}$), hoặc kênh đo đang ghép <code>AC</code> khi bị méo lệch</td>
+</tr>
+<tr>
+<td><code>FREQ</code> vặn <code>MAX</code> lại cho tần số cao hơn <code>MIN</code></td>
+<td>Bình thường do quy ước chiều chiết áp trên panel thực tế — hoán đổi hai hàng <code>P2 min</code> và <code>P2 max</code> theo chiều nhãn</td>
+</tr>
+<tr>
+<td>Vặn <code>AMP</code> (<code>P1</code>) lên <code>MAX</code> làm tần số sụt từ $120{,}6\text{ Hz}$ còn $\approx 75\text{ Hz}$</td>
+<td>Bình thường: <code>IC2</code> bão hòa tại $\pm 11{,}0\text{ V}$ trong khi ngưỡng <code>02</code> vẫn tiếp tục tăng</td>
+</tr>
+<tr>
+<td>Biên độ <code>01</code> nhỏ hơn cả biên độ <code>02</code> ($\lvert V(01)\rvert &lt; 4{,}5\text{ V}$)</td>
+<td>Kiểm tra đúng chiều <code>R3</code> ($10\text{ k}\Omega$) và <code>R5</code> ($22\text{ k}\Omega$) chưa (hoặc <code>IC2</code> bị hạn dòng tải)</td>
+</tr>
+<tr>
+<td>Chốt <code>01</code> hoặc <code>02</code> mất tín hiệu nhưng tầng kia đứng kẹt $\pm 11\text{ V}$</td>
+<td>Kiểm tra tiếp xúc dây đo tại chốt <code>01</code>, <code>02</code> và kiểm tra vặn <code>P1</code> có đang ở sát cực tiểu không</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt hồi tiếp <code>02</code>, đứt $C_{1}$, đổi nhầm $R_{3}, R_{5}$): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 4-Bài 8 — khảo sát máy phát hàm <code>A8-6</code>.</strong> Cấp nguồn $\pm 12\text{ V}$ và <code>GND</code>; nối <code>CH1</code> vào <code>01</code>, <code>CH2</code> vào <code>02</code> (ghép <code>DC</code>, $5\text{ V/div}$ cho <code>01</code> và $2\text{ V/div}$ cho <code>02</code>, quét ngang $2\text{ ms/div}$). Đặt <code>P1</code> (<code>AMP</code>) và <code>P2</code> (<code>FREQ</code>) ở giữa để chỉ cho cán bộ cặp sóng vuông $\pm 8{,}96\text{ V}$ (<code>01</code>) và tam giác $\pm 4{,}07\text{ V}$ (<code>02</code>) tại $120{,}6\text{ Hz}$, đỉnh tam giác trùng cạnh chuyển mạch của <code>01</code>. Vặn <code>P1</code> qua <code>MIN</code> rồi <code>MAX</code> để chỉ trong vùng tuyến tính tần số không đổi, còn khi lên <code>MAX</code> thì <code>01</code> bão hòa $\pm 11{,}0\text{ V}$ kéo tần số sụt xuống $74{,}9\text{ Hz}$; sau đó trả <code>P1</code> về giữa và xoay <code>P2</code> để chỉ tần số quét trong $79{,}6\text{–}249{,}0\text{ Hz}$ với biên độ không đổi.</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Trên mặt bo <code>A8-6</code> không ghi sẵn chiều <code>MIN</code>/<code>MAX</code> cạnh hai đầu cuộn trở; nếu vặn theo nhãn panel thấy tần số ở <code>FREQ MAX</code> cao hơn <code>FREQ MIN</code> ($249{,}0\text{ Hz}$ so với $79{,}6\text{ Hz}$) thì ghi nhận đúng chiều tăng/giảm của panel.</li>
+<li>Điện trở $R_{6} = 4{,}7\text{ k}\Omega$ bảo vệ ngõ ra <code>01</code> khỏi nối tắt trực tiếp vào đất ảo chân <code>2</code> <code>IC3</code> khi vặn $P_{2} = 0\ \Omega$; không nối tắt $R_{6}$.</li>
+<li>Tụ $C_{1} = 0{,}47\ \mu\text{F}$ là tụ tích phân nối giữa chân <code>2</code> và <code>6</code> của <code>IC3</code>; hai ngõ ra <code>01</code> và <code>02</code> lấy từ chân <code>6</code> của <code>IC2</code> và <code>IC3</code> nên chịu tải que đo $1\text{ M}\Omega$ tốt mà không làm sai tần số.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

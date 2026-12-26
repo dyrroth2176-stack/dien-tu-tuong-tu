@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datasheet linh kiện — Bài 2: Transistor lưỡng cực BJT và các mạch khuếch đại</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>Datasheet linh kiện — Bài 2: Transistor lưỡng cực BJT và các mạch khuếch đại</h1>
+<blockquote>
+<p>Tổng hợp linh kiện bán dẫn và vi mạch trên bo thực hành <code>AE-102</code>.</p>
+</blockquote>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu trên bo</th>
+<th>Mảng mạch</th>
+<th>Mã linh kiện</th>
+<th>Loại &amp; vai trò</th>
+<th>Thẻ thông số</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code></td>
+<td><code>A2-1</code> nhánh <code>(A)</code></td>
+<td><code>C1815</code> (<code>2SC1815</code>)</td>
+<td>Transistor BJT loại NPN âm tần — đo kiểm tiếp giáp và khảo sát họ đặc tuyến tĩnh $I_{C} = f(V_{CE})$</td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a></td>
+</tr>
+<tr>
+<td><code>T1</code></td>
+<td><code>A2-1</code> nhánh <code>(B)</code></td>
+<td><code>A1015</code> (<code>2SA1015</code>)</td>
+<td>Transistor BJT loại PNP âm tần — khảo sát họ đặc tuyến tĩnh $I_{C} = f(V_{CE})$ với nguồn $-12\text{ V}$</td>
+<td><a href="../../Linh%20kien/2SA1015.html" class="wiki" data-id="Linh kien/2SA1015">2SA1015</a></td>
+</tr>
+<tr>
+<td><code>T1</code></td>
+<td><code>A2-2</code></td>
+<td><code>C1815</code> (<code>2SC1815</code>)</td>
+<td>Transistor BJT loại NPN âm tần — tầng khuếch đại Emitter chung (CE) có và không có hồi tiếp âm</td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a></td>
+</tr>
+<tr>
+<td><code>T1</code></td>
+<td><code>A2-3</code></td>
+<td><code>C1815</code> (<code>2SC1815</code>)</td>
+<td>Transistor BJT loại NPN âm tần — tầng khuếch đại Collector chung (CC / lặp emitter)</td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a></td>
+</tr>
+<tr>
+<td><code>T1</code></td>
+<td><code>A2-4</code></td>
+<td><code>C1815</code> (<code>2SC1815</code>)</td>
+<td>Transistor BJT loại NPN âm tần — tầng khuếch đại Base chung (CB)</td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Lưu ý nhận diện chân và giới hạn an toàn</h2>
+<ul>
+<li><strong>Thứ tự chân chuẩn Nhật Bản (<code>E – C – B</code>):</strong> Cả <code>2SC1815</code> và <code>2SA1015</code> đều dùng vỏ nhựa TO-92; khi nhìn thẳng vào mặt vát phẳng có in chữ (<code>C1815</code> hoặc <code>A1015</code>), ba chân hướng xuống dưới theo thứ tự từ trái sang phải là <strong>Emitter (<code>E</code>) – Collector (<code>C</code>) – Base (<code>B</code>)</strong>. Không cắm nhầm theo chuẩn Mỹ (<code>E – B – C</code>) hay châu Âu (<code>C – B – E</code>).</li>
+<li><strong>Đảo cực tính khi chuyển nhánh <code>(A)</code> sang <code>(B)</code> trên <code>A2-1</code>:</strong> Nhánh <code>(A)</code> dùng NPN <code>2SC1815</code> cấp nguồn $+12\text{ V}$, đo tiếp giáp thuận bằng que đỏ cố định ở chân <code>B</code>; nhánh <code>(B)</code> dùng PNP <code>2SA1015</code> cấp nguồn $-12\text{ V}$, phải đảo toàn bộ cực đồng hồ <code>uA</code>, <code>mA</code>, <code>V</code> và đặt que đen cố định ở chân <code>B</code> khi kiểm tiếp giáp.</li>
+<li><strong>Giới hạn dòng và áp ngược <code>B–E</code>:</strong> Dòng collector liên tục cực đại của cả <code>2SC1815</code> và <code>2SA1015</code> là $150\text{ mA}$ ($P_{C,\max} = 400\text{ mW}$), và điện áp đánh thủng ngược <code>Emitter–Base</code> chỉ đạt $V_{EBO} = 5\text{ V}$ — tránh cấp trực tiếp nguồn $+12\text{ V}$ hoặc $-12\text{ V}$ vào cực Base nếu không có điện trở hạn dòng nối tiếp.</li>
+</ul></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

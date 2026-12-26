@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 1-Bài 1 · Khảo sát mạch hạn chế phần dương/phần âm của tín hiệu</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Câu 1-Bài 1 · Vấn đáp</div><h1>Khảo sát mạch hạn chế phần dương/phần âm của tín hiệu</h1><ul class="de-cau"><li><b>a)</b> Phần thực hành: Khảo sát mạch hạn chế phần dương/phần âm của tín hiệu trong sơ đồ hình A1-4.</li><li><b>b)</b> Giải thích nguyên lý hoạt động của mạch, vai trò các linh kiện trong mạch và các tín hiệu thu được.</li><li><b>c)</b> Câu hỏi tùy chọn của cán bộ hỏi thi.</li></ul><p class="mach-cau">Mạch trên bo: <a target="_top" href="../../index.html#b1/A1-4/ly_thuyet">A1-4 · Hạn chế biên độ và dịch mức dùng diode</a>. Lý thuyết của mạch xem ở chế độ Lý thuyết.</p></section><article>
+<blockquote>
+<p>Mạch <code>A1-4</code> · <a href="A1-4_ly_thuyet.html" class="wiki" data-id="bai/1/A1-4_ly_thuyet">Lý thuyết A1-4</a> · <a href="A1-4_lab.html" class="wiki" data-id="bai/1/A1-4_lab">Lab A1-4</a></p>
+</blockquote>
+<h2>1. Ý chính</h2>
+<ul>
+<li>Diode chỉ dẫn khi điện áp vượt ngưỡng $V_{C} \pm 0{,}7\text{ V}$; phần vượt ngưỡng bị xén, phần còn lại đi qua gần nguyên vẹn.</li>
+<li><code>J1</code> (cathode <code>D1</code> hướng về <code>U</code>) xén đỉnh dương tại khoảng $V_{C} + 0{,}7\text{ V}$; <code>J2</code> (anode <code>D2</code> hướng về <code>U</code>) xén đáy âm tại khoảng $V_{C} - 0{,}7\text{ V}$.</li>
+<li>$R_{1}$ = 1 kΩ hạn dòng diode và gánh phần áp dư; phía không xén còn $\pm 4{,}95\text{ V}$ do chia áp $R_{1}$–$R_{2}$.</li>
+<li>Đỉnh xén hơi vồng vì dòng diode gây sụt áp trên $R_{3}$ = 220 Ω: ở $V_{C} = +2\text{ V}$ đỉnh khoảng $+3{,}12\text{ V}$, không phải $+2{,}70\text{ V}$.</li>
+<li>Tăng $|V_{C}|$ thì ngưỡng xén dời xa $0\text{ V}$, phần bị cắt hẹp dần.</li>
+</ul>
+<h2>2. a) Phần thực hành</h2>
+<p>Làm và nói theo thứ tự:</p>
+<ol>
+<li>Máy phát sóng sin $1\text{ kHz}$, đỉnh $\pm 5\text{ V}$, nối chốt <code>A</code> và <code>CH1</code>; <code>OUT</code> nối <code>CH2</code>. Hai kênh ghép <code>DC</code> để đọc đúng mức so với $0\text{ V}$.</li>
+<li>Nguồn <code>Vc</code> vặn về $0$ rồi mới nối.</li>
+<li>Đóng <code>J1</code>, tăng $V_{C}$ lên $+2\text{ V}$: chỏm trên bị xén ở khoảng $+3{,}1\text{ V}$, đáy giữ $-4{,}95\text{ V}$.</li>
+<li>Đổi sang <code>J2</code>, $V_{C} = -2\text{ V}$: đáy bị xén ở khoảng $-3{,}1\text{ V}$.</li>
+<li>Vặn $V_{C}$ cho cán bộ thấy ngưỡng xén dời theo $V_{C}$.</li>
+</ol>
+<p>Thao tác chi tiết: <a href="A1-4_lab.html" class="wiki" data-id="bai/1/A1-4_lab">Lab A1-4</a> mục 6.</p>
+<h2>3. b) Trả lời mẫu</h2>
+<h3>3.1 Nguyên lý</h3>
+<p>Mạch dựa trên tính dẫn một chiều của diode. Với <code>J1</code>, khi $v_{\text{in}}$ thấp hơn $V_{C} + 0{,}7\text{ V}$, <code>D1</code> phân cực ngược nên hở mạch; tín hiệu đi qua $R_{1}$ ra <code>OUT</code> gần như nguyên vẹn. Khi $v_{\text{in}}$ vượt ngưỡng đó, <code>D1</code> dẫn, nối <code>OUT</code> về nguồn <code>Vc</code> qua $R_{3}$, ghim lối ra gần $V_{C} + 0{,}7\text{ V}$; phần áp dư rơi trên $R_{1}$. Với <code>J2</code> thì đối xứng: <code>D2</code> dẫn khi $v_{\text{in}}$ thấp hơn $V_{C} - 0{,}7\text{ V}$ và xén đáy âm.</p>
+<h3>3.2 Vai trò linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Vai trò</th>
+<th>Bỏ đi hoặc thay đổi thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>D1</code>, <code>D2</code> (<code>1N4007</code>)</td>
+<td>Khóa dưới ngưỡng, dẫn khi vượt ngưỡng; quyết định phía bị xén</td>
+<td>Diode hở mạch: không xén. Nối tắt: lối ra bị ép về gần $V_{C}$</td>
+</tr>
+<tr>
+<td><code>J1</code>, <code>J2</code></td>
+<td>Chọn nhánh diode: xén dương hoặc xén âm</td>
+<td>Đóng cả hai: tín hiệu bị kẹp trong cửa sổ $1{,}4\text{ V}$ quanh $V_{C}$</td>
+</tr>
+<tr>
+<td>$R_{1}$ = 1 kΩ</td>
+<td>Hạn dòng diode, gánh phần áp dư khi xén</td>
+<td>Thiếu $R_{1}$: máy phát nối thẳng vào diode, dòng chỉ còn hạn bởi $R_{3}$</td>
+</tr>
+<tr>
+<td>$R_{2}$ = 100 kΩ</td>
+<td>Tải lối ra, lớn hơn $R_{1}$ nhiều lần</td>
+<td>Phía không xén chỉ suy hao $1\%$ ($\times 0{,}990$)</td>
+</tr>
+<tr>
+<td>$R_{3}$ = 220 Ω</td>
+<td>Bảo vệ nguồn <code>Vc</code></td>
+<td>Làm đỉnh xén vồng thêm khoảng $18\%$ phần áp vượt ngưỡng</td>
+</tr>
+<tr>
+<td>Nguồn <code>Vc</code></td>
+<td>Đặt mức ngưỡng xén</td>
+<td>Đổi $V_{C}$ là dời ngưỡng</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tín hiệu thu được</h3>
+<p>Sóng sin bị xén phẳng một phía, phía còn lại giữ $\pm 4{,}95\text{ V}$. Số dự đoán có tính $R_{3}$:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{C}$ (V)</th>
+<th>Đỉnh xén dương (V)</th>
+<th>$V_{C}$ (V)</th>
+<th>Đáy xén âm (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$+0{,}25$</td>
+<td>$+1{,}68$</td>
+<td>$-0{,}25$</td>
+<td>$-1{,}68$</td>
+</tr>
+<tr>
+<td>$+2$</td>
+<td>$+3{,}12$</td>
+<td>$-2$</td>
+<td>$-3{,}12$</td>
+</tr>
+<tr>
+<td>$+4$</td>
+<td>$+4{,}75$</td>
+<td>$-4$</td>
+<td>$-4{,}75$</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Dạng sóng hạn chế dương và âm" src="hinh/A1-4_dang_song.svg" /></p>
+<h3>3.4 Công thức viết lên giấy</h3>
+<ul>
+<li>$v_{\text{out}} = \min(v_{\text{in}},\ V_{C} + V_{D})$ với <code>J1</code>; $v_{\text{out}} = \max(v_{\text{in}},\ V_{C} - V_{D})$ với <code>J2</code>; $V_{D} \approx 0{,}7\text{ V}$.</li>
+<li>Đỉnh xén có $R_{3}$: $V_{\text{đỉnh}} = V_{\text{xén}} + \dfrac{V_{m} - V_{\text{xén}}}{R_{1} + R_{3}}\,R_{3}$.</li>
+<li>Phía không xén: $V_{m}\dfrac{R_{2}}{R_{1} + R_{2}}$.</li>
+</ul>
+<h2>4. c) Câu hỏi thêm của cán bộ</h2><p class="goi-y">Tự trả lời trước, rồi bấm vào câu hỏi để xem đáp án.</p>
+<details class="hoi"><summary>Đặt $V_{C} = 0$ với <code>J1</code> thì ngưỡng xén có bằng $0\text{ V}$ không?</summary><div class="dap">
+<p>Không. Diode Si cần vượt sụt áp thuận mới dẫn, nên ngưỡng là $+0{,}7\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> sụt áp thuận $0{,}7\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Vẫn đóng <code>J1</code> nhưng cấp $V_{C} = -2\text{ V}$ thì sóng ra thế nào?</summary><div class="dap">
+<p>Ngưỡng xén trên hạ xuống $-1{,}3\text{ V}$: mất toàn bộ bán kỳ dương và phần trên của bán kỳ âm; chỉ còn chỏm đáy từ $-1{,}3\text{ V}$ xuống khoảng $-5\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> $\min(v_{\text{in}}, V_{C} + V_{D})$, ngưỡng có thể âm.</p>
+</div></details><details class="hoi"><summary>Vì sao chỏm bị xén không phẳng tuyệt đối?</summary><div class="dap">
+<p>Dòng diode đi qua $R_{3}$ = 220 Ω làm thế thanh <code>U</code> tăng theo sóng vào. Cầu chia $R_{1}$–$R_{3}$ giữ lại khoảng $18\%$ phần áp vượt ngưỡng, cộng thêm điện trở động của diode.</p>
+<p><strong>Từ khóa:</strong> sụt áp $i_{D}R_{3}$, tỉ số $R_{3}/(R_{1}+R_{3})$.</p>
+</div></details><details class="hoi"><summary>Đóng cả <code>J1</code> và <code>J2</code> có được mạch hạn chế hai phía $\pm 2{,}7\text{ V}$ không?</summary><div class="dap">
+<p>Không. Hai nhánh nối cùng thanh <code>U</code>, cùng một $V_{C}$, nên tín hiệu bị kẹp trong cửa sổ $1{,}4\text{ V}$ quanh $V_{C}$. Muốn hạn chế đối xứng cần hai nguồn ngược dấu riêng, hoặc hai Zener mắc nối tiếp ngược chiều.</p>
+<p><strong>Từ khóa:</strong> cùng thanh <code>U</code>, cửa sổ $1{,}4\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Vì sao phải có $R_{1}$?</summary><div class="dap">
+<p>$R_{1}$ hạn dòng qua diode khi dẫn và nhận phần áp dư bị xén. Ở $V_{C} = +0{,}25\text{ V}$ dòng đỉnh đã khoảng $3{,}32\text{ mA}$; bỏ $R_{1}$ thì máy phát bị nối gần như trực tiếp vào diode và nguồn <code>Vc</code>, dòng tăng mạnh, máy phát bị kéo sụt.</p>
+<p><strong>Từ khóa:</strong> hạn dòng, gánh áp dư.</p>
+</div></details><details class="hoi"><summary>Vì sao $R_{2}$ lớn hơn $R_{1}$ nhiều lần?</summary><div class="dap">
+<p>Khi diode khóa, $R_{1}$ và $R_{2}$ là cầu chia áp. $R_{2} = 100R_{1}$ nên phía không xén chỉ suy hao $1\%$, còn $\pm 4{,}95\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> chia áp, tỉ số $0{,}990$.</p>
+</div></details><details class="hoi"><summary>Làm sao biết nhanh mạch xén phía nào khi nhìn chiều diode?</summary><div class="dap">
+<p>Cathode hướng về nguồn chuẩn thì diode dẫn khi <code>OUT</code> cao hơn nguồn, tức xén phía trên. Anode hướng về nguồn chuẩn thì xén phía dưới.</p>
+<p><strong>Từ khóa:</strong> chiều diode so với nguồn chuẩn.</p>
+</div></details><details class="hoi"><summary>Ứng dụng của mạch hạn chế biên độ?</summary><div class="dap">
+<p>Bảo vệ lối vào vi mạch khỏi quá áp; giới hạn biên độ tín hiệu trước tầng sau; tạo sóng gần vuông từ sóng sin.</p>
+<p><strong>Từ khóa:</strong> bảo vệ lối vào, giới hạn biên độ.</p>
+</div></details><h2>5. Lỗi hay gặp khi trả lời</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nói sai</th>
+<th>Nói đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Ngưỡng xén bằng $V_{C}$"</td>
+<td>Ngưỡng là $V_{C} \pm 0{,}7\text{ V}$</td>
+</tr>
+<tr>
+<td>"Đỉnh xén phẳng đúng bằng $V_{C} + 0{,}7\text{ V}$"</td>
+<td>Trên bo này đỉnh vồng lên vì $R_{3}$; ở $V_{C} = +2\text{ V}$ khoảng $+3{,}12\text{ V}$</td>
+</tr>
+<tr>
+<td>"Đóng hai jumper là xén hai phía đối xứng"</td>
+<td>Hai nhánh chung một $V_{C}$: tín hiệu bị kẹp quanh $V_{C}$</td>
+</tr>
+<tr>
+<td>Đo bằng ghép <code>AC</code></td>
+<td>Phải ghép <code>DC</code> để đọc đúng mức ngưỡng so với $0\text{ V}$</td>
+</tr>
+</tbody>
+</table></div></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

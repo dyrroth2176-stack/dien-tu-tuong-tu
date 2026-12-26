@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A4-4 · Khuếch đại MOSFET cực nguồn chung (CS)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A4-4</div><h1>A4-4 · Khuếch đại MOSFET cực nguồn chung (CS)</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b4/A4-4/ly_thuyet">A4-4 · Khuếch đại MOSFET cực nguồn chung (CS)</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-4-2">Câu 2-Bài 4</h4>
+<blockquote>
+<p><strong>Câu 2-Bài 4</strong><br>
+a) Phần thực hành: khảo sát mạch khuếch đại MOSFET mắc theo kiểu cực nguồn chung trong sơ đồ A4-4<br>
+b) Giải thích nguyên lý hoạt động của mạch, vai trò các linh kiện trong mạch. Cách điều chỉnh điểm làm việc tĩnh (Q-Point) trong mạch và giải thích ảnh hưởng của nó lên tín hiệu ra của mạch.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp $+12\text{ V}$ cho <code>A4-4</code>, nối đồng hồ <code>mA</code> và <code>V</code>, vặn <code>P1</code> đưa điểm tĩnh $Q$ vào giữa đặc tuyến ($V_{DSQ} \approx 6\text{ V}$) và ghi $(I_{DQ}, V_{DSQ})$.</li>
+<li>Đặt máy phát sóng vuông $1\text{ kHz}$, nối vào <code>IN A</code> và <code>CH1</code>, nối <code>OUT C</code> vào <code>CH2</code> (ghép <code>AC</code>). Quét biên độ $10\text{–}500\text{ mV}$, đo $V_{\text{out}}$, tính $A$ điền Bảng <code>A4-B7</code> và vẽ sóng vào – ra ngược pha.</li>
+<li>Chuyển sang sóng sin giữ biên độ $50\text{ mV}$, quét tần số ghi Bảng <code>A4-B8</code>; cuối cùng so sánh biên độ <code>IN A</code> có tải và không tải của máy phát.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý và vai trò linh kiện:</em> <code>BS170</code> là N-MOSFET kênh cảm ứng, dẫn dòng khi $V_{GS} &gt; V_{\text{th}}$. Cầu chia $R_{1} = 680\text{ k}\Omega$, $R_{2} = 220\text{ k}\Omega$ ấn định $V_{GSQ} = 2{,}93\text{ V}$ và $R_{\text{in}} = 166{,}2\text{ k}\Omega$; $C_{1} = 1\text{ }\mu\text{F}$ ghép AC tách DC; nhánh $R_{3} + P_{1}$ làm tải máng biến dòng $i_{d} = g_{m}v_{\text{in}}$ thành áp ra đảo pha $v_{\text{out}} = -g_{m}R_{D}v_{\text{in}}$.</li>
+<li><em>Cách điều chỉnh điểm $Q$ trên <code>A4-4</code>:</em> Vì $R_{1}, R_{2}$ cố định nên $V_{GSQ}$ và dòng bão hòa $I_{DQ}$ cố định; ta xoay biến trở máng <code>P1</code> để xoay đường tải DC quanh điểm $(12\text{ V};\; 0\text{ mA})$, trượt điểm $Q$ theo phương ngang đến giữa vùng bão hòa ($V_{DSQ} \approx 6\text{ V}$).</li>
+<li><em>Ảnh hưởng của $Q$ lên tín hiệu ra:</em> Nếu <code>P1</code> quá nhỏ ($V_{DSQ}$ sát $+12\text{ V}$), độ lợi $g_{m}R_{D}$ nhỏ và nửa âm sóng vào dễ bị xén đỉnh dương ở $+12\text{ V}$. Nếu <code>P1</code> quá lớn ($V_{DSQ}$ gần $V_{OV}$), nửa dương sóng vào đẩy MOSFET vào vùng ohmic làm xén đáy âm. Đặt $V_{DSQ} \approx 6\text{ V}$ cho biên độ đối xứng lớn nhất.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Cách chỉnh điểm $Q$ trên <code>A4-4</code> khác gì với <code>A4-1</code>?</strong><ul>
+<li>Trên <code>A4-1</code> có cả hai biến trở: <code>P1</code> chỉnh trực tiếp $V_{GSQ}$ (đổi $I_{DQ}$ và $g_{m}$) còn <code>P2</code> chỉnh $R_{D}$. Trên <code>A4-4</code>, cầu phân áp $R_{1}, R_{2}$ cố định $V_{GSQ} = 2{,}93\text{ V}$ (cố định $I_{DQ}$ và $g_{m}$ trong vùng bão hòa), nên <code>P1</code> chỉ thay đổi điện trở tải $R_{D}$ để dịch $V_{DSQ}$ và chỉnh độ lợi $|A_{v}| = g_{m}R_{D}$.</li>
+<li><em>Từ khóa cần nói:</em> $V_{GSQ}$ cố định, <code>P1</code> chỉnh đường tải $R_{D}$, $I_{DQ}$ và $g_{m}$ không đổi trong vùng bão hòa.</li>
+</ul>
+</li>
+<li><strong>Nếu thay mẫu <code>BS170</code> có $V_{\text{th}} = 2{,}0\text{ V}$ bằng mẫu khác cùng mã nhưng có $V_{\text{th}} = 2{,}9\text{ V}$ (vẫn nằm trong dải $0{,}8\text{–}3{,}0\text{ V}$ của hãng) thì mạch <code>A4-4</code> bị ảnh hưởng thế nào?</strong><ul>
+<li>Điện áp quá ngưỡng tụt mạnh từ $0{,}93\text{ V}$ xuống chỉ còn $0{,}033\text{ V}$, khiến dòng tĩnh $I_{DQ}$ sụt hàng trăm lần xuống cỡ vài micrôampe và $g_{m}$ gần về $0$. Vì <code>A4-4</code> không có trở hồi tiếp ổn định ở cực nguồn <code>S</code> nên điểm làm việc phụ thuộc mạnh vào sai lệch $V_{\text{th}}$.</li>
+<li><em>Từ khóa cần nói:</em> tán xạ $V_{\text{th}}$ ($0{,}8\text{–}3{,}0\text{ V}$), $V_{OV} = V_{GS} - V_{\text{th}}$, thiếu trở tự phân cực $R_{S}$.</li>
+</ul>
+</li>
+<li><strong>Tại sao trên Bảng <code>A4-B7</code>, hệ số khuếch đại $A$ lại giảm dần ở mốc $400\text{ mV}$ và $500\text{ mV}$?</strong><ul>
+<li>Ở điểm $Q$ đặt tại $V_{DSQ} = 6{,}0\text{ V}$ với $|A_{v}| = 12{,}86$, chỉ cần nửa dương sóng vào vượt quá $\sim 340\text{ mV}$ là $v_{DS}$ tụt xuống dưới $v_{GS} - V_{\text{th}}$, đẩy <code>BS170</code> vào vùng ohmic. Đáy sóng ra bị nén lại gần $0{,}8\text{–}0{,}9\text{ V}$ nên biên độ ra không tăng kịp $V_{\text{in}}$, kéo tỉ số $A = V_{\text{out}}/V_{\text{in}}$ tụt xuống.</li>
+<li><em>Từ khóa cần nói:</em> vượt biên thắt kênh $V_{DS} = V_{GS} - V_{\text{th}}$, vào vùng ohmic, nén đáy sóng ra.</li>
+</ul>
+</li>
+<li><strong>Vì sao trong ký hiệu <code>BS170</code> trên mặt bo <code>A4-4</code> lại có thêm một diode vẽ song song hướng từ cực nguồn <code>S</code> lên cực máng <code>D</code>?</strong><ul>
+<li>Đó là <strong>diode ký sinh thân–máng (body diode)</strong> tự nhiên của tiếp giáp p-n giữa đế bán dẫn <code>p</code> (đã nối liền cực nguồn <code>S</code> bên trong vỏ) và vùng máng <code>n+</code>. Khi cấp đúng $+12\text{ V}$ vào <code>D</code>, diode này phân cực ngược không ảnh hưởng; nhưng nếu cấp ngược cực nguồn, diode thân sẽ dẫn thuận ghim $V_{DS} \approx -0{,}7\text{ V}$ và có thể cháy linh kiện.</li>
+<li><em>Từ khóa cần nói:</em> diode thân (body diode), tiếp giáp đế <code>p</code>–máng <code>n+</code>, đế nối cực nguồn <code>S</code>.</li>
+</ul>
+</li>
+<li><strong>Làm thế nào để tăng băng thông tần cao $f_{H}$ của tầng <code>A4-4</code> mà không đổi transistor <code>BS170</code>?</strong><ul>
+<li>Giảm điện trở tải $R_{D}$ (chỉnh <code>P1</code> nhỏ hơn) để giảm hằng số thời gian $R_{D}C_{\text{tải}}$ và giảm hệ số nhân tụ Miller $C_{gd}(1 + |A_{v}|)$, chấp nhận đổi lấy độ lợi nhỏ hơn; sử dụng que đo dao động ký tỉ lệ $1{:}10$ ($C_{\text{que}} \approx 15\text{ pF}$ thay vì $100\text{ pF}$ ở $1{:}1$); hoặc chuyển sang cấu trúc cổng chung <a href="A4-6_ly_thuyet.html" class="wiki" data-id="bai/4/A4-6_ly_thuyet">A4-6</a> / tầng cascode để triệt hiệu ứng Miller.</li>
+<li><em>Từ khóa cần nói:</em> que đo $1{:}10$, giảm $R_{D}$, hiệu ứng Miller $C_{gd}(1+|A_{v}|)$, cấu trúc CG/cascode.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

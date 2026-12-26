@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A8-1 · Mạch đa hài tự dao động dùng BJT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A8-1</div><h1>A8-1 · Mạch đa hài tự dao động dùng BJT</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b8/A8-1/ly_thuyet">A8-1 · Mạch đa hài tự dao động dùng BJT</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-8-1">Câu 1-Bài 8</h4>
+<blockquote>
+<p><strong>Câu 1-Bài 8:</strong><br>
+a) Phần thực hành: Khảo sát mạch dao động đa hài trong sơ đồ hình A8-1. Quan sát dạng tín hiệu ở hai lối ra và base của các transistor.<br>
+b) Phân tích nguyên lý hoạt động của mạch và giải thích tác dụng của các linh kiện.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Tháo tất cả các jumper <code>J1</code>–<code>J6</code>, cấp nguồn <code>+12V</code> và <code>GND</code> cho <code>A8-1</code>, đo kiểm tra sụt áp trên $R_{1}, R_{2}$ và điện thế collector <code>OUT1</code>, <code>OUT2</code> ($\approx 0{,}2\text{ V}$) để khẳng định <code>T1</code>, <code>T2</code> dẫn bão hòa khi chưa hồi tiếp.</li>
+<li>Đặt dao động ký ở chế độ ghép <strong>DC</strong>, nối <code>CH1</code> vào <code>OUT1</code>, <code>CH2</code> vào <code>OUT2</code> (rồi đổi <code>CH2</code> sang <code>B1</code>, <code>B2</code> để so pha).</li>
+<li>Lần lượt đóng <code>5</code> cặp jumper theo <code>Bảng A8-B1</code> (<code>J1 &amp; J4</code>, <code>J2 &amp; J5</code>, <code>J3 &amp; J6</code>, <code>J1 &amp; J5</code>, <code>J2 &amp; J4</code>), đo chu kỳ $T$, tính tần số $f = 1/T$, hệ số $k = T/(RC)$ và vẽ lại dạng sóng tại <code>OUT1</code>, <code>OUT2</code>, <code>B1</code>, <code>B2</code>.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý hoạt động:</em> Mạch gồm hai tầng khuếch đại đảo CE ghép chéo hồi tiếp dương qua tụ nên không có trạng thái bền, tự chuyển liên tục giữa hai trạng thái chuẩn bền (<code>T1</code> bão hòa – <code>T2</code> khóa trong $\tau_{1}$ và ngược lại trong $\tau_{2}$). Khi <code>T1</code> bật bão hòa, <code>OUT1</code> tụt đột ngột gần $-12\text{ V}$; nhờ điện áp trên tụ nhánh trái không đổi tức thời, cực base <code>T2</code> bị kéo âm xuống khoảng $-11{,}1\text{ V}$ khóa chặt <code>T2</code>. Tụ sau đó nạp hướng về $+12\text{ V}$ qua $R_{3} = 22\text{ k}\Omega$; vừa chạm $+0{,}7\text{ V}$, <code>T2</code> dẫn bão hòa và lật ngược toàn bộ trạng thái, tạo chu kỳ $T = \tau_{1} + \tau_{2} \approx 0{,}693\,(R_{3}C_{\text{trái}} + R_{4}C_{\text{phải}})$.</li>
+<li><em>Tác dụng các linh kiện:</em> <code>T1</code>, <code>T2</code> (<code>2SC1815</code>) làm khóa chuyển mạch đảo pha; $R_{1} = R_{2} = 1\text{ k}\Omega$ làm tải collector tạo biên độ ra và đường nạp hồi phục tụ; $R_{3} = R_{4} = 22\text{ k}\Omega$ vừa phân cực bão hòa DC cho hai BJT vừa điều khiển tốc độ nạp định thời cùng $C_{1}$–$C_{6}$; các jumper <code>J1</code>–<code>J6</code> chọn tụ cho chế độ đối xứng hay bất đối xứng.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao điện thế tại cực base <code>B1</code>, <code>B2</code> lại tụt xuống mức âm sâu gần $-11\text{ V}$ dù bo mạch chỉ cấp nguồn đơn $+12\text{ V}$ và <code>GND</code>?</strong><ul>
+<li>Ngay trước lúc <code>T1</code> mở bão hòa, bản trái của tụ nối tới <code>OUT1</code> đang ở $+12\text{ V}$ còn bản phải nối tới <code>B2</code> ở $+0{,}7\text{ V}$, nên tụ tích trữ hiệu thế $11{,}3\text{ V}$. Khi <code>T1</code> bật bão hòa kéo bản trái tụt xuống $+0{,}2\text{ V}$, điện áp trên tụ không đổi tức thời nên bản phải buộc phải tụt theo xuống $0{,}2 - 11{,}3 = -11{,}1\text{ V}$ so với <code>GND</code>.</li>
+<li><em>Từ khóa cần nói:</em> bảo toàn điện áp trên tụ, bước nhảy collector $11{,}8\text{ V}$, nạp sẵn $V_{CC} - V_{BE}$.</li>
+</ul>
+</li>
+<li><strong>Tại sao sườn xuống của xung vuông tại <code>OUT1</code>, <code>OUT2</code> rất dốc đứng còn sườn lên lại bị vát cong tròn?</strong><ul>
+<li>Khi transistor bật bão hòa (<code>OUT</code> đi xuống), tụ phóng kéo dòng trực tiếp qua tiếp giáp <code>C–E</code> có điện trở bão hòa rất nhỏ vài ôm nên sụt xuống gần $0{,}2\text{ V}$ gần như tức thời. Ngược lại, khi transistor tắt (<code>OUT</code> đi lên), tụ bên đó phải nạp lại qua điện trở tải $R_{1}$ (hoặc $R_{2}$) $= 1\text{ k}\Omega$ với hằng số thời gian $\tau_{\text{nạp}} = R_{1}C$, tạo đoạn tăng hàm mũ tròn đầu.</li>
+<li><em>Từ khóa cần nói:</em> xả trực tiếp qua BJT bão hòa, nạp hồi phục qua $R_{1} = 1\text{ k}\Omega$, hằng số thời gian $R_{1}C$.</li>
+</ul>
+</li>
+<li><strong>Điều kiện giữa $R_{3}$ và $R_{1}$ để mạch chắc chắn dao động được là gì? Vì sao không tăng $R_{3}$ lên $1\text{ M}\Omega$ để dùng tụ nhỏ hơn?</strong><ul>
+<li>Để BJT đạt bão hòa khi dẫn và tạo đủ bước nhảy biên độ, cần $I_{B} &gt; I_{C,\text{sat}}/\beta$, tức $\beta &gt; \frac{V_{CC}-V_{CE,\text{sat}}}{V_{CC}-V_{BE}}\cdot\frac{R_{3}}{R_{1}} \approx \frac{R_{3}}{R_{1}}$. Nếu tăng $R_{3}$ lên $1\text{ M}\Omega$ với $R_{1} = 1\text{ k}\Omega$, điều kiện đòi hỏi $\beta &gt; 1030$, vượt xa hệ số khuếch đại của <code>2SC1815</code> nên BJT không bão hòa được và mạch ngừng dao động.</li>
+<li><em>Từ khóa cần nói:</em> điều kiện bão hòa $\beta &gt; R_{3}/R_{1}$, giới hạn $h_{FE}$ của <code>2SC1815</code>.</li>
+</ul>
+</li>
+<li><strong>Trên dao động ký thực tế, đỉnh âm tại <code>B1</code>, <code>B2</code> thường chỉ thấy khoảng $-6\text{ V}$ đến $-7\text{ V}$ thay vì $-11{,}1\text{ V}$, và tần số đo hơi cao hơn tính toán — vì sao?</strong><ul>
+<li>Theo datasheet Toshiba của <code>2SC1815</code>, điện áp đánh thủng ngược tiếp giáp <code>B–E</code> tối đa chỉ $V_{EBO} = 5\text{ V}$. Ở nguồn $+12\text{ V}$, bước nhảy $-11{,}1\text{ V}$ làm tiếp giáp <code>B–E</code> đánh thủng Zener ngược quanh $-6\text{ V}$ (dòng bị $R_{3}$ hạn dưới $0{,}8\text{ mA}$ nên không cháy linh kiện); vì điểm xuất phát bị ghim cao hơn $-11{,}1\text{ V}$, tụ nạp tới $+0{,}7\text{ V}$ nhanh hơn, làm hệ số $k$ thực tế giảm còn cỡ $0{,}93$ thay vì $1{,}43$.</li>
+<li><em>Từ khóa cần nói:</em> đánh thủng ngược $V_{EBO} = 5\text{ V}$, ghim đỉnh âm base, làm ngắn chu kỳ.</li>
+</ul>
+</li>
+<li><strong>Vì sao đa hài BJT <code>A8-1</code> chỉ phù hợp dải tần trung bình khoảng $1\text{ kHz}$–$10\text{ kHz}$ mà không dùng cho tần số rất thấp hay rất cao như <code>A8-2</code>?</strong><ul>
+<li>Ở tần số thấp dưới $1\text{ kHz}$, điện trở $R_{3}, R_{4}$ bị chặn bởi điều kiện $\beta &gt; R_{3}/R_{1}$ nên bắt buộc phải dùng tụ dung lượng lớn cồng kềnh. Ở tần số cao trên $10\text{ kHz}$, thời gian lưu điện tích bão hòa và điện dung ký sinh của <code>2SC1815</code> kết hợp với độ tròn sườn $R_{1}C$ làm xung biến dạng gần thành răng cưa.</li>
+<li><em>Từ khóa cần nói:</em> giới hạn $R_{3}$ theo $\beta$, tụ hóa lớn ở tần thấp, thời gian lưu bão hòa ở tần cao.</li>
+</ul>
+</li>
+<li><strong>Chuyển từ cặp <code>J1 &amp; J4</code> sang <code>J1 &amp; J5</code> thì chu kỳ và biên độ hai ngõ ra đổi thế nào?</strong><ul>
+<li>Đổi <code>J4</code> ($10\text{ nF}$) sang <code>J5</code> ($0{,}1\ \mu\text{F}$) giữ nguyên $\tau_{1} \approx 0{,}157\text{ ms}$ (<code>OUT1</code> thấp, <code>OUT2</code> cao) nhưng tăng $\tau_{2}$ lên gấp $10$ lần ($\approx 1{,}57\text{ ms}$), nên tổng chu kỳ tăng từ $0{,}315\text{ ms}$ lên $1{,}73\text{ ms}$ ($f = 578\text{ Hz}$). Đồng thời hằng số hồi phục của <code>OUT2</code> là $R_{2}C_{5} = 0{,}10\text{ ms}$ gần bằng toàn bộ thời gian mức cao $0{,}157\text{ ms}$, khiến <code>OUT2</code> chỉ leo tới $\approx 9{,}55\text{ V}$ trước khi sập xuống.</li>
+<li><em>Từ khóa cần nói:</em> tỷ lệ lấp đầy $9{,}09\% / 90{,}9\%$, thời gian hồi phục $R_{2}C_{5}$ vượt quá nửa chu kỳ ngắn.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2-3 · Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A2-3 · Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</h1>
+<blockquote>
+<p>Bo AE-102 · mảng <code>A2-3</code> · Câu đề cương: Câu 4-Bài 2</p>
+<p>Mảng mạch <code>A2-3</code> là tầng <a href="../../Khai%20niem/Khuech_dai_CC.html" class="wiki" data-id="Khai niem/Khuech_dai_CC">khuếch đại Collector chung (CC)</a> — còn gọi là <strong>bộ lặp lại Emitter (Emitter Follower)</strong> — dùng <a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a> với ba mức trở tải emitter chọn qua jumper <code>J1, J2, J3</code>. Tuy không khuếch đại điện áp ($A_{v} &lt; 1$ nhưng xấp xỉ $+1$, đồng pha $0^{\circ}$), mạch cho hệ số khuếch đại dòng lớn nhất ($A_{i} \approx \beta + 1$), tổng trở vào cao và tổng trở ra thấp, nên được dùng rộng rãi làm tầng đệm phối hợp trở kháng giữa nguồn mềm với tải nặng và tầng ra công suất âm tần.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A2-3_bo.png" target="_blank"><img src="hinh/A2-3_bo.png" alt="Mảng mạch A2-3 trên bo thực nghiệm"></a><figcaption>Mảng mạch A2-3 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 2).</figcaption></figure>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A2-3" src="hinh/A2-3_so_do.svg" /></p>
+<h3>1.2 Bảng nối đọc từ ảnh bo</h3>
+<p>Trên bo <code>A2-3</code>, cực Collector của <code>T1</code> nối trực tiếp tới <code>+12V</code>; lối ra <code>OUT1</code> lấy trực tiếp từ nút <code>E1</code> ở cực Emitter trước đồng hồ <code>mA</code>, còn ba điện trở emitter chọn qua ba jumper độc lập <code>J1</code>, <code>J2</code>, <code>J3</code>.</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt / jumper</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chốt <code>+12V</code></td>
+<td>Nguồn dương</td>
+<td>Đầu trên $R_{1}$ và cực <code>C</code> của <code>T1</code> (<code>C1815</code>)</td>
+</tr>
+<tr>
+<td>Chốt <code>IN</code></td>
+<td>Tín hiệu vào</td>
+<td>Cực trái tụ $C_{1}$</td>
+</tr>
+<tr>
+<td>Nút <code>E1</code> và chốt <code>OUT1</code></td>
+<td>Ngõ ra Emitter</td>
+<td>Nút <code>E1</code> nối thẳng cực <code>E</code> của <code>T1</code>, chốt <code>+</code> của <code>mA</code> và chốt <code>OUT1</code></td>
+</tr>
+<tr>
+<td>Chốt <code>GND</code> (trái, phải)</td>
+<td>Đất chung (<code>0 V</code>)</td>
+<td>Đầu dưới $P_{1}$, cực <code>-</code> của $C_{2}$, đầu dưới các điện trở $R_{4}, R_{5}, R_{6}$</td>
+</tr>
+<tr>
+<td>$R_{1}$ (<code>1K</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trên nối <code>+12V</code>; đầu dưới nối đầu trên chiết áp $P_{1}$</td>
+</tr>
+<tr>
+<td>$P_{1}$ (<code>20K</code>)</td>
+<td>Trên / dưới / con chạy</td>
+<td>Đầu trên nối $R_{1}$; đầu dưới nối <code>GND</code>; con chạy nối cực <code>+</code> của $C_{2}$ và đầu trái $R_{2}$</td>
+</tr>
+<tr>
+<td>$C_{2}$ (<code>1uF</code>, tụ hóa)</td>
+<td>Cực <code>+</code> / <code>-</code></td>
+<td>Cực <code>+</code> nối con chạy $P_{1}$ và đầu trái $R_{2}$; cực <code>-</code> nối <code>GND</code></td>
+</tr>
+<tr>
+<td>$R_{2}$ (<code>4K7</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trái nối con chạy $P_{1}$ và <code>+</code> của $C_{2}$; đầu phải nối chốt <code>+</code> của <code>uA</code></td>
+</tr>
+<tr>
+<td>Chốt đồng hồ <code>uA</code></td>
+<td>Hai chốt <code>+</code> / <code>-</code></td>
+<td>Chốt <code>+</code> nối đầu phải $R_{2}$; chốt <code>-</code> nối nút cực Base (<code>B</code> của <code>T1</code> và cực phải $C_{1}$)</td>
+</tr>
+<tr>
+<td>$C_{1}$ (<code>22uF</code>, tụ hóa)</td>
+<td>Hai cực</td>
+<td>Cực trái nối <code>IN</code>; cực phải nối nút cực Base (<code>B</code> của <code>T1</code> và chốt <code>-</code> của <code>uA</code>)</td>
+</tr>
+<tr>
+<td><code>T1</code> (<code>C1815</code>, NPN)</td>
+<td><code>B</code> / <code>C</code> / <code>E</code></td>
+<td><code>B</code> nối chốt <code>-</code> của <code>uA</code> và $C_{1}$; <code>C</code> nối thẳng <code>+12V</code>; <code>E</code> nối nút <code>E1</code> (<code>OUT1</code> và chốt <code>+</code> của <code>mA</code>)</td>
+</tr>
+<tr>
+<td>Chốt đồng hồ <code>mA</code></td>
+<td>Hai chốt <code>+</code> / <code>-</code></td>
+<td>Chốt <code>+</code> nối nút <code>E1</code> (<code>E</code> của <code>T1</code> / <code>OUT1</code>); chốt <code>-</code> nối thanh chung phía trên của <code>J1, J2, J3</code></td>
+</tr>
+<tr>
+<td>Jumper <code>J1</code> và $R_{4}$ (<code>1K</code>)</td>
+<td><code>J1</code>: $2$ chốt; $R_{4}$: $2$ đầu</td>
+<td>Chốt trên <code>J1</code> nối chốt <code>-</code> của <code>mA</code>; chốt dưới nối $R_{4}$ xuống <code>GND</code>. Đóng <code>J1</code>: chọn trở emitter $R_{E} = 1\text{ k}\Omega$</td>
+</tr>
+<tr>
+<td>Jumper <code>J2</code> và $R_{5}$ (<code>100</code>)</td>
+<td><code>J2</code>: $2$ chốt; $R_{5}$: $2$ đầu</td>
+<td>Chốt trên <code>J2</code> nối chốt <code>-</code> của <code>mA</code>; chốt dưới nối $R_{5}$ xuống <code>GND</code>. Đóng <code>J2</code>: chọn trở emitter $R_{E} = 100\text{ }\Omega$</td>
+</tr>
+<tr>
+<td>Jumper <code>J3</code> và $R_{6}$ (<code>51</code>)</td>
+<td><code>J3</code>: $2$ chốt; $R_{6}$: $2$ đầu</td>
+<td>Chốt trên <code>J3</code> nối chốt <code>-</code> của <code>mA</code>; chốt dưới nối $R_{6}$ xuống <code>GND</code>. Đóng <code>J3</code>: chọn trở emitter $R_{E} = 51\text{ }\Omega$</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Giống mạch <code>A2-2</code>, trên hình in lụa mặt bo <code>A2-3</code>, ký hiệu tụ hóa $C_{1}$ (<code>22uF</code>) đặt dấu <code>+</code> ở phía đầu vào <code>IN</code>, dù điện áp tĩnh tại cực Base ($V_{B} &gt; 0\text{ V}$) cao hơn đầu vào $0\text{ V}$; khi lắp tụ hóa thực tế cần lưu ý hướng cực <code>+</code> về phía cực Base hoặc dùng tụ không phân cực. Ngoài ra, trên bo không có ký hiệu <code>R3</code> (nhảy số từ <code>R2</code> sang <code>R4</code>).</p>
+</blockquote>
+<h3>1.3 Linh kiện</h3>
+<p>Trên sơ đồ mặt bo <code>A2-3</code>, cực Collector của <code>T1</code> nối trực tiếp lên <code>+12V</code>; tín hiệu vào <code>IN</code> đi qua tụ ghép $C_{1}$ tới cực Base sau ampe kế $\mu\text{A}$; lối ra <code>OUT1</code> nối trực tiếp vào nút Emitter <code>E1</code> trước ampe kế $\text{mA}$ (không qua tụ ghép ra), còn ba điện trở emitter chọn qua ba jumper <code>J1, J2, J3</code> đặt sau ampe kế $\text{mA}$.</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code></td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a> (<code>C1815</code>, NPN)</td>
+<td>Phần tử khuếch đại dòng mắc kiểu CC (Collector nối <code>+12V</code> là đất AC, vào Base, ra Emitter)</td>
+<td>Hệ số khuếch đại dòng $h_{FE} = 70\text{–}700$ tạo độ lợi dòng $\beta + 1$ lớn và phản ánh trở tải emitter lên cửa Base gấp $(\beta + 1)$ lần</td>
+</tr>
+<tr>
+<td>$R_{1}$, $P_{1}$</td>
+<td>$1\text{ k}\Omega$, chiết áp $20\text{ k}\Omega$</td>
+<td><a href="../../Khai%20niem/Bo_chia_ap.html" class="wiki" data-id="Khai niem/Bo_chia_ap">Bộ chia áp</a> giữa <code>+12V</code> và <code>GND</code> tạo điện áp chuẩn điều chỉnh dòng tĩnh $I_{B}$</td>
+<td>Dải thế con chạy rộng từ $0\text{ V}$ tới $12 \times \frac{20}{21} \approx 11{,}43\text{ V}$, đủ kéo dòng $I_{B} = 10\text{–}20\text{ }\mu\text{A}$ kể cả khi đóng <code>J1</code> ($R_{4} = 1\text{ k}\Omega$ nâng $V_{E}$ lên $2\text{–}4\text{ V}$)</td>
+</tr>
+<tr>
+<td>$C_{2}$</td>
+<td>$1\text{ }\mu\text{F}$ (tụ hóa)</td>
+<td>Lọc phẳng điện áp DC tại con chạy $P_{1}$ xuống <code>GND</code></td>
+<td>Chặn nhiễu từ thanh nguồn <code>+12V</code> lọt vào cực Base; ở $1\text{ kHz}$ có $X_{C2} \approx 159\text{ }\Omega$ nối gần như thẳng đầu trái $R_{2}$ xuống đất AC</td>
+</tr>
+<tr>
+<td>$R_{2}$</td>
+<td>$4{,}7\text{ k}\Omega$</td>
+<td>Điện trở hạn dòng phân cực nối giữa con chạy $P_{1}$ và đồng hồ $\mu\text{A}$ vào Base</td>
+<td>Bảo vệ tiếp giáp <code>B–E</code> và ampe kế $\mu\text{A}$, đồng thời giữ điện trở rẽ mạch phân cực $R_{B,\text{AC}} \approx R_{2} = 4{,}7\text{ k}\Omega$ không làm ngắn mạch tín hiệu vào <code>IN</code></td>
+</tr>
+<tr>
+<td>$C_{1}$</td>
+<td>$22\text{ }\mu\text{F}$ (tụ hóa)</td>
+<td>Tụ ghép xoay chiều nối từ chốt <code>IN</code> vào cực Base <code>T1</code> (sau chốt <code>-</code> của $\mu\text{A}$)</td>
+<td>Chặn dòng DC không chảy ngược về máy phát hàm; dung kháng $7{,}23\text{ }\Omega \ll R_{\text{in}}$ ở $1\text{ kHz}$ nên suy hao không đáng kể</td>
+</tr>
+<tr>
+<td><code>J1</code> ($R_{4}$), <code>J2</code> ($R_{5}$), <code>J3</code> ($R_{6}$)</td>
+<td>$1\text{ k}\Omega$, $100\text{ }\Omega$, $51\text{ }\Omega$</td>
+<td>Ba điện trở tải emitter chọn lần lượt bằng jumper cắm $2$ chân</td>
+<td>Tạo ba mức tải từ nhẹ ($1\text{ k}\Omega \gg r_{e}$) đến nặng ($51\text{ }\Omega$ gần bằng $r_{e}$), giúp thấy rõ ảnh hưởng của $R_{E}$ lên $A_{v}$, $R_{\text{in}}$ và giới hạn biên độ đáy âm</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<ol>
+<li><strong>Cấp nguồn và chọn jumper ban đầu:</strong> Cấp <code>+12V</code> và <code>GND</code> cho mảng <code>A2-3</code>; cắm jumper <strong><code>J2</code></strong> (nối $R_{5} = 100\text{ }\Omega$, để hở <code>J1</code> và <code>J3</code>). <em>Lý do:</em> Không cắm jumper nào thì nhánh Emitter hở mạch ($I_{E} = 0$); chỉ đóng một jumper mỗi lần để biết chính xác trị số $R_{E}$.</li>
+<li><strong>Mắc hai đồng hồ đo dòng hiện số:</strong><ul>
+<li>Nối chốt <code>uA</code> (<code>+</code> phía $R_{2}$, <code>-</code> phía Base) với đồng hồ đặt ở <strong>thang $\mu\text{A}$</strong>.</li>
+<li>Nối chốt <code>mA</code> (<code>+</code> phía nút <code>E1</code>/<code>OUT1</code>, <code>-</code> phía thanh jumper) với đồng hồ đặt ở <strong>thang $\text{mA}$</strong>.
+   <em>Lý do:</em> $I_{B}$ cỡ $10\text{–}20\text{ }\mu\text{A}$ còn $I_{E}$ lớn gấp hơn $100$ lần (cỡ $2\text{–}4\text{ mA}$); cắm đúng dấu <code>+</code>/<code>-</code> giúp đọc trực tiếp trị dương.</li>
+</ul>
+</li>
+<li><strong>Đo hệ số khuếch đại dòng DC (<code>Bảng A2-B8</code>):</strong> Bật nguồn, vặn $P_{1}$ để $I_{B1} = 10\text{ }\mu\text{A}$ và đọc $I_{E1}$; tiếp tục chỉnh $P_{1}$ tăng lên $I_{B2} = 20\text{ }\mu\text{A}$ và đọc $I_{E2}$; tính $A(I) = \frac{I_{E2} - I_{E1}}{I_{B2} - I_{B1}}$. Tháo <code>J2</code>, lặp lại quy trình cho <strong><code>J1</code></strong> ($R_{4} = 1\text{ k}\Omega$) và <strong><code>J3</code></strong> ($R_{6} = 51\text{ }\Omega$). <em>Lý do:</em> Khi đổi jumper, $V_{E} = I_{E}R_{E}$ đổi theo nên phải chỉnh lại $P_{1}$ về đúng $10\text{ }\mu\text{A}$ và $20\text{ }\mu\text{A}$.</li>
+<li><strong>Đo tín hiệu xoay chiều và hệ số khuếch đại điện áp $A_{v}$:</strong> Chốt lại $I_{B} = 10\text{ }\mu\text{A}$. Đặt máy phát hàm phát sóng sin $f = 1\text{ kHz}$, biên độ $V_{\text{in}} = 500\text{ mV}_{pp}$ (kiểm trên <code>CH1</code>), nối vào chốt <code>IN</code> và <code>CH1</code>; nối <code>OUT1</code> vào <code>CH2</code> đặt ở <strong>chế độ ghép <code>AC</code></strong>. Đo biên độ và quan sát dạng sóng ra lần lượt với <code>J1</code>, <code>J2</code>, <code>J3</code>. <em>Lý do:</em> Chốt <code>OUT1</code> không có tụ ghép nên mang nền DC $V_{EQ} = I_{EQ}R_{E}$ (lên tới $2\text{ V}$ ở <code>J1</code>); ghép <code>AC</code> trên <code>CH2</code> tách riêng sóng sin để đo chính xác $A_{v}$ ở thang nhạy <code>100 mV/div</code>.</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Suy dẫn công thức $A_{v}, A_{i}, R_{\text{in}}, R_{\text{out}}$ của tầng lặp Emitter bằng <a href="../../Khai%20niem/Mo_hinh_tin_hieu_nho_BJT.html" class="wiki" data-id="Khai niem/Mo_hinh_tin_hieu_nho_BJT">mô hình tín hiệu nhỏ BJT</a> đã có trong ghi chú <a href="../../Khai%20niem/Khuech_dai_CC.html" class="wiki" data-id="Khai niem/Khuech_dai_CC">khuếch đại CC</a>. Trên mảng <code>A2-3</code>, đường đi dòng điện phân tách theo <a href="../../Khai%20niem/Nguyen_ly_xep_chong.html" class="wiki" data-id="Khai niem/Nguyen_ly_xep_chong">nguyên lý xếp chồng</a>:</p>
+<ul>
+<li><strong>Đường dòng một chiều (DC):</strong> Từ <code>+12V</code>, dòng điều khiển nhỏ $I_{B}$ đi qua bộ chia $R_{1}$–$P_{1}$, qua $R_{2} = 4{,}7\text{ k}\Omega$ và đồng hồ $\mu\text{A}$ vào Base <code>T1</code>; dòng chính $I_{C} = \beta I_{B}$ đi thẳng từ <code>+12V</code> vào Collector <code>T1</code>. Hai dòng hợp nhất thành $I_{E} = (\beta + 1)I_{B}$ thoát khỏi Emitter (<code>E1</code>) qua đồng hồ $\text{mA}$ và điện trở đang chọn (<code>R4</code>, <code>R5</code> hoặc <code>R6</code>) xuống <code>GND</code>.</li>
+<li><strong>Đường dòng xoay chiều (AC, nửa chu kỳ dương $v_{\text{in}} &gt; 0$):</strong> Thanh <code>+12V</code> trở thành đất AC nên cực Collector nối đất AC. Tín hiệu vào từ <code>IN</code> qua $C_{1} = 22\text{ }\mu\text{F}$ đẩy dòng nhỏ $i_{b}$ vào Base (một phần rẽ sang nhánh $R_{2} = 4{,}7\text{ k}\Omega$ qua tụ $C_{2}$ xuống đất AC), kích hoạt dòng $i_{c} = \beta i_{b}$ từ đất AC qua Collector hội tụ với $i_{b}$ thành $i_{e} = (\beta + 1)i_{b}$ chảy từ Emitter <strong>từ trên xuống dưới</strong> qua $R_{E}$ về <code>GND</code>, tạo ra điện áp ra dương $v_{\text{out}} = +i_{e}R_{E}$ <strong>đồng pha $0^{\circ}$</strong> với $v_{\text{in}}$.</li>
+<li><strong>Cơ chế hồi tiếp âm nội tại và hiện tượng xén đáy âm:</strong> Do toàn bộ điện áp ra $v_{\text{out}} = v_{e}$ trừ trực tiếp khỏi $v_{b}$ ($v_{be} = v_{b} - v_{\text{out}}$), tầng CC là mạch <a href="../../Khai%20niem/Hoi_tiep_am.html" class="wiki" data-id="Khai niem/Hoi_tiep_am">hồi tiếp âm</a> áp–nối tiếp $100\%$ ($\beta_{\text{ht}} = 1$). Tuy nhiên vì <code>T1</code> là NPN chỉ đẩy được dòng đi ra ($i_{E} \ge 0$), trong nửa chu kỳ âm $v_{\text{out}}$ không thể tụt sâu hơn mức tĩnh $-I_{EQ}R_{E}$: khi $R_{E}$ quá nhỏ (<code>J3 = 51 Ω</code>) mà đỉnh vào $250\text{ mV} &gt; I_{EQ}R_{6} \approx 103\text{ mV}$, đáy sóng ra bị cắt phẳng do transistor rơi vào vùng cắt.</li>
+</ul>
+<p><img alt="Dạng sóng đồng pha và đặc tuyến theo R_E của mảng A2-3" src="hinh/A2-3_dac_tuyen.svg" /></p>
+<p><em>Hình 1. (a) Dạng sóng ra xoay chiều tại <code>OUT1</code> đồng pha $0^{\circ}$ với sóng sin vào $500\text{ mV}_{pp}$ ($1\text{ kHz}$, $I_{B} = 10\text{ }\mu\text{A}$, $\beta = 200$): <code>J1</code> ($1\text{ k}\Omega$) bám sát $v_{\text{in}}$ không méo; <code>J2</code> ($100\text{ }\Omega$) chớm bẹt nhẹ đáy tại $-201\text{ mV}$; <code>J3</code> ($51\text{ }\Omega$) xén phẳng rõ đáy âm tại $-102{,}5\text{ mV}$. (b) Độ lợi áp $A_{v}$ (xanh dương) và tổng trở vào toàn mạch $R_{\text{in}}$ (xanh ngọc, bị giới hạn trên bởi $R_{2} = 4{,}7\text{ k}\Omega$) biến thiên theo $R_{E}$.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> <code>T1 = C1815</code> có $\beta = 200$ (nên $A_{i,\text{BJT}} = \beta + 1 = 201$), $V_{T} = 25{,}85\text{ mV}$, $V_{BE} = 0{,}65\text{ V}$, bỏ qua $r_{o} \gg R_{E}$ và nội trở hai ampe kế. Với tín hiệu AC $1\text{ kHz}$, nguồn có nội trở $R_{s} = 50\text{ }\Omega$, biên độ đặt tại <code>IN</code> là $V_{\text{in}} = 500\text{ mV}_{pp}$ (biên độ đỉnh $250\text{ mV}$); nhánh phân cực nhìn từ Base ra đất AC qua $C_{2} = 1\text{ }\mu\text{F}$ ($X_{C2} \approx 159\text{ }\Omega$) có trở rẽ xấp xỉ $R_{B,\text{AC}} \approx R_{2} = 4{,}70\text{ k}\Omega$.</p>
+<h3>4.1 Bảng A2-B8 — Hệ số khuếch đại dòng điện DC $A(I)$ cho cả $3$ jumper</h3>
+<p>Trong vùng tích cực ($V_{CE} &gt; 0{,}3\text{ V}$), dòng emitter chỉ phụ thuộc $I_{B}$ theo $I_{E} = (\beta + 1)I_{B}$, nên cả ba trường hợp <code>J1</code>, <code>J2</code>, <code>J3</code> đều cho cùng một giá trị lý tưởng (chỉ khác điện áp tĩnh $V_{EQ} = I_{E}R_{E}$ và $V_{CEQ} = 12 - V_{EQ}$):</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Lần đo</th>
+<th style="text-align: right;">$I_{B}$ (chỉnh $P_{1}$)</th>
+<th style="text-align: right;">$I_{E}$ lý tưởng (<code>J1</code>, <code>J2</code>, <code>J3</code>)</th>
+<th style="text-align: right;">$V_{EQ}$ ở <code>J1</code> ($1\text{ k}\Omega$)</th>
+<th style="text-align: right;">$V_{EQ}$ ở <code>J2</code> ($100\text{ }\Omega$)</th>
+<th style="text-align: right;">$V_{EQ}$ ở <code>J3</code> ($51\text{ }\Omega$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$1$</td>
+<td style="text-align: right;">$I_{B1} = 10{,}0\text{ }\mu\text{A}$</td>
+<td style="text-align: right;">$I_{E1} = 2{,}01\text{ mA}$</td>
+<td style="text-align: right;">$2{,}01\text{ V}$ ($V_{CE} = 9{,}99\text{ V}$)</td>
+<td style="text-align: right;">$0{,}201\text{ V}$ ($V_{CE} = 11{,}80\text{ V}$)</td>
+<td style="text-align: right;">$0{,}103\text{ V}$ ($V_{CE} = 11{,}90\text{ V}$)</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td style="text-align: right;">$I_{B2} = 20{,}0\text{ }\mu\text{A}$</td>
+<td style="text-align: right;">$I_{E2} = 4{,}02\text{ mA}$</td>
+<td style="text-align: right;">$4{,}02\text{ V}$ ($V_{CE} = 7{,}98\text{ V}$)</td>
+<td style="text-align: right;">$0{,}402\text{ V}$ ($V_{CE} = 11{,}60\text{ V}$)</td>
+<td style="text-align: right;">$0{,}205\text{ V}$ ($V_{CE} = 11{,}79\text{ V}$)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Hệ số khuếch đại dòng DC:</strong> $A(I) = \frac{I_{E2} - I_{E1}}{I_{B2} - I_{B1}} = \frac{4{,}02 - 2{,}01}{0{,}020 - 0{,}010} = 201$ lần (không đổi khi đổi giữa <code>J1, J2, J3</code> chừng nào <code>T1</code> còn trong vùng tích cực; số đo có thể chênh nhẹ vài phần trăm do hiệu ứng Early vì $V_{CE}$ ở <code>J1</code> thấp hơn <code>J2, J3</code>).</li>
+</ul>
+<h3>4.2 Bốn thông số xoay chiều ($A_{i}, A_{v}, R_{\text{in}}, R_{\text{out}}$) tại $I_{B} = 10\text{ }\mu\text{A}$ ($I_{E1} = 2{,}01\text{ mA}$)</h3>
+<p>Tại $I_{E1} = 2{,}01\text{ mA}$, điện trở động emitter là $r_{e} = \frac{V_{T}}{I_{E1}} = \frac{25{,}85}{2{,}01} = 12{,}86\text{ }\Omega$. Áp dụng các công thức:
+<div class="math-khoi">$$
+A_{v} = \frac{R_{E}}{r_{e} + R_{E}}, \quad R_{\text{in,base}} = (\beta + 1)(r_{e} + R_{E}), \quad R_{\text{in}} = R_{2} \parallel R_{\text{in,base}}, \quad R_{\text{out}} = R_{E} \parallel \!\left(r_{e} + \frac{R_{s} \parallel R_{2}}{\beta + 1}\right)
+$$</div></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Jumper ($R_{E}$)</th>
+<th style="text-align: right;">$A_{i,\text{BJT}}$</th>
+<th style="text-align: right;">$A_{v}$ tín hiệu nhỏ</th>
+<th style="text-align: right;">$V_{\text{out}}$ tuyến tính ($V_{\text{in}} = 500\text{ mV}_{pp}$)</th>
+<th style="text-align: right;">Ngưỡng đỉnh âm $I_{E1}R_{E}$</th>
+<th style="text-align: right;">$R_{\text{in,base}}$</th>
+<th style="text-align: right;">$R_{\text{in}}$ toàn mạch</th>
+<th style="text-align: right;">$R_{\text{out}}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>J1</code> ($R_{4} = 1\text{ k}\Omega$)</td>
+<td style="text-align: right;">$201$</td>
+<td style="text-align: right;">$+0{,}987$</td>
+<td style="text-align: right;">$493{,}7\text{ mV}_{pp}$ (sin sạch)</td>
+<td style="text-align: right;">$2{,}01\text{ V}$ ($&gt; 250\text{ mV}$)</td>
+<td style="text-align: right;">$203{,}6\text{ k}\Omega$</td>
+<td style="text-align: right;">$4{,}59\text{ k}\Omega$</td>
+<td style="text-align: right;">$12{,}94\text{ }\Omega$</td>
+</tr>
+<tr>
+<td><code>J2</code> ($R_{5} = 100\text{ }\Omega$)</td>
+<td style="text-align: right;">$201$</td>
+<td style="text-align: right;">$+0{,}886$</td>
+<td style="text-align: right;">$443{,}0\text{ mV}_{pp}$ (chớm bẹt đáy)</td>
+<td style="text-align: right;">$201{,}0\text{ mV}$ ($&lt; 250\text{ mV}$)</td>
+<td style="text-align: right;">$22{,}68\text{ k}\Omega$</td>
+<td style="text-align: right;">$3{,}89\text{ k}\Omega$</td>
+<td style="text-align: right;">$11{,}59\text{ }\Omega$</td>
+</tr>
+<tr>
+<td><code>J3</code> ($R_{6} = 51\text{ }\Omega$)</td>
+<td style="text-align: right;">$201$</td>
+<td style="text-align: right;">$+0{,}799$</td>
+<td style="text-align: right;">$399{,}3\text{ mV}_{pp}$ (xén đáy rõ ở $-103\text{ mV}$)</td>
+<td style="text-align: right;">$102{,}5\text{ mV}$ ($\ll 250\text{ mV}$)</td>
+<td style="text-align: right;">$12{,}84\text{ k}\Omega$</td>
+<td style="text-align: right;">$3{,}44\text{ k}\Omega$</td>
+<td style="text-align: right;">$10{,}43\text{ }\Omega$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên thiết bị đo</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quên không cắm cả <code>J1</code>, <code>J2</code>, <code>J3</code> (hoặc hở chốt ampe kế <code>mA</code>)</td>
+<td>$I_{B} = 0$, $I_{E} = 0$; <code>OUT1</code> gần như không có sóng sin chuẩn (chỉ có tín hiệu rò nhỏ qua tiếp giáp <code>B–E</code> nếu tải ngoài nhỏ)</td>
+<td>Cực Emitter bị hở mạch xuống <code>GND</code> nên không có đường cho dòng tĩnh $I_{E}$ chảy qua</td>
+</tr>
+<tr>
+<td>Đóng đồng thời cả <code>J1</code>, <code>J2</code> và <code>J3</code></td>
+<td>$R_{E}$ tổng tụt xuống còn $1000 \parallel 100 \parallel 51 \approx 32{,}7\text{ }\Omega$; $A_{v}$ giảm còn $0{,}718$ và đáy âm bị xén sâu ở $-65{,}7\text{ mV}$</td>
+<td>Ba điện trở emitter mắc song song làm tải dưới chân E nặng hơn cả trường hợp <code>J3</code> đơn lẻ</td>
+</tr>
+<tr>
+<td>Quên gạt <code>CH2</code> sang chế độ ghép <code>AC</code> khi đo <code>OUT1</code> ở <code>J1</code> với thang <code>100 mV/div</code></td>
+<td>Đường sóng bị đẩy vọt lên khỏi đỉnh màn hình dao động ký</td>
+<td>Chốt <code>OUT1</code> nối thẳng vào chân Emitter không có tụ cách ly DC, đang có mức tĩnh $V_{EQ} \approx +2{,}01\text{ V}$</td>
+</tr>
+<tr>
+<td>Vặn <code>P1</code> quá thấp làm $I_{B} &lt; 2\text{ }\mu\text{A}$ (hoặc chỉnh sai sang chế độ quá nhỏ khi đóng <code>J2</code>/<code>J3</code>)</td>
+<td>Toàn bộ nửa chu kỳ âm của sóng ra bị cắt bẹt như mạch chỉnh lưu nửa sóng</td>
+<td>Dòng tĩnh $I_{EQ}$ quá nhỏ nên $I_{EQ}R_{E}$ nhỏ hơn nhiều biên độ đỉnh vào $250\text{ mV}$, đẩy <code>T1</code> vào vùng cắt ngay khi $v_{\text{in}} &lt; 0$</td>
+</tr>
+<tr>
+<td>Quên tháo chốt <code>uA</code> khi rút đồng hồ đo dòng base</td>
+<td>$I_{E} = 0$, sóng ra tại <code>OUT1</code> mất sạch nửa chu kỳ âm và chỉ chớm dẫn khi đỉnh dương vượt $0{,}65\text{ V}$</td>
+<td>Mất thiên áp DC cho cực Base; transistor khóa ở chế độ nghỉ ($V_{B} = 0\text{ V}$)</td>
+</tr>
+<tr>
+<td>Chập tụ lọc $C_{2} = 1\text{ }\mu\text{F}$ xuống <code>GND</code></td>
+<td>$I_{B} = 0$, $I_{E} = 0$ bất kể vị trí xoay của $P_{1}$</td>
+<td>Con chạy của $P_{1}$ bị nối tắt xuống đất, điện áp thiên áp base luôn bằng $0\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 3 (sau <code>Bảng A2-B8</code>):</strong> <em>"Tính hệ số khuếch đại dòng DC: $A(I) = \frac{i_{E2} - i_{E1}}{i_{B2} - i_{B1}}$. Lặp lại thực nghiệm với các trường hợp nối với <code>J1</code> (trở $R_{4}$) và <code>J3</code> (trở $R_{6}$). Nhận xét và so sánh các trường hợp."</em><ul>
+<li><strong>Trả lời:</strong> Giá trị lý tưởng $A(I) = \beta + 1 = 201$ lần <strong>gần như không đổi</strong> giữa <code>J1</code> ($1\text{ k}\Omega$), <code>J2</code> ($100\text{ }\Omega$) và <code>J3</code> ($51\text{ }\Omega$) chừng nào <code>T1</code> vẫn làm việc trong vùng tích cực, vì $I_{E} = (\beta + 1)I_{B}$ là đặc tính nội tại của transistor. Khác biệt chính là khi đóng <code>J1</code> ($1\text{ k}\Omega$), sụt áp $V_{EQ} = I_{E}R_{4}$ lớn ($2\text{–}4\text{ V}$) nên phải vặn $P_{1}$ cao hơn mới đạt cùng mức $I_{B}$, đồng thời $V_{CE}$ thấp hơn làm $A(I)$ có thể nhỏ hơn vài phần trăm so với <code>J2, J3</code> do hiệu ứng Early.</li>
+</ul>
+</li>
+<li><strong>Mục 3 (tín hiệu xoay chiều $500\text{ mV}$):</strong> <em>"Quan sát tín hiệu lối ra và nhận xét."</em><ul>
+<li><strong>Trả lời:</strong> Tín hiệu ra tại <code>OUT1</code> <strong>đồng pha $0^{\circ}$</strong> với tín hiệu vào tại <code>IN</code> và có biên độ luôn nhỏ hơn $V_{\text{in}}$ ($A_{v} &lt; 1$): đóng <code>J1</code> ($1\text{ k}\Omega$) sóng ra bám sát sóng vào ($A_{v} = 0{,}987$, không méo); đóng <code>J2</code> ($100\text{ }\Omega$) biên độ giảm nhẹ ($A_{v} = 0{,}886$) và bắt đầu chớm bẹt đáy âm; đóng <code>J3</code> ($51\text{ }\Omega$) biên độ giảm rõ ($A_{v} = 0{,}799$) và đáy âm bị xén phẳng quanh $-103\text{ mV}$ do dòng tĩnh $I_{E1} = 2{,}01\text{ mA}$ không đủ kéo sâu qua tải $51\text{ }\Omega$.</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3><p class="sang-van-dap">Mạch này dùng cho <a target="_top" href="../../index.html#b2/c4/van_dap">Câu 4-Bài 2</a>. Đề và phần trả lời xem ở chế độ Vấn đáp.</p><h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Mạch CC có $A_{v} &lt; 1$ (không khuếch đại điện áp), vậy tại sao vẫn gọi nó là "bộ khuếch đại"?</strong><ul>
+<li>Vì mạch khuếch đại <strong>dòng điện</strong> lên $A_{i} \approx \beta + 1 \approx 200$ lần, nên hệ số khuếch đại <strong>công suất</strong> là $A_{p} = A_{v}A_{i} \approx \beta + 1 \gg 1$. Nhờ biến đổi nguồn có nội trở lớn thành nguồn có nội trở thấp ($R_{\text{out}} \approx 10\text{–}15\text{ }\Omega$), tầng CC truyền được công suất lớn sang tải trở kháng thấp mà không làm sụt áp tầng trước.</li>
+<li><em>Từ khóa cần nói:</em> khuếch đại dòng $\beta + 1$, khuếch đại công suất $A_{p} = A_{v}A_{i}$, phối hợp trở kháng.</li>
+</ul>
+</li>
+<li><strong>Vì sao $R_{\text{in,base}}$ của <code>T1</code> khi đóng <code>J1</code> lên tới $203{,}6\text{ k}\Omega$, nhưng tổng trở vào toàn mạch đo tại chốt <code>IN</code> trên <code>A2-3</code> chỉ đạt khoảng $4{,}59\text{ k}\Omega$?</strong><ul>
+<li>Vì nhánh phân cực Base nối song song trực tiếp với cực Base: ở $1\text{ kHz}$, tụ lọc $C_{2} = 1\text{ }\mu\text{F}$ ($X_{C2} \approx 159\text{ }\Omega$) nối gần như thẳng đầu trái của $R_{2} = 4{,}7\text{ k}\Omega$ xuống đất AC. Do đó $R_{\text{in}} = R_{2} \parallel R_{\text{in,base}} = 4{,}7\text{ k}\Omega \parallel 203{,}6\text{ k}\Omega \approx 4{,}59\text{ k}\Omega$ luôn bị chặn trần bởi $R_{2}$.</li>
+<li><em>Từ khóa cần nói:</em> nhánh phân cực mắc song song, $R_{2} = 4{,}7\text{ k}\Omega$ chặn trần $R_{\text{in}}$, tụ $C_{2}$ nối đất AC.</li>
+</ul>
+</li>
+<li><strong>Ở trường hợp đóng <code>J3</code> ($R_{6} = 51\text{ }\Omega$) với $V_{\text{in}} = 500\text{ mV}_{pp}$, tại sao chỉ có đáy âm bị xén phẳng còn đỉnh dương vẫn tròn đẹp? Làm cách nào hết xén mà không giảm $V_{\text{in}}$?</strong><ul>
+<li>Trong nửa chu kỳ dương, transistor tăng dòng $i_{E}$ dễ dàng nhờ nguồn $+12\text{ V}$ ở Collector; nhưng trong nửa chu kỳ âm, dòng $i_{E}$ chỉ giảm tối đa về $0$ (vùng cắt), giới hạn biên độ âm ở $I_{EQ}R_{6} = 2{,}01\text{ mA} \times 51\text{ }\Omega \approx 102{,}5\text{ mV} &lt; 250\text{ mV}$. Để hết xén khi giữ nguyên $R_{6} = 51\text{ }\Omega$ và $V_{\text{in}} = 500\text{ mV}_{pp}$, chỉ cần vặn $P_{1}$ tăng dòng tĩnh $I_{B}$ sao cho $I_{EQ} &gt; \frac{250\text{ mV}}{51\text{ }\Omega} \approx 4{,}9\text{ mA}$ (tức $I_{B} \gtrsim 25\text{ }\mu\text{A}$).</li>
+<li><em>Từ khóa cần nói:</em> BJT NPN chỉ đẩy dòng một chiều ($i_{E} \ge 0$), ngưỡng cắt $-I_{EQ}R_{E}$, tăng dòng tĩnh $I_{B}$.</li>
+</ul>
+</li>
+<li><strong>Nếu mắc thêm một tụ thoát $22\text{ }\mu\text{F}$ song song với $R_{4}$ ở mạch CC giống như mạch CE thì chuyện gì xảy ra?</strong><ul>
+<li>Tín hiệu xoay chiều tại chốt <code>OUT1</code> sẽ bị <strong>nối tắt thẳng xuống đất</strong> ($v_{\text{out}} \approx 0$). Khác với CE lấy áp ra ở Collector nên cần thoát AC cực Emitter, mạch CC lấy áp ra <strong>ngay trên $R_{E}$</strong> nên tuyệt đối không bao giờ mắc tụ thoát song song $R_{E}$.</li>
+<li><em>Từ khóa cần nói:</em> lấy tín hiệu ra ngay trên $R_{E}$, chập tắt tín hiệu ra xuống đất AC.</li>
+</ul>
+</li>
+<li><strong>Làm thế nào đo trực tiếp $R_{\text{out}}$ của tầng CC trên <code>A2-3</code> bằng máy phát và dao động ký?</strong><ul>
+<li>Dùng <code>J1</code> ($1\text{ k}\Omega$) với tín hiệu nhỏ ($V_{\text{in}} \approx 100\text{ mV}_{pp}$) để đo điện áp ra không tải $V_{o,\text{hở}}$, sau đó mắc song song thêm một điện trở tải thử $R_{L}$ đã biết (cỡ $10\text{–}51\text{ }\Omega$, qua tụ ghép lớn để không đổi DC) đo $V_{o,\text{tải}}$ rồi áp dụng $R_{\text{out}} = R_{L}\frac{V_{o,\text{hở}} - V_{o,\text{tải}}}{V_{o,\text{tải}}}$. Do $R_{\text{out}} \approx 13\text{ }\Omega$ nhỏ, phải chọn $R_{L}$ cỡ vài chục $\Omega$ (thay vì $10\text{ k}\Omega$) thì độ sụt áp mới đủ lớn để đọc chính xác.</li>
+<li><em>Từ khóa cần nói:</em> phương pháp sụt áp tải Thevenin, chọn $R_{L}$ cỡ vài chục $\Omega$ gần bằng $R_{\text{out}}$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Vị trí lấy tín hiệu ra <code>OUT1</code> và ảnh hưởng nội trở đồng hồ <code>mA</code>:</strong> Trên ảnh sơ đồ <code>A2-3</code>, chốt <code>OUT1</code> nối vào chân Emitter (<code>E1</code>) <strong>trước</strong> ampe kế <code>mA</code>. Nếu đồng hồ đo dòng <code>mA</code> có nội trở shunt $r_{mA}$ cỡ vài $\Omega$ (mắc nối tiếp với <code>R4/R5/R6</code>), điện trở emitter hiệu dụng thực tế sẽ là $R_{E} + r_{mA}$, làm số đo $A_{v}$ ở <code>J3</code> ($51\text{ }\Omega$) hơi nhỉnh hơn một chút so với tính toán bỏ qua $r_{mA}$.</li>
+<li><strong>Nội trở đồng hồ <code>uA</code> và $R_{\text{in}}$ thực tế:</strong> Tương tự, đồng hồ đo dòng $\mu\text{A}$ nằm nối tiếp với $R_{2} = 4{,}7\text{ k}\Omega$ trên nhánh phân cực Base; nội trở thang $\mu\text{A}$ của DMM (thường $100\text{ }\Omega\text{–}1\text{ k}\Omega$) cộng nối tiếp vào $R_{2}$, giúp $R_{\text{in}}$ toàn mạch cao hơn nhẹ so với bảng mục 4.2.</li>
+<li><strong>Độ lớn tín hiệu $500\text{ mV}$ trong tài liệu hướng dẫn:</strong> Tài liệu ghi biên độ sóng sin $500\text{ mV}$ mà không ghi rõ đỉnh hay đỉnh-đỉnh; bảng mục 4 lấy $500\text{ mV}_{pp}$ (biên độ đỉnh $250\text{ mV}$). Nếu chỉnh biên độ đỉnh $500\text{ mV}$ ($1\text{ V}_{pp}$), ngưỡng xén đáy $-I_{E1}R_{E}$ tại <code>J2</code> ($-201\text{ mV}$) và <code>J3</code> ($-102{,}5\text{ mV}$) sẽ bị vượt mạnh hơn nhiều.</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 2</h2><ul><li><a href="A2-1.html" class="wiki" data-id="bai/2/A2-1_ly_thuyet">A2-1 · Khảo sát đặc tuyến I–V của transistor BJT (NPN và PNP)</a></li><li><a href="A2-2.html" class="wiki" data-id="bai/2/A2-2_ly_thuyet">A2-2 · Khuếch đại Emitter chung (CE) và hồi tiếp âm</a></li><li><strong class="hien-mach">A2-3 · Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</strong></li><li><a href="A2-4.html" class="wiki" data-id="bai/2/A2-4_ly_thuyet">A2-4 · Khuếch đại Base chung (CB)</a></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

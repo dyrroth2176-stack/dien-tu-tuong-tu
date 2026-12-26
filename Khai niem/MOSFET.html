@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<script>if (window.top !== window) document.documentElement.className = "nhung";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transistor trường cực cổng cách ly (MOSFET) — Thư viện Điện tử tương tự</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<header><button id="nut-ben" aria-label="Mở danh mục">☰</button><a class="logo" href="../thu_vien.html">Điện tử tương tự</a>
+<input id="tim" type="search" placeholder="Tìm khái niệm…" autocomplete="off"><div id="ket-qua"></div></header>
+<div class="khung"><aside id="ben"><nav><a class="muc-lon" href="../thu_vien.html">Thư viện</a><details open><summary>Khái niệm <span class='dem'>75</span></summary><ul><li><a href="../Khai%20niem/Anh_huong_nhiet_do_diode.html">Ảnh hưởng của nhiệt độ lên diode</a></li><li><a href="../Khai%20niem/BJT_lam_khoa.html">BJT làm khóa chuyển mạch điện tử</a></li><li><a href="../Khai%20niem/Bo_chia_ap.html">Bộ chia áp</a></li><li><a href="../Khai%20niem/Bo_cong.html">Bộ cộng điện áp (Mạch lấy tổng đại số)</a></li><li><a href="../Khai%20niem/Ghep_quang.html">Bộ ghép quang</a></li><li><a href="../Khai%20niem/Bo_logarit_ham_mu.html">Bộ lôgarit và hàm mũ</a></li><li><a href="../Khai%20niem/Bo_so_sanh.html">Bộ so sánh</a></li><li><a href="../Khai%20niem/Bo_tich_phan.html">Bộ tích phân</a></li><li><a href="../Khai%20niem/Bo_tru.html">Bộ trừ điện áp (Mạch khuếch đại hiệu)</a></li><li><a href="../Khai%20niem/Bo_vi_phan.html">Bộ vi phân</a></li><li><a href="../Khai%20niem/Chinh_luu.html">Chỉnh lưu</a></li><li><a href="../Khai%20niem/Cong_huong_LC.html">Cộng hưởng LC</a></li><li><a href="../Khai%20niem/Dac_tuyen_BJT.html">Đặc tuyến BJT</a></li><li><a href="../Khai%20niem/Dap_ung_tan_so.html">Đáp ứng tần số của bộ khuếch đại</a></li><li><a href="../Khai%20niem/Dat_ao.html">Đất ảo</a></li><li><a href="../Khai%20niem/Decibel.html">Decibel</a></li><li><a href="../Khai%20niem/Diem_lam_viec_duong_tai.html">Điểm làm việc và đường tải</a></li><li><a href="../Khai%20niem/Dien_tro_dong.html">Điện trở động của diode</a></li><li><a href="../Khai%20niem/Dieu_bien_AM.html">Điều biên AM</a></li><li><a href="../Khai%20niem/Dieu_khien_pha.html">Điều khiển pha</a></li><li><a href="../Khai%20niem/Dieu_kien_dao_dong.html">Điều kiện dao động</a></li><li><a href="../Khai%20niem/Dieu_tan_FM.html">Điều tần FM</a></li><li><a href="../Khai%20niem/Dinh_luat_Kirchhoff.html">Định luật Kirchhoff</a></li><li><a href="../Khai%20niem/Dinh_luat_Ohm.html">Định luật Ohm</a></li><li><a href="../Khai%20niem/LED.html">Diode phát quang (LED)</a></li><li><a href="../Khai%20niem/FET_lam_khoa.html">FET làm khóa tương tự</a></li><li><a href="../Khai%20niem/Ghep_tang.html">Ghép tầng trong bộ khuếch đại nhiều tầng</a></li><li><a href="../Khai%20niem/CMRR.html">Hệ số nén tín hiệu đồng pha (CMRR)</a></li><li><a href="../Khai%20niem/Hoi_tiep_am.html">Hồi tiếp âm trong mạch khuếch đại</a></li><li><a href="../Khai%20niem/Khuech_dai_CB.html">Khuếch đại Base chung (CB)</a></li><li><a href="../Khai%20niem/Khuech_dai_CC.html">Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</a></li><li><a href="../Khai%20niem/Khuech_dai_dao.html">Khuếch đại đảo dùng KĐTT</a></li><li><a href="../Khai%20niem/Khuech_dai_FET.html">Khuếch đại dùng FET (CS, CD, CG)</a></li><li><a href="../Khai%20niem/Khuech_dai_CE.html">Khuếch đại Emitter chung (CE)</a></li><li><a href="../Khai%20niem/KD_khong_dao_va_lap_lai.html">Khuếch đại không đảo và bộ lặp lại điện thế</a></li><li><a href="../Khai%20niem/KDTT_ly_tuong.html">Khuếch đại thuật toán lý tưởng</a></li><li><a href="../Khai%20niem/Khuech_dai_vi_sai.html">Khuếch đại vi sai dùng BJT</a></li><li><a href="../Khai%20niem/Loc_RC_bac_mot.html">Lọc RC bậc một</a></li><li><a href="../Khai%20niem/Loc_tu_gon_song.html">Lọc tụ gợn sóng</a></li><li><a href="../Khai%20niem/Da_hai_doi.html">Mạch đa hài đợi</a></li><li><a href="../Khai%20niem/Da_hai_BJT.html">Mạch đa hài tự dao động dùng BJT</a></li><li><a href="../Khai%20niem/Da_hai_KDTT.html">Mạch đa hài tự dao động dùng KĐTT</a></li><li><a href="../Khai%20niem/Dao_dong_LC.html">Mạch dao động LC</a></li><li><a href="../Khai%20niem/Dao_dong_RC.html">Mạch dao động RC</a></li><li><a href="../Khai%20niem/Mach_dich_muc.html">Mạch dịch mức</a></li><li><a href="../Khai%20niem/Mach_dieu_bien.html">Mạch điều biên</a></li><li><a href="../Khai%20niem/Mach_han_che_bien_do.html">Mạch hạn chế biên độ</a></li><li><a href="../Khai%20niem/Xung_rang_cua.html">Mạch tạo xung răng cưa</a></li><li><a href="../Khai%20niem/Mach_tuong_duong_Thevenin.html">Mạch tương đương Thevenin</a></li><li><a href="../Khai%20niem/May_phat_ham.html">Máy phát hàm dùng KĐTT</a></li><li><a href="../Khai%20niem/Mo_hinh_gan_dung_diode.html">Mô hình gần đúng diode</a></li><li><a href="../Khai%20niem/Mo_hinh_tin_hieu_nho_BJT.html">Mô hình tín hiệu nhỏ BJT</a></li><li><a href="../Khai%20niem/Nguon_dong_guong_dong.html">Nguồn dòng và gương dòng BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_BJT.html">Nguyên lý BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_xep_chong.html">Nguyên lý xếp chồng</a></li><li><a href="../Khai%20niem/On_ap_Zener.html">Ổn áp dùng diode Zener</a></li><li><a href="../Khai%20niem/Phan_cuc_BJT.html">Phân cực BJT</a></li><li><a href="../Khai%20niem/Phuong_trinh_Shockley.html">Phương trình Shockley</a></li><li><a href="../Khai%20niem/Qua_do_RC.html">Quá độ RC</a></li><li><a href="../Khai%20niem/Sai_so_DC_KDTT.html">Sai số một chiều (DC) của KĐTT: Điện áp lệch và dòng phân cực</a></li><li><a href="../Khai%20niem/Tach_song_duong_bao.html">Tách sóng đường bao</a></li><li><a href="../Khai%20niem/Thach_anh.html">Thạch anh và mạch dao động thạch anh</a></li><li><a href="../Khai%20niem/Thoi_gian_phuc_hoi_nguoc.html">Thời gian phục hồi ngược</a></li><li><a href="../Khai%20niem/Thyristor.html">Thyristor (SCR)</a></li><li><a href="../Khai%20niem/Tich_he_so_dai_thong.html">Tích hệ số khuếch đại – dải thông (GBW)</a></li><li><a href="../Khai%20niem/Tiep_giap_pn.html">Tiếp giáp p-n</a></li><li><a href="../Khai%20niem/Toc_do_bien_thien.html">Tốc độ biến thiên cực đại (Slew Rate)</a></li><li><a href="../Khai%20niem/MOSFET.html" class=hien>Transistor trường cực cổng cách ly (MOSFET)</a></li><li><a href="../Khai%20niem/JFET.html">Transistor trường tiếp giáp (JFET)</a></li><li><a href="../Khai%20niem/Tri_hieu_dung_va_trung_binh.html">Trị hiệu dụng và giá trị trung bình</a></li><li><a href="../Khai%20niem/Triac.html">Triac</a></li><li><a href="../Khai%20niem/Trigger_Schmitt.html">Trigger Schmitt</a></li><li><a href="../Khai%20niem/Tro_khang_xoay_chieu.html">Trở kháng xoay chiều</a></li><li><a href="../Khai%20niem/Tu_dien_va_cuon_cam.html">Tụ điện và cuộn cảm</a></li><li><a href="../Khai%20niem/IC_555.html">Vi mạch định thời IC 555</a></li></ul></details><details><summary>Linh kiện <span class='dem'>17</span></summary><ul><li><a href="../Linh%20kien/1N4001.html">1N4001 — Diode chỉnh lưu tiếp mặt Silic công dụng chung</a></li><li><a href="../Linh%20kien/1N4007.html">1N4007 — Diode chỉnh lưu tiếp mặt Silic điện áp ngược cao</a></li><li><a href="../Linh%20kien/1N4148.html">1N4148 — Diode chuyển mạch nhanh tín hiệu nhỏ Silic</a></li><li><a href="../Linh%20kien/2SA1015.html">2SA1015 — Transistor lưỡng cực BJT loại PNP tần số âm tần</a></li><li><a href="../Linh%20kien/2SC1815.html">2SC1815 — Transistor lưỡng cực BJT loại NPN tần số âm tần</a></li><li><a href="../Linh%20kien/2SC535.html">2SC535 — Transistor lưỡng cực BJT loại NPN cao tần VHF</a></li><li><a href="../Linh%20kien/2SC828.html">2SC828 — Transistor lưỡng cực BJT loại NPN tín hiệu nhỏ và chuyển mạch</a></li><li><a href="../Linh%20kien/2SD468.html">2SD468 — Transistor lưỡng cực BJT loại NPN khuếch đại công suất tần số thấp</a></li><li><a href="../Linh%20kien/2SK30A.html">2SK30A — Transistor trường tiếp giáp N-JFET tín hiệu nhỏ tạp âm thấp</a></li><li><a href="../Linh%20kien/4N35.html">4N35 — Vi mạch ghép quang LED hồng ngoại – Phototransistor NPN</a></li><li><a href="../Linh%20kien/BS170.html">BS170 — Transistor trường N-MOSFET kênh cảm ứng tín hiệu nhỏ</a></li><li><a href="../Linh%20kien/BT136.html">BT136 — Triac cổng nhạy 4 góc phần tư 4 A</a></li><li><a href="../Linh%20kien/BT151.html">BT151 — Thyristor (SCR) công suất trung bình 12 A</a></li><li><a href="../Linh%20kien/BZX55C8V2.html">BZX55C8V2 — Diode Zener ổn áp 8,2 V – 500 mW</a></li><li><a href="../Linh%20kien/LM311.html">LM311 — Vi mạch so sánh điện áp vi sai chuyên dụng</a></li><li><a href="../Linh%20kien/LM555.html">LM555 — Vi mạch định thời đa năng (Timer 555)</a></li><li><a href="../Linh%20kien/LM741.html">LM741 — Bộ khuếch đại thuật toán đa dụng</a></li></ul></details><a class="muc-lon" href="../index.html#/bai">Bài học</a><ul class="bai"><li><a href="../index.html#/bai/1">Bài 1</a></li><li><a href="../index.html#/bai/2">Bài 2</a></li><li><a href="../index.html#/bai/3">Bài 3</a></li><li><a href="../index.html#/bai/4">Bài 4</a></li><li><a href="../index.html#/bai/5">Bài 5</a></li><li><a href="../index.html#/bai/6">Bài 6</a></li><li><a href="../index.html#/bai/7">Bài 7</a></li><li><a href="../index.html#/bai/8">Bài 8</a></li><li><a href="../index.html#/bai/9">Bài 9</a></li><li><a href="../index.html#/bai/10">Bài 10</a></li></ul></nav></aside><main><article><h1>Transistor trường cực cổng cách ly (MOSFET)</h1>
+<blockquote>
+<p><strong>MOSFET (Metal–Oxide–Semiconductor Field-Effect Transistor)</strong> là transistor hiệu ứng trường có cực cổng điều khiển <code>G</code> được <strong>cách ly điện hoàn toàn khỏi kênh dẫn bán dẫn bằng một lớp điện môi ôxit cực mỏng</strong>. Nhờ cấu trúc tụ điện MOS này, dòng tĩnh vào cực cổng gần như bằng không tuyệt đối ($I_{G} \sim 10^{-14}\text{–}10^{-12}\text{ A}$) bất kể điện áp cổng dương hay âm, biến MOSFET thành linh kiện chủ lực của cả điện tử tương tự lẫn vi mạch số hiện đại. Trong Bài 4 (<code>ELT3102</code>), MOSFET kênh N cảm ứng <code>BS170</code> được khảo sát trên ba sơ đồ khuếch đại <code>A4-4</code> (CS), <code>A4-5</code> (CD) và <code>A4-6</code> (CG).</p>
+</blockquote>
+<div class="math-khoi">$$
+\boxed{\;I_{D} = \frac{1}{2}k_{n}\,(V_{GS} - V_{\text{th}})^{2} \qquad \bigl(V_{GS} \ge V_{\text{th}},\;\; V_{DS} \ge V_{GS} - V_{\text{th}}\bigr)\;}
+$$</div>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu</th>
+<th>Ý nghĩa</th>
+<th>Đơn vị</th>
+<th>Giá trị gặp trong bài</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$V_{\text{th}}$ (slide: $V_{TN}$)</td>
+<td>Điện áp ngưỡng hình thành (hoặc triệt tiêu) kênh dẫn</td>
+<td>$\text{V}$</td>
+<td><code>BS170</code> (onsemi): $0{,}8\text{–}3{,}0\text{ V}$, điển hình $2{,}0\text{ V}$</td>
+</tr>
+<tr>
+<td>$k_{n} = \mu_{n}C_{\text{ox}}\frac{W}{L}$</td>
+<td>Hệ số dẫn truyền của MOSFET kênh N (slide viết $K_{n}&#x27;\frac{W}{L}$)</td>
+<td>$\text{mA/V}^{2}$</td>
+<td>Vài $\text{mA/V}^{2}$ ở dòng nhỏ; hàng chục $\text{mA/V}^{2}$ ở dòng lớn</td>
+</tr>
+<tr>
+<td>$V_{OV} = V_{GS} - V_{\text{th}}$</td>
+<td>Điện áp quá ngưỡng (overdrive voltage) quyết định độ mở kênh</td>
+<td>$\text{V}$</td>
+<td>Trên bo <code>A4-4</code>: $V_{GS} \approx 2{,}93\text{ V} \implies V_{OV} \approx 0{,}93\text{ V}$</td>
+</tr>
+<tr>
+<td>$r_{DS,\text{on}}$ (hay $R_{\text{on}}$)</td>
+<td>Điện trở kênh dẫn khi mở sâu trong vùng tuyến tính (ohmic)</td>
+<td>$\Omega$</td>
+<td><code>BS170</code> ở $V_{GS} = 10\text{ V}$: điển hình $1{,}8\text{ }\Omega$ (tối đa $5{,}0\text{ }\Omega$)</td>
+</tr>
+<tr>
+<td>$C_{iss}$</td>
+<td>Điện dung đầu vào nhìn từ cực cổng ($C_{gs} + C_{gd}$)</td>
+<td>$\text{pF}$</td>
+<td><code>BS170</code>: tối đa $60\text{ pF}$ (tại $V_{DS} = 10\text{ V}, f = 1\text{ MHz}$)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>1. Hình dung vật lý</h2>
+<p>Nếu <a href="JFET.html" class="wiki" data-id="Khai niem/JFET">JFET</a> dùng vùng nghèo của một tiếp giáp p-n để "bóp hẹp" ống dẫn có sẵn, thì MOSFET hoạt động giống như <strong>một tụ điện phẳng mà bản cực phía trên là cực cổng <code>G</code>, còn bản cực phía dưới chính là mặt đất bán dẫn nằm giữa hai bến nguồn <code>S</code> và máng <code>D</code></strong>:</p>
+<ul>
+<li>Giữa cực cổng và thân bán dẫn là một bức tường cách điện bằng đi-ô-xít silic $\text{SiO}_{2}$ mỏng chỉ vài chục nanômét <em>(chú thích đối chiếu slide: trang 56 slide Bài 4 ghi lớp cách điện "thường là ô-xit nhôm" $\text{Al}_{2}\text{O}_{3}$, nhưng trong công nghệ bán dẫn silic tiêu chuẩn và trên linh kiện <code>BS170</code>, lớp ôxit cổng là $\text{SiO}_{2}$ mọc nhiệt trực tiếp trên nền Si)</em>. Bức tường này ngăn không cho hạt mang điện vượt qua ($I_{G} = 0$), nhưng lại cho <strong>điện trường</strong> xuyên qua dễ dàng!</li>
+<li><strong>Với MOSFET kênh cảm ứng (Enhancement — kênh không có sẵn, nét kênh vẽ đứt 3 đoạn):</strong> Hai vùng máng và nguồn <code>n+</code> nằm tách rời trên nền đế loại <code>p</code> giống như hai bờ sông bị ngăn bởi bãi cát khô (hai tiếp giáp p-n đấu lưng nhau nên khi $V_{GS} = 0$ tuyệt đối không có dòng chảy, linh kiện <strong>thường mở — normally-off</strong>). Khi bạn đặt điện áp dương lên cổng ($V_{GS} &gt; 0$), bản cực dương phía trên đẩy các lỗ trống đa số của đế <code>p</code> lùi sâu xuống dưới, đồng thời hút các electron tự do trồi lên tập trung sát dưới mặt lớp ôxit. Khi $V_{GS}$ vượt qua <strong>điện áp ngưỡng $V_{\text{th}}$</strong>, mật độ electron tích tụ đủ dày để "đảo ngược" bề mặt bán dẫn <code>p</code> thành một <strong>kênh dẫn loại <code>n</code> (lớp đảo — inversion layer)</strong> bắc cầu nối thông hai bờ <code>S</code> và <code>D</code>!</li>
+<li><strong>Với MOSFET kênh đặt sẵn (Depletion — kênh có sẵn, nét kênh vẽ liền):</strong> Nhà sản xuất cấy sẵn một lớp bán dẫn <code>n</code> mỏng nối <code>S</code> với <code>D</code> ngay dưới lớp ôxit từ trong nhà máy. Nhờ vậy ở $V_{GS} = 0$ kênh đã dẫn dòng $I_{DSS}$ giống hệt JFET. Nhưng ưu thế vượt trội hơn JFET là nhờ lớp ôxit cách điện, ta vừa có thể cấp $V_{GS} &lt; 0$ để <strong>làm nghèo</strong> hạt dẫn (khóa hẳn kênh khi $V_{GS} \le V_{\text{th}} &lt; 0$), vừa có thể cấp $V_{GS} &gt; 0$ để hút thêm electron <strong>làm giàu</strong> kênh dẫn ($I_{D} &gt; I_{DSS}$) mà không bao giờ sợ dòng cổng dẫn thuận!</li>
+</ul>
+<p><em>(Xem lại Hình 1a trong ghi chú <a href="JFET.html" class="wiki" data-id="Khai niem/JFET">JFET</a> để đối chiếu trực quan vị trí ba đường đặc tuyến truyền đạt: JFET kênh N nằm bên trái trục tung, D-MOSFET vắt ngang qua gốc tọa độ $V_{GS} = 0$, còn E-MOSFET <code>BS170</code> dịch hẳn sang nửa dương $V_{GS} \ge V_{\text{th}}$).</em></p>
+<h2>2. Thiết lập</h2>
+<p><strong>Bước 1 — Phân loại 4 họ MOSFET và quy ước phân cực (bám sát Bảng <code>A4-B1</code> slide Bài 4).</strong>
+Tổ hợp giữa loại hạt dẫn của kênh (<code>N</code> = electron, <code>P</code> = lỗ trống) và trạng thái kênh tại $V_{GS} = 0$ tạo thành $4$ loại MOSFET với quy tắc phân cực nguồn nuôi trong vùng tích cực như sau:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Loại MOSFET</th>
+<th>Ký hiệu kênh &amp; mũi tên đế</th>
+<th>Dấu $V_{DS}$ và $I_{D}$</th>
+<th>Ngưỡng $V_{\text{th}}$ ($V_{TN}$)</th>
+<th>Miền $V_{GS}$ khi dẫn kênh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NMOS kênh cảm ứng</strong> (<code>BS170</code>)</td>
+<td>Kênh <strong>đứt 3 nét</strong>, mũi tên đế <code>p</code> hướng <strong>vào</strong></td>
+<td>$V_{DS} &gt; 0,\; I_{D} &gt; 0$</td>
+<td>$V_{\text{th}} &gt; 0$ ($+2\text{ V}$)</td>
+<td>Chỉ dẫn khi $V_{GS} &gt; V_{\text{th}} &gt; 0$</td>
+</tr>
+<tr>
+<td><strong>NMOS kênh đặt sẵn</strong></td>
+<td>Kênh <strong>liền nét</strong>, mũi tên đế <code>p</code> hướng <strong>vào</strong></td>
+<td>$V_{DS} &gt; 0,\; I_{D} &gt; 0$</td>
+<td>$V_{\text{th}} &lt; 0$ ($-2\text{ V}$)</td>
+<td>Dẫn với mọi $V_{GS} &gt; V_{\text{th}}$ (cả âm, $0$, dương)</td>
+</tr>
+<tr>
+<td><strong>PMOS kênh cảm ứng</strong></td>
+<td>Kênh <strong>đứt 3 nét</strong>, mũi tên đế <code>n</code> hướng <strong>ra</strong></td>
+<td>$V_{DS} &lt; 0,\; I_{D} &lt; 0$</td>
+<td>$V_{\text{th}} &lt; 0$</td>
+<td>Chỉ dẫn khi $V_{GS} &lt; V_{\text{th}} &lt; 0$</td>
+</tr>
+<tr>
+<td><strong>PMOS kênh đặt sẵn</strong></td>
+<td>Kênh <strong>liền nét</strong>, mũi tên đế <code>n</code> hướng <strong>ra</strong></td>
+<td>$V_{DS} &lt; 0,\; I_{D} &lt; 0$</td>
+<td>$V_{\text{th}} &gt; 0$</td>
+<td>Dẫn với mọi $V_{GS} &lt; V_{\text{th}}$ (cả dương, $0$, âm)</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Mẹo đọc ký hiệu trên sơ đồ bo <code>A4-4</code>, <code>A4-5</code>, <code>A4-6</code>: mũi tên ở cực giữa luôn chỉ theo chiều thuận của tiếp giáp p-n từ bán dẫn <code>p</code> sang <code>n</code>; vì <code>BS170</code> có đế <code>p</code> và kênh <code>n</code> nên mũi tên ở cực giữa chỉ </em><em>hướng vào kênh</em><em>, đồng thời cực đế được nối tắt sẵn bên trong vỏ với cực nguồn <code>S</code>).</em></p>
+<p><strong>Bước 2 — Vùng tuyến tính (ohmic / triode) của E-MOSFET kênh N.</strong>
+Xét E-MOSFET kênh N có bề rộng kênh $W$, chiều dài kênh $L$, độ linh động electron $\mu_{n}$ và điện dung lớp ôxit trên một đơn vị diện tích $C_{\text{ox}} = \varepsilon_{\text{ox}}/d_{\text{ox}}$. Đặt hệ số dẫn công nghệ $K_{n}&#x27; = \mu_{n}C_{\text{ox}}$ và hệ số dẫn linh kiện $k_{n} = K_{n}&#x27;\frac{W}{L}$ (đơn vị $\text{A/V}^{2}$ hay $\text{mA/V}^{2}$).
+Khi $V_{GS} &gt; V_{\text{th}}$ và $0 \le V_{DS} &lt; V_{GS} - V_{\text{th}}$, tại điểm dọc kênh có điện thế $V(x)$, mật độ điện tích electron cảm ứng trên một đơn vị diện tích tỉ lệ với hiệu thế vượt ngưỡng cục bộ: $q_{\text{inv}}(x) = C_{\text{ox}}\bigl[V_{GS} - V(x) - V_{\text{th}}\bigr]$. Tích phân dòng trôi từ $x = 0$ ($V = 0$) đến $x = L$ ($V = V_{DS}$) theo <a href="Dinh_luat_Ohm.html" class="wiki" data-id="Khai niem/Dinh_luat_Ohm">định luật Ohm</a> vi phân thu được:</p>
+<div class="math-khoi">$$
+I_{D} = k_{n}\left[(V_{GS} - V_{\text{th}})\,V_{DS} - \frac{1}{2}V_{DS}^{2}\right] \tag{1}
+$$</div>
+<p>Khi điện áp máng–nguồn rất nhỏ ($V_{DS} \ll 2(V_{GS} - V_{\text{th}})$), bỏ qua số hạng bậc hai $\frac{1}{2}V_{DS}^{2}$, phương trình (1) rút gọn về quan hệ tuyến tính thuần trở giống trang 59 slide Bài 4:</p>
+<div class="math-khoi">$$
+I_{D} \approx k_{n}\,(V_{GS} - V_{\text{th}})\,V_{DS} \implies R_{\text{on}} = r_{DS,\text{on}} = \left.\frac{\partial V_{DS}}{\partial I_{D}}\right|_{V_{DS}\to 0} = \frac{1}{k_{n}\,(V_{GS} - V_{\text{th}})} \tag{2}
+$$</div>
+<p><strong>Bước 3 — Thắt kênh và quy luật bình phương trong vùng bão hòa (tích cực).</strong>
+Khi $V_{DS}$ tăng lên chạm đúng <strong>điện áp quá ngưỡng</strong> $V_{DS,\text{sat}} = V_{GS} - V_{\text{th}}$ (tức hiệu thế cổng–máng $V_{GD} = V_{GS} - V_{DS} = V_{\text{th}}$), mật độ điện tích lớp đảo tại sát đầu máng giảm về $0$ — kênh cảm ứng bị thắt mũi nhọn tại đầu máng! Với mọi $V_{DS} \ge V_{GS} - V_{\text{th}}$, thay $V_{DS} = V_{GS} - V_{\text{th}}$ vào (1) (và kể thêm hệ số điều chế chiều dài kênh $\lambda$ như mục 2.1.1 trang 58 slide Bài 4), ta có dòng máng vùng bão hòa:</p>
+<div class="math-khoi">$$
+I_{D} = \frac{1}{2}k_{n}\,(V_{GS} - V_{\text{th}})^{2}\,(1 + \lambda\,V_{DS}) = \frac{K_{n}&#x27;}{2}\frac{W}{L}\,(V_{GS} - V_{\text{th}})^{2}\,(1 + \lambda\,V_{DS}) \tag{3}
+$$</div>
+<p><em>(Lưu ý thống nhất ký hiệu: nhiều giáo trình viết gọn $I_{D} = K_{n}(V_{GS} - V_{\text{th}})^{2}$ bằng cách gộp sẵn thừa số $\frac{1}{2}$ vào $K_{n} = \frac{1}{2}k_{n}$; khi đọc trang 58–59 slide Bài 4 cần nhớ ở vùng bão hòa có thừa số $\frac{1}{2}$ đứng trước $k_{n} = K_{n}&#x27;\frac{W}{L}$, còn ở đạo hàm hỗ dẫn $g_{m}$ và vùng ohmic $R_{\text{on}}$ thừa số $\frac{1}{2}$ đã triệt tiêu khi nhân $2$!).</em></p>
+<h2>Đường đi của dòng điện</h2>
+<p>Trên mảng mạch <code>CS MOS-FET AMP A4-4</code> dùng E-MOSFET kênh N <code>T1</code> (<code>BS170</code>) với nguồn nuôi đơn <code>+12V</code>:</p>
+<ul>
+<li><strong>Nhánh phân cực cổng độc lập:</strong> Một dòng phân áp rất nhỏ ($\approx 13{,}3\text{ }\mu\text{A}$) chảy từ thanh <code>+12V</code> qua $R_{1} = 680\text{ k}\Omega$ rồi đi thẳng hết xuống $R_{2} = 220\text{ k}\Omega$ về đất <code>GND</code>, tạo thế tĩnh $V_{G} \approx +2{,}93\text{ V}$ đặt lên bản cực cổng <code>G</code>. Do lớp ôxit $\text{SiO}_{2}$ cách điện hoàn toàn, <strong>không có dòng một chiều rẽ vào cực cổng</strong> ($I_{G} = 0$).</li>
+<li><strong>Nhánh dòng kênh máng – nguồn:</strong> Khi $V_{GS} \approx 2{,}93\text{ V} &gt; V_{\text{th}}$, dòng máng $I_{D}$ xuất phát từ <code>+12V</code>, đi qua điện trở bảo vệ $R_{3} = 100\text{ }\Omega$ nối tiếp biến trở <code>P1</code> ($10\text{ k}\Omega$), qua đồng hồ <code>mA</code> đi vào cực máng <code>D</code>, chảy dọc lớp đảo electron cảm ứng dưới mặt ôxit sang cực nguồn <code>S</code> rồi xuống thẳng đất <code>GND</code>.</li>
+</ul>
+<h2>3. Đọc hiểu</h2>
+<ul>
+<li><strong>Ưu thế phân cực nguồn đơn của E-MOSFET so với JFET:</strong> So sánh trực tiếp hai mảng mạch cạnh nhau trên bo <code>AE-104</code> sẽ thấy ngay lý do E-MOSFET thống trị kỹ thuật mạch: ở <code>A4-1</code>, vì JFET kênh N đòi hỏi $V_{GS} &lt; 0$ trong khi $V_{DS} &gt; 0$, mạch phải kéo cả hai thanh nguồn <code>+12V</code> và <code>-12V</code> (hoặc phải thêm trở tự phân cực ở cực nguồn). Trái lại ở <code>A4-4</code>, vì E-MOSFET kênh N đòi hỏi <strong>cùng dấu dương</strong> cho cả $V_{GS} &gt; V_{\text{th}} &gt; 0$ lẫn $V_{DS} &gt; 0$, chỉ cần một <a href="Bo_chia_ap.html" class="wiki" data-id="Khai niem/Bo_chia_ap">bộ chia áp</a> hai điện trở $R_{1}, R_{2}$ lấy ngay từ chính nguồn <code>+12V</code> là phân cực xong!</li>
+<li><strong>Tỉ số diện tích hình học $W/L$ quyết định sức mạnh dòng điện:</strong> Từ $k_{n} = \mu_{n}C_{\text{ox}}\frac{W}{L}$, muốn MOSFET dẫn dòng hàng chục ampe với $r_{DS,\text{on}}$ chỉ vài mili-ôm, nhà sản xuất ghép song song hàng nghìn tế bào kênh cực ngắn ($L$ nhỏ, tổng bề rộng $W$ cực lớn). Vì độ linh động của electron trong silic ($\mu_{n} \approx 1350\text{ cm}^{2}/\text{V}\cdot\text{s}$) cao gấp gần $3$ lần lỗ trống ($\mu_{p} \approx 480\text{ cm}^{2}/\text{V}\cdot\text{s}$), cùng một kích thước hình học thì <strong>MOSFET kênh N luôn có độ dẫn cao hơn và trở kênh nhỏ hơn MOSFET kênh P</strong> — đúng như nhận xét ở mục 1 trang 56 slide Bài 4.</li>
+<li><strong>Sự tồn tại của diode ký sinh thân–máng (body diode):</strong> Quan sát kỹ ký hiệu <code>T1</code> (<code>BS170</code>) in trên sơ đồ bo <code>A4-4</code>, <code>A4-5</code>, <code>A4-6</code>, bên trong vòng tròn transistor có vẽ kèm <strong>một diode hướng từ <code>S</code> lên <code>D</code></strong>! Đó không phải linh kiện rời lắp thêm, mà là <a href="Tiep_giap_pn.html" class="wiki" data-id="Khai niem/Tiep_giap_pn">tiếp giáp p-n</a> tự nhiên giữa phần đế <code>p</code> (đã nối cứng với cực nguồn <code>S</code>) và vùng khuếch tán máng <code>n+</code>. Khi làm việc đúng cực tính ($V_{DS} \ge 0$), diode này phân cực ngược (khóa); nhưng nếu sinh viên cắm ngược cực <code>D</code> và <code>S</code>, diode thân sẽ dẫn thuận ở $\sim 0{,}7\text{ V}$ biến MOSFET thành một diode luôn dẫn bất chấp điện áp cổng!</li>
+</ul>
+<h2>4. Phạm vi / giới hạn &amp; Bảo vệ tĩnh điện ESD cực cổng</h2>
+<ol>
+<li><strong>Nguy cơ đánh thủng lớp ôxit cực cổng do phóng tĩnh điện (ESD — Electrostatic Discharge):</strong>
+   Chính tổng trở vào khổng lồ ($10^{12}\text{–}10^{14}\text{ }\Omega$) của lớp ôxit cổng lại là "gót chân Achilles" của MOSFET! Lớp $\text{SiO}_{2}$ mỏng cỡ vài chục nanômét có điện dung rất nhỏ (với <code>BS170</code>, $C_{iss} \le 60\text{ pF}$) và giới hạn chịu áp của cổng chỉ là $V_{GS,\max} = \pm 20\text{ V}$ (điện trường vượt $\sim 8\text{–}10\text{ MV/cm}$, tương ứng vài chục vôn, sẽ đục thủng lớp ôxit). Trong khi đó, cơ thể người cọ xát quần áo trong phòng máy lạnh dễ dàng tích điện áp tĩnh $1\text{–}5\text{ kV}$. Theo công thức <a href="Tu_dien_va_cuon_cam.html" class="wiki" data-id="Khai niem/Tu_dien_va_cuon_cam">tụ điện</a> $V = Q/C_{iss}$, vì cực cổng để hở không có dòng rò để tự xả như JFET hay BJT, chỉ cần một lượng điện tích tĩnh điện vài phần tỷ culông chạm vào chân <code>G</code> là điện áp vọt qua ngưỡng đánh thủng, <strong>nướng chảy vĩnh viễn một lỗ xuyên qua lớp ôxit</strong>!<ul>
+<li><em>Quy tắc an toàn bắt buộc với MOSFET rời:</em> bảo quản linh kiện trong túi chống tĩnh điện hoặc cắm chân vào xốp dẫn điện (nối đẳng thế 3 chân <code>G–D–S</code>); chạm tay xuống cọc đất <code>GND</code> của bàn thí nghiệm để xả tĩnh điện cơ thể trước khi thao tác; nhiều MOSFET hiện đại được tích hợp sẵn cặp <a href="On_ap_Zener.html" class="wiki" data-id="Khai niem/On_ap_Zener">ổn áp Zener</a> đấu ngược chiều giữa <code>G</code> và <code>S</code> để ghim xung ESD, nhưng linh kiện tín hiệu nhỏ như <code>BS170</code> vẫn rất nhạy cảm với quá áp cực cổng.</li>
+</ul>
+</li>
+<li><strong>Dòng rò dưới ngưỡng (subthreshold conduction) và bão hòa vận tốc:</strong> Công thức $I_{D} = 0$ khi $V_{GS} &lt; V_{\text{th}}$ chỉ là gần đúng bậc nhất; thực tế sát dưới $V_{\text{th}}$ vẫn có dòng khuếch tán yếu giảm theo hàm mũ. Ngược lại ở MOSFET kênh cực ngắn dưới micromét hoặc khi $V_{GS}$ rất cao, vận tốc hạt dẫn chạm trần bão hòa làm $I_{D}$ chuyển từ phụ thuộc bậc hai $(V_{GS}-V_{\text{th}})^{2}$ sang phụ thuộc gần tuyến tính theo $(V_{GS}-V_{\text{th}})$.</li>
+</ol>
+<h2>5. Ví dụ số</h2>
+<p><strong>Ví dụ 1 — Tính phân cực và chỉnh điểm làm việc $Q$ cho <code>BS170</code> trên mảng <code>A4-4</code>.</strong>
+Xét sơ đồ khuếch đại nguồn chung <code>A4-4</code> cấp nguồn $V_{DD} = +12\text{ V}$, cầu phân áp cổng $R_{1} = 680\text{ k}\Omega$, $R_{2} = 220\text{ k}\Omega$, nhánh máng gồm $R_{3} = 100\text{ }\Omega$ nối tiếp biến trở <code>P1</code> ($10\text{ k}\Omega$). Giả sử linh kiện <code>BS170</code> trên bo có $V_{\text{th}} = 2{,}00\text{ V}$ và $k_{n} = 4{,}0\text{ mA/V}^{2}$ ($\lambda \approx 0$):</p>
+<ul>
+<li>Vì $I_{G} = 0$, dòng tĩnh chảy dọc cầu chia áp chỉ là $I_{\text{div}} = \frac{12\text{ V}}{680\text{ k}\Omega + 220\text{ k}\Omega} = \frac{12}{900}\text{ mA} \approx 13{,}33\text{ }\mu\text{A}$, tạo điện áp cổng–nguồn hoàn toàn không bị sụt tải:
+  <div class="math-khoi">$$V_{GS} = 12 \times \frac{220}{680 + 220} = \frac{2640}{900} \approx 2{,}933\text{ V}.$$</div></li>
+<li>Điện áp quá ngưỡng (và cũng là ranh giới thắt kênh tối thiểu) bằng:
+  <div class="math-khoi">$$V_{OV} = V_{DS,\text{sat}} = V_{GS} - V_{\text{th}} = 2{,}933 - 2{,}00 = 0{,}9333\text{ V}.$$</div></li>
+<li>Theo công thức (3), dòng máng tĩnh trong vùng bão hòa đọc trên đồng hồ <code>mA</code> là:
+  <div class="math-khoi">$$I_{D} = \frac{1}{2} \times 4{,}0 \times (0{,}9333)^{2} \approx 1{,}742\text{ mA}.$$</div></li>
+<li>Ở bước 3 mục 4.1 trang 66 slide Bài 4, sinh viên chỉnh <code>P1</code> để điểm làm việc $Q$ nằm giữa đường tải ($V_{DS} = 6{,}00\text{ V} &gt; 0{,}933\text{ V}$). Áp dụng <a href="Dinh_luat_Kirchhoff.html" class="wiki" data-id="Khai niem/Dinh_luat_Kirchhoff">định luật Kirchhoff</a> dọc nhánh máng, tổng trở nhánh máng cần chỉnh tới là:
+  <div class="math-khoi">$$R_{D} = \frac{12{,}0 - 6{,}00}{1{,}742\text{ mA}} \approx 3{,}444\text{ k}\Omega \implies R_{P1} = R_{D} - R_{3} = 3{,}444 - 0{,}100 = 3{,}344\text{ k}\Omega.$$</div></li>
+</ul>
+<p><strong>Ví dụ 2 — Điện trở đóng khóa $r_{DS,\text{on}}$ và bài toán năng lượng phá hủy tĩnh điện ESD.</strong></p>
+<ul>
+<li>Theo datasheet <code>BS170</code> của hãng onsemi, khi kích cổng ở mức cao $V_{GS} = 10{,}0\text{ V}$ (với $V_{\text{th}} = 2{,}0\text{ V}$, tương ứng hệ số dẫn hiệu dụng vùng dòng lớn $k_{n,\text{on}} \approx 69{,}44\text{ mA/V}^{2}$), điện trở kênh dẫn tĩnh ở vùng tuyến tính theo (2) đạt giá trị điển hình:
+  <div class="math-khoi">$$r_{DS,\text{on}} = \frac{1}{0{,}06944\text{ A/V}^{2} \times (10{,}0 - 2{,}0)\text{ V}} \approx 1{,}80\text{ }\Omega$$</div>
+  (nhỏ hơn hàng trăm lần so với $r_{DS,\text{on}} \sim 200\text{–}300\text{ }\Omega$ của JFET tín hiệu nhỏ <code>2SK30A</code>!).</li>
+<li>Xét cực cổng <code>BS170</code> để hở có điện dung vào cực đại $C_{iss} = 60\text{ pF}$. Nếu lớp ôxit cổng bị đánh thủng ở $V_{\text{bd}} = 35\text{ V}$ (vượt quá giới hạn tuyệt đối $V_{GS,\max} = \pm 20\text{ V}$), lượng điện tích tĩnh điện tối thiểu đủ làm thủng cổng chỉ là:
+  <div class="math-khoi">$$Q_{\text{bd}} = C_{iss}\,V_{\text{bd}} = 60 \times 10^{-12}\text{ F} \times 35\text{ V} = 2{,}10\text{ nC},$$</div>
+  tương ứng năng lượng phóng điện $W_{\text{bd}} = \frac{1}{2}C_{iss}V_{\text{bd}}^{2} = 0{,}5 \times 60 \times 10^{-12} \times 35^{2} = 36{,}75\text{ nJ}$ — nhỏ hơn hàng nghìn lần ngưỡng cảm giác giật nhẹ của đầu ngón tay người!</li>
+</ul>
+<h2>6. Sai lầm thường gặp</h2>
+<ul>
+<li><strong>Quên thừa số $\frac{1}{2}$ hoặc đánh tráo $k_{n}$ với $K_{n}$:</strong> Nếu đề bài cho $k_{n} = \mu_{n}C_{\text{ox}}\frac{W}{L} = 4\text{ mA/V}^{2}$ mà bạn quên nhân $\frac{1}{2}$ ở vùng bão hòa thì dòng $I_{D}$ tính ra sai gấp đôi! Luôn kiểm tra tính liên tục tại biên thắt kênh $V_{DS} = V_{OV}$: thay vào phương trình vùng tuyến tính (1) có $k_{n}(V_{OV}^{2} - \frac{1}{2}V_{OV}^{2}) = \frac{1}{2}k_{n}V_{OV}^{2}$, khớp khít với phương trình vùng bão hòa (3).</li>
+<li><strong>Áp dụng nhầm công thức $I_{D} = I_{DSS}(1 - V_{GS}/V_{P})^{2}$ cho E-MOSFET <code>BS170</code>:</strong> E-MOSFET kênh cảm ứng <strong>không hề tồn tại thông số $I_{DSS}$</strong> (vì tại $V_{GS} = 0$, kênh chưa hình thành nên $I_{D} = 0$!). Công thức theo $I_{DSS}$ chỉ dùng cho JFET và D-MOSFET (loại kênh đặt sẵn).</li>
+<li><strong>Quên cắm đồng hồ <code>mA</code> (hoặc dây nối tắt chốt <code>mA</code>) trên các mảng <code>A4-4</code>, <code>A4-5</code>, <code>A4-6</code>:</strong> Trên toàn bộ các mảng khuếch đại của module <code>AE-104</code>, hai chốt đồng hồ <code>mA</code> mắc <strong>nối tiếp trực tiếp</strong> trên đường cấp nguồn máng (ở <code>A4-4</code>, <code>A4-6</code>) hoặc nhánh nguồn (ở <code>A4-5</code>). Nếu bỏ trống cặp chốt <code>mA</code>, mạch lực bị hở hoàn toàn ($I_{D} = 0$), đưa sóng vào <code>IN</code> sẽ không thu được tín hiệu khuếch đại ở <code>OUT</code>.</li>
+<li><strong>Tưởng $I_{G} = 0$ ở mọi tần số xoay chiều:</strong> Dù dòng một chiều $I_{G,\text{DC}} = 0$, ở tần số cao (hàng trăm $\text{kHz}$ đến $\text{MHz}$), điện dung cổng $C_{iss}$ (cộng với điện dung khuếch đại hiệu ứng Miller $C_{gd}(1 + |A_{v}|)$ trong tầng <a href="Khuech_dai_FET.html" class="wiki" data-id="Khai niem/Khuech_dai_FET">khuếch đại FET</a> nguồn chung) có dung kháng $X_{C} = \frac{1}{2\pi f C}$ giảm nhỏ, hút dòng nạp xả xoay chiều đáng kể và làm suy giảm hệ số khuếch đại ở dải tần cao (Bảng <code>A4-B8</code> trang 67 slide Bài 4).</li>
+</ul><section class="nguoc"><h2>Liên quan (13)</h2><ul><li><a href="../bai/4/A4-4_ly_thuyet.html" class="wiki" data-id="bai/4/A4-4_ly_thuyet">A4-4 · Khuếch đại MOSFET cực nguồn chung (CS)</a></li><li><a href="../bai/4/A4-5_ly_thuyet.html" class="wiki" data-id="bai/4/A4-5_ly_thuyet">A4-5 · Khuếch đại MOSFET cực máng chung (CD)</a></li><li><a href="../bai/4/A4-6_ly_thuyet.html" class="wiki" data-id="bai/4/A4-6_ly_thuyet">A4-6 · Khuếch đại MOSFET cực cổng chung (CG)</a></li><li><a href="Bo_chia_ap.html" class="wiki" data-id="Khai niem/Bo_chia_ap">Bộ chia áp</a></li><li><a href="Bo_logarit_ham_mu.html" class="wiki" data-id="Khai niem/Bo_logarit_ham_mu">Bộ lôgarit và hàm mũ</a></li><li><a href="../Linh%20kien/BS170.html" class="wiki" data-id="Linh kien/BS170">BS170 — Transistor trường N-MOSFET kênh cảm ứng tín hiệu nhỏ</a></li><li><a href="../bai/4/2_van_dap.html" class="wiki" data-id="bai/4/2_van_dap">Câu 2-Bài 4 · Vấn đáp · Khuếch đại MOSFET cực nguồn chung</a></li><li><a href="Diem_lam_viec_duong_tai.html" class="wiki" data-id="Khai niem/Diem_lam_viec_duong_tai">Điểm làm việc và đường tải</a></li><li><a href="Khuech_dai_FET.html" class="wiki" data-id="Khai niem/Khuech_dai_FET">Khuếch đại dùng FET (CS, CD, CG)</a></li><li><a href="Nguyen_ly_BJT.html" class="wiki" data-id="Khai niem/Nguyen_ly_BJT">Nguyên lý BJT</a></li><li><a href="Sai_so_DC_KDTT.html" class="wiki" data-id="Khai niem/Sai_so_DC_KDTT">Sai số một chiều (DC) của KĐTT: Điện áp lệch và dòng phân cực</a></li><li><a href="Thyristor.html" class="wiki" data-id="Khai niem/Thyristor">Thyristor (SCR)</a></li><li><a href="JFET.html" class="wiki" data-id="Khai niem/JFET">Transistor trường tiếp giáp (JFET)</a></li></ul></section></article></main></div>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../";</script>
+<script src="../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

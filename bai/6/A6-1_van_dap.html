@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A6-1 · Mạch tích phân và vi phân dùng KĐTT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A6-1</div><h1>A6-1 · Mạch tích phân và vi phân dùng KĐTT</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b6/A6-1/ly_thuyet">A6-1 · Mạch tích phân và vi phân dùng KĐTT</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-6-2">Câu 2-Bài 6</h4>
+<blockquote>
+<p><strong>Câu 2-Bài 6:</strong><br>
+a) Phần thực hành: Khảo sát mạch tích phân trong sơ đồ A6-1. Cho tín hiệu lối vào là xung vuông, quan sát tín hiệu lối ra và giải thích.<br>
+b) Viết biểu thức biểu diễn quan hệ lối ra theo lối vào và giải thích hoạt động của mạch. So sánh mạch tích phân dùng các linh kiện RC và mạch tích phân dùng khuếch đại thuật toán.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp nguồn $\pm 12\text{ V}$ và nối chung <code>GND</code> cho <code>A6-1</code>; <strong>đóng <code>J8</code></strong>, mở <code>J7</code> và <code>D1</code>–<code>D3</code>.</li>
+<li>Đặt máy phát sóng vuông $1\text{ kHz}$, biên độ $4\text{ V}$, <code>DC Offset = 0 V</code>, nối vào <code>IN A</code> và <code>CH1</code>; nối <code>OUT C</code> vào <code>CH2</code> (<code>DC</code>).</li>
+<li>Lần lượt đóng từng jumper <code>I1</code>, <code>I2</code>, <code>I3</code> (khi mở <code>J9</code> rồi đóng <code>J9</code>), quan sát và đo $\Delta V_{0}$, $t_{r}$ để điền <code>Bảng A6-B1</code> (nhận diện hình thang khi bão hòa ở <code>I1</code>–<code>I3</code>, <code>I1+J9</code> và tam giác tuyến tính ở <code>I2+J9</code>, <code>I3+J9</code>).</li>
+<li>Trên cấu hình <code>I3 + J9</code>, thay đổi tần số để quan sát điểm chuyển hình thang $\leftrightarrow$ tam giác và sự giảm biên độ tam giác khi tăng tần số.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Biểu thức và hoạt động:</em> Với $v_{+} = 0\text{ V}$ và hồi tiếp âm qua tụ $C$ giữ chân $2$ ở đất ảo ($v_{-} \approx 0\text{ V}$), dòng qua $R$ là $i(t) = v_{\text{in}}(t)/R$ nạp hoàn toàn vào tụ $C$ ($i_{C} = -C\,dv_{\text{out}}/dt$), suy ra:
+<div class="math-khoi">$$v_{\text{out}}(t) = -\frac{1}{RC}\int_{0}^{t} v_{\text{in}}(\tau)\,d\tau + v_{\text{out}}(0).$$</div>
+Với xung vuông đối xứng $\pm V_{p}$, đạo hàm đầu ra là hằng số $\mp \frac{V_{p}}{RC}$ nên tạo các đoạn thẳng dốc đều (hình tam giác khi chưa bão hòa, hình thang khi chạm trần $\pm V_{\text{sat}}$).</li>
+<li><em>So sánh tích phân RC thụ động và tích phân dùng KĐTT:</em></li>
+<li><strong>Dòng nạp tụ:</strong> Mạch RC thụ động có $i_{C} = \frac{v_{\text{in}} - v_{C}}{R}$ bị điện áp tụ $v_{C}$ cản lại nên sườn cong hàm mũ; mạch KĐTT có đất ảo khử phản áp tụ, giữ $i_{C} = \frac{v_{\text{in}}}{R}$ không đổi nên sườn thẳng tuyệt đối.</li>
+<li><strong>Biên độ và điều kiện:</strong> Mạch RC chỉ tích phân gần đúng khi $\tau = RC \gg T$ (đổi lại tín hiệu ra bị suy hao cực nhỏ cỡ vài $\text{mV}$); mạch KĐTT tích phân chính xác với biên độ lớn tới $\pm 10\text{ V}$ (kèm đảo dấu $-$).</li>
+<li><strong>Ảnh hưởng tải &amp; độ ổn định DC:</strong> Mạch RC có trở ra cao, nối tải $R_{L}$ làm sai lệch cả biên độ lẫn hằng số thời gian, nhưng rất ổn định DC; mạch KĐTT có trở ra gần $0\text{ }\Omega$ kéo tải tốt, song nhạy cảm với lệch DC đầu vào (không có $R_{p}$ song song tụ sẽ trôi tới bão hòa).</li>
+</ul>
+</li>
+</ul>
+<h4 id="cau-6-3">Câu 3-Bài 6</h4>
+<blockquote>
+<p><strong>Câu 3-Bài 6:</strong><br>
+a) Phần thực hành: Khảo sát mạch vi phân trong sơ đồ A6-1. Cho tín hiệu lối vào là xung vuông, quan sát dạng tín hiệu lối ra và giải thích.<br>
+b) Viết biểu thức biểu diễn tín hiệu lối ra theo lối vào và giải thích hoạt động của mạch? So sánh mạch vi phân dùng các linh kiện RC và mạch vi phân dùng khuếch đại thuật toán.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp nguồn $\pm 12\text{ V}$ và <code>GND</code> cho <code>A6-1</code>; <strong>đóng <code>J7</code></strong>, mở hoàn toàn <code>J8</code>, <code>I1</code>–<code>I3</code>, <code>J9</code>.</li>
+<li>Đặt máy phát sóng vuông $1\text{ kHz}$, biên độ $4\text{ V}$, nối vào <code>IN A</code> và <code>CH1</code>; nối <code>OUT C</code> vào <code>CH2</code>.</li>
+<li>Lần lượt đóng riêng từng jumper <code>D1</code> ($100\text{ pF}$), <code>D2</code> ($1\text{ nF}$), <code>D3</code> ($10\text{ nF}$); chỉnh thang thời gian phù hợp (thu hẹp xuống $1\text{–}2\text{ }\mu\text{s/div}$ với <code>D1</code>), đo đỉnh gai $V_{0}$ và thời gian mặt giảm $t_{\text{đ}}$ ($90\% \to 10\%$) để điền <code>Bảng A6-B2</code> và tính $k = t_{\text{đ}}/(R_{4}C)$.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Biểu thức và hoạt động:</em> Khi chưa có $R_{4}$ (hoặc ở tần số thấp $f \ll f_{0} = \frac{1}{2\pi R_{4}C}$), chân $2$ là đất ảo ($v_{-} \approx 0\text{ V}$) nên toàn bộ $v_{\text{in}}(t)$ đặt lên tụ $C$, đẩy dòng $i_{C} = C\,\frac{dv_{\text{in}}}{dt}$ chảy qua $R_{5}$ cho:
+<div class="math-khoi">$$v_{\text{out}}(t) = -R_{5}C\,\frac{dv_{\text{in}}(t)}{dt}.$$</div>
+Trên bo <code>A6-1</code> có điện trở hạn nhiễu $R_{4} = 10\text{ k}\Omega$ mắc nối tiếp với $C$: tại mỗi sườn nhảy $\Delta V$ của xung vuông, tụ coi như ngắn mạch tức thời nên áp $\Delta V$ rơi trọn trên $R_{4}$, tạo gai xung đỉnh $V_{0} = \mp \frac{R_{5}}{R_{4}}\Delta V$ (gai âm ở sườn lên, gai dương ở sườn xuống) rồi tắt theo quy luật hàm mũ $e^{-t/(R_{4}C)}$ với mặt giảm $t_{\text{đ}} = (\ln 9)R_{4}C \approx 2{,}20\,R_{4}C$.</li>
+<li><em>So sánh vi phân RC thụ động và vi phân dùng KĐTT:</em></li>
+<li><strong>Phương trình dòng:</strong> Mạch RC thụ động có $i_{C} = C\,\frac{d(v_{\text{in}}-v_{R})}{dt}$ bị điện áp ra trừ ngược nên chỉ gần đúng đạo hàm khi $RC \ll T$ (biên độ ra bị suy hao rất nhỏ); mạch KĐTT ghim đầu ra của tụ tại đất ảo $0\text{ V}$ nên giữ $i_{C} = C\,\frac{dv_{\text{in}}}{dt}$ chính xác ở $f \ll f_{0}$.</li>
+<li><strong>Khả năng khuếch đại và kéo tải:</strong> Mạch RC thụ động độ lợi tối đa bằng $1$ ($0\text{ dB}$) và tụt áp khi mắc tải $R_{L}$; mạch KĐTT cho phép chọn $R_{f}$ khuếch đại biên độ (kèm dấu đảo) và có trở ra $\approx 0\text{ }\Omega$ cách ly tốt với tải.</li>
+<li><strong>Nhiễu cao tần và ổn định:</strong> Mạch RC thụ động không tự kích; mạch vi phân KĐTT khuếch đại mạnh tạp âm tần số cao ($|H| = \omega RC$) và dễ tự kích nếu thiếu điện trở nối tiếp đầu vào $R_{4}$ hạn chế độ lợi cao tần.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Trong <code>Bảng A6-B2</code>, tại sao phải lấy $R = R_{4} = 10\text{ k}\Omega$ để tính $t = RC$ chứ không phải $R_{5} = 1\text{ k}\Omega$?</strong><ul>
+<li>Vì chân $2$ của <code>IC1</code> là đất ảo ($0\text{ V}$) nên bản phải của tụ $C$ nối qua $R_{4} = 10\text{ k}\Omega$ tới điểm $0\text{ V}$ cố định, không phụ thuộc vào $R_{5}$. Do đó hằng số thời gian nạp–phóng tụ của gai xung hoàn toàn bằng $R_{4}C$; nếu lấy nhầm $R_{5} = 1\text{ k}\Omega$ thì tỉ số $k = t_{\text{đ}}/(RC)$ sẽ vọt lên $\approx 22$ thay vì $2{,}20$.</li>
+<li><em>Từ khóa cần nói:</em> đất ảo chân $2$, hằng số thời gian nạp–phóng $R_{4}C$, $R_{5}$ chỉ biến dòng thành áp.</li>
+</ul>
+</li>
+<li><strong>Tại sao trên thực tế ở cấu hình <code>I1</code> ($\tau = 1\text{ }\mu\text{s}$), thời gian tăng $t_{r}$ quan sát trên dao động ký chậm hơn khoảng $4$ lần so với con số $10{,}8\text{ }\mu\text{s}$ tính từ $V_{0}RC/V_{\text{in}}$?</strong><ul>
+<li>Với $V_{\text{in}} = 2\text{ V}$ và $\tau = 1\text{ }\mu\text{s}$, mạch lý tưởng đòi hỏi độ dốc $2{,}0\text{ V}/\mu\text{s}$, cao gấp $4$ lần <a href="../../Khai%20niem/Toc_do_bien_thien.html" class="wiki" data-id="Khai niem/Toc_do_bien_thien">tốc độ biến thiên</a> tối đa $SR = 0{,}50\text{ V}/\mu\text{s}$ của <code>LM741</code>. Tầng khuếch đại bên trong bị giới hạn dòng nạp tụ bù nội $30\text{ pF}$, kìm mặt dốc thực tế xuống còn $0{,}50\text{ V}/\mu\text{s}$ nên $t_{r}$ tối thiểu mất $21{,}6 / 0{,}50 = 43{,}2\text{ }\mu\text{s}$.</li>
+<li><em>Từ khóa cần nói:</em> Slew Rate $0{,}50\text{ V}/\mu\text{s}$ của <code>LM741</code>, bão hòa dòng tầng vào, $t_{r,\min} = \Delta V/SR$.</li>
+</ul>
+</li>
+<li><strong>Ở chế độ vi phân (<code>J7</code>), tại sao gai xung ở nhánh <code>D1</code> ($C_{1} = 100\text{ pF}$) thực tế có biên độ thấp hơn $400\text{ mV}$ và đỉnh hơi tù so với <code>D3</code> ($10\text{ nF}$)?</strong><ul>
+<li>Với <code>D1</code>, hằng số thời gian tụ chỉ là $\tau = 1{,}00\text{ }\mu\text{s}$, trong khi để nhảy từ $0\text{ V}$ lên $0{,}40\text{ V}$ dưới giới hạn $SR = 0{,}50\text{ V}/\mu\text{s}$, ngõ ra <code>LM741</code> đã mất $0{,}80\text{ }\mu\text{s}$. Trong lúc ngõ ra còn đang leo dốc, tụ $C_{1}$ đã kịp nạp bớt qua $R_{4}$ làm đỉnh gai bị xén thấp và kéo rộng ra so với hàm mũ lý tưởng.</li>
+<li><em>Từ khóa cần nói:</em> $\tau = 1\text{ }\mu\text{s}$ cùng bậc thời gian leo $SR$, tụ nạp bớt trong lúc ngõ ra chuyển trạng thái.</li>
+</ul>
+</li>
+<li><strong>Nếu cấp sóng tam giác $1\text{ kHz}$ vào <code>IN A</code> ở chế độ vi phân (<code>J7</code>, nối <code>D3</code>), ngõ ra <code>OUT C</code> thu được dạng sóng gì và tần số nào là tốt nhất?</strong><ul>
+<li>Với sóng tam giác có độ dốc $\pm 4V_{m}f$ không đổi trên từng nửa chu kỳ, mạch vi phân biến đổi đạo hàm hằng số đó thành <strong>xung vuông đảo pha</strong> tại $f \ll f_{0} = 1{,}592\text{ kHz}$ (ví dụ ở $200\text{ Hz}$). Tại $1\text{ kHz}$ trên <code>D3</code>, vì $f$ đã tiệm cận $f_{0} = 1{,}59\text{ kHz}$ ($\tau = 100\text{ }\mu\text{s}$ không còn nhỏ hơn hẳn $T/2 = 500\text{ }\mu\text{s}$), hai cạnh sóng vuông sẽ bị bo cong mũ một đoạn $\approx 2{,}2\tau = 220\text{ }\mu\text{s}$; chuyển sang <code>D2</code> ($f_{0} = 15{,}9\text{ kHz}$) sẽ cho sóng vuông sắc nét hơn hẳn.</li>
+<li><em>Từ khóa cần nói:</em> sóng tam giác $\to$ sóng vuông, điều kiện $f \ll f_{0} = 1/(2\pi R_{4}C)$, chọn <code>D2</code> tại $1\text{ kHz}$.</li>
+</ul>
+</li>
+<li><strong>Trong bộ tích phân <code>A6-1</code>, vì sao nhà thiết kế bo không lắp sẵn một điện trở xả $R_{p}$ song song với $C_{4}$?</strong><ul>
+<li>Nếu hàn cố định một điện trở $R_{p}$ nhỏ (ví dụ $100\text{ k}\Omega$), mạch sẽ cắt bớt dải tích phân tần số thấp ($f_{0} = \frac{1}{2\pi R_{p}C_{4}} \approx 1{,}59\text{ kHz}$ khi mở <code>J9</code>!), làm sai lệch chính thí nghiệm tích phân $1\text{ kHz}$ và biến sườn thẳng thành đường cong hàm mũ ở các nấc có $C$ nhỏ. Để <code>C4</code>, <code>C5</code> thuần túy cho phép quan sát cả sườn thẳng chuẩn lẫn hiện tượng trôi bão hòa DC thực tế của KĐTT.</li>
+<li><em>Từ khóa cần nói:</em> tần số giới hạn dưới $f_{0} = 1/(2\pi R_{p}C)$, giữ nguyên phép tích phân tại $1\text{ kHz}$, đánh đổi trôi DC.</li>
+</ul>
+</li>
+<li><strong>Nếu quên nối <code>I1</code>–<code>I3</code> mà chỉ đóng <code>J8</code>, hoặc trong quá trình tích phân ta dùng sóng sin $1\text{ kHz}$ thay cho xung vuông thì thấy gì?</strong><ul>
+<li>Khi có đủ hồi tiếp <code>J8</code> nhưng không nối <code>I1</code>–<code>I3</code>, dòng nạp chỉ còn dòng phân cực $I_{B} \approx 80\text{ nA}$ và sai số offset $V_{OS}$, đẩy ngõ ra trôi chậm về bão hòa $\pm 10{,}8\text{ V}$. Còn nếu đưa sóng sin $\sin(\omega t)$ vào mạch tích phân (nối <code>I3 + J9</code>), nguyên hàm $-\frac{1}{RC}\int \sin(\omega t)\,dt = +\frac{1}{\omega RC}\cos(\omega t)$ vẫn là sóng sin cùng tần số nhưng <strong>trễ pha $-90^{\circ}$</strong> (hoặc sớm pha $+90^{\circ}$ do dấu đảo, tương đương cộng $90^{\circ}$ so với sin chuẩn) và biên độ tỉ lệ nghịch $1/f$.</li>
+<li><em>Từ khóa cần nói:</em> dịch pha $90^{\circ}$, suy giảm $-20\text{ dB/decade}$, tích phân sin thành cos.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

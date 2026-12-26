@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A5-3 · Lab · Bộ lấy tổng đại số và bộ khuếch đại hiệu</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="5/A5-3"><h1>A5-3 · Lab · Bộ lấy tổng đại số và bộ khuếch đại hiệu</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#5/A5-3">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-105 · mảng <code>A5-3</code> · Câu đề cương: Câu 4-Bài 5</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A5-3_ly_thuyet.html" class="wiki" data-id="bai/5/A5-3_ly_thuyet">Lý thuyết A5-3</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A5-3_bo.png" target="_blank"><img src="hinh/A5-3_bo.png" alt="Mảng mạch A5-3 trên bo thực nghiệm"></a><figcaption>Mảng mạch A5-3 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC $\pm 12\text{ V}$, máy phát tín hiệu, dao động ký hai kênh, đồng hồ vạn năng số, dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nguồn DC kiểm tra đúng cực $+12\text{ V}$, $-12\text{ V}$, <code>GND</code> trước khi nối mảng <code>A5-3</code>. Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Jumper <code>J1</code> mở; mọi chốt <code>E</code>, <code>F</code>, <code>G</code>, <code>H</code>, <code>I</code>, <code>K</code> chưa cắm dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất nguồn, máy phát và dao động ký nối chung chốt <code>GND</code> của mảng <code>A5-3</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> của dao động ký đặt chế độ ghép <code>DC</code>; vệt hai kênh đặt trùng vạch giữa màn ($0\text{ V}$) khi chưa có tín hiệu.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hệ số que đo cài trên máy khớp que đang dùng ($1{:}1$ hoặc $1{:}10$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Vặn sẵn ba biến trở <code>P1</code>, <code>P2</code>, <code>P3</code> về gần mức $0\text{ V}$ trước khi nối tải.</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Bộ lấy tổng hai điện áp DC (mục 4.1.1 và 4.1.2 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ <code>J1</code> mở, không nối máy phát vào <code>IN A</code>; nối dây tổ hợp đầu tiên rồi mới cấp nguồn $\pm 12\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Cắm dây tổ hợp trước (tắt nguồn trước khi đổi dây) rồi mới đo tại <code>U1</code>, <code>U2</code>, <code>U3</code> để chỉnh <code>P1</code>, <code>P2</code>, <code>P3</code> đúng giá trị (tránh sụt áp khi cắm tải sau).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Phép thử 1 (<code>Bảng A5-B6</code>):</strong> Đặt <code>U1</code> $= +1{,}50\text{ V}$, <code>U2</code> $= -1{,}00\text{ V}$, <code>U3</code> $= -0{,}50\text{ V}$; nối lần lượt <code>E</code>–<code>H</code>, <code>E</code>–<code>I</code>, <code>E</code>–<code>K</code> rồi tháo <code>E</code>, nối <code>F</code>–<code>H</code>, <code>F</code>–<code>I</code>, <code>F</code>–<code>K</code>; đo $V_{o}$ tại <code>OUT/C</code> bằng đồng hồ số (thang $20\text{ V}$), ghi vào Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Phép thử 2 (<code>Bảng A5-B7</code>):</strong> Lặp lại 6 tổ hợp với <code>U1</code> $= +0{,}75\text{ V}$, <code>U2</code> $= -0{,}50\text{ V}$, <code>U3</code> $= -0{,}75\text{ V}$; đo $V_{o}$ tại <code>OUT/C</code>, ghi vào Bảng 2.</li>
+</ul>
+<h3>2.2 Bộ lấy tổng DC và sóng tín hiệu (mục 4.2 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; tháo hết dây ở <code>E</code>, <code>F</code>; giữ <code>J1</code> mở; nối chốt <code>G</code> với <code>I</code> ($R_{6} = 2\text{ k}\Omega$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đặt máy phát sóng vuông $1\text{ kHz}$, biên độ đỉnh $1{,}00\text{ V}$ ($2{,}00\text{ V}_{pp}$), nối vào <code>IN A</code> và <code>CH1</code>; nối <code>OUT/C</code> vào <code>CH2</code> (cả hai kênh ghép <code>DC</code>), bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Chỉnh <code>P2</code> tại <code>U2</code> qua $-0{,}25;\; -0{,}50;\; -0{,}75;\; -1{,}00;\; -1{,}50;\; -2{,}00\text{ V}$; đọc biên độ $V_{pp}$ và thế nền trung bình trên <code>CH2</code>, ghi vào Bảng 3. Phải thấy sóng ra giữ $V_{pp} = 5{,}10\text{ V}$ và dịch nền lên $+7{,}65\text{ V}$ tới $-1{,}50\text{ V}$, còn mức $-2{,}00\text{ V}$ bị xén đỉnh tại $+10{,}8\text{ V}$.</li>
+</ul>
+<h3>2.3 Bộ khuếch đại hiệu hai tín hiệu (mục 5.1 và 5.2 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; tháo toàn bộ dây nối khỏi <code>H</code>, <code>I</code>, <code>K</code> và rút dây máy phát khỏi <code>IN A</code>; đóng jumper <code>J1</code>, bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Phép thử 1 (<code>Bảng A5-B9</code>):</strong> Chỉnh <code>P2</code> $= -1{,}00\text{ V}$ tại <code>U2</code>; quét <code>P3</code> tại <code>U3</code> qua $-1{,}0;\; -1{,}5;\; -2{,}0;\; -2{,}5;\; -3{,}0;\; -4{,}0\text{ V}$ (kiểm tra lại <code>U2</code> ở mỗi bước), đo $U_{o}$ tại <code>OUT/C</code> ghi vào Bảng 4; phải thấy bão hòa âm $-10{,}8\text{ V}$ từ $-3{,}0\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Phép thử 2 (<code>Bảng A5-B10</code>):</strong> Chỉnh <code>P2</code> $= -1{,}50\text{ V}$, lặp lại quét <code>P3</code> qua 6 mức trên, ghi vào Bảng 5; phải thấy $U_{o}$ đổi dấu từ $+1{,}55\text{ V}$ xuống $-10{,}65\text{ V}$ rồi bão hòa ở $-4{,}0\text{ V}$.</li>
+</ul>
+<p><img alt="Đặc tuyến và dạng sóng tính toán cho mảng A5-3" src="hinh/A5-3_dac_tuyen.svg" /></p>
+<p><em>Đặc tuyến và dạng sóng tính toán cho mảng <code>A5-3</code>: (a) bộ cộng DC (<code>Bảng A5-B6</code>, <code>A5-B7</code>); (b) cộng DC + xung vuông $1\text{ kHz}$ (<code>Bảng A5-B8</code>); (c) bộ khuếch đại hiệu có bão hòa âm (<code>Bảng A5-B9</code>, <code>A5-B10</code>); (d) so với bộ trừ cân bằng.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 ($V_{\text{sat}}^{\pm} = \pm 10{,}8\text{ V}$, $R_{4} = R_{5} = 1{,}0\text{ k}\Omega$, $R_{6} = 2{,}0\text{ k}\Omega$, $R_{7} = 5{,}0\text{ k}\Omega$, $R_{9} = 5{,}1\text{ k}\Omega$).</p>
+<p><strong>Bảng 1 — Bộ lấy tổng DC, Phép thử 1 (<code>Bảng A5-B6</code>, <code>J1</code> mở)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tổ hợp nối</th>
+<th>$R_{j}$ (k$\Omega$)</th>
+<th>$V_{o}$ lý tưởng (V)</th>
+<th>Số đo (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>E</code> nối <code>H</code></td>
+<td>$1{,}0$</td>
+<td>$-2{,}55$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>E</code> nối <code>I</code></td>
+<td>$2{,}0$</td>
+<td>$+1{,}28$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>E</code> nối <code>K</code></td>
+<td>$5{,}0$</td>
+<td>$+3{,}57$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>F</code> nối <code>H</code></td>
+<td>$1{,}0$</td>
+<td>$+7{,}65$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>F</code> nối <code>I</code></td>
+<td>$2{,}0$</td>
+<td>$+6{,}38$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>F</code> nối <code>K</code></td>
+<td>$5{,}0$</td>
+<td>$+5{,}61$</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2 — Bộ lấy tổng DC, Phép thử 2 (<code>Bảng A5-B7</code>, <code>J1</code> mở)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tổ hợp nối</th>
+<th>$V_{o}$ lý tưởng (V)</th>
+<th>Số đo (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>E</code> nối <code>H</code></td>
+<td>$-1{,}28$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>E</code> nối <code>I</code></td>
+<td>$+0{,}638$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>E</code> nối <code>K</code></td>
+<td>$+1{,}79$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>F</code> nối <code>H</code></td>
+<td>$+6{,}38$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>F</code> nối <code>I</code></td>
+<td>$+4{,}46$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>F</code> nối <code>K</code></td>
+<td>$+3{,}32$</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 3 — Cộng DC với xung vuông $1\text{ kHz}$ (<code>Bảng A5-B8</code>, <code>G</code>–<code>I</code>, vào $\pm 1{,}00\text{ V}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{\text{in}2}$ (V)</th>
+<th>$V_{pp}$ dự đoán (V)</th>
+<th>Số đo biên độ (V)</th>
+<th>Thế nền dự đoán (V)</th>
+<th>Số đo nền (V)</th>
+<th>Trạng thái</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$-0{,}25$</td>
+<td>5,10</td>
+<td></td>
+<td>$+1{,}28$</td>
+<td></td>
+<td>Tuyến tính</td>
+</tr>
+<tr>
+<td>$-0{,}50$</td>
+<td>5,10</td>
+<td></td>
+<td>$+2{,}55$</td>
+<td></td>
+<td>Tuyến tính</td>
+</tr>
+<tr>
+<td>$-0{,}75$</td>
+<td>5,10</td>
+<td></td>
+<td>$+3{,}83$</td>
+<td></td>
+<td>Tuyến tính</td>
+</tr>
+<tr>
+<td>$-1{,}00$</td>
+<td>5,10</td>
+<td></td>
+<td>$+5{,}10$</td>
+<td></td>
+<td>Tuyến tính</td>
+</tr>
+<tr>
+<td>$-1{,}50$</td>
+<td>5,10</td>
+<td></td>
+<td>$+7{,}65$</td>
+<td></td>
+<td>Tuyến tính</td>
+</tr>
+<tr>
+<td>$-2{,}00$</td>
+<td>3,15</td>
+<td></td>
+<td>$+9{,}23$</td>
+<td></td>
+<td>Xén đỉnh tại $+10{,}8\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 4 — Bộ khuếch đại hiệu, Phép thử 1 (<code>Bảng A5-B9</code>, <code>J1</code> đóng, $V_{\text{in}2} = -1{,}00\text{ V}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$P_{3} / V_{\text{in}3}$ (V)</th>
+<th>$V_{o}$ tính (V)</th>
+<th>$U_{o}$ dự đoán (V)</th>
+<th>Số đo (V)</th>
+<th>Vùng hoạt động</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$-1{,}0$</td>
+<td>$-1{,}00$</td>
+<td>$-1{,}00$</td>
+<td></td>
+<td>Tuyến tính</td>
+</tr>
+<tr>
+<td>$-1{,}5$</td>
+<td>$-4{,}05$</td>
+<td>$-4{,}05$</td>
+<td></td>
+<td>Tuyến tính</td>
+</tr>
+<tr>
+<td>$-2{,}0$</td>
+<td>$-7{,}10$</td>
+<td>$-7{,}10$</td>
+<td></td>
+<td>Tuyến tính</td>
+</tr>
+<tr>
+<td>$-2{,}5$</td>
+<td>$-10{,}15$</td>
+<td>$-10{,}15$</td>
+<td></td>
+<td>Tuyến tính</td>
+</tr>
+<tr>
+<td>$-3{,}0$</td>
+<td>$-13{,}20$</td>
+<td>$-10{,}8$</td>
+<td></td>
+<td>Bão hòa âm</td>
+</tr>
+<tr>
+<td>$-4{,}0$</td>
+<td>$-19{,}30$</td>
+<td>$-10{,}8$</td>
+<td></td>
+<td>Bão hòa âm</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 5 — Bộ khuếch đại hiệu, Phép thử 2 (<code>Bảng A5-B10</code>, <code>J1</code> đóng, $V_{\text{in}2} = -1{,}50\text{ V}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$P_{3} / V_{\text{in}3}$ (V)</th>
+<th>$V_{o}$ tính (V)</th>
+<th>$U_{o}$ dự đoán (V)</th>
+<th>Số đo (V)</th>
+<th>Vùng hoạt động</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$-1{,}0$</td>
+<td>$+1{,}55$</td>
+<td>$+1{,}55$</td>
+<td></td>
+<td>Tuyến tính</td>
+</tr>
+<tr>
+<td>$-1{,}5$</td>
+<td>$-1{,}50$</td>
+<td>$-1{,}50$</td>
+<td></td>
+<td>Tuyến tính</td>
+</tr>
+<tr>
+<td>$-2{,}0$</td>
+<td>$-4{,}55$</td>
+<td>$-4{,}55$</td>
+<td></td>
+<td>Tuyến tính</td>
+</tr>
+<tr>
+<td>$-2{,}5$</td>
+<td>$-7{,}60$</td>
+<td>$-7{,}60$</td>
+<td></td>
+<td>Tuyến tính</td>
+</tr>
+<tr>
+<td>$-3{,}0$</td>
+<td>$-10{,}65$</td>
+<td>$-10{,}65$</td>
+<td></td>
+<td>Tuyến tính</td>
+</tr>
+<tr>
+<td>$-4{,}0$</td>
+<td>$-16{,}75$</td>
+<td>$-10{,}8$</td>
+<td></td>
+<td>Bão hòa âm</td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng vào <code>IN A</code> (4.2)</td>
+<td><code>CH1</code>, <code>DC</code></td>
+<td>$0{,}5\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>$2{,}00\text{ V}_{pp}$ chiếm $4{,}00$ ô dọc ($\pm 2{,}00$ ô); $1$ chu kỳ $1\text{ ms}$ chiếm $5{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Sóng ra $V_{\text{in}2} = -0{,}25 \dots -1{,}00\text{ V}$</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$2\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>$V_{pp} = 5{,}10\text{ V}$ chiếm $2{,}55$ ô dọc; tại $-1{,}00\text{ V}$, đáy ở $+1{,}28$ ô và đỉnh ở $+3{,}83$ ô trên vạch giữa</td>
+</tr>
+<tr>
+<td>Sóng ra $V_{\text{in}2} = -1{,}50;\; -2{,}00\text{ V}$</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Tại $-1{,}50\text{ V}$, đáy $+5{,}10\text{ V}$ ở $+1{,}02$ ô và đỉnh $+10{,}20\text{ V}$ ở $+2{,}04$ ô ($V_{pp} = 1{,}02$ ô); tại $-2{,}00\text{ V}$, đỉnh xén $+10{,}8\text{ V}$ ở $+2{,}16$ ô, đáy ở $+1{,}53$ ô ($V_{pp} = 0{,}63$ ô)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Các mục 4.1 và 5 đo điện áp một chiều tại <code>U1</code>, <code>U2</code>, <code>U3</code> và <code>OUT/C</code> bằng đồng hồ vạn năng số (thang $20\text{ V}$).</p>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mục 4.2: sóng ra vẫn đối xứng quanh $0\text{ V}$ khi vặn <code>P2</code></td>
+<td><code>CH2</code> đang ghép <code>AC</code> → chuyển <code>CH2</code> về <code>DC</code></td>
+</tr>
+<tr>
+<td>Mục 4.1: $V_{o}$ lệch mạnh sau khi cắm dây <code>E</code>–<code>H</code></td>
+<td>Chỉnh <code>P1</code> khi hở dây rồi mới cắm tải → cắm dây trước, chỉnh lại <code>U1</code>, <code>U2</code>, <code>U3</code></td>
+</tr>
+<tr>
+<td>Mục 4.1: $V_{o}$ bị âm thêm khoảng $3\text{ V}$</td>
+<td>Đang đóng nhầm <code>J1</code> → mở <code>J1</code></td>
+</tr>
+<tr>
+<td>Mục 5: vặn <code>P3</code> nhưng $U_{o}$ đứng im tại $+5{,}10\text{ V}$ hoặc $+7{,}65\text{ V}$</td>
+<td>Quên đóng <code>J1</code> → đóng <code>J1</code></td>
+</tr>
+<tr>
+<td>Mục 5: số đo $U_{o}$ lệch hẳn khỏi bảng</td>
+<td>Quên tháo dây ở <code>H</code>, <code>I</code>, <code>K</code> hoặc dây <code>G</code>–<code>I</code> từ mục 4 → tháo hết dây <code>H</code>, <code>I</code>, <code>K</code></td>
+</tr>
+<tr>
+<td>Mục 4.2: không vặn <code>P2</code> tới được $-2{,}00\text{ V}$</td>
+<td>Bình thường ở nguồn đúng $-12\text{ V}$ do tải $R_{4} = 1\text{ k}\Omega$ giới hạn <code>U2</code> khoảng $-1{,}81\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt $R_{9}$, hỏng <code>IC1</code>): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 4-Bài 5 — thiết kế bộ tổng và bộ hiệu.</strong> Cấp nguồn $\pm 12\text{ V}$ cho <code>A5-3</code>. <strong>Bộ tổng:</strong> mở <code>J1</code>, nối tổ hợp (ví dụ <code>E</code>–<code>H</code> hoặc <code>E</code>–<code>I</code>), cắm dây xong mới chỉnh <code>P1 = +1,50 V</code>, <code>P2 = -1,00 V</code>, chỉ cho cán bộ $V_{o}$ tại <code>OUT/C</code> đạt $-2{,}55\text{ V}$ (<code>E</code>–<code>H</code>) hoặc $+1{,}28\text{ V}$ (<code>E</code>–<code>I</code>); khi cộng tín hiệu, nối <code>G</code>–<code>I</code> cấp sóng vuông $1\text{ kHz}$ ($\pm 1{,}00\text{ V}$) và để <code>CH2</code> ghép <code>DC</code> cho thấy nền dịch theo <code>P2</code>. <strong>Bộ hiệu:</strong> tắt nguồn, tháo hết dây ở <code>H</code>, <code>I</code>, <code>K</code>, đóng <code>J1</code>, bật nguồn; chỉnh <code>P2 = -1,00 V</code> và quét <code>P3</code> từ $-1{,}0\text{ V}$ xuống $-4{,}0\text{ V}$ để chỉ rõ vùng tuyến tính $6{,}10\,V_{\text{in}3} - 5{,}10\,V_{\text{in}2}$ và vùng bão hòa âm $-10{,}8\text{ V}$ từ $-3{,}0\text{ V}$.</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Tài liệu mục 4.1 in nhầm nối <code>H</code>, <code>I</code>, <code>K</code> tới lối vào <code>+</code> (thực tế nối qua $R_{5}$, $R_{6}$, $R_{7}$ tới lối vào đảo <code>-</code>); các chữ "bảng A5-6", <code>R5 = iK</code>, <code>Pi/Vini</code>, <code>P3/ v,3</code> là lỗi in của tài liệu.</li>
+<li>Mục 4.2 dùng sóng vuông biên độ đỉnh $\pm 1{,}00\text{ V}$ ($2{,}00\text{ V}_{pp}$); do <code>P2</code> ($5\text{ k}\Omega$ nối tiếp $4{,}7\text{ k}\Omega$) chịu tải $R_{4} = 1\text{ k}\Omega$ về đất ảo, ở nguồn đúng $-12\text{ V}$ áp <code>U2</code> âm nhất đạt $\approx -1{,}81\text{ V}$ trước bão hòa (chú ý ở mức $-2{,}00\text{ V}$ bảng trên).</li>
+<li>Trong mục 5, mỗi khi chỉnh <code>P3</code> sang mức mới cần kiểm tra lại <code>U2</code> vì $v_{-} = V_{\text{in}3}$ thay đổi làm trôi nhẹ áp tại con chạy <code>P2</code>.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

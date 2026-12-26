@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2-1 · Lab · Khảo sát đặc tuyến I–V của transistor BJT (NPN và PNP)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="2/A2-1"><h1>A2-1 · Lab · Khảo sát đặc tuyến I–V của transistor BJT (NPN và PNP)</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#2/A2-1">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-102 · mảng <code>A2-1</code> · Câu đề cương: Câu 1-Bài 2</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A2-1_ly_thuyet.html" class="wiki" data-id="bai/2/A2-1_ly_thuyet">Lý thuyết A2-1</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A2-1_bo.png" target="_blank"><img src="hinh/A2-1_bo.png" alt="Mảng mạch A2-1 trên bo thực nghiệm"></a><figcaption>Mảng mạch A2-1 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> $3$ đồng hồ vạn năng hiện số (DMM), nguồn DC $+12\text{ V}$ và $-12\text{ V}$, dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Chưa cấp nguồn $+12\text{ V}$ và $-12\text{ V}$ cho mảng <code>A2-1</code> khi kiểm tra tiếp giáp bằng DMM.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> DMM kiểm tra linh kiện đặt thang diode ($\rightarrow\!|$), que đỏ cắm lỗ <code>VΩ</code> (<code>+</code>), que đen cắm lỗ <code>COM</code> (<code>-</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Vặn $P_{1}$ ($1\text{ k}\Omega$) về <code>MIN</code> và $P_{2}$ ($10\text{ k}\Omega$) về giữa thang trước khi bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất nguồn nối chốt <code>GND</code> của mảng <code>A2-1</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đồng hồ đo $I_{B}$ đặt thang $\mu\text{A}$ DC; đồng hồ đo $I_{C}$ đặt thang $\text{mA}$ DC; vôn kế đặt thang $\text{V}$ DC.</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Kiểm tra sơ bộ BJT bằng DMM (mục 1.1 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Để bo không cấp nguồn và tháo dây nối khỏi các chốt <code>uA</code>, <code>mA</code>, <code>V</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Trên nhánh <code>(A)</code> (<code>C1815</code> NPN, chốt <code>-</code> của <code>uA</code> là <code>B</code>, <code>+</code> của <code>V</code> là <code>C</code>, <code>GND</code> là <code>E</code>): đặt que đỏ ở <code>B</code>, lần lượt chạm que đen vào <code>E</code> rồi <code>C</code>, phải thấy sụt áp thuận $0{,}63\text{–}0{,}70\text{ V}$; đảo ngược que và đo hai chiều <code>C–E</code> đều phải thấy <code>OL</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Trên nhánh <code>(B)</code> (<code>A1015</code> PNP, chốt <code>+</code> của <code>uA</code> là <code>B</code>, <code>-</code> của <code>V</code> là <code>C</code>, <code>GND</code> là <code>E</code>): đặt que đen ở <code>B</code>, lần lượt chạm que đỏ vào <code>E</code> rồi <code>C</code>, phải thấy $0{,}63\text{–}0{,}70\text{ V}$; đảo ngược que và đo hai chiều <code>C–E</code> đều phải thấy <code>OL</code>.</li>
+</ul>
+<h3>2.2 Đo họ đặc tuyến ra NPN C1815 (mục 1.2 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối nguồn <code>+12V</code> và <code>GND</code> cho nhánh <code>(A)</code> của mảng <code>A2-1</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Mắc $3$ DMM đúng dấu <code>+</code>/<code>-</code> trên nhánh <code>(A)</code>: <code>uA</code> (thang $\mu\text{A}$), <code>mA</code> (thang $\text{mA}$), <code>V</code> (thang $\text{V}$ DC).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Bật nguồn; vặn $P_{1}, P_{2}$ đưa về vùng an toàn ($I_{C} \approx 2\text{ mA}$, $V_{CE} \approx 4\text{–}6\text{ V}$), rồi chỉnh tinh $P_{1}$ chốt $I_{B} = 10\text{ }\mu\text{A}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Xoay $P_{2}$ quét $V_{CE}$ qua $8$ điểm trong Bảng 1 (lấy dày dưới $0{,}5\text{ V}$, giữ cố định $I_{B}$ bằng $P_{1}$), ghi $I_{C}$ vào Bảng 1. Trên vùng tích cực ($V_{CE} \ge 1\text{ V}$), phải thấy $I_{C}$ gần phẳng quanh $1{,}51\text{–}1{,}62\text{ mA}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Lặp lại với $I_{B} = 20;\; 30;\; 40\text{ }\mu\text{A}$; ở $40\text{ }\mu\text{A}$ khi vặn $P_{2} = 0\text{ }\Omega$, $V_{CE}$ cực đại dừng quanh $7{,}61\text{ V}$ ($I_{C} \approx 6{,}46\text{ mA}$).</li>
+</ul>
+<h3>2.3 Đo họ đặc tuyến ra PNP A1015 (mục 1.3 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn, tháo dây nhánh <code>(A)</code>, nối nguồn <code>-12V</code> và <code>GND</code> cho nhánh <code>(B)</code> của mảng <code>A2-1</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Mắc $3$ DMM đúng dấu <code>+</code>/<code>-</code> in trên nhánh <code>(B)</code> (cực tính <code>uA</code>, <code>mA</code>, <code>V</code> đảo ngược so với nhánh <code>(A)</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Bật nguồn, chỉnh $P_{1}$ lần lượt $|I_{B}| = 10;\; 20;\; 30;\; 40\text{ }\mu\text{A}$, xoay $P_{2}$ quét $V_{EC} = |V_{CE}|$ qua $8$ điểm và ghi $|I_{C}|$ vào Bảng 2.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Từ số liệu tại $|V_{CE}| = 6{,}00\text{ V}$, tính $\beta = \frac{I_{C1} - I_{C2}}{I_{B1} - I_{B2}}$ với $I_{B1} = 10\text{ }\mu\text{A}, I_{B2} = 30\text{ }\mu\text{A}$ và ghi vào Bảng 3.</li>
+</ul>
+<p><img alt="Họ đặc tuyến lối ra tính toán cho mảng A2-1" src="hinh/A2-1_dac_tuyen.svg" /></p>
+<p><em>Họ đặc tuyến lối ra tính toán trên mảng <code>A2-1</code>: (a) NPN <code>C1815</code>; (b) PNP <code>A1015</code>.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị lý tưởng lấy từ Lý thuyết mục 4 ($\beta_{0,\text{NPN}} = 150, V_{A} = 100\text{ V}$; $\beta_{0,\text{PNP}} = 120, V_{A} = 80\text{ V}$).</p>
+<p><strong>Bảng 1 — Họ đặc tuyến ra NPN <code>C1815</code> (<code>Bảng A2-B1</code>, nhánh <code>A</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th style="text-align: right;">$V_{CE}$ (V)</th>
+<th style="text-align: right;">$I_{C}$ $10\ \mu\text{A}$ (mA)</th>
+<th>Số đo (mA)</th>
+<th style="text-align: right;">$I_{C}$ $20\ \mu\text{A}$ (mA)</th>
+<th>Số đo (mA)</th>
+<th style="text-align: right;">$I_{C}$ $30\ \mu\text{A}$ (mA)</th>
+<th>Số đo (mA)</th>
+<th style="text-align: right;">$I_{C}$ $40\ \mu\text{A}$ (mA)</th>
+<th>Số đo (mA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">$0{,}10$</td>
+<td style="text-align: right;">1,14</td>
+<td></td>
+<td style="text-align: right;">2,29</td>
+<td></td>
+<td style="text-align: right;">3,43</td>
+<td></td>
+<td style="text-align: right;">4,57</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$0{,}20$</td>
+<td style="text-align: right;">1,45</td>
+<td></td>
+<td style="text-align: right;">2,90</td>
+<td></td>
+<td style="text-align: right;">4,35</td>
+<td></td>
+<td style="text-align: right;">5,80</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$0{,}50$</td>
+<td style="text-align: right;">1,51</td>
+<td></td>
+<td style="text-align: right;">3,01</td>
+<td></td>
+<td style="text-align: right;">4,52</td>
+<td></td>
+<td style="text-align: right;">6,03</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$1{,}00$</td>
+<td style="text-align: right;">1,51</td>
+<td></td>
+<td style="text-align: right;">3,03</td>
+<td></td>
+<td style="text-align: right;">4,54</td>
+<td></td>
+<td style="text-align: right;">6,06</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$2{,}00$</td>
+<td style="text-align: right;">1,53</td>
+<td></td>
+<td style="text-align: right;">3,06</td>
+<td></td>
+<td style="text-align: right;">4,59</td>
+<td></td>
+<td style="text-align: right;">6,12</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$4{,}00$</td>
+<td style="text-align: right;">1,56</td>
+<td></td>
+<td style="text-align: right;">3,12</td>
+<td></td>
+<td style="text-align: right;">4,68</td>
+<td></td>
+<td style="text-align: right;">6,24</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$6{,}00$</td>
+<td style="text-align: right;">1,59</td>
+<td></td>
+<td style="text-align: right;">3,18</td>
+<td></td>
+<td style="text-align: right;">4,77</td>
+<td></td>
+<td style="text-align: right;">6,36</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$8{,}00^{*}$</td>
+<td style="text-align: right;">1,62</td>
+<td></td>
+<td style="text-align: right;">3,24</td>
+<td></td>
+<td style="text-align: right;">4,86</td>
+<td></td>
+<td style="text-align: right;">6,46</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>*Tại $I_{B} = 40\ \mu\text{A}$ và $P_{2} = 0\ \Omega$, sụt áp trên $R_{3} = 680\ \Omega$ giới hạn $V_{CE,\max} = 7{,}61\text{ V}$.</em></p>
+<p><strong>Bảng 2 — Họ đặc tuyến ra PNP <code>A1015</code> (<code>Bảng A2-B2</code>, nhánh <code>B</code>, đọc độ lớn dương)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th style="text-align: right;">$V_{EC}$ (V)</th>
+<th style="text-align: right;">$\lvert I_{C} \rvert$ $10\ \mu\text{A}$ (mA)</th>
+<th>Số đo (mA)</th>
+<th style="text-align: right;">$\lvert I_{C} \rvert$ $20\ \mu\text{A}$ (mA)</th>
+<th>Số đo (mA)</th>
+<th style="text-align: right;">$\lvert I_{C} \rvert$ $30\ \mu\text{A}$ (mA)</th>
+<th>Số đo (mA)</th>
+<th style="text-align: right;">$\lvert I_{C} \rvert$ $40\ \mu\text{A}$ (mA)</th>
+<th>Số đo (mA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">$0{,}10$</td>
+<td style="text-align: right;">$0{,}92$</td>
+<td></td>
+<td style="text-align: right;">1,83</td>
+<td></td>
+<td style="text-align: right;">2,75</td>
+<td></td>
+<td style="text-align: right;">3,66</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$0{,}20$</td>
+<td style="text-align: right;">1,16</td>
+<td></td>
+<td style="text-align: right;">2,32</td>
+<td></td>
+<td style="text-align: right;">3,48</td>
+<td></td>
+<td style="text-align: right;">4,64</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$0{,}50$</td>
+<td style="text-align: right;">1,21</td>
+<td></td>
+<td style="text-align: right;">2,41</td>
+<td></td>
+<td style="text-align: right;">3,62</td>
+<td></td>
+<td style="text-align: right;">4,83</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$1{,}00$</td>
+<td style="text-align: right;">1,21</td>
+<td></td>
+<td style="text-align: right;">2,43</td>
+<td></td>
+<td style="text-align: right;">3,64</td>
+<td></td>
+<td style="text-align: right;">4,86</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$2{,}00$</td>
+<td style="text-align: right;">1,23</td>
+<td></td>
+<td style="text-align: right;">2,46</td>
+<td></td>
+<td style="text-align: right;">3,69</td>
+<td></td>
+<td style="text-align: right;">4,92</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$4{,}00$</td>
+<td style="text-align: right;">1,26</td>
+<td></td>
+<td style="text-align: right;">2,52</td>
+<td></td>
+<td style="text-align: right;">3,78</td>
+<td></td>
+<td style="text-align: right;">5,04</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$6{,}00$</td>
+<td style="text-align: right;">1,29</td>
+<td></td>
+<td style="text-align: right;">2,58</td>
+<td></td>
+<td style="text-align: right;">3,87</td>
+<td></td>
+<td style="text-align: right;">5,16</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">$8{,}00$</td>
+<td style="text-align: right;">1,32</td>
+<td></td>
+<td style="text-align: right;">2,64</td>
+<td></td>
+<td style="text-align: right;">3,96</td>
+<td></td>
+<td style="text-align: right;">5,28</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 3 — Hệ số khuếch đại dòng $\beta$ tại $\lvert V_{CE} \rvert = 6{,}00\text{ V}$</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Transistor</th>
+<th style="text-align: right;">$\beta$ lý tưởng</th>
+<th>Số đo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NPN <code>C1815</code> (nhánh <code>A</code>)</td>
+<td style="text-align: right;">159,0</td>
+<td></td>
+</tr>
+<tr>
+<td>PNP <code>A1015</code> (nhánh <code>B</code>)</td>
+<td style="text-align: right;">129,0</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc đồng hồ đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Đại lượng</th>
+<th>Chốt trên bo</th>
+<th>Thang đề xuất</th>
+<th>Dải số đọc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sụt áp tiếp giáp</td>
+<td><code>uA</code>, <code>V</code>, <code>GND</code> (tắt nguồn)</td>
+<td>Diode ($\rightarrow\!\lvert$)</td>
+<td>Thuận $0{,}63\text{–}0{,}70\text{ V}$; ngược và <code>C–E</code> hiện <code>OL</code></td>
+</tr>
+<tr>
+<td>Dòng base $I_{B}$</td>
+<td><code>uA</code></td>
+<td>$\mu\text{A}$ DC</td>
+<td>$10{,}0\text{–}40{,}0\text{ }\mu\text{A}$ (không dùng thang $\text{mA}$)</td>
+</tr>
+<tr>
+<td>Dòng collector $I_{C}$</td>
+<td><code>mA</code></td>
+<td>$\text{mA}$ DC</td>
+<td>$0{,}92\text{–}6{,}46\text{ mA}$</td>
+</tr>
+<tr>
+<td>Điện áp $V_{CE}$ / $V_{EC}$</td>
+<td><code>V</code></td>
+<td>$\text{V}$ DC</td>
+<td>$0{,}10\text{–}8{,}00\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$I_{B} = 0$, $I_{C} = 0$, $V_{CE} \approx 12\text{ V}$</td>
+<td>Đã cắm ampe kế <code>uA</code> và bật nguồn đúng nhánh (<code>+12V</code> cho <code>A</code>, <code>-12V</code> cho <code>B</code>) chưa; $P_{1}$ có đang ở <code>MIN</code> không</td>
+</tr>
+<tr>
+<td>$I_{C} = 0$, $V_{CE} \approx 0\text{ V}$ dù $I_{B}$ vẫn chỉnh bình thường</td>
+<td>Chốt <code>mA</code> đang hở mạch hoặc đứt cầu chì thang $\text{mA}$ của DMM</td>
+</tr>
+<tr>
+<td>Số đọc $I_{B}$ chỉ nhảy nấc $0{,}01\text{ mA}$, khó đặt $10\text{–}40\text{ }\mu\text{A}$</td>
+<td>DMM đang đặt thang $\text{mA}$ → chuyển về thang $\mu\text{A}$ (đổi đúng lỗ cắm $\mu\text{A}$ nếu máy tách lỗ)</td>
+</tr>
+<tr>
+<td>Đồng hồ <code>uA</code>, <code>mA</code> hoặc <code>V</code> hiện dấu trừ <code>-</code></td>
+<td>Cắm ngược hai dây <code>+</code>/<code>-</code> so với ký hiệu in trên bo (nhánh <code>B</code> đảo ngược dấu so với nhánh <code>A</code>)</td>
+</tr>
+<tr>
+<td>$I_{C}$ trôi tăng dần khi không chạm vào $P_{1}, P_{2}$</td>
+<td>Vặn $P_{1}$ về nhỏ hơn hoặc tăng $P_{2}$ để giảm công suất tự phát nóng trên <code>T1</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt $R_{1}$, đứt chân đất $P_{1}$, chập <code>C–E</code>): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 1-Bài 2 — khảo sát họ đặc tuyến ra BJT.</strong> Trước khi cấp nguồn, dùng DMM thang diode kiểm nhanh hai tiếp giáp <code>B–E</code>, <code>B–C</code> (thuận $\sim 0{,}65\text{ V}$, ngược <code>OL</code>) và <code>C–E</code> (<code>OL</code> hai chiều) trên <code>C1815</code> (hoặc <code>A1015</code>). Cấp <code>+12V</code>/<code>GND</code> cho nhánh <code>A</code> (hoặc <code>-12V</code>/<code>GND</code> cho nhánh <code>B</code>), mắc đủ $3$ đồng hồ <code>uA</code>, <code>mA</code>, <code>V</code> đúng dấu <code>+</code>/<code>-</code>. Chỉnh $P_{1}$ chốt $I_{B} = 10;\; 20;\; 30;\; 40\text{ }\mu\text{A}$, xoay $P_{2}$ quét $V_{CE}$: chỉ cho cán bộ thấy vùng bão hòa dốc đứng ($V_{CE} &lt; 0{,}3\text{ V}$), vùng tích cực phẳng dần theo $V_{CE}$ và công thức $\beta = \frac{\Delta I_{C}}{\Delta I_{B}}$ tại $V_{CE} = 6{,}0\text{ V}$.</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Nhánh <code>(B)</code> PNP có thêm một chốt phụ không nhãn nối thẳng vào cực <code>B</code> của <code>A1015</code> (nhánh <code>(A)</code> không có); chỉ dùng để châm que đo $V_{BE}$, không nối vào nguồn hay <code>GND</code>.</li>
+<li>Hệ số $h_{FE}$ thực tế của <code>2SC1815</code> và <code>2SA1015</code> trên bo nằm trong dải $70\text{–}400$ tùy phân hạng, nên giá trị $I_{C}$ và $\beta$ đọc trên bàn đo có thể khác mức chuẩn $\beta_{0} = 150$ (<code>C1815</code>) và $\beta_{0} = 120$ (<code>A1015</code>) ở mục 3.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

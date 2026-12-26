@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 1-Bài 2 · Khảo sát họ đặc tuyến lối ra của transistor NPN/PNP</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Câu 1-Bài 2 · Vấn đáp</div><h1>Khảo sát họ đặc tuyến lối ra của transistor NPN/PNP</h1><ul class="de-cau"><li><b>a)</b> Phần thực hành: Khảo sát họ đặc tuyến lối ra của transistor NPN/PNP trong sơ đồ A2-1</li><li><b>b)</b> Giải thích nguyên lý hoạt động của mạch đo, vai trò các linh kiện trong mạch; cách xác định và điều khiển điểm làm việc tĩnh (Q-Point) và ảnh hưởng của nó lên tín hiệu ra của mạch khuếch đại.</li><li><b>c)</b> Câu hỏi tùy chọn của cán bộ hỏi thi.</li></ul><p class="mach-cau">Mạch trên bo: <a target="_top" href="../../index.html#b2/A2-1/ly_thuyet">A2-1 · Khảo sát đặc tuyến I–V của transistor BJT (NPN và PNP)</a>. Lý thuyết của mạch xem ở chế độ Lý thuyết.</p></section><article>
+<blockquote>
+<p>Mạch <code>A2-1</code> · <a href="A2-1_ly_thuyet.html" class="wiki" data-id="bai/2/A2-1_ly_thuyet">Lý thuyết A2-1</a> · <a href="A2-1_lab.html" class="wiki" data-id="bai/2/A2-1_lab">Lab A2-1</a></p>
+</blockquote>
+<h2>1. Ý chính</h2>
+<ul>
+<li>Mảng <code>A2-1</code> đo họ đặc tuyến lối ra $I_{C} = f(V_{CE})$ theo từng bậc dòng $I_{B}$ không đổi cho cặp BJT bù <a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a> (<code>C1815</code>, NPN, <code>+12V</code>) và <a href="../../Linh%20kien/2SA1015.html" class="wiki" data-id="Linh kien/2SA1015">2SA1015</a> (<code>A1015</code>, PNP, <code>-12V</code>).</li>
+<li>Trước khi cấp nguồn, dùng đồng hồ vạn năng (DMM) thang diode kiểm tra hai tiếp giáp <code>B–E</code>, <code>B–C</code> (dẫn một chiều $0{,}63\text{–}0{,}70\text{ V}$, ngược <code>OL</code>) và <code>C–E</code> (<code>OL</code> hai chiều).</li>
+<li>Đặc tuyến ra gồm vùng bão hòa dốc đứng ($|V_{CE}| &lt; 0{,}3\text{ V}$) và vùng tích cực gần phẳng ($I_{C} \approx \beta I_{B}$, hơi dốc lên theo hiệu ứng Early); tại $V_{CE} = 6{,}00\text{ V}$ dự đoán $\beta_{\text{NPN}} = 159{,}0$ và $\beta_{\text{PNP}} = 129{,}0$.</li>
+<li>Điểm làm việc tĩnh $Q(V_{CEQ}, I_{CQ})$ là giao điểm của <a href="../../Khai%20niem/Diem_lam_viec_duong_tai.html" class="wiki" data-id="Khai niem/Diem_lam_viec_duong_tai">đường tải tĩnh</a> với đường đặc tuyến ứng với $I_{BQ}$, điều chỉnh độc lập bằng nhánh base ($P_{1}$) và nhánh collector ($P_{2}$).</li>
+<li>Trong mạch khuếch đại CE, đặt $Q$ ở chính giữa ($V_{CEQ} \approx 6{,}0\text{ V}$) cho biên độ không méo cực đại; $Q$ lệch trái vào bão hòa gây xén đáy âm, lệch phải vào vùng cắt gây xén đỉnh dương.</li>
+</ul>
+<h2>2. a) Phần thực hành</h2>
+<p>Làm và nói theo thứ tự:</p>
+<ol>
+<li>Ngắt nguồn khỏi mảng <code>A2-1</code>; đặt DMM ở thang diode, kiểm $6$ phép đo cặp chân trên <code>C1815</code> (que đỏ ở <code>B</code> thuận $0{,}63\text{–}0{,}70\text{ V}$, đảo que <code>OL</code>) và <code>A1015</code> (que đen ở <code>B</code> thuận, đảo que <code>OL</code>); hai chiều <code>C–E</code> phải báo <code>OL</code>.</li>
+<li>Cấp <code>+12V</code>/<code>GND</code> cho nhánh <code>(A)</code> NPN <code>C1815</code>; mắc $3$ DMM đúng dấu <code>+</code>/<code>-</code>: <code>uA</code> (thang $\mu\text{A}$), <code>mA</code> (thang $\text{mA}$), <code>V</code> (thang $\text{V}$ DC).</li>
+<li>Bật nguồn, chỉnh $P_{1}, P_{2}$ về vùng an toàn ($I_{C} \approx 2\text{ mA}$, $V_{CE} \approx 4\text{–}6\text{ V}$), rồi chốt $P_{1}$ ở $I_{B} = 10\text{ }\mu\text{A}$.</li>
+<li>Xoay $P_{2}$ quét $V_{CE}$ từ $0{,}10\text{ V}$ đến $8{,}00\text{ V}$ (đo dày dưới $0{,}50\text{ V}$ trong vùng bão hòa, thưa hơn ở vùng tích cực $1{,}00\text{–}8{,}00\text{ V}$); giữ ổn định $I_{B}$ bằng $P_{1}$ khi $V_{CE}$ đổi.</li>
+<li>Lặp lại cho $I_{B} = 20;\; 30;\; 40\text{ }\mu\text{A}$ (ở $40\text{ }\mu\text{A}$, $V_{CE}$ cực đại dừng quanh $7{,}61\text{ V}$); chuyển sang nhánh <code>(B)</code> PNP <code>A1015</code> phải tắt nguồn, đổi dây sang <code>-12V</code> và đảo ngược cực các đồng hồ theo nhãn bo.</li>
+</ol>
+<p>Thao tác chi tiết: <a href="A2-1_lab.html" class="wiki" data-id="bai/2/A2-1_lab">Lab A2-1</a> mục 6.</p>
+<h2>3. b) Trả lời mẫu</h2>
+<h3>3.1 Nguyên lý</h3>
+<p>Mạch <code>A2-1</code> gồm hai vòng dòng một chiều độc lập dựa trên <a href="../../Khai%20niem/Nguyen_ly_BJT.html" class="wiki" data-id="Khai niem/Nguyen_ly_BJT">nguyên lý BJT</a> và <a href="../../Khai%20niem/Dac_tuyen_BJT.html" class="wiki" data-id="Khai niem/Dac_tuyen_BJT">đặc tuyến BJT</a>. Ở nhánh <code>(A)</code>, cầu chia $R_{1}$–$P_{1}$ tạo thế <a href="../../Khai%20niem/Mach_tuong_duong_Thevenin.html" class="wiki" data-id="Khai niem/Mach_tuong_duong_Thevenin">Thevenin</a> tối đa $1{,}091\text{ V}$ (lọc bởi $C_{1}$), cấp dòng $I_{B}$ qua $R_{2}$ và đồng hồ $\mu\text{A}$ vào tiếp giáp <code>B–E</code>. Nhánh ra từ <code>+12V</code> qua $P_{2}$, $R_{3}$ và đồng hồ $\text{mA}$ vào Collector theo đường tải $V_{CE} = 12{,}0 - I_{C}(R_{3} + P_{2})$: tăng $P_{2}$ kéo $V_{CE}$ vào vùng bão hòa, giảm $P_{2}$ đưa sang vùng tích cực. Điểm $Q$ dịch chuyển theo $I_{BQ}$ ($P_{1}$) và độ dốc đường tải ($P_{2}$); nhánh <code>(B)</code> dùng <code>-12V</code> và đảo cực cho PNP.</p>
+<h3>3.2 Vai trò linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Vai trò</th>
+<th>Bỏ đi hoặc thay đổi thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code> (<code>C1815</code> / <code>A1015</code>)</td>
+<td>Phần tử đo đặc tuyến NPN nhánh <code>(A)</code> và PNP nhánh <code>(B)</code></td>
+<td>Chập <code>C–E</code>: $V_{CE} \approx 0\text{ V}$, $I_{C}$ chạy tuyến tính tới $17{,}6\text{ mA}$</td>
+</tr>
+<tr>
+<td>$R_{1}$ ($10\text{ k}\Omega$), $P_{1}$ ($1\text{ k}\Omega$)</td>
+<td><a href="../../Khai%20niem/Bo_chia_ap.html" class="wiki" data-id="Khai niem/Bo_chia_ap">Bộ chia áp</a> đặt ngưỡng $V_{\text{th}} \le 1{,}091\text{ V}$ chỉnh mịn $I_{B}$</td>
+<td>Đứt $R_{1}$: $I_{B} = 0$; đứt chân đất $P_{1}$: $I_{B}$ vọt lên $772\text{ }\mu\text{A}$</td>
+</tr>
+<tr>
+<td>$R_{2}$ ($4{,}7\text{ k}\Omega$)</td>
+<td>Hạn dòng bảo vệ tiếp giáp <code>B–E</code> và ampe kế $\mu\text{A}$</td>
+<td>Bỏ $R_{2}$: khó chỉnh mịn $I_{B}$, dễ quá dòng base khi vặn $P_{1}$ cao</td>
+</tr>
+<tr>
+<td>$C_{1}$ ($1\text{ }\mu\text{F}$)</td>
+<td>Lọc nhiễu xoay chiều tại con chạy $P_{1}$ xuống <code>GND</code></td>
+<td>Đứt $C_{1}$: dòng $I_{B}$ nhiễu nhẹ; lắp ngược cực: rò dòng hỏng tụ</td>
+</tr>
+<tr>
+<td>$P_{2}$ ($10\text{ k}\Omega$)</td>
+<td>Thay đổi tổng trở nhánh collector để quét $V_{CE}$</td>
+<td>Để cố định $P_{2}$: chỉ thu được một điểm giao đường tải thay vì cả đường cong</td>
+</tr>
+<tr>
+<td>$R_{3}$ ($680\text{ }\Omega$)</td>
+<td>Hạn dòng ngắn mạch nhánh collector khi $P_{2} = 0\text{ }\Omega$</td>
+<td>Chặn dòng tối đa $17{,}6\text{ mA}$, nhưng giới hạn $V_{CE,\max}$ tại $40\text{ }\mu\text{A}$ còn $7{,}61\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tín hiệu thu được</h3>
+<p>Tại $|V_{CE}| = 6{,}00\text{ V}$ vùng tích cực ($\beta_{0,\text{NPN}} = 150$, $\beta_{0,\text{PNP}} = 120$), đặc tuyến gần phẳng ($\beta_{\text{NPN}} = 159{,}0$, $\beta_{\text{PNP}} = 129{,}0$); dưới $0{,}3\text{ V}$ dòng sụt nhanh vào bão hòa (đơn vị dòng $\text{mA}$):</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th style="text-align: right;">$I_{B}$ ($\mu\text{A}$)</th>
+<th style="text-align: right;">NPN <code>C1815</code> ($0{,}20\text{ V}$)</th>
+<th style="text-align: right;">NPN <code>C1815</code> ($6{,}00\text{ V}$)</th>
+<th style="text-align: right;">PNP <code>A1015</code> ($6{,}00\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">$10$</td>
+<td style="text-align: right;">$1{,}45$</td>
+<td style="text-align: right;">$1{,}59$</td>
+<td style="text-align: right;">$1{,}29$</td>
+</tr>
+<tr>
+<td style="text-align: right;">$20$</td>
+<td style="text-align: right;">$2{,}90$</td>
+<td style="text-align: right;">$3{,}18$</td>
+<td style="text-align: right;">$2{,}58$</td>
+</tr>
+<tr>
+<td style="text-align: right;">$30$</td>
+<td style="text-align: right;">$4{,}35$</td>
+<td style="text-align: right;">$4{,}77$</td>
+<td style="text-align: right;">$3{,}87$</td>
+</tr>
+<tr>
+<td style="text-align: right;">$40$</td>
+<td style="text-align: right;">$5{,}80$</td>
+<td style="text-align: right;">$6{,}36$</td>
+<td style="text-align: right;">$5{,}16$</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Họ đặc tuyến lối ra tính toán cho mảng A2-1" src="hinh/A2-1_dac_tuyen.svg" /></p>
+<h3>3.4 Công thức viết lên giấy</h3>
+<ul>
+<li>$\beta = \dfrac{I_{C1} - I_{C2}}{I_{B1} - I_{B2}}$ với $\beta$ là hệ số khuếch đại dòng vi phân đo tại cùng $|V_{CE}|$ trong vùng tích cực.</li>
+<li>$I_{C} = \dfrac{V_{CC} - V_{CE}}{R_{C} + R_{E}}$ với đường tải tĩnh xác định điểm $Q(V_{CEQ}, I_{CQ})$ khi giao với đường $I_{BQ}$.</li>
+<li>$r_{o} = \dfrac{\Delta V_{CE}}{\Delta I_{C}} \approx \dfrac{V_{A}}{I_{CQ}}$ với $r_{o}$ là điện trở ra do hiệu ứng Early trên đường $I_{B} = \text{const}$.</li>
+</ul>
+<h2>4. c) Câu hỏi thêm của cán bộ</h2><p class="goi-y">Tự trả lời trước, rồi bấm vào câu hỏi để xem đáp án.</p>
+<details class="hoi"><summary>Vì sao trong vùng bão hòa ($V_{CE} &lt; 0{,}3\text{ V}$), giữ nguyên $I_{B} = 40\text{ }\mu\text{A}$ mà $I_{C}$ lại giảm mạnh thay vì bằng $\beta I_{B}$?</summary><div class="dap">
+<p>Khi $V_{CE}$ tụt dưới $V_{BE} \approx 0{,}65\text{ V}$, điện thế cực Collector thấp hơn cực Base khiến tiếp giáp <code>B–C</code> chuyển sang phân cực thuận. Miền Collector phun ngược hạt dẫn về Base triệt tiêu bớt dòng từ Emitter, phá vỡ tỉ lệ $I_{C} = \beta I_{B}$ và kéo $I_{C}$ sụt nhanh về $0$.</p>
+<p><strong>Từ khóa:</strong> tiếp giáp <code>B–C</code> phân cực thuận, phun ngược hạt dẫn, $I_{C} &lt; \beta I_{B}$.</p>
+</div></details><details class="hoi"><summary>Tại sao các đường đặc tuyến trong vùng tích cực không nằm ngang tuyệt đối mà hơi nghiêng lên khi $V_{CE}$ tăng?</summary><div class="dap">
+<p>Do hiệu ứng Early (điều biến bề rộng miền Base): khi $V_{CE}$ tăng, vùng nghèo <code>B–C</code> phình rộng làm hẹp bề rộng hiệu dụng của miền Base. Hạt dẫn vượt qua Base ít tái hợp hơn nên $I_{C}$ tăng nhẹ tỉ lệ $(1 + V_{CE}/V_{A})$, tương ứng điện trở ra $r_{o} \approx V_{A}/I_{C}$ ($33{,}3\text{ k}\Omega$ trên đường $20\text{ }\mu\text{A}$).</p>
+<p><strong>Từ khóa:</strong> hiệu ứng Early, điều biến bề rộng miền Base, điện trở ra $r_{o}$.</p>
+</div></details><details class="hoi"><summary>Dùng $\beta = \frac{I_{C1} - I_{C2}}{I_{B1} - I_{B2}}$ khác gì với $\beta_{DC} = \frac{I_{C}}{I_{B}}$?</summary><div class="dap">
+<p>Tỉ số $\frac{\Delta I_{C}}{\Delta I_{B}}$ là hệ số khuếch đại dòng xoay chiều vi phân ($\beta_{ac}$ hay $h_{fe}$) lấy độ giãn giữa hai đường đặc tuyến, nên loại bỏ được dòng rò tối $I_{CE0}$. Trong vùng tích cực ở dải dòng vài $\text{mA}$ nơi $I_{CE0} \ll I_{C}$, hai giá trị $\beta_{ac}$ và $\beta_{DC}$ gần bằng nhau.</p>
+<p><strong>Từ khóa:</strong> $\beta_{ac}$ ($h_{fe}$), triệt dòng rò $I_{CE0}$.</p>
+</div></details><details class="hoi"><summary>Tính nhanh hệ số $\beta$ tại $V_{CE} = 6{,}00\text{ V}$ nếu ở $10\text{ }\mu\text{A}$ đọc $I_{C} = 1{,}59\text{ mA}$ và ở $30\text{ }\mu\text{A}$ đọc $I_{C} = 4{,}77\text{ mA}$?</summary><div class="dap">
+<p>Lấy hiệu hai dòng collector chia cho hiệu dòng base: $\beta = \frac{4{,}77 - 1{,}59}{0{,}020} = 159{,}0$. Con số này lớn hơn $\beta_{0} = 150$ đúng $6\%$ do thừa số Early $(1 + 6/100)$.</p>
+<p><strong>Từ khóa:</strong> $\Delta I_{C}/\Delta I_{B}$, hiệu số $3{,}18\text{ mA}$, thừa số Early.</p>
+</div></details><details class="hoi"><summary>Vì sao ở $I_{B} = 40\text{ }\mu\text{A}$ vặn $P_{2}$ về $0\text{ }\Omega$ mà $V_{CE}$ chỉ lên tới $7{,}61\text{ V}$, không đạt $10\text{ V}$?</summary><div class="dap">
+<p>Vì ngay khi $P_{2} = 0\text{ }\Omega$, nhánh collector vẫn còn điện trở bảo vệ cố định $R_{3} = 680\text{ }\Omega$. Dòng $I_{C} = 6{,}46\text{ mA}$ gây sụt áp $I_{C}R_{3} = 4{,}39\text{ V}$, nên điện áp còn lại trên <code>C–E</code> tối đa chỉ đạt $12{,}0 - 4{,}39 = 7{,}61\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> điện trở bảo vệ $R_{3} = 680\text{ }\Omega$, sụt áp $4{,}39\text{ V}$, đường tải.</p>
+</div></details><details class="hoi"><summary>Nếu nối tắt $R_{3} = 680\text{ }\Omega$ để đo tới $12\text{ V}$ hoặc bỏ $R_{2} = 4{,}7\text{ k}\Omega$ thì nguy hiểm gì xảy ra?</summary><div class="dap">
+<p>Bỏ $R_{3}$ làm mất giới hạn dòng ngắn mạch $17{,}6\text{ mA}$: nếu vặn $P_{2}$ về $0\text{ }\Omega$ khi $I_{B}$ lớn hoặc <code>T1</code> chập <code>C–E</code>, dòng collector tăng vọt làm hỏng <code>T1</code> và đứt cầu chì ampe kế. Bỏ $R_{2}$ khiến độ nhạy chỉnh $P_{1}$ quá gắt và mất bảo vệ tiếp giáp <code>B–E</code> khi vặn $P_{1}$ lên $1{,}091\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> giới hạn dòng ngắn mạch, bảo vệ DMM và <code>B–E</code>.</p>
+</div></details><details class="hoi"><summary>Khi đứt phần nối đất của chiết áp $P_{1}$ (chỉ còn $R_{1} + P_{1}$ nối tiếp $R_{2}$), dòng $I_{B}$ biến đổi thế nào?</summary><div class="dap">
+<p>Mất nhánh chia áp xuống đất khiến toàn bộ $+12\text{ V}$ đặt thẳng qua $R_{1} + R_{2} = 14{,}7\text{ k}\Omega$ vào tiếp giáp <code>B–E</code>. Dòng base vọt lên khoảng $\frac{12 - 0{,}65}{14{,}7\text{ k}\Omega} \approx 772\text{ }\mu\text{A}$ (vượt xa dải $78{,}6\text{ }\mu\text{A}$), làm vặn $P_{1}$ hầu như mất tác dụng và quá thang $\mu\text{A}$.</p>
+<p><strong>Từ khóa:</strong> mất chia áp đất, dòng vọt $772\text{ }\mu\text{A}$.</p>
+</div></details><details class="hoi"><summary>Tụ hóa $C_{1} = 1\text{ }\mu\text{F}$ có tác dụng gì và vì sao nhánh <code>(B)</code> PNP lại phải đảo chiều cực <code>+</code>/<code>-</code> của $C_{1}$?</summary><div class="dap">
+<p>Tụ $C_{1}$ lọc phẳng nhiễu xoay chiều tại con chạy $P_{1}$ xuống <code>GND</code> để giữ dòng $I_{B}$ ổn định. Vì nhánh <code>(B)</code> dùng nguồn <code>-12V</code> nên con chạy $P_{1}$ mang điện thế âm so với <code>GND</code>, bắt buộc cực <code>+</code> của tụ hóa $C_{1}$ phải quay về phía <code>GND</code> (còn nhánh <code>(A)</code> quay <code>+</code> về con chạy).</p>
+<p><strong>Từ khóa:</strong> lọc nhiễu $I_{B}$, cực tính tụ theo thế âm nhánh <code>(B)</code>.</p>
+</div></details><details class="hoi"><summary>Vì sao đồng hồ đo $I_{B}$ phải đặt thang $\mu\text{A}$ và vôn kế <code>V</code> phải mắc sau ampe kế <code>mA</code>?</summary><div class="dap">
+<p>Dòng $I_{B}$ chỉ $10\text{–}40\text{ }\mu\text{A}$: nếu dùng thang $\text{mA}$ (bước nhảy $0{,}01\text{ mA}$), sai số lượng tử ở $10\text{ }\mu\text{A}$ lên tới $50\%$. Vôn kế <code>V</code> mắc sau ampe kế <code>mA</code> (trực tiếp giữa <code>C</code> và <code>GND</code>) để loại bỏ sụt áp nội trở shunt của ampe kế trong vùng bão hòa $0{,}10\text{–}0{,}3\text{ V}$, trong khi dòng rẽ qua vôn kế $10\text{ M}\Omega$ không đáng kể.</p>
+<p><strong>Từ khóa:</strong> độ phân giải $\mu\text{A}$, sai số shunt của ampe kế ở bão hòa.</p>
+</div></details><details class="hoi"><summary>Khi đang đo mà thấy $I_{C} = 0$, $V_{CE} \approx 0\text{ V}$ dù $I_{B}$ vẫn chỉnh được, hoặc thấy $I_{C}$ tự trôi tăng chậm thì kiểm tra gì?</summary><div class="dap">
+<p>Nếu $I_{C} = 0$ và $V_{CE} \approx 0\text{ V}$, nhánh collector bị hở tại chốt <code>mA</code> hoặc đứt cầu chì thang $\text{mA}$ của DMM (dòng $I_{B}$ đổ thẳng qua <code>B–E</code> xuống đất). Nếu $I_{C}$ trôi tăng chậm khi đứng yên ở bậc $I_{B}$ lớn, đó là do tự phát nóng $P_{C} = V_{CE}I_{C}$ làm giảm $V_{BE}$ khoảng $-2\text{ mV}/^{\circ}\text{C}$ và tăng $\beta$; cần đọc nhanh rồi giảm $I_{B}$.</p>
+<p><strong>Từ khóa:</strong> đứt cầu chì thang $\text{mA}$, tự phát nóng, hệ số nhiệt âm của $V_{BE}$.</p>
+</div></details><details class="hoi"><summary>So sánh cách điều khiển và đọc điểm $Q$ giữa bàn đo <code>A2-1</code> và mạch khuếch đại CE thực tế (<code>A2-2</code>)?</summary><div class="dap">
+<p>Trên <code>A2-1</code>, $P_{1}$ và $P_{2}$ quét $Q$ đi qua nhiều vùng để dựng họ đặc tuyến ($I_{C} = 1\text{–}6\text{ mA}$); trong tầng khuếch đại CE, điểm $Q$ phải ghim ổn định ở chính giữa đường tải ($V_{CEQ} \approx 6{,}0\text{ V}$). Nếu $Q$ lệch trái sát bão hòa thì đáy âm sóng áp ra collector bị xén; nếu $Q$ lệch phải sát vùng cắt thì đỉnh dương sóng áp ra bị xén.</p>
+<p><strong>Từ khóa:</strong> điểm tĩnh giữa $6{,}0\text{ V}$, lệch trái xén đáy, lệch phải xén đỉnh.</p>
+</div></details><details class="hoi"><summary>Có sự khác biệt nào về phần cứng giữa nhánh <code>(A)</code> NPN và nhánh <code>(B)</code> PNP trên mặt bo <code>A2-1</code>?</summary><div class="dap">
+<p>Hai nhánh dùng cùng bộ trị số trở – tụ nhưng đảo ngược nguồn (<code>+12V</code> cho <code>C1815</code>, <code>-12V</code> cho <code>A1015</code>), đảo cực tụ $C_{1}$ và đảo dấu <code>+</code>/<code>-</code> của cả ba chốt đồng hồ. Ngoài ra, nhánh <code>(B)</code> có thêm một chốt cắm phụ không nhãn nối thẳng vào cực <code>B</code> của <code>A1015</code> (nhánh <code>(A)</code> không có) để châm que kiểm tra $V_{BE}$.</p>
+<p><strong>Từ khóa:</strong> đảo cực nguồn và đồng hồ, chốt phụ nhánh <code>(B)</code>.</p>
+</div></details><details class="hoi"><summary>Chưa biết chân linh kiện <code>C1815</code>/<code>A1015</code>, dùng DMM thang diode làm sao tìm chân <code>B</code> và phân biệt hai chân <code>C</code>, <code>E</code>?</summary><div class="dap">
+<p>Cố định lần lượt từng chân với một que đo: chân duy nhất tạo hai lần dẫn thuận $0{,}63\text{–}0{,}70\text{ V}$ tới hai chân kia là <code>B</code> (que đỏ ở <code>B</code> là NPN, que đen ở <code>B</code> là PNP). Vì Emitter pha tạp đậm hơn và diện tích nhỏ hơn Collector, sụt áp $V_{BE}$ thường lớn hơn $V_{BC}$ khoảng $5\text{–}20\text{ mV}$; thứ tự chân mặt phẳng nhìn vào của vỏ <code>TO-92</code> họ Nhật (<code>2SC1815</code>/<code>2SA1015</code>) từ trái sang phải là <code>E–C–B</code>.</p>
+<p><strong>Từ khóa:</strong> <code>B</code> chung hai tiếp giáp, $V_{BE} &gt; V_{BC}$, thứ tự chân <code>E–C–B</code>.</p>
+</div></details><details class="hoi"><summary>Trong các giới hạn tuyệt đối của <code>2SC1815</code> / <code>2SA1015</code>, thông số nào dễ bị vi phạm nhất trên <code>A2-1</code>?</summary><div class="dap">
+<p>Giới hạn dễ vi phạm nhất là điện áp đánh thủng ngược <code>B–E</code> ($|V_{EBO}| = 5\text{ V}$), nhỏ hơn nhiều so với $|V_{CEO}| = 50\text{ V}$: nếu cấp nhầm <code>+12V</code> sang nhánh <code>(B)</code> PNP hoặc châm nhầm nguồn vào chốt phụ cực <code>B</code>, tiếp giáp <code>B–E</code> chịu áp ngược quá $5\text{ V}$. Ở chế độ đo chuẩn (<code>40 μA</code>, $7{,}61\text{ V}$), $P_{C} = 49{,}1\text{ mW} \ll 400\text{ mW}$ và $I_{C} = 6{,}46\text{ mA} \ll 150\text{ mA}$ nên an toàn.</p>
+<p><strong>Từ khóa:</strong> đánh thủng ngược $V_{EBO} = 5\text{ V}$, công suất $49{,}1\text{ mW} \ll 400\text{ mW}$.</p>
+</div></details><details class="hoi"><summary>Tại sao nhánh tạo dòng base trên <code>A2-1</code> lại chọn $R_{1} = 10\text{ k}\Omega$ lớn gấp $10$ lần chiết áp $P_{1} = 1\text{ k}\Omega$ thay vì nối thẳng $P_{1}$ lên $+12\text{ V}$?</summary><div class="dap">
+<p>Nếu nối thẳng $P_{1}$ lên $+12\text{ V}$, vừa vặn nhẹ qua ngưỡng $0{,}65\text{ V}$ dòng $I_{B}$ đã vọt quá thang $\mu\text{A}$ lên tới hơn $2\text{ mA}$ ở đỉnh thang, dễ làm hỏng đồng hồ $\mu\text{A}$. Mắc cầu chia $R_{1} = 10\text{ k}\Omega$ và $P_{1} = 1\text{ k}\Omega$ nén điện thế con chạy tối đa xuống $1{,}091\text{ V}$, trải dải dòng $I_{B}$ từ $0$ đến $78{,}6\text{ }\mu\text{A}$ trên toàn bộ góc xoay của $P_{1}$ để chỉnh mịn từng microampe.</p>
+<p><strong>Từ khóa:</strong> nén dải áp tối đa $1{,}091\text{ V}$, dải $0\text{–}78{,}6\text{ }\mu\text{A}$, chỉnh mịn $I_{B}$.</p>
+</div></details><details class="hoi"><summary>Khi vặn $P_{2}$ để tăng $V_{CE}$ từ vùng bão hòa ($0{,}10\text{ V}$) lên vùng tích cực ($6{,}00\text{ V}$), tại sao dòng $I_{B}$ trên đồng hồ $\mu\text{A}$ thường hơi trôi nên phải liếc chỉnh lại $P_{1}$?</summary><div class="dap">
+<p>Ở vùng bão hòa ($V_{CE} &lt; 0{,}3\text{ V}$), tiếp giáp <code>B–C</code> phân cực thuận rút bớt dòng và thay đổi phân bố điện áp tại Base; khi tăng $V_{CE}$ lên vùng tích cực, hiệu ứng Early thu hẹp miền Base kết hợp với tự phát nóng làm $V_{BE}$ giảm nhẹ, kéo dòng $I_{B}$ nhích lên theo. Do đó phải tinh chỉnh nhẹ $P_{1}$ ở từng mốc $V_{CE}$ để giữ đúng đường đẳng dòng $I_{B} = \text{const}$.</p>
+<p><strong>Từ khóa:</strong> tiếp giáp <code>B–C</code> vùng bão hòa, hiệu ứng Early và phát nóng, giữ $I_{B} = \text{const}$.</p>
+</div></details><h2>5. Lỗi hay gặp khi trả lời</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nói sai</th>
+<th>Nói đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Trong vùng bão hòa $I_{C}$ vẫn bằng $\beta I_{B}$"</td>
+<td>Tiếp giáp <code>B–C</code> phân cực thuận làm $I_{C} &lt; \beta I_{B}$</td>
+</tr>
+<tr>
+<td>"$Q$ lệch trái (bão hòa) làm xén đỉnh dương sóng ra tại Collector"</td>
+<td>Điện thế Collector là $V_{CC} - I_{C}R_{C}$: bão hòa xén <strong>đáy âm</strong>, vùng cắt mới xén <strong>đỉnh dương</strong></td>
+</tr>
+<tr>
+<td>"Đo $I_{B}$ bằng thang $\text{mA}$ cho tiện cùng thang $I_{C}$"</td>
+<td>Phải dùng thang $\mu\text{A}$ vì $I_{B} = 10\text{–}40\text{ }\mu\text{A}$</td>
+</tr>
+<tr>
+<td>"Thứ tự chân <code>C1815</code> và <code>A1015</code> là <code>E–B–C</code> (Base ở giữa)"</td>
+<td>Họ Nhật vỏ <code>TO-92</code> là <strong><code>E–C–B</code></strong> (Collector ở giữa)</td>
+</tr>
+<tr>
+<td>"Cứ vặn $P_{2} = 0\text{ }\Omega$ là $V_{CE}$ đạt sát $12\text{ V}$"</td>
+<td>Sụt áp $I_{C}R_{3}$ trên $R_{3} = 680\text{ }\Omega$ giới hạn $V_{CE,\max}$ (chỉ $7{,}61\text{ V}$ ở $40\text{ }\mu\text{A}$)</td>
+</tr>
+</tbody>
+</table></div></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 4-Bài 4 · Khảo sát mạch khuếch đại mắc theo kiểu Drain chung</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Câu 4-Bài 4 · Vấn đáp</div><h1>Khảo sát mạch khuếch đại mắc theo kiểu Drain chung</h1><ul class="de-cau"><li><b>a)</b> Phần thực hành: Khảo sát mạch khuếch đại mắc theo kiểu Drain chung trong sơ đồ hình A4-5. Đo hệ số khuếch đại điện áp của mạch.</li><li><b>b)</b> Nêu những đặc điểm chính của tầng khuếch đại dùng transistor MOSFET với các sơ đồ Source chung, Drain chung, Gate chung và các ứng dụng của các sơ đồ đó.</li><li><b>c)</b> Câu hỏi tùy chọn của cán bộ hỏi thi.</li></ul><p class="mach-cau">Mạch trên bo: <a target="_top" href="../../index.html#b4/A4-5/ly_thuyet">A4-5 · Khuếch đại MOSFET cực máng chung (CD)</a>. Lý thuyết của mạch xem ở chế độ Lý thuyết.</p></section><article>
+<blockquote>
+<p>Mạch <code>A4-5</code> (đối chiếu <code>A4-4</code>, <code>A4-6</code>) · <a href="A4-5_ly_thuyet.html" class="wiki" data-id="bai/4/A4-5_ly_thuyet">Lý thuyết A4-5</a> · <a href="A4-4_ly_thuyet.html" class="wiki" data-id="bai/4/A4-4_ly_thuyet">Lý thuyết A4-4</a> · <a href="A4-6_ly_thuyet.html" class="wiki" data-id="bai/4/A4-6_ly_thuyet">Lý thuyết A4-6</a> · <a href="A4-5_lab.html" class="wiki" data-id="bai/4/A4-5_lab">Lab A4-5</a></p>
+</blockquote>
+<h2>1. Ý chính</h2>
+<ul>
+<li>Mạch <code>A4-5</code> là tầng lặp cực nguồn (máng chung — CD) dùng <code>BS170</code>: tín hiệu vào cực cổng <code>G</code>, ra cực nguồn <code>S</code> trên $R_{6} = 2\text{ k}\Omega$ (cực máng <code>D</code> nối thẳng <code>+12V</code>), cho $0 &lt; A_{v} &lt; 1$ cùng pha $0^{\circ}$.</li>
+<li>Nhờ hồi tiếp âm nối tiếp $100\%$, tầng CD kết hợp $R_{\text{in}} = 166{,}2\text{ k}\Omega$ lớn với $R_{\text{out}} = 501\ \Omega$ nhỏ, đóng vai trò tầng đệm phối hợp trở kháng.</li>
+<li>Với mẫu <code>BS170</code> ($V_{\text{th}} = 2{,}00\text{ V}$, $k_{n} = 4{,}00\text{ mA/V}^{2}$), mạch tự phân cực tại $I_{DQ} = 0{,}280\text{ mA}$, $V_{SQ} = 0{,}559\text{ V}$ (đồng hồ <code>V</code> đo $V_{S}$, không phải $V_{DS}$), cho $A_{v0} = +0{,}750$.</li>
+<li><strong>Sơ đồ CS (<code>A4-4</code>)</strong> khuếch đại điện áp lớn và đảo pha $180^{\circ}$ ($A_{v0} = -12{,}86$), $R_{\text{in}} = 166{,}2\text{ k}\Omega$, $R_{\text{out}} = 3{,}44\text{ k}\Omega$, làm tầng khuếch đại áp chủ lực.</li>
+<li><strong>Sơ đồ CG (<code>A4-6</code>)</strong> khuếch đại cùng pha $0^{\circ}$ ($A_{v0} = +3{,}41$), tổng trở vào nhỏ ($R_{\text{in}} = 135{,}3\ \Omega$), triệt hiệu ứng Miller, dùng cho cao tần RF và phối hợp cáp $50\text{–}75\ \Omega$.</li>
+</ul>
+<h2>2. a) Phần thực hành</h2>
+<p>Làm và nói theo thứ tự:</p>
+<ol>
+<li>Tránh chạm chân <code>BS170</code> để phòng tĩnh điện; cấp <code>+12V</code> và <code>GND</code> cho <code>A4-5</code>, mắc đồng hồ <code>mA</code> đúng cực (<code>+</code> ở cực nguồn <code>S</code>, <code>-</code> xuống $R_{6}$) và đồng hồ <code>V</code> vào cặp chốt <code>V</code> (đo $V_{S} = I_{D}R_{6}$).</li>
+<li>Bật nguồn, đọc dòng tĩnh ban đầu $I_{DQ}$ và điện thế cực nguồn $V_{SQ}$ (mẫu chuẩn: $0{,}280\text{ mA}$ và $0{,}559\text{ V}$).</li>
+<li>Nối máy phát sóng sin $1\text{ kHz}$ vào <code>IN A</code> và <code>CH1</code>, nối <code>OUT C</code> vào <code>CH2</code> (cả hai ghép <code>AC</code>, đặt cùng thang <code>V/div</code> để so biên độ trực tiếp).</li>
+<li>Thay đổi $V_{\text{in}}$ qua 6 mốc $10\text{–}500\text{ mV}$: ở $100\text{ mV}$ ($V_{\text{out}} = 74{,}9\text{ mV}$) và $400\text{ mV}$ ($V_{\text{out}} = 298\text{ mV}$), chỉ sóng ra <strong>cùng pha $0^{\circ}$</strong> với $A = V_{\text{out}}/V_{\text{in}} \approx 0{,}74\text{–}0{,}75 &lt; 1$.</li>
+<li><em>(Kiểm tra cắt đáy khi được yêu cầu)</em> Chuyển <code>CH2</code> ghép <code>DC</code>, tăng $V_{\text{in}}$ vượt $1{,}0\text{ V}$: chỉ nửa dưới sóng ra bị xén phẳng tại vạch $0\text{ V}$ do $V_{G} - V_{\text{th}} = 0{,}933\text{ V}$.</li>
+</ol>
+<p>Thao tác chi tiết: <a href="A4-5_lab.html" class="wiki" data-id="bai/4/A4-5_lab">Lab A4-5</a> mục 6.</p>
+<h2>3. b) Trả lời mẫu</h2>
+<h3>3.1 Nguyên lý</h3>
+<p>Trên <code>A4-5</code> (CD), cực máng nối thẳng <code>+12V</code> ($v_{d} = 0$ AC); cầu $R_{4}, R_{5}$ đặt $V_{G} = +2{,}93\text{ V}$ và sụt áp trên $R_{6} = 2\text{ k}\Omega$ tự ổn định $I_{DQ}$. Với tín hiệu vào cực cổng, hiệu thế điều khiển còn $v_{gs} = v_{\text{in}} - v_{\text{out}}$ nên cực nguồn bám sát cùng pha với $A_{v} = \frac{g_{m}R_{6}}{1 + g_{m}R_{6}} &lt; 1$ (<a href="../../Khai%20niem/Khuech_dai_FET.html" class="wiki" data-id="Khai niem/Khuech_dai_FET">khuếch đại FET</a>). Trái lại, <strong>CS (<code>A4-4</code>)</strong> vào <code>G</code>, ra <code>D</code> để khuếch đại áp lớn đảo pha $180^{\circ}$; <strong>CG (<code>A4-6</code>)</strong> nối đất AC cực <code>G</code> qua $C_{2}$, vào <code>S</code>, ra <code>D</code> nên cùng pha, $R_{\text{in}}$ nhỏ và triệt hiệu ứng Miller ở cao tần.</p>
+<h3>3.2 Vai trò linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Vai trò</th>
+<th>Bỏ đi hoặc thay đổi thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code> (<code>BS170</code>)</td>
+<td>Phần tử lặp cực nguồn chịu <a href="../../Khai%20niem/Hoi_tiep_am.html" class="wiki" data-id="Khai niem/Hoi_tiep_am">hồi tiếp âm</a> $100\%$</td>
+<td>Thủng lớp ôxit cổng (ESD): mất trở vào lớn và ngừng lặp điện áp</td>
+</tr>
+<tr>
+<td>$R_{4}$ ($680\text{ k}\Omega$), $R_{5}$ ($220\text{ k}\Omega$)</td>
+<td>Tạo $V_{G} = +2{,}93\text{ V}$ và tổng trở vào $166{,}2\text{ k}\Omega$</td>
+<td>Đứt $R_{5}$: $V_{G}$ vọt lên $+12\text{ V}$, $V_{S} = 8{,}54\text{ V}$, dải dương xén sớm</td>
+</tr>
+<tr>
+<td>$C_{1}$ ($1\ \mu\text{F}$)</td>
+<td>Tụ ghép AC vào cực <code>G</code>, chặn DC $2{,}93\text{ V}$ về máy phát</td>
+<td>Hở $C_{1}$: giữ nguyên dòng tĩnh nhưng mất hoàn toàn sóng ra AC</td>
+</tr>
+<tr>
+<td>$R_{6}$ ($2\text{ k}\Omega$)</td>
+<td>Tự phân cực DC ($V_{S} = I_{D}R_{6}$) và làm tải ra cực nguồn</td>
+<td>Chập $R_{6}$: <code>OUT C</code> nối đất ($V_{\text{out}} = 0$), dòng vọt lên $1{,}74\text{ mA}$</td>
+</tr>
+<tr>
+<td>Chốt <code>mA</code>, <code>V</code></td>
+<td><code>mA</code> nối tiếp đo $I_{D}$; <code>V</code> đo thế nguồn $V_{S}$ so với <code>GND</code></td>
+<td>Quên cắm <code>mA</code>: đứt đường thoát dòng cực nguồn, $I_{D} = 0$, mất sóng ra</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tín hiệu thu được</h3>
+<p><code>A4-5</code> xuất sóng cùng pha $0^{\circ}$ với $A \approx 0{,}750$ ($0{,}741$ ở $500\text{ mV}$, $V_{\text{out}} = 370\text{ mV}$). Đối chiếu ba sơ đồ (<code>BS170</code> mẫu $V_{\text{th}} = 2{,}00\text{ V}$, $k_{n} = 4{,}00\text{ mA/V}^{2}$):</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Đặc trưng</th>
+<th>CS (<code>A4-4</code>)</th>
+<th>CD (<code>A4-5</code>)</th>
+<th>CG (<code>A4-6</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vào / ra</td>
+<td>Vào <code>G</code> / Ra <code>D</code></td>
+<td>Vào <code>G</code> / Ra <code>S</code></td>
+<td>Vào <code>S</code> / Ra <code>D</code></td>
+</tr>
+<tr>
+<td>$A_{v}$, $A_{i}$ và pha</td>
+<td>$-12{,}86$ (đảo), $A_{i} \gg 1$</td>
+<td>$+0{,}750$ (cùng pha), $A_{i} \gg 1$</td>
+<td>$+3{,}41$ (cùng pha), $A_{i} \approx 1$</td>
+</tr>
+<tr>
+<td>$R_{\text{in}}$ / $R_{\text{out}}$</td>
+<td>$166{,}2\text{ k}\Omega$ / $3{,}44\text{ k}\Omega$</td>
+<td>$166{,}2\text{ k}\Omega$ / $501\ \Omega$</td>
+<td>$135{,}3\ \Omega$ / $1{,}20\text{ k}\Omega$</td>
+</tr>
+<tr>
+<td>Ứng dụng</td>
+<td>Khuếch đại áp chủ lực</td>
+<td>Tầng đệm phối hợp trở kháng</td>
+<td>Cao tần RF, cáp $50\text{–}75\ \Omega$, cascode</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Dạng sóng cùng pha và đặc tuyến biên độ A4-5" src="hinh/A4-5_dac_tuyen.svg" /></p>
+<h3>3.4 Công thức viết lên giấy</h3>
+<ul>
+<li>Máng chung CD (<code>A4-5</code>): $A_{v,\text{CD}} = \dfrac{g_{m}R_{6}}{1 + g_{m}R_{6}} &lt; 1$, $R_{\text{out,CD}} = R_{6} \parallel \dfrac{1}{g_{m}}$ ($g_{m} = k_{n}(V_{GSQ} - V_{\text{th}})$).</li>
+<li>Nguồn chung CS (<code>A4-4</code>): $A_{v,\text{CS}} \approx -g_{m}R_{D}$, $R_{\text{in,CS}} = R_{1} \parallel R_{2}$.</li>
+<li>Cổng chung CG (<code>A4-6</code>): $A_{v,\text{CG}} \approx +g_{m}R_{11}$, $R_{\text{in,CG}} = R_{8} \parallel \dfrac{1}{g_{m}}$.</li>
+</ul>
+<h2>4. c) Câu hỏi thêm của cán bộ</h2><p class="goi-y">Tự trả lời trước, rồi bấm vào câu hỏi để xem đáp án.</p>
+<details class="hoi"><summary>Vì sao tầng CD dùng MOSFET trên <code>A4-5</code> chỉ có $A_{v} \approx 0{,}75$ trong khi tầng CC dùng BJT ở Bài 2 đạt $0{,}98\text{–}0{,}99$?</summary><div class="dap">
+<p>Hệ số truyền phụ thuộc tích $g_{m}R_{S}$ trong biểu thức $\frac{g_{m}R_{S}}{1 + g_{m}R_{S}}$. Ở BJT tại vài miliampe, $g_{m}$ đạt hàng chục milisiemens nên $g_{m}R_{E} \gg 1$ ($A_{v} \approx 0{,}99$); còn <code>BS170</code> trên <code>A4-5</code> chỉ có dòng tĩnh $0{,}280\text{ mA}$ nên $g_{m} = 1{,}496\text{ mS}$, tích $g_{m}R_{6} \approx 3{,}0$ cho $A_{v} = 0{,}750$.</p>
+<p><strong>Từ khóa:</strong> tích $g_{m}R_{S}$, hỗ dẫn MOSFET nhỏ hơn BJT, $g_{m}R_{6}/(1 + g_{m}R_{6})$.</p>
+</div></details><details class="hoi"><summary>Nếu $A_{v} &lt; 1$ thì tầng CD <code>A4-5</code> khuếch đại đại lượng nào và có tác dụng gì trong mạch?</summary><div class="dap">
+<p>Tầng CD khuếch đại <strong>dòng điện và công suất</strong> nhờ biến đổi tổng trở từ $R_{\text{in}} = 166{,}2\text{ k}\Omega$ xuống $R_{\text{out}} = 501\ \Omega$ (nhỏ hơn $330$ lần). Đặt <code>A4-5</code> làm tầng đệm giữa nguồn trở kháng cao (như tầng CS <code>A4-4</code> có $R_{\text{out}} = 3{,}44\text{ k}\Omega$) và tải nhỏ giúp tránh sụt áp do hiệu ứng tải.</p>
+<p><strong>Từ khóa:</strong> tầng đệm (buffer), phối hợp trở kháng, $R_{\text{in}} \gg R_{\text{out}}$, khuếch đại công suất.</p>
+</div></details><details class="hoi"><summary>Vì sao trong Bảng <code>A4-B9</code>, tầng CD chịu được $V_{\text{in}} = 500\text{ mV}$ mà $A$ chỉ giảm từ $0{,}750$ xuống $0{,}741$?</summary><div class="dap">
+<p>Nhờ vòng hồi tiếp âm nối tiếp $100\%$ tại cực nguồn, biên độ thực sự đặt lên cổng–nguồn bị thu nhỏ còn $v_{gs} = v_{\text{in}} - v_{\text{out}} = \frac{v_{\text{in}}}{1 + g_{m}R_{6}} \approx 0{,}25\,v_{\text{in}}$. Tín hiệu điều khiển nhỏ giữ transistor trong vùng tuyến tính quanh điểm tĩnh và triệt tiêu phần lớn méo phi tuyến bậc hai.</p>
+<p><strong>Từ khóa:</strong> hồi tiếp âm $100\%$, thu nhỏ $v_{gs} = 0{,}25\,v_{\text{in}}$, tăng tuyến tính.</p>
+</div></details><details class="hoi"><summary>Vì sao nói MOSFET có tổng trở vào lớn, nhưng sơ đồ CG (<code>A4-6</code>) lại chỉ có $R_{\text{in}} = 135{,}3\ \Omega$, và vì sao CG không bị hiệu ứng Miller?</summary><div class="dap">
+<p>Tổng trở vào lớn chỉ đúng khi đưa tín hiệu vào cực cổng <code>G</code> (như CS, CD). Trên <code>A4-6</code>, tụ $C_{2} = 4{,}7\ \mu\text{F}$ nối đất AC cực <code>G</code>, vừa làm màn chắn triệt điện dung Miller giữa <code>S</code> và <code>D</code>, vừa buộc tín hiệu bơm vào cực <code>S</code> phải cấp dòng kênh dẫn nên thấy trở động $1/g_{m} = 351{,}6\ \Omega$ song song $R_{8} = 220\ \Omega$, chỉ còn $135{,}3\ \Omega$.</p>
+<p><strong>Từ khóa:</strong> vào cực nguồn <code>S</code>, $R_{8} \parallel (1/g_{m})$, cực cổng nối đất chắn Miller.</p>
+</div></details><details class="hoi"><summary>Nếu nối tải ngoài $500\ \Omega$ vào <code>OUT C</code> của <code>A4-5</code> hoặc chập $R_{6} = 2\text{ k}\Omega$ thì đầu ra biến đổi ra sao?</summary><div class="dap">
+<p>Nối tải ngoài $500\ \Omega$ xấp xỉ đúng $R_{\text{out}} = 501\ \Omega$ tạo bộ chia áp $1{:}2$, làm độ lợi tụt một nửa từ $0{,}750$ xuống còn $0{,}375$. Nếu chập $R_{6}$, chốt <code>OUT C</code> nối thẳng xuống <code>GND</code> nên sóng ra bằng $0\text{ V}$ còn dòng kênh dẫn vọt lên $1{,}74\text{ mA}$.</p>
+<p><strong>Từ khóa:</strong> chia áp tải ngoài $500\ \Omega$, tụt còn $0{,}375$, chập $R_{6}$ mất sóng ra.</p>
+</div></details><details class="hoi"><summary>Nếu mẫu <code>BS170</code> trên <code>A4-5</code> có $V_{\text{th}} = 1{,}5\text{ V}$ thay vì $2{,}00\text{ V}$ thì $A_{v}$ đổi thế nào; còn trên <code>A4-6</code> nếu hở $C_{2} = 4{,}7\ \mu\text{F}$ thì sao?</summary><div class="dap">
+<p>Trên <code>A4-5</code>, nếu $V_{\text{th}} = 1{,}5\text{ V}$, dòng tĩnh tăng lên $0{,}47\text{ mA}$ ($g_{m} = 1{,}95\text{ mS}$) kéo độ lợi tăng lên $0{,}80$ (trong dải $0{,}70\text{–}0{,}85$ tùy mẫu linh kiện). Trên <code>A4-6</code>, nếu hở tụ thoát $C_{2}$, cực <code>G</code> không còn khóa chặt ở đất AC nên mất điều kiện cổng chung, độ lợi cao tần sụt và dễ nhiễu $50\text{ Hz}$.</p>
+<p><strong>Từ khóa:</strong> tán xạ $V_{\text{th}}$, độ lợi $0{,}70\text{–}0{,}85$, hở $C_{2}$ mất đất AC cực cổng.</p>
+</div></details><details class="hoi"><summary>Vì sao <code>A4-4</code> và <code>A4-5</code> đo tốt ở $1\text{ kHz}$ ($f_{L} = 0{,}957\text{ Hz}$), còn <code>A4-6</code> cùng dùng $C_{1} = 1\ \mu\text{F}$ lại hụt $35\%$ ở $1\text{ kHz}$?</summary><div class="dap">
+<p>Tần số cắt dưới $f_{L} = \frac{1}{2\pi R_{\text{in}}C_{1}}$ tỉ lệ nghịch với tổng trở vào. Trên <code>A4-4</code> và <code>A4-5</code>, $R_{\text{in}} = 166{,}2\text{ k}\Omega$ cho $f_{L} = 0{,}957\text{ Hz} \ll 1\text{ kHz}$; còn trên <code>A4-6</code>, $R_{\text{in}} = 135{,}3\ \Omega$ đẩy $f_{L}$ lên $1{,}18\text{ kHz}$ khiến độ lợi ở $1\text{ kHz}$ sụt còn $2{,}21$, phải đo ở $10\text{ kHz}$ mới đạt $3{,}39$ sát dải giữa $3{,}41$.</p>
+<p><strong>Từ khóa:</strong> $f_{L} = 1{,}18\text{ kHz}$ trên <code>A4-6</code>, $R_{\text{in}} = 135{,}3\ \Omega$, nâng tần số lên $10\text{ kHz}$.</p>
+</div></details><details class="hoi"><summary>Với $g_{m} = 1{,}496\text{ mS}$ ($\frac{1}{g_{m}} = 668{,}5\ \Omega$) và $R_{6} = 2{,}00\text{ k}\Omega$ trên <code>A4-5</code>, tính nhẩm $A_{v}$ và $R_{\text{out}}$?</summary><div class="dap">
+<p>Tích $g_{m}R_{6} = 1{,}496 \times 2{,}00 \approx 3{,}0$, nên $A_{v} = \frac{3{,}0}{1 + 3{,}0} = +0{,}750$. Tổng trở ra bằng hai nhánh song song $R_{6} \parallel \frac{1}{g_{m}} = 2000 \parallel 668{,}5 = 501\ \Omega$.</p>
+<p><strong>Từ khóa:</strong> $g_{m}R_{6} \approx 3{,}0$, $A_{v} = 0{,}750$, $R_{\text{out}} = 501\ \Omega$.</p>
+</div></details><details class="hoi"><summary>Khi đồng hồ <code>V</code> trên <code>A4-5</code> chỉ $V_{SQ} = 0{,}559\text{ V}$, tính nhẩm dòng $I_{DQ}$ và điện áp $V_{DSQ}$?</summary><div class="dap">
+<p>Vì đồng hồ <code>V</code> mắc song song $R_{6} = 2{,}00\text{ k}\Omega$, dòng tĩnh qua kênh bằng $I_{DQ} = \frac{0{,}559\text{ V}}{2{,}00\text{ k}\Omega} = 0{,}280\text{ mA}$. Cực máng nối thẳng <code>+12V</code>, nên điện áp máng–nguồn bằng $V_{DSQ} = 12{,}0 - 0{,}559 = 11{,}44\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> $I_{DQ} = V_{SQ}/R_{6}$, $V_{DSQ} = 12{,}0 - V_{SQ} = 11{,}44\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Trên <code>A4-5</code>, đồng hồ <code>V</code> đo điện áp nào (có phải $V_{DS}$ như <code>A4-4</code> không), và khi thử cắt đáy ở $V_{\text{in}} &gt; 1\text{ V}$ dùng ghép kênh nào?</summary><div class="dap">
+<p>Đồng hồ <code>V</code> trên <code>A4-5</code> có chốt <code>+</code> nối cực nguồn <code>S</code> (<code>OUT C</code>) và <code>-</code> nối <code>GND</code>, nên đo trực tiếp <strong>$V_{S} = I_{D}R_{6}$</strong> ($\approx 0{,}559\text{ V}$) chứ không đo $V_{DS}$ như <code>A4-4</code>. Khi thử tăng $V_{\text{in}}$ vượt $1\text{ V}$ để quan sát xén đáy, phải chuyển <code>CH2</code> sang ghép <strong><code>DC</code></strong> để thấy đường tĩnh $+0{,}559\text{ V}$ và đáy sóng bị cắt phẳng tại vạch $0\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> đo $V_{S}$ không phải $V_{DS}$, ghép <code>DC</code> thấy cắt tại $0\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Khi đo tầng CG <code>A4-6</code>, vì sao phải đọc $V_{\text{in}}$ trực tiếp từ <code>CH1</code> tại <code>IN A</code> thay vì lấy giá trị cài trên máy phát?</summary><div class="dap">
+<p>Do $R_{\text{in,CG}} = 135{,}3\ \Omega$ xấp xỉ nội trở $R_{s} = 50\ \Omega$ của máy phát, bộ chia áp chỉ truyền $\frac{135{,}3}{50 + 135{,}3} = 73{,}0\%$ điện áp không tải vào chốt <code>IN A</code>. Nếu lấy theo số cài trên máy phát, hệ số khuếch đại tính được sẽ bị hụt thêm $27\%$.</p>
+<p><strong>Từ khóa:</strong> đọc <code>CH1</code> tại <code>IN A</code>, chia áp $R_{s}$ với $135{,}3\ \Omega$, tránh hụt $27\%$.</p>
+</div></details><details class="hoi"><summary>Khi tăng $V_{\text{in}}$ lên $2\text{–}5\text{ V}$ trên <code>A4-5</code> thấy nửa dưới sóng ra bị cắt phẳng ở $0\text{ V}$, hoặc bật nguồn thấy $I_{D} = 0$: nguyên nhân và cách xử lý?</summary><div class="dap">
+<p>Cắt phẳng đáy ở $0\text{ V}$ xảy ra vì $V_{G} - V_{\text{th}} = 0{,}933\text{ V}$: khi $V_{\text{in}}$ vượt quá ngưỡng này, nửa âm kéo $v_{G} &lt; V_{\text{th}}$ làm <code>BS170</code> tắt dòng và $R_{6}$ kéo <code>OUT C</code> về $0\text{ V}$ — cần giảm biên độ về dải $10\text{–}500\text{ mV}$. Nếu $I_{D} = 0$, kiểm tra lại đồng hồ <code>mA</code> đã cắm đúng cực vào cặp chốt <code>mA</code> chưa và nguồn <code>+12V</code>/<code>GND</code> đã nối chưa.</p>
+<p><strong>Từ khóa:</strong> $V_{\text{in}} &gt; 0{,}933\text{ V}$ tắt dòng nửa âm, cặp chốt <code>mA</code> nối tiếp.</p>
+</div></details><details class="hoi"><summary>Băng thông tần cao của tầng CD <code>A4-5</code> lớn hơn hay nhỏ hơn tầng CS <code>A4-4</code>, và xếp hạng 3 sơ đồ theo tốc độ cao tần thế nào?</summary><div class="dap">
+<p>Tầng CD có băng thông lớn hơn hẳn tầng CS. Ở CS đảo pha (<code>A4-4</code>), $C_{gd}$ bị nhân $(1 + |A_{v}|) \approx 13{,}9$ lần do hiệu ứng Miller; ở CD (<code>A4-5</code>), cực máng nối đất AC nên $C_{gd}$ không bị nhân, còn $C_{gs}$ giữa <code>G</code> và <code>S</code> cùng pha chỉ còn $C_{gs}(1 - A_{v}) \approx 0{,}25\,C_{gs}$. Thứ tự băng thông cao tần từ rộng đến hẹp là CG (<code>A4-6</code>), rồi CD (<code>A4-5</code>), rồi CS (<code>A4-4</code>).</p>
+<p><strong>Từ khóa:</strong> không nhân Miller, bootstrap $C_{gs}(1 - A_{v})$, thứ tự CG &gt; CD &gt; CS.</p>
+</div></details><details class="hoi"><summary>Nhìn mặt phẳng có chữ <code>BS170</code> với ba chân hướng xuống dưới, thứ tự chân từ trái sang phải là gì và lưu ý an toàn ra sao?</summary><div class="dap">
+<p>Theo datasheet onsemi <code>BS170</code>, nhìn thẳng vào mặt vát phẳng vỏ TO-92, ba chân từ trái sang phải là <strong><code>D – G – S</code></strong> (cực cổng <code>G</code> ở chân giữa), khác hoàn toàn với <code>D – S – G</code> của <code>2SK30A</code>. Các giới hạn tuyệt đối gồm $V_{DSS} = 60\text{ V}$, $I_{D} = 500\text{ mA}$, $V_{GSS} = \pm 20\text{ V}$; phải chạm tay xuống <code>GND</code> xả tĩnh điện trước khi thao tác vì lớp ôxit cổng mỏng dễ bị phóng tĩnh điện ESD đánh thủng.</p>
+<p><strong>Từ khóa:</strong> <code>D – G – S</code> (<code>G</code> ở giữa), $V_{GSS} = \pm 20\text{ V}$, phòng ESD.</p>
+</div></details><details class="hoi"><summary>Vì sao tầng CD <code>A4-5</code> không cần biến trở chỉnh điểm tĩnh $Q$ như <code>A4-4</code>, và ở chế độ DC nó có bao giờ rơi vào vùng ohmic không?</summary><div class="dap">
+<p>Trên <code>A4-5</code>, cực máng <code>D</code> nối thẳng lên $+12\text{ V}$ còn cực cổng giữ ở $V_{G} = +2{,}93\text{ V}$, nên luôn thỏa $V_{GD} &lt; 0 &lt; V_{\text{th}}$ ($V_{DS} = 11{,}44\text{ V} \gg V_{GS} - V_{\text{th}}$). Nhờ vậy <code>BS170</code> luôn nằm sâu trong vùng bão hòa mà không cần biến trở máng, đồng thời $R_{6} = 2\text{ k}\Omega$ tự ổn định dòng tĩnh trước độ tán xạ $V_{\text{th}}$.</p>
+<p><strong>Từ khóa:</strong> <code>D</code> nối <code>+12V</code>, luôn thỏa $V_{DS} &gt; V_{GS} - V_{\text{th}}$, tự ổn định bởi $R_{6}$.</p>
+</div></details><details class="hoi"><summary>Nếu nối trực tiếp ngõ ra <code>OUT C</code> của tầng CS <code>A4-4</code> ($R_{\text{out}} = 3{,}44\text{ k}\Omega$) vào tải $1\text{ k}\Omega$ so với chèn tầng đệm <code>A4-5</code> ở giữa thì biên độ trên tải thay đổi thế nào?</summary><div class="dap">
+<p>Nối trực tiếp tải $1\text{ k}\Omega$ vào <code>A4-4</code> ($R_{\text{out}} = 3{,}44\text{ k}\Omega$) khiến cầu chia áp chỉ truyền hơn $22\%$ biên độ ra tải (độ lợi sụt mạnh từ $12{,}86$ xuống dưới $3$). Khi chèn tầng đệm <code>A4-5</code> ($R_{\text{in}} = 166{,}2\text{ k}\Omega$, $A_{v} = 0{,}750$, $R_{\text{out}} = 501\ \Omega$) ở giữa, tầng CS gần như không bị tải và biên độ tới tải $1\text{ k}\Omega$ tăng lên hơn gấp đôi.</p>
+<p><strong>Từ khóa:</strong> hiệu ứng tải $R_{\text{out}} = 3{,}44\text{ k}\Omega$, đệm <code>A4-5</code> tăng biên độ tải gấp đôi.</p>
+</div></details><details class="hoi"><summary>Khi đưa sóng sin biên độ lớn $5\text{ V}$ vào <code>A4-5</code>, vì sao nửa sóng âm bị cắt phẳng ở $0\text{ V}$ mà nửa sóng dương không bị cắt ở $+12\text{ V}$?</summary><div class="dap">
+<p>Ở nửa sóng dương, $v_{G}$ tăng từ $2{,}93\text{ V}$ lên gần $+8\text{ V}$ chỉ đẩy $V_{S}$ lên khoảng $5\text{–}6\text{ V}$, vẫn thấp hơn nhiều so với thanh nguồn $+12\text{ V}$ nên đỉnh dương không bị xén. Ngược lại ở nửa sóng âm, ngay khi $V_{\text{in}}$ vượt quá $V_{G} - V_{\text{th}} = 0{,}933\text{ V}$, <code>BS170</code> tắt dẫn hoàn toàn và $R_{6}$ kéo đáy sóng nằm bệt ở $0\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> đỉnh dương còn dưới $+12\text{ V}$, nửa âm tắt dòng tại $V_{G} - V_{\text{th}} = 0{,}933\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Ở tầng CG <code>A4-6</code> khi đo $V_{\text{in}} = 5{,}0\text{ V}$ (<code>Bảng A4-B10</code>), cực máng <code>OUT C</code> tụt xuống tới $-4{,}15\text{ V}$ — tại sao diode thân <code>S</code> $\to$ <code>D</code> của <code>BS170</code> vẫn không dẫn thuận?</summary><div class="dap">
+<p>Tại khoảnh khắc đó, cực nguồn <code>S</code> đang ở đáy âm của sóng vào ($v_{S} \approx -5{,}0\text{ V}$), tức âm hơn cả điện thế cực máng $v_{D} = -4{,}15\text{ V}$ ($v_{DS} &gt; 0$). Do đó tiếp giáp thân <code>p</code> (nối cực <code>S</code>) – máng <code>n+</code> (<code>D</code>) vẫn phân cực ngược hoàn toàn và không kẹp đáy sóng âm.</p>
+<p><strong>Từ khóa:</strong> $v_{S} = -5{,}0\text{ V} &lt; v_{D} = -4{,}15\text{ V}$, $v_{DS} &gt; 0$, diode thân vẫn khóa.</p>
+</div></details><h2>5. Lỗi hay gặp khi trả lời</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nói sai</th>
+<th>Nói đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Mạch lặp cực nguồn CD phải có $A_{v} \approx 0{,}99$ như mạch CC của BJT"</td>
+<td>Vì $g_{m}$ của MOSFET nhỏ ($1{,}496\text{ mS}$ ở $0{,}280\text{ mA}$), $A_{v} \approx 0{,}750$ (dải $0{,}70\text{–}0{,}85$ tùy mẫu) là chuẩn xác</td>
+</tr>
+<tr>
+<td>"Đồng hồ <code>V</code> trên <code>A4-5</code> đo điện áp $V_{DS}$ giống <code>A4-4</code>"</td>
+<td>Chốt <code>V</code> trên <code>A4-5</code> nối giữa <code>S</code> và <code>GND</code> nên đo $V_{S} = I_{D}R_{6}$; còn $V_{DS} = 12 - V_{S}$</td>
+</tr>
+<tr>
+<td>"Mọi tầng dùng MOSFET đều có tổng trở vào lớn"</td>
+<td>CS và CD đưa tín hiệu vào <code>G</code> mới có $R_{\text{in}}$ lớn; tầng CG đưa vào <code>S</code> nên $R_{\text{in}}$ nhỏ ($135{,}3\ \Omega$)</td>
+</tr>
+<tr>
+<td>"Sơ đồ CG và CD đều đảo pha $180^{\circ}$"</td>
+<td>Chỉ CS đảo pha $180^{\circ}$; cả CD và CG đều không đảo pha ($0^{\circ}$)</td>
+</tr>
+<tr>
+<td>"Tầng CD có $A_{v} &lt; 1$ nên không khuếch đại gì cả"</td>
+<td>Tầng CD khuếch đại dòng điện và công suất nhờ chuyển $R_{\text{in}} = 166{,}2\text{ k}\Omega$ xuống $R_{\text{out}} = 501\ \Omega$</td>
+</tr>
+</tbody>
+</table></div></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

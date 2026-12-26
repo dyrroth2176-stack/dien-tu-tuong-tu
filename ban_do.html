@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bàn đo · Thực tập Điện tử tương tự</title>
+<link rel="stylesheet" href="tai_nguyen/ban_do.css?v=20261226154617">
+</head>
+<body data-chu-de="sang">
+<header class="bd-dau">
+  <a class="bd-ve" href="index.html" title="Về trang chính">‹</a>
+  <h1 id="bd-ten">Bàn đo</h1>
+  <span id="bd-canh" class="bd-canh" role="status"></span>
+  <span class="bd-goi-y">Bấm chốt thứ nhất rồi chốt thứ hai để nối dây · bấm vào dây để gỡ · Esc để hủy</span>
+  <label class="bd-chu-de">Màu <select id="chu-de">
+    <option value="sang">Phòng lab</option><option value="toi">Tối</option>
+    <option value="xanh">Xanh</option><option value="tuong-phan">Tương phản cao</option>
+  </select></label>
+  <button type="button" id="bd-go">Gỡ hết dây</button>
+  <button type="button" id="bd-tm">⤢ Toàn màn hình</button>
+</header>
+<main class="ban" id="ban">
+  <section class="cot-trai">
+    <div class="hang-dong-ho" id="dong-ho"></div>
+    <div class="khu-bo" id="khu-bo"><div class="bo" id="bo"></div></div>
+    <div class="hang-phat" id="may-phat"></div>
+  </section>
+  <section class="cot-phai">
+    <div class="osc" id="osc-khoi">
+      <div class="osc-tren" id="osc-tren"></div>
+      <div class="osc-giua">
+        <div class="man" id="man"><canvas id="osc"></canvas></div>
+        <aside class="osc-ben" id="osc-ben"></aside>
+      </div>
+      <div class="osc-nut" id="osc-nut"></div>
+    </div>
+    <div class="nguon" id="nguon"></div>
+  </section>
+  <svg class="day" id="day" aria-hidden="true"></svg>
+  <div class="phu-toi" id="phu-toi" hidden></div>
+</main>
+<script src="tai_nguyen/ban_do_loi.js?v=20261226154617"></script>
+<script src="tai_nguyen/ban_do.js?v=20261226154617"></script>
+<script src="tai_nguyen/chi_dan.js?v=20261226154617"></script>
+<script type="module" src="tai_nguyen/ban_do_3d.js?v=20261226154617"></script>
+</body></html>

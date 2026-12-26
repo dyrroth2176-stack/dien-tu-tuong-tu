@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datasheet linh kiện — Bài 7: Các mạch phát dao động dạng sin</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>Datasheet linh kiện — Bài 7: Các mạch phát dao động dạng sin</h1>
+<blockquote>
+<p>Tổng hợp linh kiện bán dẫn và vi mạch trên bo thực hành <code>AE-107</code>.</p>
+</blockquote>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu trên bo</th>
+<th>Mảng mạch</th>
+<th>Mã linh kiện</th>
+<th>Loại &amp; vai trò</th>
+<th>Thẻ thông số</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code></td>
+<td><code>A7-1</code></td>
+<td><code>C1815</code> (<code>2SC1815</code>)</td>
+<td>Transistor BJT loại NPN âm tần — phần tử khuếch đại tích cực trong mạch dao động LC ghép biến áp Armstrong</td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a></td>
+</tr>
+<tr>
+<td><code>T1</code></td>
+<td><code>A7-2</code></td>
+<td><code>C535</code> (<code>2SC535</code>)</td>
+<td>Transistor BJT loại NPN cao tần VHF ($f_{T} \approx 940\text{ MHz}$, $C_{ob} \approx 0{,}9\text{ pF}$) — mạch dao động cao tần LC ba điểm điện dung Colpitts</td>
+<td><a href="../../Linh%20kien/2SC535.html" class="wiki" data-id="Linh kien/2SC535">2SC535</a></td>
+</tr>
+<tr>
+<td><code>T1</code></td>
+<td><code>A7-3</code></td>
+<td><code>C1815</code> (<code>2SC1815</code>)</td>
+<td>Transistor BJT loại NPN âm tần — duy trì dao động trong mạch phát sóng ổn định tần số bằng thạch anh $4\text{ MHz}$</td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a></td>
+</tr>
+<tr>
+<td><code>T1</code>, <code>T2</code></td>
+<td><code>A7-4</code></td>
+<td><code>C1815</code> (<code>2SC1815</code>)</td>
+<td>Cặp transistor BJT loại NPN âm tần — bộ khuếch đại 2 tầng CE đồng pha trong mạch dao động RC cầu Wien</td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a></td>
+</tr>
+<tr>
+<td><code>T1</code></td>
+<td><code>A7-5</code></td>
+<td><code>C1815</code> (<code>2SC1815</code>)</td>
+<td>Transistor BJT loại NPN âm tần — khuếch đại đảo pha $180^{\circ}$ kết hợp 3 mắt dịch pha CR ($180^{\circ}$)</td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Ghi chú linh kiện cộng hưởng thụ động trên <code>A7-3</code>:</strong> Ký hiệu <code>XT</code> (<code>4MHz</code>) trên mảng <code>A7-3</code> là <strong>bộ cộng hưởng thạch anh áp điện $4\text{ MHz}$</strong> (không phải linh kiện bán dẫn). Vai trò và đặc tính trở kháng gần tần số cộng hưởng nối tiếp của <code>XT</code> được trình bày trong mục <a href="../../Khai%20niem/Thach_anh.html" class="wiki" data-id="Khai niem/Thach_anh">Thạch anh</a>.</p>
+</blockquote>
+<h2>Lưu ý nhận diện chân và giới hạn an toàn</h2>
+<ul>
+<li><strong>Thứ tự chân chuẩn Nhật Bản (<code>E – C – B</code>):</strong> Cả <code>2SC1815</code> và <code>2SC535</code> đều đóng vỏ TO-92 có thứ tự chân giống nhau: nhìn thẳng vào mặt vát phẳng in chữ (<code>C1815</code> hoặc <code>C535</code>), ba chân hướng xuống dưới, từ trái sang phải là <strong>Emitter (<code>E</code>) – Collector (<code>C</code>) – Base (<code>B</code>)</strong>.</li>
+<li><strong>GIỚI HẠN DÒNG VÀ CÔNG SUẤT CỦA <code>2SC535</code> (<code>A7-2</code>):</strong> Transistor cao tần <code>2SC535</code> có điện tích tiếp giáp nhỏ để giữ $C_{ob} \approx 0{,}9\text{ pF}$, nên dòng cực thu liên tục cực đại chỉ là <strong>$I_{C,\max} = 20\text{ mA}$</strong> ($P_{C,\max} = 100\text{ mW}$, $V_{CEO} = 20\text{ V}$), thấp hơn nhiều so với <code>2SC1815</code> ($150\text{ mA}$, $400\text{ mW}$, $50\text{ V}$). Khi chỉnh biến trở phân cực <code>P1 = 50 kΩ</code> trên <code>A7-2</code>, chỉ vặn tới điểm làm việc quy định ($I_{C} \approx 6\text{–}7\text{ mA}$) và tránh nối tắt đường tải cuộn cảm $L_{1}$ làm tăng vọt dòng tĩnh.</li>
+<li><strong>Nguồn nuôi và đo kiểm cao tần:</strong> Tất cả các mảng <code>A7-1</code>–<code>A7-5</code> đều dùng nguồn đơn $+12\text{ V}$ và <code>GND</code>. Khi đo <code>A7-2</code> và <code>A7-3</code> ở tần số $\text{MHz}$, nên đặt que đo dao động ký ở nấc <code>1:10</code> để giảm điện dung tải ký sinh làm lệch tần số dao động hoặc tắt dao động.</li>
+</ul></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

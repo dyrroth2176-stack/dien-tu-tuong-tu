@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A3-1 · Khuếch đại nhiều tầng ghép RC</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A3-1</div><h1>A3-1 · Khuếch đại nhiều tầng ghép RC</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b3/A3-1/ly_thuyet">A3-1 · Khuếch đại nhiều tầng ghép RC</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-3-1">Câu 1-Bài 3</h4>
+<blockquote>
+<p><strong>Câu 1-Bài 3:</strong><br>
+a) Phần thực hành: Đo hệ số khuếch đại của các tầng khuếch đại và cả bộ khuếch đại trong sơ đồ hình A3-1. Nhận xét kết quả đo trong trường hợp bộ khuếch đại có sử dụng tầng đệm dùng transistor T3 và không sử dụng tầng đệm dùng transistor T3.<br>
+b) Trình bày các cách nối tầng trong tầng khuếch đại. Nêu ưu, nhược điểm của từng cách.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp nguồn $+12\text{ V}$ cho mảng <code>A3-1</code>; đặt máy phát sóng sin $f = 1\text{ kHz}$, biên độ nhỏ ($\pm 10\text{ mV}$, giảm thêm ở bước 2 tầng nếu sóng ra bị cắt đỉnh); đặt cả <code>CH1</code> và <code>CH2</code> ở chế độ ghép <code>AC</code>.</li>
+<li>Để hở chốt <code>A</code>, cấp tín hiệu vào <code>IN</code>, đo $V_{\text{in}}$ (<code>IN</code>) và $V_{\text{out}1}$ (<code>A</code>) để tính $A_{1} = V_{\text{out}1}/V_{\text{in}}$.</li>
+<li>Tháo dây ở <code>IN</code>, cấp tín hiệu vào <code>B</code>, đo $V_{\text{in}2}$ (<code>B</code>) và $V_{\text{out}2}$ (<code>OUT C</code>) để tính $A_{2}$; tính $A_{\text{tính toán}} = A_{1} \times A_{2}$.</li>
+<li>Nối <code>A–B</code>, cấp tín hiệu vào <code>IN</code>, đo <code>OUT C</code> để tính $A_{\text{đo 1}}$ và $\Delta A_{1} = \frac{A_{\text{tính toán}} - A_{\text{đo 1}}}{A_{\text{tính toán}}} \times 100\%$.</li>
+<li>Tháo <code>A–B</code>, nối <code>A–E</code> và <code>F–B</code>, đo lại tại <code>IN</code> và <code>OUT C</code> để tính $A_{\text{đo 2}}$ và $\Delta A_{2}$; nhận xét $A_{\text{đo 2}} &gt; A_{\text{đo 1}}$ ($\Delta A_{2} &lt; \Delta A_{1}$) do <code>T3</code> phối hợp trở kháng giữa <code>T1</code> và <code>T2</code>.</li>
+</ol>
+</li>
+<li><strong>b) Các cách nối tầng, ưu và nhược điểm:</strong> Trình bày đủ 7 phương pháp theo mục <code>1.1–1.7</code> của bài học (chi tiết đối chiếu trong bảng <a href="../../Khai%20niem/Ghep_tang.html" class="wiki" data-id="Khai niem/Ghep_tang">Ghép tầng</a>):<ol>
+<li><strong>Ghép trực tiếp:</strong> Đơn giản, truyền được cả DC đến tần số cao, dễ tích hợp trên IC; nhược điểm là điểm tĩnh $Q$ tầng sau phụ thuộc chặt vào điện thế collector tầng trước và trôi nhiệt cộng dồn.</li>
+<li><strong>Ghép điện trở chia áp:</strong> Truyền được DC đồng thời dịch mức điện thế; nhược điểm là suy hao biên độ tín hiệu trên cầu trở, tốn diện tích trên IC và giảm băng thông cao tần do điện dung vào tầng sau.</li>
+<li><strong>Ghép dùng diode Zener (hoặc chuỗi diode thuận/transistor dịch mức):</strong> Dịch mức DC cố định mà gần như không suy hao AC vì <a href="../../Khai%20niem/Dien_tro_dong.html" class="wiki" data-id="Khai niem/Dien_tro_dong">điện trở động</a> $r_{z}$ nhỏ; nhược điểm là tốn chi phí, phát sinh nhiễu Zener và cần duy trì dòng tĩnh $\ge 1\text{ mA}$.</li>
+<li><strong>Ghép RC (tụ điện – điện trở, mảng <code>A3-1</code>):</strong> Điểm làm việc DC từng tầng hoàn toàn độc lập, rẻ và thông dụng trong mạch rời rạc; nhược điểm là không truyền được DC hay tần số thấp dưới $f_{L}$, gây dịch pha và khó tích hợp tụ lớn vào vi mạch.</li>
+<li><strong>Ghép biến áp:</strong> Cách ly điện hoàn toàn và phối hợp trở kháng tốt theo tỷ số vòng dây; nhược điểm là cồng kềnh, nặng, đắt, dải tần hẹp, không truyền được DC và không tích hợp được lên IC.</li>
+<li><strong>Ghép transistor bù (NPN xen PNP):</strong> Dịch mức điện áp trong dải rộng với cực tính linh hoạt và bảo toàn độ lợi cao, hay dùng cùng tầng vi sai trong KĐTT; nhược điểm là đòi hỏi cặp transistor bù khớp thông số.</li>
+<li><strong>Ghép điện quang (<a href="../../Khai%20niem/Ghep_quang.html" class="wiki" data-id="Khai niem/Ghep_quang">ghép quang</a>):</strong> Cách ly điện áp cao (tới vài $\text{kV}$), truyền được từ DC đến tần số cao (tốt hơn biến áp); nhược điểm là đặc tuyến truyền đạt phi tuyến nên chủ yếu dùng cho tín hiệu số hoặc mạch có bù đẩy–kéo.</li>
+</ol>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tầng lặp emitter <code>T3</code> có hệ số khuếch đại điện áp nhỏ hơn $1$ ($A_{v3} \approx 0{,}98\text{–}0{,}99$), tại sao chèn thêm <code>T3</code> lại làm hệ số khuếch đại toàn mạch tăng lên?</strong><ul>
+<li>Mục đích của <code>T3</code> là cách ly trở kháng chứ không phải khuếch đại thêm điện áp. Khi nối thẳng <code>A–B</code>, tải $Z_{\text{in},2}$ kéo sụt điện áp ngay tại đầu ra $R_{3} = 1\text{ k}\Omega$ của tầng 1; chèn <code>T3</code> đổi tải mà <code>T1</code> nhìn thấy thành $R_{\text{in},3} \approx 11\text{–}12\text{ k}\Omega \gg R_{3}$ để bảo toàn gần trọn biên độ của tầng 1, đồng thời dùng nội trở ra nhỏ ($\approx 6{,}3\text{ }\Omega$) cấp đủ dòng cho tầng 2.</li>
+<li><em>Từ khóa cần nói:</em> phối hợp trở kháng, trở vào lớn, trở ra nhỏ, giảm hiệu ứng tải trên $R_{3}$.</li>
+</ul>
+</li>
+<li><strong>Tại sao trên bo <code>A3-1</code>, tụ thoát emitter của <code>T1</code> là $C_{2} = 22\text{ }\mu\text{F}$ nhưng tụ thoát của <code>T2</code> chỉ là $C_{7} = 0{,}1\text{ }\mu\text{F}$?</strong><ul>
+<li>Ở tần số đo $1\text{ kHz}$, $X_{C7} \approx 1{,}59\text{ k}\Omega \gg R_{11} = 120\text{ }\Omega$, nên <code>T2</code> cố ý giữ lại hồi tiếp âm qua $R_{11}$ nhằm khống chế $A_{2} \approx 8{,}0$ lần (giúp $A_{\text{tổng}} \approx 824$ không đẩy <code>T2</code> vào bão hòa quá sớm với tín hiệu vào hàng $\text{mV}$). Chỉ khi tăng tần số lên trên $13{,}3\text{ kHz}$, $C_{7}$ mới bắt đầu nối tắt $R_{11}$, làm $|Z_{\text{in},2}|$ giảm mạnh và thể hiện rõ rệt vai trò cứu độ lợi của đệm <code>T3</code>.</li>
+<li><em>Từ khóa cần nói:</em> dung kháng $X_{C7} \approx 1{,}59\text{ k}\Omega$, hồi tiếp âm qua $R_{11}$, tránh bão hòa ở $1\text{ kHz}$, phụ thuộc tần số.</li>
+</ul>
+</li>
+<li><strong>Tín hiệu ra tại <code>OUT C</code> cùng pha hay ngược pha với tín hiệu vào tại <code>IN</code>? Khi chèn thêm <code>T3</code> thì quan hệ pha có đổi không?</strong><ul>
+<li>Ở dải tần giữa, <code>OUT C</code> <strong>cùng pha</strong> với <code>IN</code> vì tín hiệu đi qua hai tầng CE đảo pha liên tiếp ($180^{\circ} + 180^{\circ} = 360^{\circ} \equiv 0^{\circ}$). Chèn thêm tầng đệm CC <code>T3</code> không làm đổi quan hệ pha vì mạch lặp emitter luôn cho tín hiệu ra cùng pha ($0^{\circ}$) với tín hiệu vào.</li>
+<li><em>Từ khóa cần nói:</em> hai tầng CE đảo pha kép, tổng dịch pha $360^{\circ}$, tầng CC không đảo pha.</li>
+</ul>
+</li>
+<li><strong>Điện trở $R_{12} = 100\text{ }\Omega$ và tụ $C_{8} = 100\text{ }\mu\text{F}$ ở góc trên mảng <code>A3-1</code> có tác dụng gì nếu nguồn $+12\text{ V}$ đã ổn áp sẵn?</strong><ul>
+<li>Trong mạch nhiều tầng có độ lợi tổng lớn ($\sim 10^{3}$ lần), nội trở nhỏ của dây nguồn chung có thể truyền ngược xung dòng lớn từ tầng cuối <code>T2</code> quay về tầng đầu <code>T1</code> tạo hồi tiếp dương gây tự kích dao động tần số thấp. Mắt lọc $R_{12}$–$C_{8}$ ($f_{c} \approx 15{,}9\text{ Hz}$) tạo đường ngắn mạch xuống <code>GND</code> cho mọi gợn xoay chiều trên thanh nguồn nội.</li>
+<li><em>Từ khóa cần nói:</em> lọc khử ghép nguồn (decoupling), tránh hồi tiếp qua nội trở nguồn, chống tự kích.</li>
+</ul>
+</li>
+<li><strong>Chốt <code>G–H</code> và tụ $C_{5} = 330\text{ pF}$ nối vào đâu trên sơ đồ, và làm thay đổi đáp ứng tần số như thế nào nếu cắm dây nối <code>G–H</code>?</strong><ul>
+<li>Chốt <code>G</code> nối trực tiếp với base <code>T3</code> và chốt <code>H</code> nối qua $C_{5} = 330\text{ pF}$ tới collector <code>T2</code>. Khi cắm dây <code>G–H</code> cùng với cấu hình đệm <code>A–E, F–B</code>, tụ $C_{5}$ nối phản hồi âm cao tần từ collector <code>T2</code> về base <code>T3</code> (tương đương nhân điện dung kiểu Miller lên hàng chục $\text{nF}$ tải vào nút <code>A</code>), làm giảm mạnh độ lợi ở tần số cao ($&gt; 30\text{ kHz}$) và chống tự kích cao tần.</li>
+<li><em>Từ khóa cần nói:</em> hồi tiếp âm dung kháng, hiệu ứng Miller, hạ tần số cắt trên $f_{H}$, ổn định cao tần.</li>
+</ul>
+</li>
+<li><strong>Vì sao trong lý thuyết ghi $A_{\text{tổng}}(\text{dB}) = A_{1}(\text{dB}) + A_{2}(\text{dB})$, nhưng khi lấy $20\log_{10}(A_{1}) + 20\log_{10}(A_{2})$ từ bước <code>1.1</code> và <code>1.2</code> lại lớn hơn $20\log_{10}(A_{\text{đo 1}})$?</strong><ul>
+<li>Công thức cộng <a href="../../Khai%20niem/Decibel.html" class="wiki" data-id="Khai niem/Decibel">decibel</a> chỉ đúng khi mỗi $A_{k}$ là độ lợi <strong>có tính đầy đủ tải của tầng kế tiếp</strong> ($A_{1,\text{có tải}}$). Giá trị $A_{1}$ ở bước <code>1.1</code> được đo khi để hở chốt <code>A</code> (không tải), nên tổng dB hai tầng hở tải luôn lớn hơn giá trị thực ghép tầng đúng một lượng suy hao tải $-20\log_{10}\frac{R_{\text{in},2}}{R_{3} + R_{\text{in},2}}$.</li>
+<li><em>Từ khóa cần nói:</em> độ lợi có tải vs hở tải, hiệu ứng tải giữa các tầng, cộng dB của độ lợi có tải.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

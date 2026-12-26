@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A8-5 · Lab · Mạch tạo xung răng cưa</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="8/A8-5"><h1>A8-5 · Lab · Mạch tạo xung răng cưa</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#8/A8-5">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-108 · mảng <code>A8-5</code> · Câu đề cương: Câu 3-Bài 8</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A8-5_ly_thuyet.html" class="wiki" data-id="bai/8/A8-5_ly_thuyet">Lý thuyết A8-5</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A8-5_bo.png" target="_blank"><img src="hinh/A8-5_bo.png" alt="Mảng mạch A8-5 trên bo thực nghiệm"></a><figcaption>Mảng mạch A8-5 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC $+12\text{ V}$, đồng hồ vạn năng số, máy phát tín hiệu, dao động ký hai kênh, dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Kiểm tra đúng cực $+12\text{ V}$ và <code>GND</code> của mảng <code>A8-5</code>. Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Vặn sẵn <code>P1</code> về gần phía thế base <code>T2</code> cao (quanh $+11\text{ V}$, dòng nạp nhỏ) trước khi cấp xung điều khiển.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất nguồn, máy phát và mass hai que đo dao động ký nối chung chốt <code>GND</code> của mảng <code>A8-5</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> đặt chế độ ghép <code>DC</code>; khi chưa nối tín hiệu, đặt vệt hai kênh trùng vạch giữa màn ($0\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hệ số que đo cài trên máy khớp với que đang dùng ($1{:}1$ hoặc $1{:}10$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát (chưa nối vào <code>IN</code>): xung vuông, $f = 1\text{ kHz}$, biên độ $5{,}0\text{ V}$ (mức $0\text{–}5\text{ V}$ hoặc $\pm 2{,}5\text{ V}$).</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Kiểm tra nguồn dòng <code>T2</code> và khóa xả <code>T1</code> (mục 5 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Để hở <code>IN</code>, cấp nguồn $+12\text{ V}$ và <code>GND</code> cho <code>A8-5</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Dùng đồng hồ số đo điện thế base <code>T2</code> (<code>A1015</code>) và sụt áp $V_{R5}$ trên $R_{5} = 1{,}5\text{ k}\Omega$ khi xoay <code>P1</code> qua hai đầu hành trình, tính $I_{E2} = V_{R5}/R_{5}$. Phải thấy $V_{B2}$ trong dải $5{,}71\text{–}11{,}43\text{ V}$ và dòng cực đại đạt khoảng $3{,}64\text{ mA}$ (không tới $5\text{–}6\text{ mA}$ như tài liệu ghi); ghi mức ngắt vào hàng 3 Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Kiểm tra điện thế collector <code>T1</code> (<code>OUT</code>) khi vẫn để hở <code>IN</code> và chỉnh <code>P1</code> quanh mức dòng nhỏ: phải thấy $V_{\text{OUT}} \approx 0{,}20\text{ V}$ (<code>T1</code> dẫn bão hòa nhờ thiên áp qua $R_{2}$).</li>
+</ul>
+<h3>2.2 Quan sát răng cưa tuyến tính và đoạn dốc bão hòa theo thang thời gian (mục 5 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; nối máy phát xung vuông $1\text{ kHz}$, $0\text{–}5\text{ V}$ vào <code>IN</code> và <code>CH1</code>; nối <code>OUT</code> vào <code>CH2</code> (ghép <code>DC</code>, $5\text{ V/div}$, thang ngang $0{,}2\text{ ms/div}$), bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tinh chỉnh <code>P1</code> gần đầu thế $V_{B2}$ cao ($V_{B2} \approx 11{,}06\text{ V}$, $V_{R5} \approx 0{,}240\text{ V}$, $I_{0} \approx 160\ \mu\text{A}$), ghi hàng 1 Bảng 1 và Bảng 2; phải thấy <code>OUT</code> tăng thẳng tuyến tính từ $0{,}20\text{ V}$ tới $8{,}20\text{ V}$ suốt $500\ \mu\text{s}$ rồi xả dốc đứng về $0{,}20\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Xoay dần <code>P1</code> về phía giảm $V_{B2}$ tới cực tiểu ($V_{B2} \approx 5{,}71\text{ V}$, dòng cực đại $3{,}64\text{ mA}$), ghi hàng 2 Bảng 1 và Bảng 2; ở thang <strong><code>0,2 ms/div</code></strong>, phải thấy sóng <code>OUT</code> cắt đỉnh phẳng ngang ở $+6{,}31\text{ V}$ gần như hình vuông.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Chuyển <code>CH2</code> sang $2\text{ V/div}$ và <strong>phóng to thang thời gian từ <code>0,2 ms/div</code> xuống <code>10 µs/div</code></strong> ngay tại sườn lên của <code>OUT</code>: phải thấy rõ đoạn tăng dốc tuyến tính $0{,}364\text{ V}/\mu\text{s}$ chỉ kéo dài <strong><code>16,8 µs</code></strong> (<code>1,68</code> ô ngang) trước khi chuyển sang đoạn nằm ngang phẳng đỉnh do <code>T2</code> bão hòa.</li>
+</ul>
+<p><img alt="Dạng sóng tính toán cho mạch A8-5" src="hinh/A8-5_dang_song.svg" /></p>
+<p><em>Dạng sóng tính toán cho mảng <code>A8-5</code> ($1\text{ kHz}$, $0\text{–}5\text{ V}$): (a) dòng cực đại $3{,}64\text{ mA}$ trên thang $0{,}5\text{ ms/div}$; (b) phóng to $50\ \mu\text{s}$ đầu thấy điểm bão hòa $16{,}8\ \mu\text{s}$, $6{,}31\text{ V}$; (c) chế độ tuyến tính $160\ \mu\text{A}$; (d) dải dòng $I_{0}$ và trần $V_{C,\max}$ theo <code>P1</code>.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 ($V_{CC} = 12{,}0\text{ V}$, $\beta = 200$, $C_{1} = 10\text{ nF}$, $R_{5} = 1{,}5\text{ k}\Omega$, xung <code>IN</code> $1\text{ kHz}$ mức $0\text{–}5\text{ V}$). Bảng 2 đổi độ dốc $I_{0}/C_{1}$ sang $\text{V}/\mu\text{s}$.</p>
+<p><strong>Bảng 1 — Điện áp tĩnh và các thông số theo vị trí <code>P1</code></strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Chế độ chỉnh <code>P1</code></th>
+<th>$V_{B2}$ dự đoán (V)</th>
+<th>Số đo $V_{B2}$ (V)</th>
+<th>$V_{R5}$ dự đoán (V)</th>
+<th>Số đo $V_{R5}$ (V)</th>
+<th>$I_{0}$ dự đoán (mA)</th>
+<th>Số đo $I_{0}$ (mA)</th>
+<th>Đỉnh <code>OUT</code> dự đoán (V)</th>
+<th>Số đo đỉnh (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tuyến tính trọn $500\ \mu\text{s}$</td>
+<td>11,06</td>
+<td></td>
+<td>0,240</td>
+<td></td>
+<td>0,160</td>
+<td></td>
+<td>8,20</td>
+<td></td>
+</tr>
+<tr>
+<td>Dòng cực đại (phẳng đỉnh)</td>
+<td>5,71</td>
+<td></td>
+<td>5,49</td>
+<td></td>
+<td>3,64</td>
+<td></td>
+<td>6,31</td>
+<td></td>
+</tr>
+<tr>
+<td>Ngắt nguồn dòng (<code>T2</code> tắt)</td>
+<td>11,43</td>
+<td></td>
+<td>0,00</td>
+<td></td>
+<td>0,00</td>
+<td></td>
+<td>0,20</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2 — Thời gian dốc và độ dốc sườn lên trên <code>OUT</code> ($C_{1} = 10\text{ nF}$, $1\text{ kHz}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Chế độ hoạt động</th>
+<th>$t_{\text{dốc}}$ dự đoán (µs)</th>
+<th>Số đo $t_{\text{dốc}}$ (µs)</th>
+<th>Độ dốc dự đoán (V/µs)</th>
+<th>Số đo độ dốc (V/µs)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tuyến tính ($I_{0} = 160\ \mu\text{A}$)</td>
+<td>500</td>
+<td></td>
+<td>0,0160</td>
+<td></td>
+</tr>
+<tr>
+<td>Dòng cực đại ($I_{0} = 3{,}64\text{ mA}$)</td>
+<td>16,8</td>
+<td></td>
+<td>0,364</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng điều khiển <code>IN</code></td>
+<td><code>CH1</code>, <code>DC</code></td>
+<td>$2\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Mức $0\text{–}5{,}0\text{ V}$ từ $0$ lên $+2{,}50$ ô; $1$ chu kỳ $1{,}00\text{ ms}$ chiếm $5{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Răng cưa tuyến tính (<code>160 µA</code>)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Đáy $0{,}20\text{ V}$ ở $+0{,}04$ ô, đỉnh $8{,}20\text{ V}$ ở $+1{,}64$ ô; đoạn dốc $500\ \mu\text{s}$ chiếm $2{,}50$ ô ngang</td>
+</tr>
+<tr>
+<td>Toàn cảnh dòng cao (<code>3,64 mA</code>)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$2\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Đáy $+0{,}10$ ô, trần $+3{,}16$ ô ($6{,}31\text{ V}$); đoạn dốc chỉ $0{,}084$ ô, đoạn phẳng tới $2{,}42$ ô</td>
+</tr>
+<tr>
+<td>Phóng to đoạn dốc (<code>3,64 mA</code>)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$2\text{ V/div}$, $10\ \mu\text{s/div}$</td>
+<td>Sườn lên đi từ $+0{,}10$ ô lên $+3{,}16$ ô trong $1{,}68$ ô ngang ($16{,}8\ \mu\text{s}$), sau đó nằm ngang phẳng đỉnh</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OUT</code> trông như xung vuông ở biên độ $6{,}3\text{ V}$</td>
+<td>Đang chỉnh <code>P1</code> ở dòng cực đại ($3{,}64\text{ mA}$) trên thang <code>0,2 ms/div</code> → phóng to sang <code>10 µs/div</code> thấy đoạn dốc $16{,}8\ \mu\text{s}$, hoặc xoay <code>P1</code> giảm dòng về $160\ \mu\text{A}$</td>
+</tr>
+<tr>
+<td>Vặn <code>P1</code> nhưng dòng $I_{0}$ không lên tới $5\text{–}6\text{ mA}$</td>
+<td>Bình thường trên bo: cầu <code>R3–P1–R4</code> giới hạn $V_{B2,\min} = 5{,}71\text{ V}$ nên $I_{0,\max} = 3{,}64\text{ mA}$</td>
+</tr>
+<tr>
+<td><code>OUT</code> nằm bẹp sát $0{,}2\text{ V}$, không có sườn dốc</td>
+<td><code>P1</code> đang ở đầu $+11{,}43\text{ V}$ (<code>T2</code> tắt) → xoay nhẹ <code>P1</code> xuống phía giảm $V_{B2}$; kiểm tra dây <code>IN</code></td>
+</tr>
+<tr>
+<td>Xung bị cắt đáy sớm hoặc không dốc hết nửa chu kỳ</td>
+<td>Kiểm tra biên độ <code>IN</code> đã đủ $0\text{–}5\text{ V}$ chưa (nếu mức thấp $&gt; 0{,}75\text{ V}$, <code>T1</code> không khóa hẳn)</td>
+</tr>
+<tr>
+<td>Xoay <code>P1</code> tăng dòng lại thấy đỉnh sóng ra hạ thấp từ $8{,}2\text{ V}$ xuống $6{,}3\text{ V}$</td>
+<td>Bình thường: sụt áp $V_{R5}$ tăng tới $5{,}49\text{ V}$ làm giảm trần bão hòa $V_{C,\max} = 12 - V_{R5} - 0{,}2$</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt $R_{4}$, nối tắt $C_{1}$, đứt $R_{2}$): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 3-Bài 8 — khảo sát mạch tạo xung răng cưa.</strong> Cấp <code>+12V</code> và <code>GND</code>, đưa xung vuông $1\text{ kHz}$ ($0\text{–}5\text{ V}$) vào <code>IN</code> (<code>CH1</code>), nối <code>OUT</code> vào <code>CH2</code> (<code>DC</code>). Tinh chỉnh <code>P1</code> về dòng nhỏ ($\approx 160\ \mu\text{A}$) trên thang <code>0,2 ms/div</code> để chỉ cho cán bộ đường răng cưa dốc thẳng tuyến tính từ $0{,}20\text{ V}$ lên $8{,}20\text{ V}$ suốt $500\ \mu\text{s}$ rồi xả nhanh khi <code>T1</code> dẫn. Sau đó vặn <code>P1</code> sang phía tăng dòng cực đại ($3{,}64\text{ mA}$) rồi thu hẹp thang ngang xuống <strong><code>10 µs/div</code></strong> để chứng minh tụ nạp dốc $0{,}364\text{ V}/\mu\text{s}$ chạm trần bão hòa <code>T2</code> ($6{,}31\text{ V}$) chỉ sau $16{,}8\ \mu\text{s}$ rồi nằm ngang phẳng đỉnh, đồng thời giải thích vì sao xoay tăng dòng lại làm trần đỉnh hạ xuống.</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Tài liệu hướng dẫn nêu chỉnh <code>P1</code> cho dòng $5\text{–}6\text{ mA}$, nhưng với linh kiện thực trên bo <code>A8-5</code> ($R_{3} = 1\text{ k}\Omega, P_{1} = 10\text{ k}\Omega, R_{4} = 10\text{ k}\Omega, R_{5} = 1{,}5\text{ k}\Omega$) dòng tối đa là $3{,}64\text{–}3{,}72\text{ mA}$.</li>
+<li>Ở thang thời gian rộng (<code>0,2–0,5 ms/div</code>), đoạn dốc $16{,}8\ \mu\text{s}$ gần như thẳng đứng dễ bị nhầm với xung vuông; bắt buộc phóng to xuống <code>10 µs/div</code> để quan sát rõ chuyển tiếp từ dốc sang phẳng.</li>
+<li>Dây nối từ $R_{2}$ ($560\ \text{k}\Omega$) tới base <code>T1</code> vắt nhảy qua dây từ con chạy <code>P1</code> tới base <code>T2</code>; hai điểm này tách rời nhau.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

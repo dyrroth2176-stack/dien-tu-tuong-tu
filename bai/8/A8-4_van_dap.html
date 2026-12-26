@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A8-4 · Mạch đa hài đợi dùng KĐTT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A8-4</div><h1>A8-4 · Mạch đa hài đợi dùng KĐTT</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b8/A8-4/ly_thuyet">A8-4 · Mạch đa hài đợi dùng KĐTT</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<p>Không có câu đề cương riêng; nội dung <code>A8-4</code> bổ trợ trực tiếp cho bài toán so sánh mạch đa hài đợi dùng KĐTT với mạch đa hài đợi dùng BJT (liên quan <code>Câu 2-Bài 8</code> ở <a href="A8-3_ly_thuyet.html" class="wiki" data-id="bai/8/A8-3_ly_thuyet">A8-3</a>) và nguyên lý bộ so sánh trễ ghép tụ của <code>LM741</code>.</p>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao điện thế chuẩn ở điểm <code>E</code> lại thiết kế rất nhỏ ($0{,}750\text{ V}$) thay vì đặt ở nửa nguồn $+6\text{ V}$ như mạch đa hài <code>A8-2</code>?</strong><ul>
+<li>Đặt $V_{E} = 0{,}750\text{ V}$ nhỏ hơn nhiều so với bước nhảy $22\text{ V}$ vừa giúp biên độ kích tối thiểu cực nhạy (chỉ cần $&gt; 0{,}75\text{ V}$), vừa kéo dài hệ số thời gian $\ln(22/0{,}75) \approx 3{,}38$ mà tụ $C$ chỉ cần giá trị nhỏ ($3{,}3\text{ nF}$). Nếu đặt $V_{E} = +6\text{ V}$ thì cần xung kích lớn hơn $6\text{ V}$ và hệ số giảm còn $\ln(22/6) = 1{,}30$.</li>
+<li><em>Từ khóa cần nói:</em> độ nhạy kích $&gt; 0{,}75\text{ V}$, hệ số $\ln(2V_{\text{sat}}/V_{E}) = 3{,}38$, tối ưu kích thước tụ.</li>
+</ul>
+</li>
+<li><strong>Nếu thay <code>C3 // C2</code> bằng cùng một tụ điện dung lớn hơn ở vị trí <code>C1</code> thì có làm tăng độ rộng xung ra <code>OUT</code> lên tương ứng không?</strong><ul>
+<li>Không. Tụ <code>C1</code> chỉ thuộc khâu vi phân kích mồi bên ngoài ở chân <code>2</code> chứ không nằm trong vòng hồi tiếp định thời tại chân <code>3</code>; tăng $C_{1}$ quá lớn còn kéo dài xung kích vượt qua $t_{x}$, gây lỗi kích đè hoặc ngắt sớm tại sườn xuống. Độ rộng $t_{x}$ chỉ phụ thuộc $R_{\text{tổng}}$ và $C = C_{3}$ (hoặc $C_{3} + C_{2}$) ở nhánh hồi tiếp dương.</li>
+<li><em>Từ khóa cần nói:</em> <code>C1</code> chỉ là tụ vi phân kích, vòng định thời nằm ở chân <code>3</code> gồm <code>R4 + P1 + RTh</code> và <code>C3 // C2</code>.</li>
+</ul>
+</li>
+<li><strong>Muốn mạch <code>A8-4</code> tạo xung chuẩn bền có cực tính </strong>dương<strong> (nhảy từ $-11\text{ V}$ lên $+11\text{ V}$) thì cần sửa gì trên sơ đồ?</strong><ul>
+<li>Đảo cực tính kích hoặc đổi vai trò hai ngõ vào: hoặc giữ nguyên sơ đồ và kích bằng <strong>sườn xuống âm</strong> vượt $-0{,}75\text{ V}$ sau khi nối <code>R2-R3</code> về <code>-12V</code> để đặt $V_{E} = -0{,}75\text{ V}$ (khi đó đợi ở $-11\text{ V}$ và xung ra nhảy dương lên $+11\text{ V}$).</li>
+<li><em>Từ khóa cần nói:</em> chuyển ngưỡng <code>E</code> về $-0{,}75\text{ V}$ và kích sườn xuống âm vào chân <code>2</code>.</li>
+</ul>
+</li>
+<li><strong>Trong phòng thí nghiệm, nếu số đo $t_{x}$ ngắn hơn khoảng $15\%$ so với công thức lý tưởng $3{,}38\,R_{\text{tổng}}C$ thì nguyên nhân vật lý chính là gì?</strong><ul>
+<li>Khi <code>OUT</code> nhảy xuống $-11\text{ V}$, điện thế chân <code>3</code> lý tưởng phải tụt xuống $-21{,}25\text{ V}$ (vượt quá điện áp nguồn âm <code>-12V</code> tới hơn $9\text{ V}$). Tầng bảo vệ ngõ vào bên trong <code>LM741</code> sẽ dẫn nhẹ hoặc giới hạn chân <code>3</code> quanh $-12\text{ V}$, rút hệ số logarit từ $3{,}38$ xuống khoảng $\ln(12{,}75/0{,}75) \approx 2{,}83$ (ngắn hơn $\approx 16\%$).</li>
+<li><em>Từ khóa cần nói:</em> chân <code>3</code> vượt giới hạn nguồn <code>-12V</code>, bị ghim quanh $-12\text{ V}$, giảm $\ln(22/0{,}75)$ xuống $\ln(12{,}75/0{,}75)$.</li>
+</ul>
+</li>
+<li><strong>Vì sao điện trở hồi phục tụ sau khi kết thúc xung <code>t_x</code> lại vẫn là $R_{\text{tổng}} = R_{Th} + R_{4} + P_{1}$ mà không phải chỉ có $R_{4}$?</strong><ul>
+<li>Vì tụ $C$ nối giữa <code>OUT</code> (nội trở ra rất nhỏ $\approx 75\ \Omega$) và nút chân <code>3</code>, nên toàn bộ dòng nạp phục hồi chảy từ <code>OUT</code> ($+11\text{ V}$) qua $C$ phải đi qua $P_{1} + R_{4}$ rồi qua nút <code>E</code> có nội trở tương đương $R_{Th} = R_{2}\parallel R_{3} = 16{,}88\text{ k}\Omega$ về nguồn/đất. Do đó cả hai pha chuẩn bền và hồi phục đều có chung hằng số $\tau = R_{\text{tổng}}C$.</li>
+<li><em>Từ khóa cần nói:</em> điện trở Thevenin $R_{Th} = R_{2}\parallel R_{3}$ mắc nối tiếp với $R_{4} + P_{1}$ trong cả hai pha.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

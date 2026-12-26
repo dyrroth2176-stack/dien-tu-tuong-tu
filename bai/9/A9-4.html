@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A9-4 · Mạch điều khiển đồng bộ Thyristor theo góc pha</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A9-4 · Mạch điều khiển đồng bộ Thyristor theo góc pha</h1>
+<blockquote>
+<p>Bo AE-109 · mảng <code>A9-4</code> (phối hợp <code>A9-1</code>, <code>A9-3</code>, <code>A9-5</code>) · Câu đề cương: Câu 2-Bài 9</p>
+<p>Mảng mạch <code>A9-4</code> thực hiện một hệ thống <a href="../../Khai%20niem/Dieu_khien_pha.html" class="wiki" data-id="Khai niem/Dieu_khien_pha">điều khiển pha</a> hoàn chỉnh: nhận xung đồng bộ lưới $50\text{ Hz}$ từ bộ ghép quang <a href="A9-1_ly_thuyet.html" class="wiki" data-id="bai/9/A9-1_ly_thuyet">A9-1</a>, tạo <a href="../../Khai%20niem/Xung_rang_cua.html" class="wiki" data-id="Khai niem/Xung_rang_cua">xung răng cưa</a> tuyến tính, so sánh với ngưỡng điều chỉnh từ biến trở $P_{1}$ bằng vi mạch <code>LM311</code>, băm chùm xung $1\text{ kHz}$ qua biến áp xung <code>TF1</code> để kích mở <a href="../../Khai%20niem/Thyristor.html" class="wiki" data-id="Khai niem/Thyristor">Thyristor</a> (<code>A9-5</code>) cấp điện cho tải đèn (<code>A9-3</code>). Trong thực tế, nguyên lý điều khiển góc cắt pha này là nền tảng của bộ điều chỉnh độ sáng đèn sợi đốt, điều tốc động cơ xoay chiều, gia nhiệt công nghiệp và chỉnh lưu có điều khiển.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A9-4_bo.png" target="_blank"><img src="hinh/A9-4_bo.png" alt="Mảng mạch A9-4 trên bo thực nghiệm"></a><figcaption>Mảng mạch A9-4 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 9).</figcaption></figure>
+<p>Toàn bộ bài thí nghiệm ghép nối $4$ mảng trên bo <code>AE-109</code>: <code>A9-1</code> (<code>OPTOCOUPLER</code>, đồng bộ lưới cách ly), <code>A9-4</code> (<code>CONTROL CIRCUIT</code>, tạo răng cưa + so sánh pha + cổng băm $1\text{ kHz}$ + biến áp xung), <code>A9-5</code> (<code>THYRYSTOR</code>, khóa công suất SCR) và <code>A9-3</code> (<code>LAMP</code>, bóng đèn tải $24\text{ V}$ giữa cặp chốt <code>L1</code>–<code>L2</code>).</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý hệ thống A9-4" src="hinh/A9-4_so_do.svg" /></p>
+<p><em>Sơ đồ nguyên lý đầy đủ của hệ điều khiển đồng bộ Thyristor (<code>A9-4</code> kết hợp <code>A9-1</code>, <code>A9-5</code> và <code>A9-3</code>) dựng lại đúng theo các nút nối trên bo <code>AE-109</code>.</em></p>
+<h3>1.2 Sơ đồ khối</h3>
+<p><img alt="Sơ đồ khối hệ thống A9-4" src="hinh/A9-4_khoi.svg" /></p>
+<p><em>Sơ đồ khối $5$ tầng chức năng từ nguồn xoay chiều $50\text{ Hz}$ cách ly qua khối đồng bộ quang, tạo răng cưa, so sánh pha, băm xung $1\text{ kHz}$ tới khóa SCR và tải đèn.</em></p>
+<h3>1.3 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cấp nguồn <code>A9-4</code> — <code>+12V</code>, <code>-12V</code>, <code>GND</code></strong></td>
+<td>Ba chốt nguồn bên phải</td>
+<td><code>+12V</code> cấp thanh nguồn trên; <code>-12V</code> chỉ nối vào chân $4$ của <code>IC1</code>; <code>GND</code> nối thanh đất dưới cùng</td>
+</tr>
+<tr>
+<td><strong><code>IN2</code> (điểm đo <code>A</code>)</strong></td>
+<td>Chốt vào xung đồng bộ</td>
+<td>Nối thẳng vào cực base của <code>T2</code> (<code>C828</code>), bắt chéo không nối qua dây giữa <code>D2</code>–<code>T1</code>–<code>R1</code></td>
+</tr>
+<tr>
+<td><strong><code>D2</code> (ký hiệu LED trên bo)</strong></td>
+<td>Anode (trên) / Cathode (dưới)</td>
+<td>Anode nối <code>+12V</code>; cathode nối cực base <code>T1</code> (<code>A1015</code>) và đầu trên điện trở <code>R1</code> (<code>1K</code>)</td>
+</tr>
+<tr>
+<td><strong><code>R1</code> (<code>1K</code>)</strong></td>
+<td>Hai đầu</td>
+<td>Đầu trên nối cathode <code>D2</code> và base <code>T1</code>; đầu dưới nối <code>GND</code></td>
+</tr>
+<tr>
+<td><strong><code>R2</code> (<code>15K</code>), <code>T1</code> (<code>A1015</code>, PNP)</strong></td>
+<td><code>R2</code> và $3$ cực <code>E, B, C</code></td>
+<td><code>R2</code> nối từ <code>+12V</code> xuống emitter <code>T1</code>; base <code>T1</code> nối nút <code>D2</code>–<code>R1</code>; collector <code>T1</code> nối collector <code>T2</code> (<code>B</code>)</td>
+</tr>
+<tr>
+<td><strong><code>T2</code> (<code>C828</code>, NPN)</strong></td>
+<td>$3$ cực <code>B, C, E</code></td>
+<td>Base nối chốt <code>IN2</code>; collector nối collector <code>T1</code>, tụ <code>C1</code>, chốt test <code>B</code> và chân $2$ (<code>+</code>) <code>IC1</code>; emitter nối <code>GND</code></td>
+</tr>
+<tr>
+<td><strong><code>C1</code> (<code>0.22</code> = $0{,}22\ \mu\text{F}$)</strong></td>
+<td>Hai đầu</td>
+<td>Đầu trên nối nút răng cưa <code>B</code>; đầu dưới nối <code>GND</code></td>
+</tr>
+<tr>
+<td><strong><code>R3</code> (<code>1K</code>), <code>P1</code> (<code>10K</code>), <code>R4</code> (<code>1K</code>)</strong></td>
+<td>Phân áp ngưỡng và trở nối tiếp</td>
+<td><code>+12V</code> $\to$ <code>R3</code> $\to$ đầu trên <code>P1</code>; đầu dưới <code>P1</code> $\to$ <code>GND</code>; con chạy <code>P1</code> nối qua <code>R4</code> tới chân $3$ (<code>−</code>) của <code>IC1</code></td>
+</tr>
+<tr>
+<td><strong><code>IC1</code> (<code>LM311</code> / <code>LM311N</code>)</strong></td>
+<td>Vỏ PDIP-8</td>
+<td>Chân $2$ (<code>+</code>) $\to$ nút <code>B</code>; chân $3$ (<code>−</code>) $\to$ sau <code>R4</code>; chân $1$ $\to$ <code>GND</code>; chân $8$ $\to$ <code>+12V</code>; chân $4$ $\to$ <code>-12V</code>; chân $7$ $\to$ <code>R5</code> (<code>1K5</code> lên <code>+12V</code>), điểm <code>C</code> và đầu trái jumper <code>J1</code></td>
+</tr>
+<tr>
+<td><strong><code>J1</code>, <code>R7</code> (<code>5K6</code>), <code>C2</code> (<code>47p</code>)</strong></td>
+<td>Jumper $2$ chốt và mạch <code>R7 // C2</code></td>
+<td>Đầu trái <code>J1</code> nối chân $7$ <code>IC1</code>; đầu phải <code>J1</code> nối <code>R7</code> song song <code>C2</code> tới nút chung base <code>T4</code> và collector <code>T3</code></td>
+</tr>
+<tr>
+<td><strong><code>CTRL</code> (bo <code>AE-109</code> in <code>CLTR</code>), <code>R6</code> (<code>10K</code>), <code>T3</code> (<code>C828</code>)</strong></td>
+<td>Cổng xung $1\text{ kHz}$ và khóa NPN</td>
+<td><code>CTRL</code> qua <code>R6</code> vào base <code>T3</code>; emitter <code>T3</code> $\to$ <code>GND</code>; collector <code>T3</code> $\to$ nút base <code>T4</code></td>
+</tr>
+<tr>
+<td><strong><code>T4</code> (<code>D468</code>, NPN)</strong></td>
+<td>$3$ cực <code>B, C, E</code></td>
+<td>Base nối sau <code>R7 // C2</code> và collector <code>T3</code>; emitter $\to$ <code>GND</code>; collector nối điểm <code>D</code> (bo <code>AE-109</code> in chốt <code>C</code>), cathode <code>D4</code>, anode <code>D3</code> và đầu dưới sơ cấp <code>TF1</code></td>
+</tr>
+<tr>
+<td><strong><code>R8</code> (<code>1K2</code>), <code>D4</code> (ký hiệu LED trên bo)</strong></td>
+<td>Nhánh LED báo xung</td>
+<td><code>+12V</code> $\to$ <code>R8</code> $\to$ anode <code>D4</code>; cathode <code>D4</code> nối collector <code>T4</code> (điểm <code>D</code>)</td>
+</tr>
+<tr>
+<td><strong><code>R9</code> (<code>220</code>), <code>D3</code> (<code>1N4007</code>), <code>TF1</code> (<code>3mH</code>)</strong></td>
+<td>Nhánh lái biến áp xung</td>
+<td><code>+12V</code> $\to$ <code>R9</code> $\to$ đầu trên sơ cấp <code>TF1</code> và cathode <code>D3</code>; đầu dưới sơ cấp <code>TF1</code> nối anode <code>D3</code> và collector <code>T4</code> (<code>D</code>); thứ cấp <code>TF1</code> ra hai chốt <code>H</code> và <code>I</code></td>
+</tr>
+<tr>
+<td><strong>Mảng <code>A9-3</code> (<code>LAMP</code>)</strong></td>
+<td><code>L1, L2</code> và hai nhánh phụ <code>LAMP1, LAMP2</code></td>
+<td>Cặp chốt <code>L1</code>–<code>L2</code> nối hai đầu bóng đèn tải <code>LAMP 24V</code>; ngoài ra còn có hai nhánh phụ <code>LAMP1</code> + <code>R1</code> ($150/2\text{ W}$) $\to$ <code>N1</code> và <code>LAMP2</code> + <code>R2</code> ($150/2\text{ W}$) $\to$ <code>N2</code> (không dùng trong <code>A9-4</code>)</td>
+</tr>
+<tr>
+<td><strong>Khối <code>A9-5</code> (<code>THYRYSTOR</code>)</strong></td>
+<td>Ba chốt <code>A, G, K</code></td>
+<td>Anode <code>A</code> (điểm đo <code>E</code>) nối <code>L2</code>; Gate <code>G</code> nối <code>H</code> (<code>A9-4</code>); Cathode <code>K</code> nối <code>I</code> (<code>A9-4</code>) và nguồn <code>VAC2</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Mặt bo <code>AE-109</code> in chốt xung $1\text{ kHz}$ là <code>CLTR</code> (lỗi gõ từ <code>CTRL</code>), in chốt nối tại collector <code>T4</code> là <code>C</code> (tương ứng điểm đo <code>D</code> trên sơ đồ nối dây <code>A9-4</code>), và thứ tự cặp chốt thứ cấp biến áp <code>TF1</code> trên mặt bo đặt <code>I</code> ở trên, <code>H</code> ở dưới (ngược chiều dọc với sơ đồ nguyên lý <code>A9-4</code>, nhưng chức năng nối dây <code>H</code>–<code>G</code>, <code>I</code>–<code>K</code> không đổi). Trên bản vẽ sơ đồ hệ thống <code>A9-4</code>, cụm <code>A9-1</code> được đánh số lại là <code>R10</code>, <code>D1</code>, <code>R11</code>, tương ứng chính xác với <code>R1</code>, <code>D2</code>, <code>R2</code> trên mảng <code>A9-1</code> của bo <code>AE-109</code>.</p>
+</blockquote>
+<h3>1.4 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Khối <code>A9-1</code> (<code>IC1</code>)</td>
+<td><a href="../../Linh%20kien/4N35.html" class="wiki" data-id="Linh kien/4N35">4N35</a> + <code>R1=4,7 kΩ</code>, <code>D2</code>=<a href="../../Linh%20kien/1N4148.html" class="wiki" data-id="Linh kien/1N4148">1N4148</a>, <code>R2=220 kΩ</code></td>
+<td>Cách ly điện áp và tạo xung vuông đồng bộ điểm không $50\text{ Hz}$ cấp sang <code>IN2</code></td>
+<td>Đảm bảo người vận hành chỉnh $P_{1}$ an toàn và reset sườn răng cưa bám sát từng chu kỳ lưới; $R_{2}=220\text{ k}\Omega$ tự giới hạn dòng base $I_{B2} \approx 51{,}4\ \mu\text{A}$ cho <code>T2</code></td>
+</tr>
+<tr>
+<td><code>D2</code> (bo <code>A9-4</code>), $R_{1}$</td>
+<td>LED ($V_{\text{LED}} \approx 1{,}8\text{–}2{,}0\text{ V}$), $1\text{ k}\Omega$</td>
+<td>Tạo nguồn áp tham chiếu cố định cho cực base của nguồn dòng <code>T1</code></td>
+<td>Với $R_{1} = 1\text{ k}\Omega$, dòng qua LED đạt $\approx 10{,}1\text{ mA}$ (phát sáng ổn định, điện áp rơi ít phụ thuộc nguồn), giữ thế base <code>T1</code> ổn định dưới <code>+12V</code> một lượng $V_{\text{LED}}$</td>
+</tr>
+<tr>
+<td><code>T1</code>, $R_{2}$</td>
+<td><a href="../../Linh%20kien/2SA1015.html" class="wiki" data-id="Linh kien/2SA1015">2SA1015</a> (PNP), $15\text{ k}\Omega$</td>
+<td><a href="../../Khai%20niem/Nguon_dong_guong_dong.html" class="wiki" data-id="Khai niem/Nguon_dong_guong_dong">Nguồn dòng hằng</a> nạp tuyến tính tụ $C_{1}$</td>
+<td>Kết hợp $V_{\text{LED}} \approx 1{,}8\text{–}2{,}0\text{ V}$ và $V_{EB} \approx 0{,}65\text{ V}$, tạo dòng nạp $I_{C1} \approx 75\text{–}90\ \mu\text{A}$ để sườn răng cưa tăng đều trong suốt $10\text{ ms}$ mà chưa bão hòa</td>
+</tr>
+<tr>
+<td><code>T2</code>, $C_{1}$</td>
+<td><a href="../../Linh%20kien/2SC828.html" class="wiki" data-id="Linh kien/2SC828">2SC828</a> (NPN), $0{,}22\ \mu\text{F}$</td>
+<td>Khóa xả nhanh (<code>T2</code>) và tụ tích điện răng cưa (<code>C1</code>)</td>
+<td>Với $I_{C1} \approx 82{,}9\ \mu\text{A}$ và $C_{1} = 0{,}22\ \mu\text{F}$, độ dốc đạt $0{,}377\text{ V/ms}$ (đỉnh $\approx 3{,}4\text{–}4{,}1\text{ V}$ sau $10\text{ ms}$), còn <code>T2</code> ($h_{FE} \ge 130$) xả sạch tụ chỉ trong $\approx 0{,}12\text{ ms}$</td>
+</tr>
+<tr>
+<td>$R_{3}, P_{1}, R_{4}$</td>
+<td>$1\text{ k}\Omega$, $10\text{ k}\Omega$, $1\text{ k}\Omega$</td>
+<td>Bộ chia áp đặt mức chuẩn $V_{\text{chuẩn}}$ ($0 \dots 10{,}91\text{ V}$) vào chân $3$ (<code>−</code>) của <code>IC1</code></td>
+<td>$R_{3} = 1\text{ k}\Omega$ tránh vặn kịch tới <code>+12V</code>; $R_{4} = 1\text{ k}\Omega$ hạn dòng bảo vệ ngõ vào <code>−</code> của <code>LM311</code> (sụt áp DC không đáng kể vì $I_{IB} \approx 60\text{ nA}$)</td>
+</tr>
+<tr>
+<td><code>IC1</code>, $R_{5}$</td>
+<td><a href="../../Linh%20kien/LM311.html" class="wiki" data-id="Linh kien/LM311">LM311</a>, $1{,}5\text{ k}\Omega$</td>
+<td><a href="../../Khai%20niem/Bo_so_sanh.html" class="wiki" data-id="Khai niem/Bo_so_sanh">Bộ so sánh</a> tốc độ cao ($t_{r} \approx 200\text{ ns}$) ngõ ra collector hở</td>
+<td>$R_{5} = 1{,}5\text{ k}\Omega$ kéo chân $7$ lên <code>+12V</code> và cấp đủ dòng kích $1{,}58\text{ mA}$ qua $R_{7}$ vào base <code>T4</code> khi <code>IC1</code> chuyển sang mức cao</td>
+</tr>
+<tr>
+<td><code>J1</code>, <code>T3</code>, $R_{6}, R_{7}, C_{2}$</td>
+<td>Jumper, <a href="../../Linh%20kien/2SC828.html" class="wiki" data-id="Linh kien/2SC828">2SC828</a>, $10\text{ k}\Omega$, $5{,}6\text{ k}\Omega$, $47\text{ pF}$</td>
+<td>Cổng băm $1\text{ kHz}$: <code>T3</code> nối tắt base <code>T4</code> xuống đất theo nhịp xung <code>CTRL</code></td>
+<td>$R_{6} = 10\text{ k}\Omega$ hạn dòng vào <code>T3</code> ($0{,}43\text{ mA}$ ở $+5\text{ V}$); $R_{7} = 5{,}6\text{ k}\Omega$ hạn dòng kéo xuống của <code>T3</code> ($1{,}66\text{ mA}$) và phân dòng cho <code>T4</code>; tụ $C_{2} = 47\text{ pF}$ tăng tốc sườn đóng cắt ($\tau = 263\text{ ns}$)</td>
+</tr>
+<tr>
+<td><code>T4</code>, $R_{8}$, <code>D4</code>, $R_{9}$, <code>D3</code>, <code>TF1</code></td>
+<td><a href="../../Linh%20kien/2SD468.html" class="wiki" data-id="Linh kien/2SD468">2SD468</a>, $1{,}2\text{ k}\Omega$, LED, $220\ \Omega$, <a href="../../Linh%20kien/1N4007.html" class="wiki" data-id="Linh kien/1N4007">1N4007</a>, $3\text{ mH}$</td>
+<td>Tầng lái công suất, LED báo xung (<code>D4</code>), diode dập xung ngược (<code>D3</code>) và biến áp xung cách ly (<code>TF1</code>)</td>
+<td><code>2SD468</code> chịu dòng tới $1\text{ A}$ ($h_{FE} \ge 85$ ở $0{,}5\text{ A}$), nhưng $V_{CEO}$ chỉ $20\text{ V}$ nên <code>D3</code> (<code>1N4007</code>) bắt buộc ghim gai áp tự cảm của <code>TF1</code> ở $\le 12{,}8\text{ V}$; <code>D4</code> nhận $\approx 8{,}25\text{ mA}$ qua $R_{8}$ để báo chùm xung kích</td>
+</tr>
+<tr>
+<td><code>SCR</code> (<code>A9-5</code>), <code>LAMP</code> (<code>A9-3</code>)</td>
+<td>Tham chiếu <a href="../../Linh%20kien/BT151.html" class="wiki" data-id="Linh kien/BT151">BT151</a>, đèn $24\text{ V}$ (<code>L1–L2</code>)</td>
+<td>Khóa bán dẫn đóng cắt công suất nửa sóng và tải chiếu sáng quan sát trực quan</td>
+<td>SCR chịu áp/dòng cao và tự ngắt mỗi cuối nửa chu kỳ dương; đèn $24\text{ V}$ sáng rõ dần khi giảm góc cắt $\alpha$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<ol>
+<li><strong>Cấp nguồn cho hai mạch điều khiển (<code>A9-1</code> và <code>A9-4</code>):</strong><ul>
+<li>Cấp nguồn $+12\text{ V}$ và <code>GND</code> cho <code>A9-1</code>; cấp nguồn $\pm 12\text{ V}$ và <code>GND</code> cho <code>A9-4</code>.</li>
+<li>Nối chốt <code>OUT1</code> của <code>A9-1</code> với chốt <code>IN2</code> của <code>A9-4</code>, đồng thời <strong>đóng jumper <code>J1</code></strong> trên <code>A9-4</code>. <em>Lý do:</em> Truyền xung vuông đồng bộ pha từ opto sang khóa xả <code>T2</code>, và nối thông xung cho phép <code>VC</code> từ <code>LM311</code> sang tầng cổng băm <code>T3–T4</code>.</li>
+</ul>
+</li>
+<li><strong>Nối nguồn xoay chiều cách ly và máy phát xung $1\text{ kHz}$:</strong><ul>
+<li>Nối nguồn xoay chiều $\sim 9\text{ V} - 0\text{ V}$ ($50\text{ Hz}$) từ cuộn cách ly của thiết bị chính vào <code>VAC1–VAC2</code> của <code>A9-1</code>.</li>
+<li>Đặt máy phát tín hiệu ở chế độ <strong>sóng vuông, tần số $1\text{ kHz}$, biên độ $+5\text{ V}$</strong> (dạng xung đơn cực $0 \dots +5\text{ V}$), nối vào chốt <code>CTRL</code> (<code>CLTR</code>) và <code>GND</code> của <code>A9-4</code>. <em>Lý do:</em> Tạo tần số sóng mang băm xung đủ cao để truyền qua biến áp xung nhỏ <code>TF1</code> ($3\text{ mH}$) mà không gây bão hòa lõi từ.</li>
+</ul>
+</li>
+<li><strong>Nối mạch lực Thyristor (<code>A9-5</code>) và tải đèn (<code>A9-3</code>):</strong><ul>
+<li>Nối <code>H</code> và <code>I</code> của <code>A9-4</code> lần lượt tới <code>G</code> và <code>K</code> của <code>THYRYSTOR</code> trên <code>A9-5</code>.</li>
+<li>Nối <code>K</code> của <code>THYRYSTOR</code> về chốt <code>VAC2</code> (<code>~0V</code>); nối <code>A</code> của <code>THYRYSTOR</code> tới chốt <code>L2</code> của <code>A9-3</code>; nối chốt <code>L1</code> của <code>A9-3</code> tới chốt <code>VAC1</code> (<code>~9V</code>).</li>
+</ul>
+</li>
+<li><strong>Chuẩn bị dao động ký và dò ngưỡng <code>P1</code>:</strong><ul>
+<li>Kẹp đất que đo tại <code>GND</code> (hoặc <code>VAC2</code> nhờ nguồn $\sim 9\text{ V}$ đã có biến áp cách ly hai cuộn trên thiết bị chính), đặt chế độ ghép <strong><code>DC</code></strong> để quan sát chính xác mức $0\text{ V}$, $0{,}7\text{ V}$, $3{,}6\text{ V}$, $+9{,}6\text{ V}$, $+12\text{ V}$ (riêng khi đo điện áp lớn như <code>IN1</code> và <code>E</code> đặt thang $5\text{ V/div}$ hoặc que <code>1:10</code>).</li>
+<li>Lần lượt quan sát đồng thời với tín hiệu chuẩn <code>IN1</code> tại $7$ điểm đo: <code>IN1</code>, <code>A</code> (<code>OUT1 = IN2</code>), <code>B</code> (răng cưa), <code>C</code> (ngõ ra <code>LM311</code>), <code>CTRL</code>, <code>D</code> (collector <code>T4</code>, trên mặt bo in chữ <code>C</code>), và <code>E</code> (Anode SCR).</li>
+<li><strong>Lưu ý chỉnh <code>P1</code>:</strong> Vặn <code>P1</code> về phía <code>MIN</code> rồi tăng chậm trong khoảng $1/3$ đầu hành trình; nếu đặt <code>P1</code> cao hơn đỉnh răng cưa ($\approx 3{,}6\text{ V}$), tại điểm <code>C</code> sẽ không có xung ra và đèn tắt hoàn toàn.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Cơ sở toán học của công suất nửa sóng $P_{\text{HW}}(\alpha)$ và các khái niệm thành phần được trình bày trong <a href="../../Khai%20niem/Dieu_khien_pha.html" class="wiki" data-id="Khai niem/Dieu_khien_pha">Điều khiển pha</a>, <a href="../../Khai%20niem/Ghep_quang.html" class="wiki" data-id="Khai niem/Ghep_quang">Bộ ghép quang</a>, <a href="../../Khai%20niem/Xung_rang_cua.html" class="wiki" data-id="Khai niem/Xung_rang_cua">Xung răng cưa</a>, <a href="../../Khai%20niem/BJT_lam_khoa.html" class="wiki" data-id="Khai niem/BJT_lam_khoa">BJT làm khóa</a> và <a href="../../Khai%20niem/Bo_so_sanh.html" class="wiki" data-id="Khai niem/Bo_so_sanh">Bộ so sánh</a>. Dưới đây là diễn biến dòng điện và dạng sóng tại đúng $7$ điểm đo trên bo <code>AE-109</code>:</p>
+<ol>
+<li><strong>Khối đồng bộ <code>A9-1</code> (<code>IN1</code> $\to$ điểm <code>A</code>):</strong><ul>
+<li>Trong bán kỳ dương của nguồn $\sim 9\text{ V}_{\text{rms}}$ ($V_{m} = 12{,}73\text{ V}$), ngay khi <code>IN1</code> vượt $1{,}55\text{ V}$ ($\theta \approx 7{,}0^{\circ}$, $t \approx 0{,}39\text{ ms}$), phototransistor trong <code>4N35</code> bão hòa kéo điểm <code>A</code> (<code>OUT1 = IN2</code>) xuống mức thấp $\approx 0{,}25\text{ V}$, khóa cứng <a href="../../Khai%20niem/BJT_lam_khoa.html" class="wiki" data-id="Khai niem/BJT_lam_khoa">BJT</a> <code>T2</code> (<code>C828</code>).</li>
+<li>Sang bán kỳ âm ($\theta \in [\pi, 2\pi]$), <code>D2</code> (<code>1N4148</code> trên <code>A9-1</code>) bảo vệ LED, phototransistor tắt, dòng từ <code>+12V</code> qua $R_{2} = 220\text{ k}\Omega$ chảy thẳng vào cực base của <code>T2</code> ($I_{B2} = \frac{12{,}0 - 0{,}70}{220\text{ k}\Omega} \approx 51{,}4\ \mu\text{A}$). Tiếp giáp <code>B–E</code> của <code>T2</code> ghim mức cao tại điểm <code>A</code> ở <strong>$V_{A} \approx 0{,}70\text{ V}$</strong> (thay vì $+12\text{ V}$ khi để hở <code>OUT1</code>) và đẩy <code>T2</code> vào bão hòa sâu ($I_{C2,\text{max}} \ge 130 \times 51{,}4\ \mu\text{A} = 6{,}68\text{ mA}$).</li>
+</ul>
+</li>
+<li><strong>Khối tạo xung răng cưa (<code>T1, D2, R1, R2, T2, C1</code> $\to$ điểm <code>B</code>):</strong><ul>
+<li>Mạch dùng LED <code>D2</code> ($V_{\text{LED}} \approx 1{,}8\text{–}2{,}0\text{ V}$) mắc nối tiếp $R_{1} = 1\text{ k}\Omega$ ($I_{D2} \approx 10{,}1\text{ mA}$) để ghim thế base <code>T1</code> (<code>A1015</code>) thấp hơn <code>+12V</code> một lượng bằng $V_{\text{LED}}$. Do đó sụt áp trên điện trở emitter $R_{2} = 15\text{ k}\Omega$ không đổi bằng $V_{\text{LED}} - V_{EB1} \approx 1{,}15\text{–}1{,}35\text{ V}$ (với $V_{EB1} \approx 0{,}65\text{ V}$), tạo dòng nạp hằng $I_{C1} \approx 75\text{–}90\ \mu\text{A}$ (trung bình $\approx 82{,}9\ \mu\text{A}$ tại $V_{\text{LED}} = 1{,}90\text{ V}$).</li>
+<li>Trong thời gian <code>T2</code> tắt (bán kỳ dương, $\Delta t \approx 9{,}22\text{ ms}$), toàn bộ dòng $I_{C1}$ chảy vào nạp tụ $C_{1} = 0{,}22\ \mu\text{F}$ theo độ dốc tuyến tính $S = \frac{I_{C1}}{C_{1}} \approx 0{,}377\text{ V/ms}$, đẩy $V_{B}$ dâng thẳng từ $0{,}10\text{ V}$ lên đỉnh <strong>$\approx 3{,}4\text{–}4{,}1\text{ V}$</strong> (khoảng $3{,}58\text{ V}$ ở $9{,}22\text{ ms}$, hoặc $3{,}87\text{ V}$ nếu xét đủ $10\text{ ms}$).</li>
+<li>Khi sang bán kỳ âm, <code>T2</code> bão hòa rút dòng xả tụ $C_{1}$ xuống <code>GND</code> qua kênh <code>C–E</code> chỉ trong $\approx 0{,}12\text{ ms}$ (đồng thời rút luôn dòng liên tục nhỏ $83\ \mu\text{A}$ từ <code>T1</code>), giữ $V_{B}$ phẳng ở $V_{CE(\text{sat})2} \approx 0{,}10\text{ V}$ cho tới chu kỳ dương kế tiếp.</li>
+</ul>
+</li>
+<li><strong>Bộ so sánh pha <code>IC1</code> (<code>LM311</code>) $\to$ điểm <code>C</code>:</strong><ul>
+<li>Chân $2$ (<code>+</code>) nhận răng cưa $V_{B}$; chân $3$ (<code>−</code>) nhận ngưỡng một chiều $V_{\text{chuẩn}}$ từ $R_{3}, P_{1}, R_{4}$. Khi $V_{B} &lt; V_{\text{chuẩn}}$ (từ $0 \to \alpha$), transistor ra của <code>LM311</code> dẫn bão hòa kéo điểm <code>C</code> về $\approx 0{,}20\text{ V}$.</li>
+<li>Khi $V_{B} &gt; V_{\text{chuẩn}}$ (từ $\alpha \to \pi$), ngõ ra <code>LM311</code> nhả khóa, $R_{5} = 1{,}5\text{ k}\Omega$ kéo điểm <code>C</code> lên $+12\text{ V}$ (khi mở <code>J1</code>) hoặc $+9{,}62\text{ V}$ (khi đóng <code>J1</code> cấp dòng qua $R_{7} = 5{,}6\text{ k}\Omega$ vào base <code>T4</code>), tạo cửa sổ xung dương $V_{C}$ đồng bộ pha lưới.</li>
+</ul>
+</li>
+<li><strong>Cổng băm $1\text{ kHz}$ và biến áp xung (<code>CTRL, T3, T4, TF1</code> $\to$ điểm <code>D</code>):</strong><ul>
+<li>Trong khoảng cửa sổ $V_{C}$ mức cao ($\alpha \to \pi$), mỗi khi xung <code>CTRL</code> ($1\text{ kHz}$) ở mức $+5\text{ V}$, <code>T3</code> (<code>C828</code>) bão hòa kéo base <code>T4</code> về $0{,}20\text{ V}$ làm <code>T4</code> tắt; mỗi khi <code>CTRL</code> xuống $0\text{ V}$, <code>T3</code> tắt nên dòng từ <code>+12V</code> qua $R_{5}$–<code>J1</code>–$R_{7}$ ($1{,}58\text{ mA}$) kích <code>T4</code> (<code>D468</code>) dẫn bão hòa.</li>
+<li>Do <code>T4</code> đảo pha, điện áp tại collector <code>T4</code> (điểm <code>D</code>) bình thường nghỉ ở $+12{,}0\text{ V}$ và sập xung xuống $\approx 0{,}20\text{ V}$ ở tần số $1\text{ kHz}$ trong suốt cửa sổ $[\alpha, \pi]$ (kèm gai quá áp cảm ứng mỗi lần <code>T4</code> ngắt bị <code>D3</code> <code>1N4007</code> ghim ở $+12{,}8\text{ V} &lt; V_{CEO,\max} = 20\text{ V}$), đồng thời làm LED chỉ thị <code>D4</code> sáng nhấp nháy theo chùm xung.</li>
+</ul>
+</li>
+<li><strong>Tầng công suất <code>SCR</code> (<code>A9-5</code>) và tải đèn <code>LAMP 24V</code> (<code>A9-3</code>) $\to$ điểm <code>E</code>:</strong><ul>
+<li>Chùm xung $1\text{ kHz}$ cảm ứng sang thứ cấp <code>H–I</code> của <code>TF1</code> kích mở <code>SCR</code> ngay ở sườn xung đầu tiên sau góc $\alpha$. Từ $\alpha \to \pi$, <code>SCR</code> tự chốt giữ dòng chảy từ <code>VAC1</code> qua đèn <code>L1–L2</code>, từ <code>A</code> sang <code>K</code> về <code>VAC2</code>, làm $V_{E} = v_{AK}$ sập xuống $\approx 1{,}0\text{ V}$ (phần còn lại $v_{AC} - 1\text{ V}$ đặt lên đèn). Từ $0 \to \alpha$ (chưa kích) và $\pi \to 2\pi$ (khóa ngược), dòng đèn bằng $0$ nên $V_{E}$ bám sát hoàn toàn hình sin nguồn $v_{AC}(\theta)$.</li>
+</ul>
+</li>
+</ol>
+<p><img alt="Giản đồ xung 7 điểm đo của hệ thống A9-4" src="hinh/A9-4_dang_song.svg" /></p>
+<p><em>Hình 1. (a) Giản đồ xung tính toán đồng thời tại đủ $7$ điểm đo (<code>IN1</code>, <code>A</code>, <code>B</code>, <code>C</code>, <code>CTRL</code>, <code>D</code>, <code>E</code>) khi chỉnh $V_{\text{chuẩn}} = 1{,}21\text{ V}$ ($\alpha \approx 60^{\circ}$); (b) Ảnh hưởng khi vặn $P_{1}$ từ thấp ($0{,}58\text{ V} \Rightarrow \alpha = 30^{\circ}$) lên cao ($2{,}47\text{ V} \Rightarrow \alpha = 120^{\circ}$) làm co hẹp cửa sổ $V_{C}$ và giảm mạnh công suất đèn.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> Nguồn nuôi $+12{,}0\text{ V}$ và $-12{,}0\text{ V}$; nguồn xoay chiều cách ly $V_{\text{rms}} = 9{,}0\text{ V}$ ($V_{m} = 12{,}73\text{ V}$, $f = 50\text{ Hz}$, $T = 20{,}0\text{ ms}$); <code>4N35</code> có $V_{F} = 1{,}30\text{ V}, V_{CE(\text{sat})} = 0{,}30\text{ V}, \text{CTR} = 100\%$; LED <code>D2</code> và <code>D4</code> có $V_{\text{LED}} = 1{,}90\text{ V}$ (xét dải dung sai $1{,}80\text{–}2{,}00\text{ V}$); <code>T1</code> (<code>A1015</code>) có $V_{EB1} = 0{,}65\text{ V}, \beta_{1} = 200$; <code>T2, T3</code> (<code>C828</code>) có $V_{BE} = 0{,}70\text{ V}, V_{CE(\text{sat})} = 0{,}20\text{ V}$ (xả tĩnh $0{,}10\text{ V}$), $h_{FE,\min} = 130$; <code>T4</code> (<code>D468</code>) có $V_{BE4} = 0{,}75\text{ V}, V_{CE(\text{sat})4} = 0{,}20\text{ V}$; <code>SCR</code> có $V_{AK,\text{on}} = 1{,}00\text{ V}$; tải đèn quy đổi thuần trở $R_{L} = 24\ \Omega$ ($P_{\text{HW},\max} = \frac{9{,}0^{2}}{2 \times 24} = 1{,}6875\text{ W}$).</p>
+<h3>4.1 Thông số tĩnh và động tại các tầng mạch <code>A9-4</code></h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Khối / điểm đo</th>
+<th>Công thức tính</th>
+<th>Giá trị tính trước (trung bình)</th>
+<th>Biên độ / dải biến thiên thực tế</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ngõ vào đồng bộ <code>A</code> (<code>OUT1</code> nối <code>IN2</code>)</td>
+<td>$I_{B2} = \frac{12 - 0{,}70}{220\text{ k}\Omega}$, $t_{\text{on}} = \frac{\arcsin(1{,}55/12{,}73)}{2\pi} \cdot 20\text{ ms}$</td>
+<td>$V_{A,\text{low}} \approx 0{,}30\text{ V}$, $V_{A,\text{high}} \approx 0{,}70\text{ V}$; $I_{B2} = 51{,}4\ \mu\text{A}$</td>
+<td>Dẫn từ $0{,}389\text{ ms}$ đến $9{,}61\text{ ms}$ ($9{,}22\text{ ms}$, tức $46{,}1\%$ chu kỳ)</td>
+</tr>
+<tr>
+<td>Nguồn dòng <code>T1</code> &amp; răng cưa <code>B</code></td>
+<td>$I_{C1} = \frac{\beta_{1}}{\beta_{1}+1}\frac{V_{\text{LED}} - V_{EB1}}{15\text{ k}\Omega}$, $S = \frac{I_{C1}}{C_{1}}$</td>
+<td>$I_{D2} = 10{,}1\text{ mA}$; $I_{C1} = 82{,}9\ \mu\text{A}$; $S = 0{,}377\text{ V/ms}$</td>
+<td>Với $V_{\text{LED}} = 1{,}8\text{–}2{,}0\text{ V}$: $I_{C1} \approx 76{,}3\text{–}89{,}6\ \mu\text{A}$ ($\sim 75\text{–}90\ \mu\text{A}$); đỉnh sau $10\text{ ms}$ đạt $3{,}47\text{–}4{,}07\text{ V}$ ($\approx 3{,}4\text{–}4{,}1\text{ V}$; thực tế $9{,}22\text{ ms}$ đạt $3{,}58\text{ V}$); thời gian xả $t_{\text{xả}} \approx 0{,}116\text{ ms}$</td>
+</tr>
+<tr>
+<td>Ngưỡng đặt <code>P1</code> &amp; ngõ ra <code>C</code> (<code>LM311</code>)</td>
+<td>$V_{\text{chuẩn},\max} = 12 \cdot \frac{10}{1+10}$, $V_{C,\text{high}} = 0{,}75 + 11{,}25 \cdot \frac{5{,}6}{7{,}1}$</td>
+<td>$V_{\text{chuẩn}} \in [0;\; 10{,}91\text{ V}]$; $V_{C} \in [0{,}20;\; 9{,}62\text{ V}]$</td>
+<td>Phần góc xoay <code>P1</code> có hiệu lực cắt răng cưa chỉ chiếm $\approx \frac{3{,}87}{10{,}91} = 35{,}5\%$ (khoảng $1/3$ dải dưới của <code>P1</code>); khi hở <code>J1</code>, $V_{C,\text{high}} = 12{,}0\text{ V}$</td>
+</tr>
+<tr>
+<td>Tầng băm <code>T3, T4</code>, <code>D4</code>, <code>TF1</code> (điểm <code>D</code>)</td>
+<td>$I_{B3} = \frac{5-0{,}7}{10\text{ k}\Omega}$, $I_{B4} = \frac{12-0{,}75}{7{,}1\text{ k}\Omega}$, $I_{C4,\text{lim}} = \frac{12-0{,}2}{220}$</td>
+<td>$I_{B3} = 0{,}430\text{ mA}$; $I_{C3} = 1{,}66\text{ mA}$; $I_{B4} = 1{,}58\text{ mA}$; $I_{C4,\text{lim}} = 53{,}6\text{ mA}$; $I_{D4} = 8{,}25\text{ mA}$</td>
+<td>Tụ tăng tốc $R_{7}C_{2} = 263\text{ ns}$; hằng số cảm sơ cấp $L/R_{9} = 13{,}6\ \mu\text{s}$; <code>D</code> quét giữa $0{,}20\text{ V}$ và $+12{,}0\text{ V}$ (đỉnh tự cảm kẹp tại $\approx +12{,}8\text{ V} &lt; 20\text{ V}$)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2 Bảng dự đoán góc mở $\alpha$, dạng sóng và công suất đèn theo mức chỉnh <code>P1</code></h3>
+<p>Áp dụng biểu thức công suất và điện áp trung bình tải thuần trở trong <a href="../../Khai%20niem/Dieu_khien_pha.html" class="wiki" data-id="Khai niem/Dieu_khien_pha">Điều khiển pha</a>: $P_{\text{HW}}(\alpha) = P_{\text{HW},\max}\left(1 - \frac{\alpha}{\pi} + \frac{\sin 2\alpha}{2\pi}\right)$ và $V_{\text{tb,HW}}(\alpha) = \frac{V_{m}}{2\pi}(1 + \cos\alpha)$ (tính thời điểm cắt trên sườn răng cưa trung bình $V_{B}(t) = 0{,}10 + 0{,}377\,(t - 0{,}389\text{ ms})$):</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Góc kích mở $\alpha$</th>
+<th>Thời điểm kích $t_{\alpha}$ ($\text{ms}$)</th>
+<th>Ngưỡng $V_{\text{chuẩn}}$ tại chân $3$ (<code>V</code>)</th>
+<th>Độ rộng cửa sổ <code>VC</code> ($\text{ms}$) / số xung $1\text{ kHz}$</th>
+<th>Hệ số công suất $\kappa(\alpha)$</th>
+<th>Công suất đèn $P_{\text{HW}}(\alpha)$ ($\text{W}$)</th>
+<th>Áp DC trung bình $V_{\text{tb,HW}}$ ($\text{V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$30^{\circ}$ ($\pi/6$)</td>
+<td>$1{,}67$</td>
+<td>$0{,}582$</td>
+<td>$8{,}33\text{ ms}$ ($\approx 8$ xung)</td>
+<td>$0{,}9711$ ($97{,}1\%$)</td>
+<td>$1{,}639$</td>
+<td>$3{,}78$</td>
+</tr>
+<tr>
+<td>$60^{\circ}$ ($\pi/3$)</td>
+<td>$3{,}33$</td>
+<td>$1{,}21$</td>
+<td>$6{,}67\text{ ms}$ ($6\text{–}7$ xung)</td>
+<td>$0{,}8045$ ($80{,}45\%$)</td>
+<td>$1{,}358$</td>
+<td>$3{,}04$</td>
+</tr>
+<tr>
+<td>$90^{\circ}$ ($\pi/2$)</td>
+<td>$5{,}00$</td>
+<td>$1{,}84$</td>
+<td>$5{,}00\text{ ms}$ ($5$ xung)</td>
+<td>$0{,}5000$ ($50{,}0\%$)</td>
+<td>$0{,}844$</td>
+<td>$2{,}03$</td>
+</tr>
+<tr>
+<td>$120^{\circ}$ ($2\pi/3$)</td>
+<td>$6{,}67$</td>
+<td>$2{,}47$</td>
+<td>$3{,}33\text{ ms}$ ($3$ xung)</td>
+<td>$0{,}1955$ ($19{,}55\%$)</td>
+<td>$0{,}330$</td>
+<td>$1{,}01$</td>
+</tr>
+<tr>
+<td>$150^{\circ}$ ($5\pi/6$)</td>
+<td>$8{,}33$</td>
+<td>$3{,}09$</td>
+<td>$1{,}67\text{ ms}$ ($1\text{–}2$ xung)</td>
+<td>$0{,}0289$ ($2{,}89\%$)</td>
+<td>$0{,}0487$</td>
+<td>$0{,}271$</td>
+</tr>
+<tr>
+<td>$180^{\circ}$ ($\pi$)</td>
+<td>$&gt; 9{,}61$</td>
+<td>$&gt; 3{,}58$</td>
+<td>$0\text{ ms}$ ($0$ xung)</td>
+<td>$0$ ($0\%$)</td>
+<td>$0$ (đèn tắt)</td>
+<td>$0$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên dao động ký và đèn <code>LAMP</code></th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quên không nối jumper <code>J1</code></td>
+<td>Tại <code>C</code> vẫn có xung vuông $0{,}2\text{–}12\text{ V}$ thay đổi theo <code>P1</code>, nhưng <code>D</code> phẳng lì ở $+12\text{ V}$, <code>D4</code> tắt, <code>E</code> còn nguyên sóng sin, đèn tắt</td>
+<td>Đường tín hiệu cho phép từ chân $7$ <code>LM311</code> sang base <code>T4</code> bị ngắt hở nên <code>T4</code> luôn khóa</td>
+</tr>
+<tr>
+<td>Vặn <code>P1</code> quá cao (ngưỡng chân $3$ trên $\approx 3{,}6\text{–}4{,}1\text{ V}$, tức hơn $1/3$ hành trình nút vặn)</td>
+<td>Tại <code>B</code> vẫn có răng cưa $0{,}1\text{–}3{,}6\text{ V}$, nhưng tại <code>C</code> tụt phẳng ở $0{,}2\text{ V}$, không có xung kích, đèn tắt</td>
+<td>Điện áp chuẩn tại chân $3$ (<code>−</code>) luôn cao hơn đỉnh răng cưa chân $2$ (<code>+</code>) nên <code>LM311</code> không bao giờ lật mức cao</td>
+</tr>
+<tr>
+<td>Quên cấp xung vuông $1\text{ kHz}$ vào <code>CTRL</code> (hoặc <code>T3</code> bị nối tắt <code>C–E</code>)</td>
+<td>Nếu hở <code>CTRL</code>: <code>D</code> chỉ sập xuống $0{,}2\text{ V}$ một lần duy nhất suốt $[\alpha, \pi]$ (lõi <code>TF1</code> bão hòa chỉ phát đúng một xung kim mỏng tại $\theta = \alpha$); nếu <code>T3</code> nối tắt: <code>D</code> kẹt ở $+12\text{ V}$ và đèn tắt</td>
+<td>Không có xung băm $1\text{ kHz}$, biến áp xung nhỏ $3\text{ mH}$ bão hòa từ thông sau vài chục micro-giây nên không duy trì được chùm xung</td>
+</tr>
+<tr>
+<td>Hở mạch hoặc đứt diode <code>D3</code> (<code>1N4007</code>) song song sơ cấp <code>TF1</code></td>
+<td>Trên collector <code>T4</code> (điểm <code>D</code>) xuất hiện gai áp dương nhọn cao vượt xa $+12\text{ V}$, dễ làm đánh thủng chết <code>T4</code> (<code>D468</code>)</td>
+<td>Khi <code>T4</code> ngắt đột ngột, suất điện động tự cảm $L\,di/dt$ của cuộn $3\text{ mH}$ không có đường xả vòng, vọt vượt giới hạn $V_{CEO} = 20\text{ V}$ của <code>2SD468</code></td>
+</tr>
+<tr>
+<td>Hỏng đứt LED <code>D2</code> (hoặc hở mạch <code>R1 = 1 kΩ</code>)</td>
+<td>Răng cưa tại <code>B</code> mất hẳn (tụt về $0{,}1\text{ V}$) hoặc biến dạng không tuyến tính</td>
+<td>Nếu đứt <code>D2</code>, base <code>T1</code> bị <code>R1</code> kéo về $0\text{ V}$ làm <code>T1</code> dẫn bão hòa kéo <code>B</code> về $+12\text{ V}$ mọi lúc; nếu đứt <code>R1</code>, <code>D2</code> không có dòng phân cực nên <code>T1</code> khóa và tụ không nạp</td>
+</tr>
+<tr>
+<td>Cắm ngược dây <code>H</code>–<code>I</code> (hoặc cắm ngược <code>A</code>–<code>K</code> của <code>SCR</code>)</td>
+<td>Đèn tắt hoàn toàn dù tại <code>D</code> và thứ cấp <code>TF1</code> vẫn có chùm xung $1\text{ kHz}$ và LED <code>D4</code> vẫn sáng</td>
+<td>Nếu đảo <code>H–I</code>, xung thứ cấp cấp điện áp âm lên <code>G</code> so với <code>K</code> khiến SCR không mở; nếu đảo <code>A–K</code>, SCR khóa ngược ở bán kỳ dương</td>
+</tr>
+<tr>
+<td>Rút dây <code>OUT1</code> khỏi <code>IN2</code></td>
+<td>Răng cưa <code>B</code> mất đồng bộ hoặc kẹt phẳng ở $+10\text{ V}$ (<code>T1</code> bão hòa), mất điều khiển pha; <code>A</code> ở <code>A9-1</code> khi đo rời nhảy biên độ lên $0{,}3\text{–}12\text{ V}$</td>
+<td>Không có xung $50\text{ Hz}$ đóng cắt <code>T2</code>, tụ $C_{1}$ nạp thẳng lên đỉnh nguồn và không tự xả về $0$ mỗi chu kỳ</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 4 (trang 140):</strong> <em>"So sánh giản đồ xung quan sát được với giản đồ trong phần lý thuyết. Nhận xét."</em><ul>
+<li><strong>Trả lời:</strong> Thứ tự pha và cơ chế cắt góc của các điểm đo khớp với giản đồ lý thuyết (Hình 9.13), nhưng trên bo thực tế <code>AE-109</code> có ba đặc điểm định lượng cần phân biệt: (1) đỉnh răng cưa tại <code>B</code> chỉ đạt $\approx 3{,}4\text{–}4{,}1\text{ V}$ (do <code>D2</code> là LED chứ không phải Zener $9\text{ V}$); (2) biên độ <code>C</code> khi đóng <code>J1</code> đạt $\approx 9{,}6\text{ V}$ thay vì $12\text{ V}$; (3) điện áp tại <code>D</code> (collector <code>T4</code>) là chùm xung <strong>nghỉ ở $+12\text{ V}$ và sập xuống $0{,}2\text{ V}$</strong> trong khoảng $[\alpha, \pi]$ (ngược cực tính với hình vẽ minh họa hướng lên trong lý thuyết).</li>
+</ul>
+</li>
+<li><strong>Mục 4 (trang 140):</strong> <em>"Thay đổi giá trị <code>P1</code>, quan sát sự thay đổi tín hiệu điều khiển tương ứng. Trên cơ sở giản đồ xung, giải thích lại nguyên tắc hoạt động của mạch."</em><ul>
+<li><strong>Trả lời:</strong> Khi tăng $P_{1}$ (vặn về phía <code>MAX</code>), thế chuẩn $V_{\text{chuẩn}}$ ở chân $3$ tăng lên làm răng cưa <code>VB</code> chạm ngưỡng muộn hơn $\implies$ góc mở $\alpha$ tăng, cửa sổ xung <code>VC</code> và chùm xung <code>VD</code> thu hẹp về cuối bán kỳ dương, phần hình sin bị cắt trên <code>VE</code> mở rộng nên đèn tối dần; ngược lại giảm $P_{1}$ làm $\alpha$ tiến về $0^{\circ}$, chùm xung mở sớm và đèn sáng rực nhất.</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3><p class="sang-van-dap">Mạch này dùng cho <a target="_top" href="../../index.html#b9/c2/van_dap">Câu 2-Bài 9</a>. Đề và phần trả lời xem ở chế độ Vấn đáp.</p><h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao không nối thẳng đầu ra <code>C</code> của <code>LM311</code> qua biến áp xung <code>TF1</code> tới cổng <code>SCR</code> mà phải băm thêm xung $1\text{ kHz}$ qua <code>CTRL</code> và <code>T3</code>?</strong><ul>
+<li>Cửa sổ <code>VC</code> kéo dài nhiều mili-giây ở $50\text{ Hz}$; nếu cấp trực tiếp xung vuông dài như vậy vào cuộn sơ cấp chỉ $3\text{ mH}$ của biến áp xung <code>TF1</code>, từ thông lõi sắt nhanh chóng bão hòa chỉ sau vài chục micro-giây ($\tau_{L} = L/R_{9} \approx 13{,}6\ \mu\text{s}$), làm điện áp cảm ứng thứ cấp tắt lịm và dòng qua <code>T4</code> tăng vọt. Băm thành chùm xung ngắn $1\text{ kHz}$ giúp <code>TF1</code> truyền liên tiếp các xung mồi nhọn sang cổng <code>G–K</code> suốt $[\alpha, \pi]$ mà không bão hòa từ, đồng thời đảm bảo kích chắc chắn ngay cả khi tải có tính cảm kháng nhẹ.</li>
+<li><em>Từ khóa cần nói:</em> bão hòa lõi từ <code>TF1</code> ($3\text{ mH}$), hằng số $L/R_{9}$, truyền xung cao tần $1\text{ kHz}$, duy trì kích liên tiếp.</li>
+</ul>
+</li>
+<li><strong>Vì sao khi xoay <code>P1</code> từ <code>MIN</code> đến <code>MAX</code>, đèn chỉ thay đổi độ sáng ở khoảng $1/3$ đầu tiên của núm vặn rồi tắt hẳn ở toàn bộ $2/3$ còn lại?</strong><ul>
+<li>Do trên bo <code>A9-4</code> linh kiện <code>D2</code> là LED ($V_{\text{LED}} \approx 1{,}8\text{–}2{,}0\text{ V}$), dòng nạp từ <code>T1</code> chỉ khoảng $75\text{–}90\ \mu\text{A}$ nên đỉnh răng cưa <code>VB</code> sau $10\text{ ms}$ chỉ đạt $\approx 3{,}4\text{–}4{,}1\text{ V}$. Trong khi đó cầu chia áp $R_{3} = 1\text{ k}\Omega$ và $P_{1} = 10\text{ k}\Omega$ quét điện áp chuẩn từ $0$ tới $10{,}91\text{ V}$. Khi vặn <code>P1</code> vượt quá $\approx 35\%$ hành trình, $V_{\text{chuẩn}} &gt; V_{B,\text{đỉnh}}$ nên <code>LM311</code> không bao giờ lật mức cao.</li>
+<li><em>Từ khóa cần nói:</em> LED <code>D2</code> $1{,}9\text{ V}$, $I_{C1} \approx 83\ \mu\text{A}$, đỉnh răng cưa $\approx 3{,}6\text{ V}$, ngưỡng <code>P1</code> tới $10{,}9\text{ V}$.</li>
+</ul>
+</li>
+<li><strong>Tại sao điện áp <code>VA</code> đo tại <code>OUT1</code> của <code>A9-1</code> lại giảm từ $12\text{ V}$ xuống chỉ còn $\approx 0{,}7\text{ V}$ ngay khi cắm dây sang <code>IN2</code> của <code>A9-4</code>?</strong><ul>
+<li>Chốt <code>IN2</code> nối trực tiếp vào cực base của <code>T2</code> (<code>C828</code>) mà không có điện trở nối tiếp riêng ở đầu <code>IN2</code>. Khi <code>4N35</code> tắt ở bán kỳ âm, điện trở kéo $R_{2} = 220\text{ k}\Omega$ trong <code>A9-1</code> đóng vai trò trở hạn dòng bơm $51{,}4\ \mu\text{A}$ vào tiếp giáp <code>B–E</code> của <code>T2</code>, làm tiếp giáp này dẫn thuận và ghim chặt điện thế điểm <code>A</code> ở $V_{BE2} \approx 0{,}70\text{ V}$ (đúng bằng nhãn <code>0.7V</code> trên giản đồ lý thuyết).</li>
+<li><em>Từ khóa cần nói:</em> nối thẳng base <code>T2</code>, ghim áp $V_{BE} \approx 0{,}7\text{ V}$, $R_{2} = 220\text{ k}\Omega$ hạn dòng.</li>
+</ul>
+</li>
+<li><strong>Diode <code>D3</code> (<code>1N4007</code>) mắc song song với cuộn sơ cấp <code>TF1</code> có tác dụng gì, và vì sao nó đặc biệt quan trọng với transistor <code>T4</code> (<code>2SD468</code>)?</strong><ul>
+<li>Theo định luật cảm ứng điện từ $v_{L} = L\,\frac{di}{dt}$, mỗi khi <code>T4</code> ngắt dòng đột ngột ở tần số $1\text{ kHz}$, cuộn dây $3\text{ mH}$ của <code>TF1</code> sinh ra xung tự cảm dương lớn tại collector <code>T4</code>. Trong khi đó <code>2SD468</code> có giới hạn đánh thủng $V_{CEO}$ chỉ $20\text{ V}$ (cách mức nguồn $+12\text{ V}$ vỏn vẹn $8\text{ V}$). <code>D3</code> mở thuận lập tức khi collector <code>T4</code> vượt $+12{,}8\text{ V}$ để xả năng lượng từ trường qua vòng kín, bảo vệ <code>T4</code> khỏi đánh thủng.</li>
+<li><em>Từ khóa cần nói:</em> suất điện động tự cảm $L\,di/dt$, giới hạn $V_{CEO} = 20\text{ V}$ của <code>2SD468</code>, kẹp ở $\approx 12{,}8\text{ V}$.</li>
+</ul>
+</li>
+<li><strong>Hình dạng sóng quan sát ở điểm <code>E</code> (Anode SCR) khác gì với điện áp thực tế đặt lên bóng đèn tải <code>LAMP</code>?</strong><ul>
+<li>Trên mạch, chân <code>K</code> nối đất chung <code>VAC2</code>, nên điểm <code>E</code> đo hiệu điện thế $v_{AK}(\theta)$ trên khóa SCR: khi SCR dẫn ($\alpha \to \pi$), <code>VE</code> sập về $\approx 1\text{ V}$ và trong bán kỳ âm ($\pi \to 2\pi$), <code>VE</code> hiện trọn nửa sin âm. Điện áp thực trên đèn <code>LAMP</code> là phần bù $v_{\text{đèn}}(\theta) = v_{AC}(\theta) - v_{AK}(\theta)$, tức bằng $0\text{ V}$ ở mọi nơi trừ phần chỏm sin dương từ $\alpha$ tới $\pi$ lúc đèn sáng.</li>
+<li><em>Từ khóa cần nói:</em> $v_{AK}$ trên khóa SCR, $v_{\text{đèn}} = v_{AC} - v_{AK}$, phần bù nửa sin dương $[\alpha, \pi]$.</li>
+</ul>
+</li>
+<li><strong>Chỉnh góc mở $\alpha = 90^{\circ}$ (giảm một nửa thời gian dẫn của bán kỳ dương) thì công suất cấp cho đèn giảm bao nhiêu phần trăm? Nếu muốn điều khiển cả hai nửa chu kỳ như Triac thì khối <code>A9-1</code> và <code>A9-4</code> cần sửa thế nào?</strong><ul>
+<li>Tại $\alpha = 90^{\circ}$, đường cong $P(\alpha)$ hoàn toàn đối xứng nên công suất đèn giảm đúng $50{,}0\%$ ($0{,}844\text{ W}$ trên $1{,}688\text{ W}$); nhưng nếu chỉnh từ $60^{\circ}$ sang $120^{\circ}$ thì công suất sụt mạnh từ $80{,}45\%$ xuống chỉ còn $19{,}55\%$. Để điều khiển toàn sóng bằng Triac, phần đồng bộ <code>A9-1</code> phải phát hiện điểm qua không ở <em>cả hai</em> bán kỳ (ví dụ dùng cầu diode trước LED hoặc hai LED ngược chiều) để reset răng cưa với tần số $100\text{ Hz}$ thay vì $50\text{ Hz}$.</li>
+<li><em>Từ khóa cần nói:</em> $50{,}0\%$ tại $90^{\circ}$, tính phi tuyến đường cong công suất, đồng bộ $100\text{ Hz}$ hai nửa chu kỳ cho Triac.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<blockquote>
+<p><strong>Lưu ý:</strong> Trên ảnh mặt bo <code>AE-109</code> lẫn sơ đồ chi tiết <code>A9-4</code> trong tài liệu thực hành, cả <strong><code>D2</code></strong> (nối từ <code>+12V</code> tới cực base <code>T1</code> và $R_{1} = 1\text{ k}\Omega$) và <strong><code>D4</code></strong> (nối từ <code>+12V</code> qua $R_{8} = 1{,}2\text{ k}\Omega$ tới collector <code>T4</code>) đều vẽ ký hiệu <strong>LED</strong> (hai mũi tên phát sáng hướng ra ngoài), <strong>không phải diode Zener</strong> (khác với hình minh họa lý thuyết Hình 9.12 vẽ <code>D2</code> kiểu Zener $5{,}1\text{ V}$ và <code>D4</code> kiểu Zener). Ngoài ra <code>R4 = 1 kΩ</code> nối tiếp giữa con chạy <code>P1</code> ($10\text{ k}\Omega$) và chân $3$ <code>LM311</code>, <code>R3 = 1 kΩ</code> nằm phía trên <code>P1</code>, và <code>C1 = 0,22 µF</code>. Với $V_{\text{LED}} \approx 1{,}8\text{–}2{,}0\text{ V}$ và $R_{2} = 15\text{ k}\Omega$, nguồn dòng <code>T1</code> chỉ cấp $I_{C1} \approx 75\text{–}90\ \mu\text{A}$ nên đỉnh răng cưa tại <code>B</code> sau $10\text{ ms}$ đạt khoảng $3{,}4\text{–}4{,}1\text{ V}$ (tức vùng hiệu lực của <code>P1</code> nằm ở khoảng $1/3$ đầu dải chỉnh).</p>
+</blockquote>
+<ul>
+<li><strong>Đối chiếu ký hiệu chốt trên mặt bo <code>AE-109</code> với sơ đồ <code>A9-4</code>:</strong><ul>
+<li>Chốt xung $1\text{ kHz}$ trên bo in nhầm thành <strong><code>CLTR</code></strong> (sơ đồ ghi <code>CTRL</code>).</li>
+<li>Chốt nối ngay tại collector <code>T4</code> (chân dưới sơ cấp <code>TF1</code> và cathode <code>D4</code>) trên mặt bo in chữ <strong><code>C</code></strong>, tương ứng chính là <strong>điểm đo <code>D</code></strong> trên sơ đồ <code>A9-4</code>; còn <strong>điểm đo <code>C</code></strong> (ngõ ra chân $7$ <code>LM311</code>) nằm ở chân bên trái của jumper <code>J1</code>.</li>
+<li>Thứ tự hai chốt thứ cấp của <code>TF1</code> trên mặt bo đặt <code>I</code> ở trên, <code>H</code> ở dưới (ngược vị trí trên–dưới so với sơ đồ nối dây); cần nối <code>H</code> vào <code>G</code> và <code>I</code> vào <code>K</code> của <code>THYRYSTOR</code> (<code>A9-5</code>).</li>
+</ul>
+</li>
+<li><strong>Lỗi chính tả nhỏ trong tài liệu thực hành:</strong> Ở dòng đầu tiên mục 4 trang 139 viết thiếu chữ <code>A</code> thành <code>VC1-VAC2</code> (đúng là <code>VAC1-VAC2</code>). Phần văn bản trang 131 ghi <em>"T1 cấm đột ngột"</em> khi <code>T2</code> thông; thực tế vì cực base <code>T1</code> vẫn giữ ở $\approx 10{,}1\text{ V}$ nên <code>T1</code> tiếp tục cấp dòng hằng nhỏ ($\approx 83\ \mu\text{A}$) và dòng này bị <code>T2</code> kéo thoát xuống <code>GND</code> cùng với dòng xả tụ $C_{1}$. Cuối cùng, trên hình giản đồ lý thuyết 9.13 vẽ xung <code>V_C-T4</code> hướng lên $+12\text{ V}$, nhưng điện áp thực tế đo tại collector <code>T4</code> (điểm <code>D</code>) nghỉ ở $+12\text{ V}$ và sập xung xuống $\approx 0{,}2\text{ V}$ mỗi khi <code>T4</code> dẫn.</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 9</h2><ul><li><a href="A9-1.html" class="wiki" data-id="bai/9/A9-1_ly_thuyet">A9-1 · Bộ liên kết quang</a></li><li><a href="A9-2.html" class="wiki" data-id="bai/9/A9-2_ly_thuyet">A9-2 · Khảo sát đặc tuyến I–V của Thyristor và Triac</a></li><li><strong class="hien-mach">A9-4 · Mạch điều khiển đồng bộ Thyristor theo góc pha</strong></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

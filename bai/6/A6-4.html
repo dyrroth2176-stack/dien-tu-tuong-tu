@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A6-4 · Mạch Trigger Schmitt dùng KĐTT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A6-4 · Mạch Trigger Schmitt dùng KĐTT</h1>
+<blockquote>
+<p>Bo AE-106 · mảng <code>A6-4</code> · Câu đề cương: Câu 1-Bài 6</p>
+<p>Mảng mạch <code>A6-4</code> thực hiện <a href="../../Khai%20niem/Trigger_Schmitt.html" class="wiki" data-id="Khai niem/Trigger_Schmitt">Trigger Schmitt</a> đảo dùng KĐTT <code>LM741</code> với mạch <strong>hồi tiếp dương</strong> qua cặp điện trở $R_{5}, R_{4}$ về cửa không đảo (<code>E</code>), kết hợp nhánh chỉnh thế thiên áp một chiều (<code>P1</code>, $R_{2}, R_{3}$ qua diode ghim <code>D1 = 1N4148</code>) để tạo hai ngưỡng chuyển trạng thái tách biệt và bất đối xứng. Ngoài thực tế, Trigger Schmitt dùng để khử rung nhiễu khi định hình tín hiệu sin hoặc tín hiệu cảm biến biến thiên chậm thành xung vuông sắc nét, làm khối trễ bảo vệ quá áp/quá nhiệt và làm nhân tạo dao động trong các mạch <a href="../../Khai%20niem/Da_hai_KDTT.html" class="wiki" data-id="Khai niem/Da_hai_KDTT">đa hài KĐTT</a> hoặc <a href="../../Khai%20niem/May_phat_ham.html" class="wiki" data-id="Khai niem/May_phat_ham">máy phát hàm</a>.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A6-4_bo.png" target="_blank"><img src="hinh/A6-4_bo.png" alt="Mảng mạch A6-4 trên bo thực nghiệm"></a><figcaption>Mảng mạch A6-4 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 6).</figcaption></figure>
+<p>Mảng <code>A6-4</code> (<code>SCHMITT TRIGGER</code>) gồm ba khối chức năng: tầng tải đầu vào <code>IN A</code>–$R_{1}$ đưa vào cửa đảo (<code>-</code>) của <code>IC1 = LM741</code>, mạng chia áp hồi tiếp dương $R_{5}$–$R_{4}$ nối về cửa không đảo (<code>+</code>, chốt <code>E</code>) tạo vòng trễ, và nhánh dịch ngưỡng bất đối xứng qua <code>P1</code>–chốt <code>U</code>–diode <code>D1</code>.</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A6-4" src="hinh/A6-4_so_do.svg" /></p>
+<p><em>Sơ đồ nguyên lý mảng <code>A6-4</code> dựng lại theo đúng các nút nối và chiều diode <code>D1</code> đọc từ ảnh bo.</em></p>
+<h3>1.2 Sơ đồ khối</h3>
+<p><img alt="Sơ đồ khối A6-4" src="hinh/A6-4_khoi.svg" /></p>
+<p><em>Sơ đồ khối chức năng mảng <code>A6-4</code> gồm khối ngõ vào, lõi so sánh vòng hở <code>LM741</code>, mạng hồi tiếp dương tạo hai ngưỡng trễ và nhánh dịch ngưỡng bất đối xứng qua <code>D1</code>.</em></p>
+<h3>1.3 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt / jumper</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+12V</code>, <code>-12V</code>, <code>GND</code></td>
+<td>Ba chốt nguồn và đất</td>
+<td>Thanh <code>+12V</code> nối đầu trên $R_{2}$ và chân $7$ <code>IC1</code>; thanh <code>-12V</code> nối đầu dưới $R_{3}$ và chân $4$ <code>IC1</code> (nhảy qua đường <code>R5</code>, không nối nhau); <code>GND</code> nối thanh đất dưới $R_{1}$ và đất dưới $R_{4}$</td>
+</tr>
+<tr>
+<td><code>IN A</code>, $R_{1}$</td>
+<td>Chốt vào và $R_{1} = 10\text{ k}\Omega$ (<code>10K</code>)</td>
+<td><code>IN A</code> nối vào đầu trên $R_{1}$ (đầu dưới $R_{1}$ xuống <code>GND</code>) và kéo thẳng sang <strong>chân $2$ (<code>-</code>) của <code>IC1</code></strong> (nhảy qua đường dây nối $R_{2}$–<code>P1</code>, không nối nhau)</td>
+</tr>
+<tr>
+<td>$R_{2}$, <code>P1</code>, $R_{3}$</td>
+<td>$R_{2}=5{,}6\text{ k}\Omega$ (<code>5K6</code>), <code>P1</code> $=10\text{ k}\Omega$, $R_{3}=5{,}6\text{ k}\Omega$ (<code>5K6</code>)</td>
+<td>Mắc nối tiếp thành cầu chia áp từ <code>+12V</code> qua $R_{2} \to \text{P1} \to R_{3} \to$ <code>-12V</code>; con chạy <code>P1</code> nối thẳng ra chốt <code>U</code></td>
+</tr>
+<tr>
+<td><code>U</code>, <code>D1</code>, <code>E</code></td>
+<td>Chốt <code>U</code>, <code>D1 = 1N4148</code>, chốt <code>E</code></td>
+<td>Chốt <code>U</code> nối anode (đầu tròn) của <code>D1</code>; cathode (đầu vuông có vạch đen) của <code>D1</code> nối tới chốt <code>E</code></td>
+</tr>
+<tr>
+<td><code>E</code>, $R_{4}$, $R_{5}$</td>
+<td>Chốt <code>E</code>, $R_{4}=1\text{ k}\Omega$ (<code>1K</code>), $R_{5}=4{,}7\text{ k}\Omega$ (<code>4K7</code>)</td>
+<td>Chốt <code>E</code> nối thẳng tới <strong>chân $3$ (<code>+</code>) của <code>IC1</code></strong>, đầu trên $R_{4}$ (đầu dưới $R_{4}$ nối <code>GND</code>) và đầu trái $R_{5}$ (đầu phải $R_{5}$ nối với chân $6$ <code>IC1</code> / <code>OUT C</code>)</td>
+</tr>
+<tr>
+<td><code>IC1</code></td>
+<td><code>LM741</code> (DIP-8)</td>
+<td>Chân $2$ (<code>-</code>) $\to$ <code>IN A</code>; chân $3$ (<code>+</code>) $\to$ <code>E</code>; chân $7 \to$ <code>+12V</code>; chân $4 \to$ <code>-12V</code>; chân $6 \to$ nút chung đầu phải $R_{5}$ và chốt <code>OUT C</code></td>
+</tr>
+<tr>
+<td><code>OUT C</code></td>
+<td>Chốt ngõ ra</td>
+<td>Nối trực tiếp tới chân $6$ của <code>IC1</code> và đầu phải điện trở hồi tiếp dương $R_{5}$</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Trên mặt bo <code>A6-4</code>, chữ <code>P1</code> phía dưới núm vặn bị chấm chân giữa che một phần nhưng nhãn <code>P1 10K</code> cạnh ký hiệu biến trở đọc rất rõ; đường dây từ <code>IN A</code> tới chân $2$ có cung nhảy rõ ràng qua dây nối $R_{2}$–<code>P1</code>. Không có jumper nào trên <code>A6-4</code>.</p>
+</blockquote>
+<h3>1.4 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IC1</code></td>
+<td><a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a> (DIP-8)</td>
+<td>Bộ so sánh đảo làm việc trong vùng bão hòa $\pm V_{\text{sat}} \approx \pm 10{,}8\text{ V}$</td>
+<td>Độ lợi tĩnh lớn $A_{0} = 2 \times 10^{5}$ bảo đảm điều kiện tự chốt $\beta A_{0} \approx 3{,}51 \times 10^{4} \gg 1$; ở $1\text{ kHz}$ thời gian lật sườn $43{,}2\text{ }\mu\text{s}$ chỉ chiếm $4{,}3\%$ chu kỳ nên xung ra vẫn vuông sắc nét</td>
+</tr>
+<tr>
+<td>$R_{4}, R_{5}$</td>
+<td>$1{,}0\text{ k}\Omega$, $4{,}7\text{ k}\Omega$</td>
+<td>Mạng hồi tiếp dương từ <code>OUT C</code> về chân $3$ (<code>E</code>) quyết định bề rộng vòng trễ</td>
+<td>Hệ số hồi tiếp $\beta = \frac{1{,}0}{1{,}0 + 4{,}7} = \frac{1}{5{,}7} \approx 0{,}1754$ tạo ngưỡng đối xứng $\pm 1{,}89\text{ V}$ (cỡ $1{,}9\text{ V}$), đủ lớn để chống nhiễu nhưng vẫn thấp hơn nguồn sin thử nghiệm $3\text{–}5\text{ V}$</td>
+</tr>
+<tr>
+<td>$R_{1}$</td>
+<td>$10\text{ k}\Omega$</td>
+<td>Điện trở tải và thoát dòng phân cực $I_{B-}$ từ chân $2$ xuống <code>GND</code></td>
+<td>Đủ lớn so với nội trở máy phát $50\text{ }\Omega$ để không làm sụt tín hiệu vào, đồng thời giữ đường nối đất DC cho chân $2$ khi tháo dây máy phát</td>
+</tr>
+<tr>
+<td>$R_{2}, R_{3}$, <code>P1</code></td>
+<td>$5{,}6\text{ k}\Omega$, $5{,}6\text{ k}\Omega$, $10\text{ k}\Omega$</td>
+<td>Bộ chia áp chỉnh điện thế dịch ngưỡng tại chốt <code>U</code></td>
+<td>Giới hạn thế hở mạch tại <code>U</code> trong dải $[-5{,}66,\; +5{,}66]\text{ V}$ (dòng tĩnh $1{,}13\text{ mA}$), phù hợp để dịch riêng ngưỡng âm mà vẫn an toàn cho ngõ vào <code>LM741</code></td>
+</tr>
+<tr>
+<td><code>D1</code></td>
+<td><a href="../../Linh%20kien/1N4148.html" class="wiki" data-id="Linh kien/1N4148">1N4148</a> (Si)</td>
+<td>Van một chiều nối từ <code>U</code> sang <code>E</code> (anode phía <code>U</code>, cathode phía <code>E</code>)</td>
+<td>Tách biệt hai nhánh làm việc: khi $V_{U}$ không quá cao để <code>D1</code> khóa ở trạng thái <code>OUT C = +10,8 V</code>, ngưỡng trên giữ cố định theo $R_{4}, R_{5}$; khi <code>OUT C = -10,8 V</code>, <code>D1</code> thông thuận bơm dòng nâng ngưỡng dưới lên tạo vòng trễ bất đối xứng</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<ol>
+<li><strong>Cấp nguồn đúng bo mạch:</strong> Cấp nguồn đối xứng $\pm 12\text{ V}$ cho mảng <strong><code>A6-4</code></strong> và nối chung <code>GND</code> với máy phát hàm, dao động ký và vôn kế DC <em>(tài liệu trang 10 dòng đầu ghi nhầm là <code>A6 - 6</code>, và bước tiếp theo ghi nhầm <code>OUT/C1</code> — chốt ra trên bo là <code>OUT C</code>)</em>. <em>Lý do:</em> Bảo đảm biên độ bão hòa đối xứng $\pm 10{,}8\text{ V}$ ($\approx \pm 11\text{ V}$ theo ước tính của slide).</li>
+<li><strong>Nối thiết bị đo và đặt mức <code>P1</code>:</strong> Khi chưa nối tín hiệu vào <code>IN A</code> (hoặc đặt biên độ nhỏ $1\text{ V}_{\text{pp}}$, chân $2$ ở $0\text{ V}$ qua $R_{1}$), kiểm tra ngõ ra <code>OUT C</code> bằng <code>CH2</code> chế độ <code>DC</code> ở mức bão hòa dương ($+10{,}8\text{ V}$, tài liệu ghi $\equiv +12\text{ V} - 1\text{ V} = +11\text{ V}$). Dùng vôn kế DC đo tại chốt <code>U</code> và vặn <code>P1</code> đặt $V_{U} = +3{,}00\text{ V}$ (<code>Bảng A6-B5</code>) cho lượt đo thứ nhất, rồi đặt $V_{U} = +2{,}00\text{ V}$ (<code>Bảng A6-B6</code>) cho lượt đo thứ hai. <em>Lý do:</em> Giữ chế độ ghép <code>DC</code> trên cả <code>CH1</code> và <code>CH2</code> để đọc đúng giá trị dương/âm của thế ngưỡng <code>E</code> và cực tính <code>OUT C</code>.</li>
+<li><strong>Thiết lập máy phát sóng sin và đọc biên độ thực tại <code>IN A</code>:</strong> Đặt máy phát sóng sin $f = 1{,}00\text{ kHz}$, <code>DC Offset = 0 V</code>, biên độ ban đầu $1{,}0\text{ V}_{\text{pp}}$ ($V_{m} = 0{,}50\text{ V}$), nối vào <code>IN A</code> và <code>CH1</code>; dùng <code>CH2</code> quan sát lần lượt <code>OUT C</code> và chốt <code>E</code>. <strong>Luôn đọc $V_{\text{in}}(A)$ trực tiếp trên <code>CH1</code></strong>, không lấy theo màn hình máy phát. <em>Lý do:</em> Điện trở vào $R_{1} = 10\text{ k}\Omega$ gấp $200$ lần tải $50\text{ }\Omega$ nên biên độ thực trên <code>IN A</code> thường gấp đôi giá trị hiển thị ở máy phát thang $50\text{ }\Omega$.</li>
+<li><strong>Đo hai ngưỡng (<code>Bảng A6-B5</code>, <code>A6-B6</code>):</strong><ul>
+<li>Tăng chậm biên độ sin tới khi <code>OUT C</code> bắt đầu lật xuất xung $21{,}6\text{ V}_{\text{pp}}$ ($\approx 22\text{ V}_{\text{pp}}$): ghi biên độ $V_{\text{in}}(A)$ và thế $V_{E}^{(+)}$ tại điểm <code>E</code> vào hàng <code>Vin tăng</code>.</li>
+<li>Khi mạch đang xuất xung đều, quan sát đồng thời hai mức cao/thấp của dạng sóng vuông tại điểm <code>E</code> trên <code>CH2</code> (với <code>CH2</code> đặt tại <code>E</code>), sau đó vặn giảm biên độ sin cho tới khi <code>OUT C</code> ngừng lật và kẹt lại ở $+10{,}8\text{ V}$ ($+11\text{ V}$) để ghi hàng <code>Vin giảm</code>. <em>Lý do:</em> Trên sóng sin đối xứng, điểm xuất hiện và mất xung đều phụ thuộc ngưỡng lớn nhất, trong khi giá trị $V_{E}^{(-)}$ hiển thị rõ trên mặt thấp của sóng tại điểm <code>E</code> trong lúc mạch đang dao động (hoặc khi thử quét áp DC trên <code>IN A</code>).</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Cơ chế thác lũ của <a href="../../Khai%20niem/Trigger_Schmitt.html" class="wiki" data-id="Khai niem/Trigger_Schmitt">hồi tiếp dương</a>, điều kiện tự chốt $\beta A_{0} \ge 1$ và dẫn giải đầy đủ cho bo <code>A6-4</code> đã trình bày trong ghi chú <a href="../../Khai%20niem/Trigger_Schmitt.html" class="wiki" data-id="Khai niem/Trigger_Schmitt">Trigger Schmitt</a>. Tóm tắt áp dụng trực tiếp trên mảng <code>A6-4</code>:</p>
+<ul>
+<li><strong>Chiều lật trạng thái:</strong> Tín hiệu <code>IN A</code> vào chân đảo (<code>-</code>), còn nút <code>E</code> nối chân không đảo (<code>+</code>), nên đây là <strong>Trigger Schmitt đảo</strong> — khi $v_{\text{in}}$ vượt lên trên $V_{E}^{(+)}$, ngõ ra sập từ $+V_{\text{sat}}$ xuống $-V_{\text{sat}}$; khi $v_{\text{in}}$ hạ xuống dưới $V_{E}^{(-)}$, ngõ ra bật ngược từ $-V_{\text{sat}}$ lên $+V_{\text{sat}}$.</li>
+<li><strong>Hai đường dòng điện và cơ chế bất đối xứng qua <code>D1</code>:</strong><ul>
+<li><strong>Khi <code>OUT C</code> ở mức Cao ($+V_{\text{sat}} \approx +10{,}8\text{ V}$):</strong> <a href="../../Khai%20niem/Bo_chia_ap.html" class="wiki" data-id="Khai niem/Bo_chia_ap">Bộ chia áp</a> $R_{5}$–$R_{4}$ kéo nút <code>E</code> lên mức dương không tải $V_{E0}^{(+)} = \frac{R_{4}}{R_{4} + R_{5}}V_{\text{sat}} = \frac{10{,}8}{5{,}7} \approx +1{,}895\text{ V}$, với dòng hồi tiếp $I_{\text{fb}} = \frac{10{,}8}{5{,}7} \approx 1{,}895\text{ mA}$ đi từ <code>+12V</code> qua chân $6 \to R_{5} \to \text{E} \to R_{4} \to$ <code>GND</code> ($i_{+} \approx 0$).</li>
+<li>Nếu $V_{U0} = +2{,}0\text{ V}$ (<code>Bảng A6-B6</code>): hiệu thế thuận trên <code>D1</code> chỉ là $2{,}00 - 1{,}895 = +0{,}105\text{ V} &lt; 0{,}65\text{ V}$ nên <strong><code>D1</code> khóa kín</strong>, giữ nguyên $V_{UTP} = +1{,}895\text{ V}$.</li>
+<li>Nếu $V_{U0} = +3{,}0\text{ V}$ (<code>Bảng A6-B5</code>): hiệu thế vượt ngưỡng mở của <code>D1</code> nên có một dòng nhỏ ($\sim 79\text{ }\mu\text{A}$) từ nhánh <code>P1</code> rỉ qua <code>D1</code>, đẩy $V_{UTP}$ thực tế lên nhẹ thành $+1{,}96\text{ V}$.</li>
+<li><strong>Khi <code>OUT C</code> ở mức Thấp ($-V_{\text{sat}} \approx -10{,}8\text{ V}$):</strong> Mạng $R_{5}$–$R_{4}$ muốn kéo <code>E</code> xuống mức âm $V_{E0}^{(-)} = -1{,}895\text{ V}$, làm hiệu thế $V_{U} - V_{E}$ dương lớn khiến <strong><code>D1</code> thông thuận mạnh</strong>. Dòng từ <code>+12V</code> qua $R_{2}$–<code>P1</code>–chốt <code>U</code> chảy thuận từ anode sang cathode qua <code>D1</code> hội tụ tại <code>E</code> cùng dòng từ <code>GND</code> qua $R_{4}$, rồi bị hút hết qua $R_{5}$ vào chân $6$ thoát xuống <code>-12V</code>. Dòng bơm vào <code>E</code> nâng ngưỡng dưới $V_{LTP} = V_{E}^{(-)}$ lên cao hơn mức $-1{,}895\text{ V}$, thu hẹp vòng trễ và tạo hai ngưỡng bất đối xứng.</li>
+</ul>
+</li>
+</ul>
+<p><img alt="Đặc tuyến và giản đồ xung cho mảng A6-4" src="hinh/A6-4_dac_tuyen.svg" /></p>
+<p><em>Hình 1. Đặc tuyến vòng trễ và giản đồ xung trên mảng <code>A6-4</code> ($\beta = 1/5{,}7 \approx 0{,}1754$): (a, b) Đối chứng đặc tuyến vòng trễ theo công thức ước tính trong <code>Bảng A6-B6</code>, <code>A6-B5</code> (nét đứt đỏ) với lời giải <a href="../../Khai%20niem/Mach_tuong_duong_Thevenin.html" class="wiki" data-id="Khai niem/Mach_tuong_duong_Thevenin">mạch tương đương Thevenin</a> có tính nội trở của <code>P1</code> (đường xanh liền); (c) Giản đồ xung sin $1\text{ kHz}$ biên độ $V_{m} = 3{,}0\text{ V}$ với ngưỡng nhảy bất đối xứng tại <code>E</code>; (d) Trường hợp $V_{m} = 1{,}50\text{ V} &lt; V_{UTP}$ khiến ngõ ra kẹt phẳng tại $+10{,}8\text{ V}$ (minh họa điều kiện <code>Câu 1b-Bài 6</code>).</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> <code>IC1 = LM741</code> ($\pm 12{,}0\text{ V}$): tài liệu ước tính bão hòa $V_{o}(C) = \pm 11{,}0\text{ V}$ ($\Delta V_{o,\text{pp}} = 22{,}0\text{ V}$) và $V_{D1} = 0{,}70\text{ V}$ để điền cột công thức in sẵn trong <code>Bảng A6-B5</code> và <code>A6-B6</code>; còn phép tính mạch thực tế lấy bão hòa điển hình $V_{\text{sat}} = \pm 10{,}8\text{ V}$ ($\Delta V_{\text{sat,pp}} = 21{,}6\text{ V}$), $V_{D1} = 0{,}65\text{ V}$ và tính đủ nội trở Thevenin tại chốt <code>U</code> của chuỗi $R_{2} = 5{,}6\text{ k}\Omega, P_{1} = 10\text{ k}\Omega, R_{3} = 5{,}6\text{ k}\Omega$ (tổng $R_{\Sigma} = 21{,}2\text{ k}\Omega$, dải thế hở mạch tại <code>U</code> là $[-5{,}66,\; +5{,}66]\text{ V}$) cùng nội trở tại nút <code>E</code> ($R_{Th,E} = R_{4} \parallel R_{5} = 1{,}0 \parallel 4{,}7 = 0{,}825\text{ k}\Omega$).</p>
+<h3>4.1 Bảng <code>A6-B5</code> ($V_{P1} = V_{U} = +3{,}00\text{ V}$)</h3>
+<ul>
+<li><strong>Theo công thức in trong <code>Bảng A6-B5</code> của tài liệu</strong> (bỏ qua nội trở <code>P1</code>, lấy $V_{o} = \pm 11{,}0\text{ V}, V_{D1} = 0{,}70\text{ V}$):<ul>
+<li>Hàng <code>Vin tăng</code>: $V_{E} = 11 \cdot \frac{R_{4}}{R_{5} + R_{4}} = \frac{11}{5{,}7} \approx +1{,}93\text{ V}$.</li>
+<li>Hàng <code>Vin giảm</code>: $V_{E} = -11 \cdot \frac{R_{4}}{R_{5} + R_{4}} + V_{P1} - V_{D1} = -1{,}93 + 3{,}00 - 0{,}70 = +0{,}37\text{ V}$ ($\Delta V_{H} = 1{,}56\text{ V}$).</li>
+</ul>
+</li>
+<li><strong>Theo phân tích Thevenin chính xác của bo <code>A6-4</code></strong> (khi đặt thế hở mạch $V_{U0} = +3{,}00\text{ V}$ $\implies R_{\text{dưới}} = \frac{15}{24}\times 21{,}2 = 13{,}25\text{ k}\Omega$, $R_{Th,U} = 13{,}25 \parallel 7{,}95 = 4{,}97\text{ k}\Omega$):<ul>
+<li>Khi <code>OUT C = +10,8 V</code>: $I_{D1} = \frac{3{,}00 - 0{,}65 - 1{,}895}{4{,}97 + 0{,}825} = 0{,}0786\text{ mA} \implies V_{E}^{(+)} = 1{,}895 + 0{,}0786 \times 0{,}825 = +1{,}96\text{ V}$.</li>
+<li>Khi <code>OUT C = -10,8 V</code>: $I_{D1} = \frac{3{,}00 - 0{,}65 - (-1{,}895)}{4{,}97 + 0{,}825} = 0{,}733\text{ mA} \implies V_{E}^{(-)} = -1{,}895 + 0{,}733 \times 0{,}825 = -1{,}29\text{ V}$ ($\Delta V_{H} = 3{,}25\text{ V}$).</li>
+<li><em>(Ghi chú thêm: nếu chỉnh <code>P1</code> khi mạch đang nối kín và <code>OUT C = +10,8 V</code> cho tới khi vôn kế tại <code>U</code> đọc đủ $+3{,}0\text{ V}$ có tải, con chạy gần sát <code>MAX</code> với $V_{U0} = +5{,}66\text{ V}$, $V_{U,\text{tải}} = +3{,}06\text{ V}$, cho $V_{E}^{(+)} = +2{,}41\text{ V}$ và $V_{E}^{(-)} = -0{,}74\text{ V}$).</em></li>
+</ul>
+</li>
+</ul>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Chế độ</th>
+<th>$V_{\text{in}}(A)$ biên độ đỉnh chuyển mạch</th>
+<th>$V_{E}$ dự đoán (Thevenin thực)</th>
+<th>$V_{E(\text{tính})}$ công thức slide</th>
+<th>$V_{o}(C)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Vin tăng</code> (bắt đầu có xung)</td>
+<td>$V_{m} \approx +1{,}96\text{ V}$ ($\approx 3{,}92\text{ V}_{\text{pp}}$)</td>
+<td>$+1{,}96\text{ V}$</td>
+<td>$11 \cdot \frac{R_{4}}{R_{5}+R_{4}} = +1{,}93\text{ V}$</td>
+<td>$21{,}6\text{ V}_{\text{pp}}$ (slide ghi $22\text{ V}$)</td>
+</tr>
+<tr>
+<td><code>Vin giảm</code> (ngừng xung khi sin giảm)</td>
+<td>Với sin đối xứng: mất xung tại $V_{m} \approx +1{,}96\text{ V}$ <em>(ngưỡng $V_{E}^{(-)}$ đọc trên <code>CH2</code> lúc có xung, hoặc bằng áp DC $= -1{,}29\text{ V}$)</em></td>
+<td>$-1{,}29\text{ V}$</td>
+<td>$-11 \cdot \frac{R_{4}}{R_{5}+R_{4}} + 3{,}0 - 0{,}7 = +0{,}37\text{ V}$</td>
+<td>Kẹt lại ở $+10{,}8\text{ V}$ (slide ghi $+11\text{ V}$)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2 Bảng <code>A6-B6</code> ($V_{P1} = V_{U} = +2{,}00\text{ V}$)</h3>
+<ul>
+<li><strong>Theo công thức in trong <code>Bảng A6-B6</code>:</strong> $V_{E}^{(+)} = +1{,}93\text{ V}$, $V_{E}^{(-)} = -1{,}93 + 2{,}00 - 0{,}70 = -0{,}63\text{ V}$ ($\Delta V_{H} = 2{,}56\text{ V}$).</li>
+<li><strong>Theo phân tích Thevenin chính xác</strong> ($V_{U0} = +2{,}00\text{ V} \implies R_{\text{dưới}} = 12{,}37\text{ k}\Omega$, $R_{Th,U} = 5{,}15\text{ k}\Omega$):<ul>
+<li>Khi <code>OUT C = +10,8 V</code>: <code>D1</code> khóa hoàn toàn $\implies V_{E}^{(+)} = +1{,}895\text{ V}$ ($\approx +1{,}89\text{ V}$).</li>
+<li>Khi <code>OUT C = -10,8 V</code>: $I_{D1} = \frac{2{,}00 - 0{,}65 - (-1{,}895)}{5{,}15 + 0{,}825} = 0{,}543\text{ mA} \implies V_{E}^{(-)} = -1{,}895 + 0{,}543 \times 0{,}825 = -1{,}45\text{ V}$ ($\Delta V_{H} = 3{,}34\text{ V}$).</li>
+</ul>
+</li>
+</ul>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Chế độ</th>
+<th>$V_{\text{in}}(A)$ biên độ đỉnh chuyển mạch</th>
+<th>$V_{E}$ dự đoán (Thevenin thực)</th>
+<th>$V_{E(\text{tính})}$ công thức slide</th>
+<th>$V_{o}(C)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Vin tăng</code> (bắt đầu có xung)</td>
+<td>$V_{m} \approx +1{,}89\text{ V}$ ($\approx 3{,}79\text{ V}_{\text{pp}}$)</td>
+<td>$+1{,}89\text{ V}$</td>
+<td>$11 \cdot \frac{R_{4}}{R_{5}+R_{4}} = +1{,}93\text{ V}$</td>
+<td>$21{,}6\text{ V}_{\text{pp}}$ (slide ghi $22\text{ V}$)</td>
+</tr>
+<tr>
+<td><code>Vin giảm</code> (ngừng xung khi sin giảm)</td>
+<td>Với sin đối xứng: mất xung tại $V_{m} \approx +1{,}89\text{ V}$ <em>(ngưỡng $V_{E}^{(-)}$ đọc trên <code>CH2</code> lúc có xung, hoặc áp DC $= -1{,}45\text{ V}$)</em></td>
+<td>$-1{,}45\text{ V}$</td>
+<td>$-11 \cdot \frac{R_{4}}{R_{5}+R_{4}} + 2{,}0 - 0{,}7 = -0{,}63\text{ V}$</td>
+<td>Kẹt lại ở $+10{,}8\text{ V}$ (slide ghi $+11\text{ V}$)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên dao động ký (<code>CH2</code>)</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đứt hở diode <code>D1</code> (<code>1N4148</code>)</td>
+<td>Mạch vẫn phát xung vuông $\pm 10{,}8\text{ V}$, nhưng hai ngưỡng trở nên hoàn toàn đối xứng $\pm 1{,}89\text{ V}$ và không thay đổi khi vặn <code>P1</code></td>
+<td>Nhánh dịch ngưỡng <code>P1</code> bị cách ly khỏi nút <code>E</code>; chỉ còn vòng chia áp hồi tiếp dương đối xứng $R_{5}$–$R_{4}$</td>
+</tr>
+<tr>
+<td>Nối ngược chiều diode <code>D1</code> (cathode về <code>U</code>, anode về <code>E</code>) với $V_{U} = +2 \dots +3\text{ V}$</td>
+<td>Cả hai ngưỡng đều đổi khác: khi <code>OUT C = +10,8 V</code> (<code>V_E = +1,89 V</code>), <code>D1</code> vẫn khóa; khi <code>OUT C = -10,8 V</code>, <code>D1</code> cũng khóa luôn (vì $V_{E} &lt; V_{U}$)! Ngược lại nếu vặn $V_{U} &lt; -2{,}6\text{ V}$, <code>D1</code> dẫn ở trạng thái <code>+10,8 V</code> làm kéo tụt ngưỡng trên $V_{UTP}$</td>
+<td>Đảo chiều <code>D1</code> chỉ cho dòng chảy từ <code>E</code> sang <code>U</code>, biến <code>D1</code> thành mạch ghim kéo xuống khi <code>V_U</code> âm hơn <code>V_E</code></td>
+</tr>
+<tr>
+<td>Đứt hở điện trở hồi tiếp $R_{5} = 4{,}7\text{ k}\Omega$</td>
+<td>Vòng trễ biến mất, ngõ ra lật gần $0\text{ V}$ (hoặc theo $V_{U} - 0{,}65\text{ V}$) và xuất hiện rung nhiễu quanh điểm chuyển</td>
+<td>Mất hoàn toàn hồi tiếp dương từ <code>OUT C</code> về chân $3$; mạch thoái hóa thành bộ so sánh đơn ngưỡng</td>
+</tr>
+<tr>
+<td>Nối tắt (short) điện trở $R_{4} = 1\text{ k}\Omega$</td>
+<td>Đầu ra kẹt vĩnh viễn ở một mức bão hòa (nếu $V_{m}$ không đổi cực mạnh quanh $0\text{ V}$ theo <code>V_E = 0</code>) hoặc mất ngưỡng trễ, lật ở đúng $0\text{ V}$</td>
+<td>Chốt <code>E</code> (chân $3$) bị chập cứng xuống <code>GND</code> ($0\text{ V}$), triệt tiêu cả hồi tiếp dương lẫn dịch ngưỡng <code>P1</code></td>
+</tr>
+<tr>
+<td>Cắm nhầm tín hiệu <code>IN A</code> vào chân $3$ và hồi tiếp $R_{5}$ về chân $2$ (<code>-</code>)</td>
+<td>Ngõ ra không còn xung vuông bão hòa $\pm 10{,}8\text{ V}$, mà ra sóng sin đảo pha khuếch đại tuyến tính (nếu ngắt <code>D1</code>) hoặc bị xén một phía</td>
+<td>Đổi hồi tiếp dương thành hồi tiếp âm tuyến tính</td>
+</tr>
+<tr>
+<td>Đứt hở điện trở $R_{1} = 10\text{ k}\Omega$</td>
+<td>Khi cắm máy phát vào <code>IN A</code> mạch vẫn hoạt động bình thường; chỉ khi rút dây máy phát, <code>OUT C</code> có thể nhảy loạn hoặc kẹt bất định</td>
+<td>$R_{1}$ không tham gia vòng chia ngưỡng mà chỉ làm tải đầu vào và đường thoát dòng phân cực $I_{B-}$ khi <code>IN A</code> hở</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 6 (<code>Bảng A6-B5</code>):</strong> <em>"Biểu diễn giản đồ xung, trong đó: 1) Vẽ dạng tín hiệu vào với hai ngưỡng theo giá trị đo được; 2) Vẽ dạng tín hiệu ra tương ứng với tín hiệu vào."</em><ul>
+<li><strong>Trả lời:</strong> Trên cùng trục thời gian, sóng sin vào $v_{\text{in}}(t)$ cắt hai đường ngang bất đối xứng $V_{UTP} = V_{E}^{(+)}$ và $V_{LTP} = V_{E}^{(-)}$ ($|V_{LTP}| &lt; V_{UTP}$). Khi $v_{\text{in}}$ đi lên chạm đúng $V_{UTP}$, ngõ ra <code>OUT C</code> nhảy sập từ $+10{,}8\text{ V}$ xuống $-10{,}8\text{ V}$ (muộn hơn giao điểm $0\text{ V}$ một góc $\arcsin(V_{UTP}/V_{m})$); trên đường đi xuống, <code>OUT C</code> nhảy bật lại $+10{,}8\text{ V}$ tại điểm $v_{\text{in}} = V_{LTP}$. Vì $V_{UTP} \neq -V_{LTP}$, xung vuông ra có độ rộng mức Thấp và mức Cao không đối xứng (xem Hình 1c).</li>
+</ul>
+</li>
+<li><strong>Mục 6 (<code>Bảng A6-B6</code>):</strong> <em>"Nhận xét kết quả. Kết luận về nguyên tắc hoạt động của trigger Schmitdt với hai ngưỡng."</em><ul>
+<li><strong>Trả lời:</strong> Khi thay đổi điện áp tại <code>P1</code> từ $+3\text{ V}$ xuống $+2\text{ V}$, ngưỡng trên $V_{E}^{(+)}$ gần như giữ nguyên quanh $+1{,}9\text{ V}$, còn ngưỡng dưới $V_{E}^{(-)}$ hạ thấp hơn, làm bề rộng vòng trễ $\Delta V_{H} = V_{E}^{(+)} - V_{E}^{(-)}$ mở rộng thêm. Điều này chứng tỏ Trigger Schmitt hoạt động theo nguyên tắc nhớ trạng thái nhờ hồi tiếp dương: hai ngưỡng chuyển mạch $V_{UTP} &gt; V_{LTP}$ tách biệt nhau tạo vùng trễ chống nhiễu, đồng thời nhánh <code>P1</code>–<code>D1</code> cho phép điều chỉnh độc lập ngưỡng dưới mà ít ảnh hưởng tới ngưỡng trên.</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3><p class="sang-van-dap">Mạch này dùng cho <a target="_top" href="../../index.html#b6/c1/van_dap">Câu 1-Bài 6</a>. Đề và phần trả lời xem ở chế độ Vấn đáp.</p><h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao trong bảng số liệu thực hành <code>Bảng A6-B5</code> ($V_{P1} = +3\text{ V}$) công thức lý thuyết cho $V_{E}^{(-)} = +0{,}37\text{ V}$, nhưng khi đo thực tế tại <code>E</code> giá trị thường âm khoảng $-1{,}3\text{ V}$?</strong><ul>
+<li>Công thức trên bảng giả sử chốt <code>U</code> là nguồn áp lý tưởng giữ cứng $+3{,}0\text{ V}$ không sụt áp. Trên mạch bo <code>A6-4</code> thực tế, <code>U</code> lấy từ con chạy biến trở $P_{1} = 10\text{ k}\Omega$ kẹp giữa hai trở $5{,}6\text{ k}\Omega$ nên có nội trở Thevenin lên tới $R_{Th,U} \approx 4{,}97\text{ k}\Omega$ (lớn gấp $6$ lần trở $R_{Th,E} \approx 0{,}825\text{ k}\Omega$ tại nút <code>E</code>); khi <code>D1</code> dẫn dòng $0{,}73\text{ mA}$, áp rơi trên nội trở biến trở kéo tụt điện áp tại <code>U</code> xuống chỉ còn khoảng $-0{,}64\text{ V}$ và đẩy $V_{E}^{(-)}$ về $-1{,}29\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> nội trở Thevenin $R_{Th,U} \approx 5\text{ k}\Omega$, sụt áp khi <code>D1</code> dẫn, $R_{Th,U} \gg R_{Th,E}$.</li>
+</ul>
+</li>
+<li><strong>Với sóng sin đối xứng quanh $0\text{ V}$, tại sao lúc tăng biên độ máy phát mạch bắt đầu lật xung ở $V_{m} = V_{UTP}$, và khi giảm biên độ mạch cũng ngừng lật ở đúng mức $V_{m} = V_{UTP}$?</strong><ul>
+<li>Vì $V_{UTP} \approx +1{,}9\text{ V}$ có trị tuyệt đối lớn hơn $|V_{LTP}|$ (cỡ $1{,}3\text{–}1{,}5\text{ V}$, thậm chí dương nếu theo công thức ước tính). Khi $V_{m}$ vừa hạ xuống thấp hơn $V_{UTP}$, đáy âm $-V_{m}$ vẫn dư sức tụt xuống dưới $V_{LTP}$ để kéo <code>OUT C</code> lên $+10{,}8\text{ V}$, nhưng ngay sau đó đỉnh dương $+V_{m}$ không chạm nổi $V_{UTP}$ nữa nên <code>OUT C</code> kẹt luôn ở mức $+10{,}8\text{ V}$ đúng như mô tả thí nghiệm. Để tách riêng được hai ngưỡng trên đường vào tăng và giảm, cần cấp điện áp quét DC lên–xuống hoặc sóng sin có cộng thêm thế lệch DC.</li>
+<li><em>Từ khóa cần nói:</em> $|V_{LTP}| &lt; V_{UTP}$, sóng sin đối xứng $\pm V_{m}$, kẹt ở $+V_{\text{sat}}$, cần quét DC để tách hai ngưỡng.</li>
+</ul>
+</li>
+<li><strong>Nếu thay đổi vị trí <code>IN A</code> vào chân $3$ (<code>+</code>) và đưa tín hiệu qua một điện trở vào $R_{s}$ còn $R_{5}$ vẫn nối chân $6$ về chân $3$ (chân $2$ nối đất), mạch thành gì và vòng trễ đổi chiều thế nào?</strong><ul>
+<li>Mạch chuyển thành <strong>Trigger Schmitt không đảo</strong> (ngưỡng trên $V_{UTP} = +\frac{R_{s}}{R_{5}}|V_{\text{sat}}^{-}|$ và ngưỡng dưới $V_{LTP} = -\frac{R_{s}}{R_{5}}V_{\text{sat}}^{+}$). Trên đồ thị đặc tuyến $v_{\text{out}}(v_{\text{in}})$, hai nhánh đổi chỗ nhau (trái nằm ở Thấp, phải nằm ở Cao) khiến mũi tên vòng trễ quay <strong>ngược chiều kim đồng hồ</strong> thay vì thuận chiều kim đồng hồ như <code>A6-4</code>.</li>
+<li><em>Từ khóa cần nói:</em> Schmitt không đảo, điều kiện $R_{s} &lt; R_{5}$, vòng trễ quay ngược chiều kim đồng hồ.</li>
+</ul>
+</li>
+<li><strong>Muốn làm tăng bề rộng vòng trễ đối xứng của <code>A6-4</code> từ $3{,}79\text{ V}$ lên khoảng $6\text{ V}$ (khi bỏ qua <code>D1</code>), ta cần tăng hay giảm $R_{5}$?</strong><ul>
+<li>Vì $\Delta V_{H} = 2\beta V_{\text{sat}} = 2\,\frac{R_{4}}{R_{4} + R_{5}}\,V_{\text{sat}}$, muốn tăng $\Delta V_{H}$ lên khoảng $6\text{ V}$ (tức tăng $\beta$ từ $0{,}175$ lên $\approx 0{,}278$), cần <strong>giảm $R_{5}$</strong> xuống khoảng $2{,}6\text{ k}\Omega$ (hoặc tăng $R_{4}$ lên khoảng $1{,}8\text{ k}\Omega$).</li>
+<li><em>Từ khóa cần nói:</em> $\beta = R_{4}/(R_{4}+R_{5})$, giảm $R_{5}$ hoặc tăng $R_{4}$ để tăng vòng trễ.</li>
+</ul>
+</li>
+<li><strong>Trong đồ thị đặc tuyến của Trigger Schmitt <code>A6-4</code>, vì sao có thể vẽ hai cạnh đứng gần như thẳng tắp nhưng lại không dùng cho tần số cao hàng trăm kilohertz?</strong><ul>
+<li>Tốc độ chuyển trạng thái của <code>A6-4</code> bị giới hạn bởi $SR = 0{,}50\text{ V}/\mu\text{s}$ của <code>LM741</code>, mất tới $43{,}2\text{ }\mu\text{s}$ cho một sườn và $\approx 86{,}4\text{ }\mu\text{s}$ cho cả hai sườn trong một chu kỳ. Ở $100\text{ kHz}$ ($T = 10\text{ }\mu\text{s}$), ngõ ra chỉ kịp nhích vài vôn đã phải quay đầu, làm biến mất dạng xung vuông; muốn chạy tần số cao phải lắp hồi tiếp dương quanh <code>LM311</code> hoặc dùng IC Schmitt số như <code>74HC14</code>.</li>
+<li><em>Từ khóa cần nói:</em> giới hạn Slew Rate $0{,}5\text{ V}/\mu\text{s}$, $86{,}4\text{ }\mu\text{s}$ hai sườn, thay bằng <code>LM311</code> hoặc <code>74HC14</code>.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Hai lỗi đánh máy trong văn bản slide Mục 6:</strong> Dòng đầu tiên trang 10 in nhầm <em>"Cấp nguồn $\pm 12\text{ V}$ cho bản mạch </em><em>A6 - 6</em><em>"</em> (thực tế là <strong><code>A6-4</code></strong>, không tồn tại mạch <code>A6-6</code>), và bước kế tiếp ghi quan sát ở <strong><code>OUT/C1</code></strong> (trên mặt bo <code>A6-4</code> chỉ có duy nhất một chốt ra mang nhãn <strong><code>OUT C</code></strong>). Tên mục cũng viết <code>Trigger Schmidt</code> / <code>trigger Schmitdt</code> thay cho cách viết chuẩn <code>Trigger Schmitt</code>.</li>
+<li><strong>Sai khác giữa công thức ước tính của bảng (<code>A6-B5</code>, <code>A6-B6</code>) và mạch thực tế:</strong> Tài liệu lấy $V_{o} = \pm 11\text{ V}$, $V_{D1} = 0{,}70\text{ V}$ và bỏ qua nội trở của biến trở <code>P1</code> ($R_{Th,U} \approx 5\text{ k}\Omega$); mục 4 trình bày song song cả giá trị theo công thức của bảng lẫn kết quả giải mạch Thevenin đầy đủ để thuận tiện đối chiếu khi thực hành.</li>
+<li><strong>Lưu ý quy ước hiển thị biên độ trên máy phát hàm:</strong> Màn hình một số máy phát hiển thị biên độ cho tải $50\text{ }\Omega$, trong khi trở vào của <code>A6-4</code> là $R_{1} = 10\text{ k}\Omega$; cần đọc $V_{\text{in}}(A)$ trực tiếp trên <code>CH1</code> dao động ký để không nhầm lẫn gấp đôi biên độ ngưỡng chuyển mạch.</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 6</h2><ul><li><a href="A6-1.html" class="wiki" data-id="bai/6/A6-1_ly_thuyet">A6-1 · Mạch tích phân và vi phân dùng KĐTT</a></li><li><a href="A6-2.html" class="wiki" data-id="bai/6/A6-2_ly_thuyet">A6-2 · Mạch biến đổi lôgarit và hàm mũ dùng KĐTT</a></li><li><a href="A6-3.html" class="wiki" data-id="bai/6/A6-3_ly_thuyet">A6-3 · Bộ so sánh điện áp dùng KĐTT và vi mạch LM311</a></li><li><strong class="hien-mach">A6-4 · Mạch Trigger Schmitt dùng KĐTT</strong></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

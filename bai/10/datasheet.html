@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datasheet linh kiện — Bài 10: Các mạch điều chế và giải điều chế</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>Datasheet linh kiện — Bài 10: Các mạch điều chế và giải điều chế</h1>
+<blockquote>
+<p>Tổng hợp linh kiện bán dẫn và vi mạch trên bo thực hành <code>AE-110</code>.</p>
+</blockquote>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu trên bo</th>
+<th>Mảng mạch</th>
+<th>Mã linh kiện</th>
+<th>Loại &amp; vai trò</th>
+<th>Thẻ thông số</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>D1</code> (<code>A10-1</code>), <code>D1, D2</code> (<code>A10-3</code>)</td>
+<td><code>A10-1</code>, <code>A10-3</code></td>
+<td><code>1N4148</code></td>
+<td>Diode chuyển mạch nhanh Silic ($C_{d} \le 4\text{ pF}$, $t_{rr} \le 4\text{ ns}$) — phần tử phi tuyến điều biên AM (<code>A10-1</code>) và cặp diode tách sóng đường bao toàn sóng cao tần (<code>A10-3</code>)</td>
+<td><a href="../../Linh%20kien/1N4148.html" class="wiki" data-id="Linh kien/1N4148">1N4148</a></td>
+</tr>
+<tr>
+<td><code>T1</code></td>
+<td><code>A10-2</code></td>
+<td><code>C1815</code> (<code>2SC1815</code>)</td>
+<td>Transistor BJT loại NPN âm tần — trộn tần phi tuyến điều chế biên độ AM tại cực Base kết hợp khung cộng hưởng collector</td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a></td>
+</tr>
+<tr>
+<td><code>T1</code>, <code>T2</code></td>
+<td><code>A10-4</code></td>
+<td><code>C535</code> (<code>2SC535</code>)</td>
+<td>Transistor BJT loại NPN cao tần VHF ($f_{T} \approx 940\text{ MHz}$, $C_{ob} \approx 0{,}9\text{ pF}$, $I_{C,\max} = 20\text{ mA}$) — khuếch đại điều chế (<code>T2</code>) và dao động cao tần LC điều tần (<code>T1</code>)</td>
+<td><a href="../../Linh%20kien/2SC535.html" class="wiki" data-id="Linh kien/2SC535">2SC535</a></td>
+</tr>
+<tr>
+<td><code>IC1</code></td>
+<td><code>A10-5</code></td>
+<td><code>LM555</code></td>
+<td>Vi mạch định thời đa hài tự kích chạy nguồn $+5\text{ V}$ — nhận tín hiệu điều chế tại chân 5 (<code>CONT</code>) để điều tần xung ra tại chân 3</td>
+<td><a href="../../Linh%20kien/LM555.html" class="wiki" data-id="Linh kien/LM555">LM555</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Lưu ý nhận diện chân và giới hạn an toàn</h2>
+<ul>
+<li><strong>Cảnh báo điện áp nguồn <code>+5V</code> trên <code>A10-4</code> và <code>A10-5</code> (KHÔNG cắm nhầm <code>+12V</code>):</strong><ul>
+<li>Mạch điều biên <code>A10-2</code> dùng nguồn <code>+12V</code>, nhưng hai mạch điều tần <strong><code>A10-4</code> (<code>2SC535</code>)</strong> và <strong><code>A10-5</code> (<code>LM555</code>)</strong> thiết kế chạy riêng với <strong>nguồn <code>+5V</code></strong>.</li>
+<li>Đặc biệt trên <code>A10-4</code>, transistor cao tần <code>2SC535</code> chỉ chịu được dòng tối đa <strong>$I_{C,\max} = 20\text{ mA}$</strong> và công suất <strong>$P_{C,\max} = 100\text{ mW}$</strong> ($V_{CEO} = 20\text{ V}$); cắm nhầm dây $+12\text{ V}$ vào chốt <code>+5V</code> dễ gây quá dòng làm hỏng cặp <code>C535</code>.</li>
+</ul>
+</li>
+<li><strong>Thứ tự chân linh kiện:</strong><ul>
+<li><code>2SC1815</code> và <code>2SC535</code> dùng vỏ TO-92 chuẩn Nhật <strong><code>E – C – B</code></strong> (nhìn mặt phẳng in chữ từ trái sang phải).</li>
+<li><code>1N4148</code> dùng vỏ thủy tinh DO-35 với vòng sơn đen đánh dấu cực Cathode (<code>K</code>); trên <code>A10-3</code>, <code>D1</code> và <code>D2</code> hướng hai đầu Cathode nối chung về chốt <code>SIGNAL OUT</code>.</li>
+<li><code>LM555</code> (PDIP-8, nhìn từ mặt trên, rãnh khuyết hướng lên trên, ngược chiều kim đồng hồ): <code>1 = GND</code>, <code>2 = TRIG</code>, <code>3 = OUT</code>, <code>4 = RESET</code> (nối <code>+5V</code>), <code>5 = CONT</code> (nối <code>IN</code>, $R_{\text{Th}} \approx 3{,}33\text{ k}\Omega$), <code>6 = THRES</code>, <code>7 = DISCH</code>, <code>8 = VCC</code> (<code>+5V</code>).</li>
+</ul>
+</li>
+<li><strong>Giới hạn biên độ tín hiệu điều chế trên <code>A10-4</code> và <code>A10-5</code>:</strong> Trên <code>A10-4</code>, giữ biên độ vào âm tần dưới khoảng $0{,}4\text{ V}_{pp}$ để hạn chế điều biên ký sinh. Trên <code>A10-5</code>, chốt <code>IN</code> nối thẳng vào chân 5 (<code>CONT</code>, điện thế nghỉ $\frac{2}{3}V_{CC} \approx 3{,}33\text{ V}$); để dao động FM liên tục không bị tắt ở nửa chu kỳ âm, giữ điện áp tức thời tại chân 5 nằm trong khoảng $0{,}5\text{–}4{,}5\text{ V}$ (cộng offset dương hoặc giới hạn biên độ điều chế).</li>
+</ul></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

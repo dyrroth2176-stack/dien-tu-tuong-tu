@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<script>if (window.top !== window) document.documentElement.className = "nhung";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lọc RC bậc một — Thư viện Điện tử tương tự</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<header><button id="nut-ben" aria-label="Mở danh mục">☰</button><a class="logo" href="../thu_vien.html">Điện tử tương tự</a>
+<input id="tim" type="search" placeholder="Tìm khái niệm…" autocomplete="off"><div id="ket-qua"></div></header>
+<div class="khung"><aside id="ben"><nav><a class="muc-lon" href="../thu_vien.html">Thư viện</a><details open><summary>Khái niệm <span class='dem'>75</span></summary><ul><li><a href="../Khai%20niem/Anh_huong_nhiet_do_diode.html">Ảnh hưởng của nhiệt độ lên diode</a></li><li><a href="../Khai%20niem/BJT_lam_khoa.html">BJT làm khóa chuyển mạch điện tử</a></li><li><a href="../Khai%20niem/Bo_chia_ap.html">Bộ chia áp</a></li><li><a href="../Khai%20niem/Bo_cong.html">Bộ cộng điện áp (Mạch lấy tổng đại số)</a></li><li><a href="../Khai%20niem/Ghep_quang.html">Bộ ghép quang</a></li><li><a href="../Khai%20niem/Bo_logarit_ham_mu.html">Bộ lôgarit và hàm mũ</a></li><li><a href="../Khai%20niem/Bo_so_sanh.html">Bộ so sánh</a></li><li><a href="../Khai%20niem/Bo_tich_phan.html">Bộ tích phân</a></li><li><a href="../Khai%20niem/Bo_tru.html">Bộ trừ điện áp (Mạch khuếch đại hiệu)</a></li><li><a href="../Khai%20niem/Bo_vi_phan.html">Bộ vi phân</a></li><li><a href="../Khai%20niem/Chinh_luu.html">Chỉnh lưu</a></li><li><a href="../Khai%20niem/Cong_huong_LC.html">Cộng hưởng LC</a></li><li><a href="../Khai%20niem/Dac_tuyen_BJT.html">Đặc tuyến BJT</a></li><li><a href="../Khai%20niem/Dap_ung_tan_so.html">Đáp ứng tần số của bộ khuếch đại</a></li><li><a href="../Khai%20niem/Dat_ao.html">Đất ảo</a></li><li><a href="../Khai%20niem/Decibel.html">Decibel</a></li><li><a href="../Khai%20niem/Diem_lam_viec_duong_tai.html">Điểm làm việc và đường tải</a></li><li><a href="../Khai%20niem/Dien_tro_dong.html">Điện trở động của diode</a></li><li><a href="../Khai%20niem/Dieu_bien_AM.html">Điều biên AM</a></li><li><a href="../Khai%20niem/Dieu_khien_pha.html">Điều khiển pha</a></li><li><a href="../Khai%20niem/Dieu_kien_dao_dong.html">Điều kiện dao động</a></li><li><a href="../Khai%20niem/Dieu_tan_FM.html">Điều tần FM</a></li><li><a href="../Khai%20niem/Dinh_luat_Kirchhoff.html">Định luật Kirchhoff</a></li><li><a href="../Khai%20niem/Dinh_luat_Ohm.html">Định luật Ohm</a></li><li><a href="../Khai%20niem/LED.html">Diode phát quang (LED)</a></li><li><a href="../Khai%20niem/FET_lam_khoa.html">FET làm khóa tương tự</a></li><li><a href="../Khai%20niem/Ghep_tang.html">Ghép tầng trong bộ khuếch đại nhiều tầng</a></li><li><a href="../Khai%20niem/CMRR.html">Hệ số nén tín hiệu đồng pha (CMRR)</a></li><li><a href="../Khai%20niem/Hoi_tiep_am.html">Hồi tiếp âm trong mạch khuếch đại</a></li><li><a href="../Khai%20niem/Khuech_dai_CB.html">Khuếch đại Base chung (CB)</a></li><li><a href="../Khai%20niem/Khuech_dai_CC.html">Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</a></li><li><a href="../Khai%20niem/Khuech_dai_dao.html">Khuếch đại đảo dùng KĐTT</a></li><li><a href="../Khai%20niem/Khuech_dai_FET.html">Khuếch đại dùng FET (CS, CD, CG)</a></li><li><a href="../Khai%20niem/Khuech_dai_CE.html">Khuếch đại Emitter chung (CE)</a></li><li><a href="../Khai%20niem/KD_khong_dao_va_lap_lai.html">Khuếch đại không đảo và bộ lặp lại điện thế</a></li><li><a href="../Khai%20niem/KDTT_ly_tuong.html">Khuếch đại thuật toán lý tưởng</a></li><li><a href="../Khai%20niem/Khuech_dai_vi_sai.html">Khuếch đại vi sai dùng BJT</a></li><li><a href="../Khai%20niem/Loc_RC_bac_mot.html" class=hien>Lọc RC bậc một</a></li><li><a href="../Khai%20niem/Loc_tu_gon_song.html">Lọc tụ gợn sóng</a></li><li><a href="../Khai%20niem/Da_hai_doi.html">Mạch đa hài đợi</a></li><li><a href="../Khai%20niem/Da_hai_BJT.html">Mạch đa hài tự dao động dùng BJT</a></li><li><a href="../Khai%20niem/Da_hai_KDTT.html">Mạch đa hài tự dao động dùng KĐTT</a></li><li><a href="../Khai%20niem/Dao_dong_LC.html">Mạch dao động LC</a></li><li><a href="../Khai%20niem/Dao_dong_RC.html">Mạch dao động RC</a></li><li><a href="../Khai%20niem/Mach_dich_muc.html">Mạch dịch mức</a></li><li><a href="../Khai%20niem/Mach_dieu_bien.html">Mạch điều biên</a></li><li><a href="../Khai%20niem/Mach_han_che_bien_do.html">Mạch hạn chế biên độ</a></li><li><a href="../Khai%20niem/Xung_rang_cua.html">Mạch tạo xung răng cưa</a></li><li><a href="../Khai%20niem/Mach_tuong_duong_Thevenin.html">Mạch tương đương Thevenin</a></li><li><a href="../Khai%20niem/May_phat_ham.html">Máy phát hàm dùng KĐTT</a></li><li><a href="../Khai%20niem/Mo_hinh_gan_dung_diode.html">Mô hình gần đúng diode</a></li><li><a href="../Khai%20niem/Mo_hinh_tin_hieu_nho_BJT.html">Mô hình tín hiệu nhỏ BJT</a></li><li><a href="../Khai%20niem/Nguon_dong_guong_dong.html">Nguồn dòng và gương dòng BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_BJT.html">Nguyên lý BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_xep_chong.html">Nguyên lý xếp chồng</a></li><li><a href="../Khai%20niem/On_ap_Zener.html">Ổn áp dùng diode Zener</a></li><li><a href="../Khai%20niem/Phan_cuc_BJT.html">Phân cực BJT</a></li><li><a href="../Khai%20niem/Phuong_trinh_Shockley.html">Phương trình Shockley</a></li><li><a href="../Khai%20niem/Qua_do_RC.html">Quá độ RC</a></li><li><a href="../Khai%20niem/Sai_so_DC_KDTT.html">Sai số một chiều (DC) của KĐTT: Điện áp lệch và dòng phân cực</a></li><li><a href="../Khai%20niem/Tach_song_duong_bao.html">Tách sóng đường bao</a></li><li><a href="../Khai%20niem/Thach_anh.html">Thạch anh và mạch dao động thạch anh</a></li><li><a href="../Khai%20niem/Thoi_gian_phuc_hoi_nguoc.html">Thời gian phục hồi ngược</a></li><li><a href="../Khai%20niem/Thyristor.html">Thyristor (SCR)</a></li><li><a href="../Khai%20niem/Tich_he_so_dai_thong.html">Tích hệ số khuếch đại – dải thông (GBW)</a></li><li><a href="../Khai%20niem/Tiep_giap_pn.html">Tiếp giáp p-n</a></li><li><a href="../Khai%20niem/Toc_do_bien_thien.html">Tốc độ biến thiên cực đại (Slew Rate)</a></li><li><a href="../Khai%20niem/MOSFET.html">Transistor trường cực cổng cách ly (MOSFET)</a></li><li><a href="../Khai%20niem/JFET.html">Transistor trường tiếp giáp (JFET)</a></li><li><a href="../Khai%20niem/Tri_hieu_dung_va_trung_binh.html">Trị hiệu dụng và giá trị trung bình</a></li><li><a href="../Khai%20niem/Triac.html">Triac</a></li><li><a href="../Khai%20niem/Trigger_Schmitt.html">Trigger Schmitt</a></li><li><a href="../Khai%20niem/Tro_khang_xoay_chieu.html">Trở kháng xoay chiều</a></li><li><a href="../Khai%20niem/Tu_dien_va_cuon_cam.html">Tụ điện và cuộn cảm</a></li><li><a href="../Khai%20niem/IC_555.html">Vi mạch định thời IC 555</a></li></ul></details><details><summary>Linh kiện <span class='dem'>17</span></summary><ul><li><a href="../Linh%20kien/1N4001.html">1N4001 — Diode chỉnh lưu tiếp mặt Silic công dụng chung</a></li><li><a href="../Linh%20kien/1N4007.html">1N4007 — Diode chỉnh lưu tiếp mặt Silic điện áp ngược cao</a></li><li><a href="../Linh%20kien/1N4148.html">1N4148 — Diode chuyển mạch nhanh tín hiệu nhỏ Silic</a></li><li><a href="../Linh%20kien/2SA1015.html">2SA1015 — Transistor lưỡng cực BJT loại PNP tần số âm tần</a></li><li><a href="../Linh%20kien/2SC1815.html">2SC1815 — Transistor lưỡng cực BJT loại NPN tần số âm tần</a></li><li><a href="../Linh%20kien/2SC535.html">2SC535 — Transistor lưỡng cực BJT loại NPN cao tần VHF</a></li><li><a href="../Linh%20kien/2SC828.html">2SC828 — Transistor lưỡng cực BJT loại NPN tín hiệu nhỏ và chuyển mạch</a></li><li><a href="../Linh%20kien/2SD468.html">2SD468 — Transistor lưỡng cực BJT loại NPN khuếch đại công suất tần số thấp</a></li><li><a href="../Linh%20kien/2SK30A.html">2SK30A — Transistor trường tiếp giáp N-JFET tín hiệu nhỏ tạp âm thấp</a></li><li><a href="../Linh%20kien/4N35.html">4N35 — Vi mạch ghép quang LED hồng ngoại – Phototransistor NPN</a></li><li><a href="../Linh%20kien/BS170.html">BS170 — Transistor trường N-MOSFET kênh cảm ứng tín hiệu nhỏ</a></li><li><a href="../Linh%20kien/BT136.html">BT136 — Triac cổng nhạy 4 góc phần tư 4 A</a></li><li><a href="../Linh%20kien/BT151.html">BT151 — Thyristor (SCR) công suất trung bình 12 A</a></li><li><a href="../Linh%20kien/BZX55C8V2.html">BZX55C8V2 — Diode Zener ổn áp 8,2 V – 500 mW</a></li><li><a href="../Linh%20kien/LM311.html">LM311 — Vi mạch so sánh điện áp vi sai chuyên dụng</a></li><li><a href="../Linh%20kien/LM555.html">LM555 — Vi mạch định thời đa năng (Timer 555)</a></li><li><a href="../Linh%20kien/LM741.html">LM741 — Bộ khuếch đại thuật toán đa dụng</a></li></ul></details><a class="muc-lon" href="../index.html#/bai">Bài học</a><ul class="bai"><li><a href="../index.html#/bai/1">Bài 1</a></li><li><a href="../index.html#/bai/2">Bài 2</a></li><li><a href="../index.html#/bai/3">Bài 3</a></li><li><a href="../index.html#/bai/4">Bài 4</a></li><li><a href="../index.html#/bai/5">Bài 5</a></li><li><a href="../index.html#/bai/6">Bài 6</a></li><li><a href="../index.html#/bai/7">Bài 7</a></li><li><a href="../index.html#/bai/8">Bài 8</a></li><li><a href="../index.html#/bai/9">Bài 9</a></li><li><a href="../index.html#/bai/10">Bài 10</a></li></ul></nav></aside><main><article><h1>Lọc RC bậc một</h1>
+<blockquote>
+<p><strong>Lọc RC bậc một</strong> là mạng hai cửa thụ động ghép từ một điện trở $R$ và một tụ điện $C$, lợi dụng sự biến thiên nghịch của dung kháng theo tần số để cho lọt một dải tần mong muốn và làm suy giảm dải tần còn lại. Không chỉ xuất hiện như các khâu lọc và dịch pha độc lập (Bài 6, Bài 7 <code>A7-4</code>, <code>A7-5</code>, Bài 10 <code>A10-3</code>), mô hình lọc RC bậc một còn giải thích trọn vẹn vì sao mọi tầng khuếch đại ghép điện dung (Bài 2 <code>A2-2</code>, Bài 3, Bài 4) đều bị suy hao ở cả hai đầu tần số thấp $f_{L}$ lẫn tần số cao $f_{H}$.</p>
+</blockquote>
+<div class="math-khoi">$$
+\boxed{\;H_{\text{LP}}(jf) = \frac{1}{1 + j\,(f/f_{c})}, \qquad H_{\text{HP}}(jf) = \frac{j\,(f/f_{c})}{1 + j\,(f/f_{c})}, \qquad f_{c} = \frac{1}{2\pi RC}\;}
+$$</div>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu</th>
+<th>Ý nghĩa</th>
+<th>Đơn vị</th>
+<th>Giá trị gặp trong bài</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$f_{c}$ ($\omega_{c} = 2\pi f_{c}$)</td>
+<td>Tần số cắt (tần số gãy góc $-3\text{ dB}$, nơi $X_{C} = R$)</td>
+<td>$\text{Hz}$ ($\text{rad/s}$)</td>
+<td>$f_{L} \sim \text{vài Hz}$ (tụ ghép <code>A2-2</code>); $f_{H} \sim \text{vài MHz}$</td>
+</tr>
+<tr>
+<td>$H(jf) = \frac{\mathbf{V}_{\text{out}}}{\mathbf{V}_{\text{in}}}$</td>
+<td>Hàm truyền đạt phức theo tần số</td>
+<td>không thứ nguyên</td>
+<td>Tại $f = f_{c}$: $\lvert H\rvert = 1/\sqrt{2} \approx 0{,}707$ ($-3{,}01\text{ dB}$)</td>
+</tr>
+<tr>
+<td>$\varphi(f) = \angle H(jf)$</td>
+<td>Góc lệch pha của điện áp ra so với điện áp vào</td>
+<td>độ ($^{\circ}$)</td>
+<td>LPF: $0^{\circ} \to -90^{\circ}$ ($-45^{\circ}$ tại $f_{c}$); HPF: $+90^{\circ} \to 0^{\circ}$ ($+45^{\circ}$ tại $f_{c}$)</td>
+</tr>
+<tr>
+<td>$\mp 20\text{ dB/decade}$</td>
+<td>Độ dốc tiệm cận trong dải chắn trên giản đồ Bode</td>
+<td>$\text{dB/decade}$</td>
+<td>Tương đương $\mp 6{,}02\text{ dB/octave}$ (gấp đôi tần số)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>1. Hình dung vật lý</h2>
+<p>Mọi mạch lọc RC bậc một thực chất chỉ là một <strong><a href="Bo_chia_ap.html" class="wiki" data-id="Khai niem/Bo_chia_ap">bộ chia áp</a> phụ thuộc tần số</strong>, trong đó điện trở $R$ đứng yên bất biến, còn tụ điện $C$ là một "biến trở tự động" có dung kháng $X_{C} = \frac{1}{2\pi f C}$ giảm dần từ $\infty$ về $0$ khi tần số tăng:</p>
+<ul>
+<li><strong>Lọc thông thấp (Low-Pass Filter — LPF: vào qua $R$, lấy áp ra trên $C$ xuống đất):</strong>
+  Ở tần số rất thấp ($f \ll f_{c}$), tụ $C$ giống bức tường hở mạch ($X_{C} \gg R$) nên hứng trọn gần $100\%$ điện áp nguồn. Khi tần số tăng vọt lên cao ($f \gg f_{c}$), tụ $C$ biến thành dây nối tắt ($X_{C} \ll R$) kéo thẳng nút ra xuống đất, dập tắt nhiễu cao tần!</li>
+<li><strong>Lọc thông cao (High-Pass Filter — HPF: đổi chỗ hai linh kiện — vào qua tụ nối tiếp $C$, lấy áp ra trên $R$ xuống đất):</strong>
+  Ở một chiều và tần số thấp ($f \ll f_{c}$), tụ $C$ chắn ngang đường vào làm tín hiệu bị chặn lại ngoài cửa. Khi tần số đủ cao ($f \gg f_{c}$), tụ $C$ nối tắt cho tín hiệu đi thẳng qua đặt trọn vẹn lên điện trở tải $R$!</li>
+</ul>
+<p><img alt="Giản đồ Bode lọc RC bậc một" src="../Hinh/loc_rc_bode.svg" /></p>
+<p><em>Hình 1. Giản đồ Bode chuẩn hóa theo tỉ số $f/f_{c}$ của mạch lọc RC bậc một thông thấp (đường xanh) và thông cao (đường đỏ): (trên) đáp ứng biên độ theo thang <a href="Decibel.html" class="wiki" data-id="Khai niem/Decibel">decibel</a> — hai đường cắt nhau đúng tại điểm gãy $f = f_{c}$ ở mức $-3\text{ dB}$ ($|H| = 1/\sqrt{2} \approx 0{,}707$) và tiệm cận đường thẳng dốc $\mp 20\text{ dB/decade}$ (nét chấm) trong dải chắn; (dưới) đáp ứng pha — lọc thông thấp làm trễ pha từ $0^{\circ}$ xuống $-90^{\circ}$ (qua $-45^{\circ}$ tại $f_{c}$), còn lọc thông cao làm sớm pha từ $+90^{\circ}$ về $0^{\circ}$ (qua $+45^{\circ}$ tại $f_{c}$).</em></p>
+<h2>2. Thiết lập</h2>
+<p>Xét mạch không tải ở đầu ra ($I_{\text{out}} = 0$), áp dụng công thức chia áp với <a href="Tro_khang_xoay_chieu.html" class="wiki" data-id="Khai niem/Tro_khang_xoay_chieu">trở kháng xoay chiều</a> $Z_{R} = R$ và $Z_{C} = \frac{1}{j\omega C}$ (với $\omega = 2\pi f$). Đặt tần số cắt $\omega_{c} = \frac{1}{RC} \iff f_{c} = \frac{1}{2\pi RC}$, nhờ đó tích không thứ nguyên viết gọn thành $\omega RC = \frac{\omega}{\omega_{c}} = \frac{f}{f_{c}}$.</p>
+<p><strong>Bước 1 — Hàm truyền, biên độ và pha của mạch lọc thông thấp (LPF: lấy áp trên $C$).</strong>
+Nhánh dưới là $Z_{C}$, nhánh trên là $Z_{R}$:</p>
+<div class="math-khoi">$$
+H_{\text{LP}}(j\omega) = \frac{\mathbf{V}_{\text{out}}}{\mathbf{V}_{\text{in}}} = \frac{Z_{C}}{Z_{R} + Z_{C}} = \frac{\dfrac{1}{j\omega C}}{R + \dfrac{1}{j\omega C}} = \frac{1}{1 + j\omega RC} = \frac{1}{1 + j\,(f/f_{c})} \tag{1}
+$$</div>
+<p>Lấy mô-đun và góc pha của thương hai số phức (tử số là $1\angle 0^{\circ}$, mẫu số có mô-đun $\sqrt{1 + (f/f_{c})^{2}}$ và góc $\arctan(f/f_{c})$):</p>
+<div class="math-khoi">$$
+|H_{\text{LP}}(jf)| = \frac{1}{\sqrt{1 + (f/f_{c})^{2}}}, \qquad \varphi_{\text{LP}}(f) = -\arctan\!\left(\frac{f}{f_{c}}\right) \tag{2}
+$$</div>
+<p><strong>Bước 2 — Hàm truyền, biên độ và pha của mạch lọc thông cao (HPF: lấy áp trên $R$).</strong>
+Đổi vị trí: nhánh trên nối tiếp là $Z_{C}$, nhánh dưới lấy áp ra là $Z_{R}$:</p>
+<div class="math-khoi">$$
+H_{\text{HP}}(j\omega) = \frac{\mathbf{V}_{\text{out}}}{\mathbf{V}_{\text{in}}} = \frac{Z_{R}}{Z_{C} + Z_{R}} = \frac{R}{\dfrac{1}{j\omega C} + R} = \frac{j\omega RC}{1 + j\omega RC} = \frac{j\,(f/f_{c})}{1 + j\,(f/f_{c})} \tag{3}
+$$</div>
+<p>Vì tử số $j(f/f_{c})$ là số thuần ảo dương nên có mô-đun $f/f_{c}$ và góc pha $+90^{\circ}$; trừ đi góc của mẫu số ta được:</p>
+<div class="math-khoi">$$
+|H_{\text{HP}}(jf)| = \frac{f/f_{c}}{\sqrt{1 + (f/f_{c})^{2}}} = \frac{1}{\sqrt{1 + (f_{c}/f)^{2}}}, \qquad \varphi_{\text{HP}}(f) = +90^{\circ} - \arctan\!\left(\frac{f}{f_{c}}\right) = +\arctan\!\left(\frac{f_{c}}{f}\right) \tag{4}
+$$</div>
+<p><strong>Bước 3 — Tần số cắt $-3\text{ dB}$ và độ dốc tiệm cận $\mp 20\text{ dB/decade}$ trên giản đồ Bode.</strong></p>
+<ul>
+<li>Tại đúng tần số cắt $f = f_{c}$ (khi đó $X_{C} = \frac{1}{2\pi f_{c}C} = R$): cả hai biểu thức (2) và (4) đều cho $|H(jf_{c})| = \frac{1}{\sqrt{1 + 1}} = \frac{1}{\sqrt{2}} \approx 0{,}7071$. Quy đổi sang thang decibel: $20\log_{10}(1/\sqrt{2}) = -10\log_{10} 2 \approx -3{,}01\text{ dB}$ (gọi tròn là <strong>điểm $-3\text{ dB}$</strong>, nơi công suất truyền sang tải giảm còn đúng $1/2$ công suất dải thông). Góc pha tại $f_{c}$ là $\varphi_{\text{LP}}(f_{c}) = -45^{\circ}$ và $\varphi_{\text{HP}}(f_{c}) = +45^{\circ}$.</li>
+<li>Trong vùng dải chắn xa tần số cắt:<ul>
+<li>Với LPF khi $f \gg f_{c}$: $(f/f_{c})^{2} \gg 1 \implies |H_{\text{LP}}|_{\text{dB}} = -10\log_{10}\!\bigl[1 + (f/f_{c})^{2}\bigr] \approx -20\log_{10}(f/f_{c})$. Trên trục hoành lôgarit $\log_{10}(f/f_{c})$, đây là một đường thẳng đi xuống với <strong>độ dốc $-20\text{ dB/decade}$</strong> (mỗi khi tần số tăng gấp $10$ lần, biên độ giảm đi $10$ lần tức trừ thêm $20\text{ dB}$).</li>
+<li>Với HPF khi $f \ll f_{c}$: $1 + (f/f_{c})^{2} \approx 1 \implies |H_{\text{HP}}|_{\text{dB}} \approx +20\log_{10}(f/f_{c})$ — đường tiệm cận dốc lên $+20\text{ dB/decade}$ từ trái sang phải (tức càng lùi về tần số thấp càng bị suy giảm $-20\text{ dB}$ mỗi decade).</li>
+</ul>
+</li>
+</ul>
+<h2>Đường đi của dòng điện</h2>
+<ul>
+<li><strong>Trong mắt lọc thông thấp ($R$ nối tiếp, $C$ rẽ đất):</strong> Dòng xoay chiều từ nguồn đi qua $R$ tới nút ra. Ở tần số thấp, nhánh tụ rẽ đất gần như đóng kín nên dòng rất nhỏ và áp tại nút ra bám sát áp nguồn; ở tần số cao, tụ mở toang đường thoát xuống đất hút dòng lớn qua $R$, làm gần như toàn bộ điện áp nguồn bị sụt hết trên $R$ trước khi tới nút ra.</li>
+<li><strong>Trong mắt lọc thông cao ($C$ nối tiếp, $R$ rẽ đất):</strong> Tụ nối tiếp nằm chắn ngay trên đường trục chính từ nguồn sang tải $R$: thành phần DC bị giữ lại hoàn toàn trên hai bản tụ, chỉ có dòng nạp–xả xoay chiều đi qua $R$ xuống đất tạo thành điện áp ra xoay chiều thuần khiết quanh mốc $0\text{ V}$.</li>
+</ul>
+<h2>3. Đọc hiểu — Liên hệ trực tiếp với đáp ứng tần số Bài 2 (<code>A2-2</code>) và dao động RC Bài 7</h2>
+<p>Bảng đối chiếu song song hai cấu hình lọc RC bậc một (và mối liên hệ với mạch toán học thụ động trong đề cương vấn đáp <code>Câu 2, Câu 3 - Bài 6</code>):</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Đặc trưng</th>
+<th>Lọc thông thấp (LPF: vào $R$, lấy áp trên $C$)</th>
+<th>Lọc thông cao (HPF: vào $C$, lấy áp trên $R$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hàm truyền $H(jf)$</td>
+<td>$\dfrac{1}{1 + j\,(f/f_{c})}$</td>
+<td>$\dfrac{j\,(f/f_{c})}{1 + j\,(f/f_{c})}$</td>
+</tr>
+<tr>
+<td>Ở một chiều ($f \to 0$)</td>
+<td>$\lvert H\rvert \to 1$ ($0\text{ dB}$), $\varphi \to 0^{\circ}$ (cho DC đi qua)</td>
+<td>$\lvert H\rvert \to 0$ ($-\infty\text{ dB}$), $\varphi \to +90^{\circ}$ (chặn sạch DC)</td>
+</tr>
+<tr>
+<td>Tại tần số cắt ($f = f_{c}$)</td>
+<td>$\lvert H\rvert = 1/\sqrt{2} \approx 0{,}707$ ($-3\text{ dB}$), $\varphi = -45^{\circ}$</td>
+<td>$\lvert H\rvert = 1/\sqrt{2} \approx 0{,}707$ ($-3\text{ dB}$), $\varphi = +45^{\circ}$</td>
+</tr>
+<tr>
+<td>Ở cao tần ($f \to \infty$)</td>
+<td>$\lvert H\rvert \to 0$ (dốc $-20\text{ dB/decade}$), $\varphi \to -90^{\circ}$</td>
+<td>$\lvert H\rvert \to 1$ ($0\text{ dB}$), $\varphi \to 0^{\circ}$ (cho AC tần cao đi qua)</td>
+</tr>
+<tr>
+<td>Bản chất miền thời gian</td>
+<td>Khi $f \gg f_{c}$ ($H \approx \frac{1}{j\omega RC}$): là <strong>mạch tích phân RC gần đúng</strong></td>
+<td>Khi $f \ll f_{c}$ ($H \approx j\omega RC$): là <strong>mạch vi phân RC gần đúng</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Khi làm thí nghiệm <code>2.2. Đo đáp ứng tần số của bộ khuếch đại</code> trên sơ đồ <a href="Khuech_dai_CE.html" class="wiki" data-id="Khai niem/Khuech_dai_CE">khuếch đại CE</a> <code>A2-2</code> (Bảng <code>A2-B4</code> quét từ $100\text{ Hz}$ tới $10\text{ MHz}$, slide Bài 2 trang 7–8 và 14–15), bạn không hề thấy linh kiện nào ghi nhãn "bộ lọc", nhưng chính các mắt RC bậc một ẩn trong mạch đã quyết định toàn bộ <a href="Dap_ung_tan_so.html" class="wiki" data-id="Khai niem/Dap_ung_tan_so">đáp ứng tần số</a> của tầng khuếch đại:</p>
+<ol>
+<li><strong>Tại sao độ lợi bị sụt ở vùng tần số thấp (tần số cắt dưới $f_{L}$)?</strong>
+   Trên bo <code>A2-2</code>, tụ ghép vào $C_{1} = 22\text{ }\mu\text{F}$ mắc nối tiếp với tổng trở vào tầng base tạo thành một <strong>mắt lọc thông cao</strong>; tương tự, tụ ghép ra $C_{3} = 22\text{ }\mu\text{F}$ nối tiếp với tải $R_{7} = 10\text{ k}\Omega$ tạo thành mắt thông cao thứ hai (và tụ thoát emitter $C_{2} = 22\text{ }\mu\text{F}$ cũng mất tác dụng nối tắt ở tần số thấp). Khi tần số giảm xuống dưới tần số cắt dưới $f_{L}$, dung kháng các tụ này phình to đánh rơi mất tín hiệu trước khi kịp tới transistor hay tới tải!</li>
+<li><strong>Tại sao độ lợi cũng bị sụt ở vùng tần số cao vài $\text{MHz}$ (tần số cắt trên $f_{H}$)?</strong>
+   Ở tần số vài $\text{MHz}$ trong Bảng <code>A2-B4</code>, các tụ ghép $22\text{ }\mu\text{F}$ đã nối tắt hoàn hảo, nhưng bên trong cấu trúc bán dẫn của BJT <code>C1815</code> luôn tồn tại <strong>điện dung ký sinh của các lớp tiếp giáp</strong> ($C_{\pi}$ giữa B–E và $C_{\mu}$ giữa B–C bị nhân đại số lên hàng chục lần bởi hiệu ứng Miller), cộng thêm điện dung cáp đo dao động ký nối song song từ nút mạch xuống đất xoay chiều. Điện trở nguồn/tải ghép với các tụ ký sinh rẽ đất này tạo thành <strong>mắt lọc thông thấp</strong> làm chập dần tín hiệu cao tần xuống đất khi $f &gt; f_{H}$!</li>
+<li><strong>Giới hạn dịch pha $&lt; 90^{\circ}$ của một mắt RC và bài toán <a href="Dao_dong_RC.html" class="wiki" data-id="Khai niem/Dao_dong_RC">dao động RC</a> ở Bài 7 (<code>A7-5</code>):</strong>
+   Từ (4), một mắt <code>C–R</code> thông cao đơn lẻ chỉ dịch pha tối đa tiệm cận $+90^{\circ}$ (và tại $+90^{\circ}$ thì biên độ bằng $0$!). Vì vậy, muốn quay pha đủ $180^{\circ}$ để bù với $180^{\circ}$ đảo pha của BJT tạo hồi tiếp dương ở sơ đồ <code>PHASE SHIFT OSCILLATOR A7-5</code> (slide Bài 7 trang 8), người ta bắt buộc phải ghép nối tiếp <strong>ba mắt <code>C–R</code></strong>, để mỗi mắt chỉ cần đóng góp nhẹ nhàng $+60^{\circ}$!</li>
+</ol>
+<h2>4. Phạm vi / giới hạn</h2>
+<ol>
+<li><strong>Hiệu ứng tải của mắt sau làm lệch $f_{c}$:</strong> Công thức $f_{c} = \frac{1}{2\pi RC}$ chỉ đúng khi đầu ra hở mạch (hoặc nối vào bộ đệm KĐTT có trở vào $\infty$). Nếu nối thêm tải thuần trở $R_{L}$ song song với đầu ra:<ul>
+<li>Ở mắt <strong>thông cao</strong> (<code>C</code> nối tiếp, <code>R</code> xuống đất), $R_{L}$ mắc song song trực tiếp với $R$ làm điện trở hiệu dụng giảm còn $R \parallel R_{L}$, khiến tần số cắt dưới <strong>bị đẩy tăng lên</strong> thành $f_{c}&#x27; = \frac{1}{2\pi (R \parallel R_{L}) C}$!</li>
+<li>Ở mắt <strong>thông thấp</strong> (<code>R</code> nối tiếp, <code>C</code> xuống đất), dùng biến đổi Thevenin cho cặp $R, R_{L}$ sẽ thấy áp dải thông bị chia nhỏ còn $\frac{R_{L}}{R + R_{L}}$ và tần số cắt cũng tăng lên $\frac{1}{2\pi (R \parallel R_{L}) C}$.</li>
+</ul>
+</li>
+<li><strong>Ghép trực tiếp nhiều mắt RC không cho hàm truyền bằng tích đơn giản:</strong> Trong mạch dịch pha 3 mắt RC <code>A7-5</code>, mắt sau hút dòng tải trực tiếp từ mắt trước nên hệ số suy giảm tại $\varphi = 180^{\circ}$ là $1/29$ (chứ không phải $(1/2)^{3} = 1/8$ như ba mắt cách ly bằng bộ đệm!).</li>
+</ol>
+<h2>5. Ví dụ số</h2>
+<p><strong>Ví dụ 1 — Tính tần số cắt dưới do tụ ghép $22\text{ }\mu\text{F}$ gây ra trên tầng CE Bài 2 (<code>A2-2</code>).</strong>
+Trên sơ đồ <code>COMMON-EMITTER AMPLIFIER A2-2</code>, xét kiểu nối có tải ngoài <code>J9</code> ($R_{7} = 10\text{ k}\Omega$) khi biến trở gánh collector chỉnh ở điểm làm việc giữa đặc tuyến với $R_{C} = R_{8} + P_{2} \approx 4{,}0\text{ k}\Omega$:</p>
+<ul>
+<li>Nhìn từ hai đầu tụ ghép ra $C_{3} = 22\text{ }\mu\text{F}$, mạch tương đương là mắt lọc thông cao có tổng điện trở nối tiếp trong vòng xoay chiều $R_{\Sigma,\text{out}} = R_{C} + R_{7} = 4{,}0 + 10 = 14{,}0\text{ k}\Omega$. Tần số cắt dưới riêng của mắt ghép ra là:
+  <div class="math-khoi">$$f_{c,\text{out}} = \frac{1}{2\pi R_{\Sigma,\text{out}} C_{3}} = \frac{1}{2\pi \times 14\,000\text{ }\Omega \times 22 \times 10^{-6}\text{ F}} \approx 0{,}517\text{ Hz}.$$</div></li>
+<li>Ở cửa vào (xét kiểu chưa nối tụ thoát <code>J8</code> nên tổng trở vào nhìn tại nút base khá lớn, giả sử $R_{\text{in}} \approx 5{,}0\text{ k}\Omega$, cộng nội trở máy phát $R_{s} = 50\text{ }\Omega$ cho $R_{\Sigma,\text{in}} = 5{,}05\text{ k}\Omega$), tụ ghép vào $C_{1} = 22\text{ }\mu\text{F}$ tạo mắt thông cao có tần số cắt:
+  <div class="math-khoi">$$f_{c,\text{in}} = \frac{1}{2\pi \times 5050\text{ }\Omega \times 22 \times 10^{-6}\text{ F}} \approx 1{,}43\text{ Hz}.$$</div>
+Kết quả này giải thích vì sao ngay tại điểm đo thấp nhất $f = 100\text{ Hz}$ của Bảng <code>A2-B4</code> ($f \approx 70\,f_{c,\text{in}}$), hệ số truyền qua của mắt ghép vào đã đạt $\frac{1}{\sqrt{1 + (1{,}43/100)^{2}}} \approx 0{,}9999$ (suy hao chưa tới $0{,}001\text{ dB}$)!</li>
+</ul>
+<p><strong>Ví dụ 2 — Khảo sát biên độ, decibel và dịch pha của mắt lọc thông thấp $R = 10\text{ k}\Omega, C = 10\text{ nF}$.</strong>
+Xét mắt lọc thông thấp không tải gồm $R = 10\text{ k}\Omega$ và $C = 10\text{ nF}$ (cặp trị số có mặt trên bo <code>A6-1</code> và <code>A7-5</code>), cấp sóng sin biên độ vào cố định $V_{\text{in}} = 1{,}00\text{ V}$:</p>
+<ul>
+<li>Tần số cắt của bộ lọc là:
+  <div class="math-khoi">$$f_{c} = \frac{1}{2\pi \times 10 \times 10^{3}\text{ }\Omega \times 10 \times 10^{-9}\text{ F}} \approx 1591{,}5\text{ Hz} \approx 1{,}59\text{ kHz}.$$</div></li>
+<li>Theo (2), đáp ứng của mạch tại 3 mốc tần số cách nhau từng decade là:<ul>
+<li><strong>Trong dải thông ($f = 0{,}1\,f_{c} \approx 159\text{ Hz}$):</strong> $|H| = \frac{1}{\sqrt{1 + 0{,}1^{2}}} \approx 0{,}995$ ($-0{,}043\text{ dB}$), $V_{\text{out}} \approx 0{,}995\text{ V}$, góc trễ pha rất nhỏ $\varphi = -\arctan(0{,}1) \approx -5{,}71^{\circ}$.</li>
+<li><strong>Ngay tại tần số cắt ($f = f_{c} \approx 1{,}592\text{ kHz}$):</strong> $|H| = \frac{1}{\sqrt{2}} \approx 0{,}707$ ($-3{,}01\text{ dB}$), $V_{\text{out}} \approx 0{,}707\text{ V}$, góc trễ pha đúng $\varphi = -45{,}0^{\circ}$ (trên dao động ký hai tia sẽ thấy đỉnh sóng ra chạy sau đỉnh sóng vào đúng $1/8$ chu kỳ!).</li>
+<li><strong>Trong dải chắn ($f = 10\,f_{c} \approx 15{,}92\text{ kHz}$, cao hơn $1\text{ decade}$):</strong> $|H| = \frac{1}{\sqrt{1 + 10^{2}}} = \frac{1}{\sqrt{101}} \approx 0{,}0995$ ($-20{,}04\text{ dB}$, khớp sát sạt đường tiệm cận $-20\text{ dB}$ trên Hình 1!), biên độ ra chỉ còn $V_{\text{out}} \approx 99{,}5\text{ mV}$ và pha tiến sát $-90^{\circ}$ ($\varphi = -\arctan(10) \approx -84{,}3^{\circ}$).</li>
+</ul>
+</li>
+</ul>
+<h2>6. Sai lầm thường gặp</h2>
+<ul>
+<li><strong>Tưởng rằng "tần số cắt $f_{c}$" là một bức tường gạch cắt cụt tín hiệu về $0$ ngay khi vượt qua $f_{c}$:</strong> Lọc RC bậc một chuyển tiếp rất thoai thoải! Tại $f_{c}$ biên độ vẫn còn tới <strong>$70{,}7\%$</strong> ($-3\text{ dB}$), thậm chí tại $2\,f_{c}$ vẫn còn $1/\sqrt{5} \approx 44{,}7\%$ ($-7\text{ dB}$). Muốn cắt gắt hơn phải ghép nhiều bậc lọc tích cực (như các bộ lọc thông thấp/thông cao bậc 2 dùng KĐTT dốc $-40\text{ dB/decade}$ giới thiệu ở mục <code>4.10</code> trang 5–6 slide Bài 5).</li>
+<li><strong>Nhầm lẫn chiều dấu góc pha giữa thông thấp và thông cao:</strong> Cứ nhớ vật lý của phần tử đầu ra tại tần số giới hạn: ở LPF ($f \to \infty$), tụ nối tắt làm dòng trong mạch bị chi phối bởi $R$ ($\varphi_{i} \approx 0^{\circ}$), mà áp trên tụ luôn <strong>trễ</strong> $90^{\circ}$ so với dòng qua tụ $\implies \varphi_{\text{LP}} \to -90^{\circ} &lt; 0$; ngược lại ở HPF ($f \to 0$), dòng bị chi phối bởi tụ nên <strong>sớm</strong> pha $90^{\circ}$ so với nguồn, dẫn tới áp lấy trên $R$ ($v_{R} = Ri$) cũng <strong>sớm</strong> pha $+90^{\circ} &gt; 0$!</li>
+<li><strong>Bỏ quên nội trở tải tầng sau khi chọn tụ ghép tầng:</strong> Nếu bạn tính tụ ghép $C_{1}$ với giả định tầng sau hở mạch nhưng thực tế lại nối vào một tầng <a href="Khuech_dai_CB.html" class="wiki" data-id="Khai niem/Khuech_dai_CB">khuếch đại CB</a> (<code>A2-4</code>) có trở vào thấp $R_{\text{in}} \approx 233\text{ }\Omega$ (gồm $R_{2} = 220\text{ }\Omega$), tần số cắt dưới sẽ lên $\frac{1}{2\pi (50 + 233) \times 22\text{ }\mu\text{F}} \approx 25{,}6\text{ Hz}$ thay vì vài $\text{Hz}$ như ở tầng CE!</li>
+</ul><section class="nguoc"><h2>Liên quan (18)</h2><ul><li><a href="../bai/10/A10-3_ly_thuyet.html" class="wiki" data-id="bai/10/A10-3_ly_thuyet">A10-3 · Mạch giải điều chế biên độ (tách sóng đường bao toàn sóng)</a></li><li><a href="../bai/3/A3-1_ly_thuyet.html" class="wiki" data-id="bai/3/A3-1_ly_thuyet">A3-1 · Khuếch đại nhiều tầng ghép RC</a></li><li><a href="../bai/4/A4-6_ly_thuyet.html" class="wiki" data-id="bai/4/A4-6_ly_thuyet">A4-6 · Khuếch đại MOSFET cực cổng chung (CG)</a></li><li><a href="../bai/7/A7-4_ly_thuyet.html" class="wiki" data-id="bai/7/A7-4_ly_thuyet">A7-4 · Mạch dao động RC dịch pha zero (Cầu Wien)</a></li><li><a href="Bo_chia_ap.html" class="wiki" data-id="Khai niem/Bo_chia_ap">Bộ chia áp</a></li><li><a href="Bo_tich_phan.html" class="wiki" data-id="Khai niem/Bo_tich_phan">Bộ tích phân</a></li><li><a href="Bo_vi_phan.html" class="wiki" data-id="Khai niem/Bo_vi_phan">Bộ vi phân</a></li><li><a href="../bai/3/1_van_dap.html" class="wiki" data-id="bai/3/1_van_dap">Câu 1-Bài 3 · Vấn đáp · Khuếch đại nhiều tầng ghép RC và các cách nối tầng</a></li><li><a href="../bai/7/2_van_dap.html" class="wiki" data-id="bai/7/2_van_dap">Câu 2-Bài 7 · Vấn đáp · Mạch dao động RC dịch pha zero (Cầu Wien)</a></li><li><a href="../bai/6/3_van_dap.html" class="wiki" data-id="bai/6/3_van_dap">Câu 3-Bài 6 · Vấn đáp · Mạch vi phân dùng KĐTT</a></li><li><a href="Dap_ung_tan_so.html" class="wiki" data-id="Khai niem/Dap_ung_tan_so">Đáp ứng tần số của bộ khuếch đại</a></li><li><a href="Decibel.html" class="wiki" data-id="Khai niem/Decibel">Decibel</a></li><li><a href="Khuech_dai_FET.html" class="wiki" data-id="Khai niem/Khuech_dai_FET">Khuếch đại dùng FET (CS, CD, CG)</a></li><li><a href="Loc_tu_gon_song.html" class="wiki" data-id="Khai niem/Loc_tu_gon_song">Lọc tụ gợn sóng</a></li><li><a href="Dao_dong_RC.html" class="wiki" data-id="Khai niem/Dao_dong_RC">Mạch dao động RC</a></li><li><a href="Mach_dich_muc.html" class="wiki" data-id="Khai niem/Mach_dich_muc">Mạch dịch mức</a></li><li><a href="Tich_he_so_dai_thong.html" class="wiki" data-id="Khai niem/Tich_he_so_dai_thong">Tích hệ số khuếch đại – dải thông (GBW)</a></li><li><a href="Tro_khang_xoay_chieu.html" class="wiki" data-id="Khai niem/Tro_khang_xoay_chieu">Trở kháng xoay chiều</a></li></ul></section></article></main></div>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../";</script>
+<script src="../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

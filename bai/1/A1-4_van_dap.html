@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A1-4 · Hạn chế biên độ và dịch mức dùng diode</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A1-4</div><h1>A1-4 · Hạn chế biên độ và dịch mức dùng diode</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b1/A1-4/ly_thuyet">A1-4 · Hạn chế biên độ và dịch mức dùng diode</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-1-1">Câu 1-Bài 1</h4>
+<blockquote>
+<p><strong>Câu 1-Bài 1</strong><br>
+a) Phần thực hành: Khảo sát mạch hạn chế phần dương/phần âm của tín hiệu trong sơ đồ hình A1-4.<br>
+b) Giải thích nguyên lý hoạt động của mạch, vai trò các linh kiện trong mạch và các tín hiệu thu được.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Đặt máy phát sóng sin $f = 1\text{ kHz}$, biên độ đỉnh $\pm 5\text{ V}$ ($V_{pp} = 10\text{ V}$); đặt cả hai kênh dao động ký ở chế độ <code>DC</code>.</li>
+<li>Nối máy phát vào chốt <code>A</code> và <code>CH1</code>; nối <code>OUT</code> vào <code>CH2</code>; nối nguồn DC điều chỉnh (đang ở $0\text{ V}$) vào chốt <code>Vc</code>.</li>
+<li><strong>Hạn chế dương:</strong> Đóng <code>J1</code>, mở <code>J2</code>; tăng $V_{C}$ dương lần lượt qua $0{,}25\text{ V};\, 1\text{ V};\, 2\text{ V};\, 4\text{ V}$, đo và vẽ dạng sóng ra.</li>
+<li><strong>Hạn chế âm:</strong> Đóng <code>J2</code>, mở <code>J1</code>; chỉnh $V_{C}$ âm lần lượt qua $-0{,}25\text{ V};\, -1\text{ V};\, -2\text{ V};\, -4\text{ V}$, đo và vẽ dạng sóng ra.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý:</em> Dựa trên tính dẫn một chiều của diode (mục 3): khi $v_{\text{in}}$ vượt ngưỡng $V_{C} + 0{,}7\text{ V}$ (<code>J1</code>) hoặc thấp hơn $V_{C} - 0{,}7\text{ V}$ (<code>J2</code>), diode mở dẫn rẽ dòng về nguồn <code>Vc</code>, ghim nút <code>OUT</code> ở gần ngưỡng còn phần áp dư rơi trên $R_{1}$.</li>
+<li><em>Vai trò linh kiện:</em> $R_{1} = 1\text{ k}\Omega$ hạn dòng cho diode và gánh áp dư; <code>D1</code>/<code>D2</code> đóng mở theo cực tính vượt ngưỡng; <code>J1</code>/<code>J2</code> chọn chế độ xén dương hoặc âm; $R_{2} = 100\text{ k}\Omega$ làm tải đầu ra lớn hơn nhiều $R_{1}$ để tránh suy hao vùng truyền qua; $R_{3} = 220\text{ }\Omega$ bảo vệ nguồn <code>Vc</code>.</li>
+<li><em>Tín hiệu thu được:</em> Sóng sin bị xén phẳng phía trên tại gần $V_{C} + 0{,}7\text{ V}$ (hoặc phía dưới tại gần $V_{C} - 0{,}7\text{ V}$), phía còn lại giữ nguyên biên độ $\pm 4{,}95\text{ V}$; phần đỉnh bị xén hơi vồng nhẹ do sụt áp trên $R_{3} = 220\text{ }\Omega$. Khi tăng $|V_{C}|$, ngưỡng xén dịch ra xa $0\text{ V}$ nên phần bị cắt hẹp dần.</li>
+</ul>
+</li>
+</ul>
+<h4 id="cau-1-2">Câu 2-Bài 1</h4>
+<blockquote>
+<p><strong>Câu 2-Bài 1</strong><br>
+a) Phần thực hành: Khảo sát mạch dịch mức dương/âm dùng diode trong sơ đồ hình A1-4.<br>
+b) Giải thích nguyên lý hoạt động của mạch, vai trò các linh kiện trong mạch và các tín hiệu thu được.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Đặt máy phát sóng sin $f = 1\text{ kHz}$, biên độ đỉnh $\pm 5\text{ V}$ ($V_{pp} = 10\text{ V}$); bắt buộc đặt cả hai kênh dao động ký ở chế độ ghép <code>DC</code>.</li>
+<li>Nối máy phát vào chốt <code>B</code> (qua tụ $C_{1}$) và <code>CH1</code>; nối <code>OUT</code> vào <code>CH2</code>; nối nguồn DC điều chỉnh (đang ở $0\text{ V}$) vào <code>Vc</code>.</li>
+<li><strong>Dịch mức dương:</strong> Đóng <code>J2</code>, mở <code>J1</code>; tăng $V_{C} = 0{,}25\text{ V};\, 1\text{ V};\, 2\text{ V};\, 4\text{ V}$, đo biên độ và xác định đường trung bình của tín hiệu ra.</li>
+<li><strong>Dịch mức âm:</strong> Đóng <code>J1</code>, mở <code>J2</code>; chỉnh $V_{C} = -0{,}25\text{ V};\, -1\text{ V};\, -2\text{ V};\, -4\text{ V}$, đo biên độ và đường trung bình.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý:</em> Tụ $C_{1}$ nạp nhanh qua diode ở cực trị sóng tới hiệu điện thế một chiều $V_{C1}$, sau đó giữ gần như không đổi do $\tau = R_{2}C_{1} = 100\text{ ms} \gg T = 1\text{ ms}$, cộng thêm thành phần DC vào tín hiệu vào (mục 3).</li>
+<li><em>Vai trò linh kiện:</em> $C_{1} = 1\text{ }\mu\text{F}$ tích trữ điện áp dịch mức một chiều; <code>D2</code>/<code>D1</code> và nguồn <code>Vc</code> xác định mức ghim đáy ($V_{C} - 0{,}7\text{ V}$) hoặc đỉnh ($V_{C} + 0{,}7\text{ V}$); $R_{2} = 100\text{ k}\Omega$ tạo hằng số thời gian xả lớn nhưng vẫn cho tụ xả thích nghi khi giảm biên độ sóng vào; $R_{3} = 220\text{ }\Omega$ hạn dòng nạp đỉnh và bảo vệ nguồn <code>Vc</code>.</li>
+<li><em>Tín hiệu thu được:</em> Vẫn là sóng sin nguyên dạng với $V_{pp,\text{out}} = 10\text{ V}$ không đổi, nhưng toàn bộ sóng trượt lên phía dương với $V_{\text{tb}} = V_{m} + V_{C} - 0{,}7\text{ V}$ (khi nối <code>J2</code>) hoặc trượt xuống phía âm với $V_{\text{tb}} = -(V_{m} - V_{C} - 0{,}7\text{ V})$ (khi nối <code>J1</code>).</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao trong mạch dịch mức vẫn phải có điện trở $R_{2} = 100\text{ k}\Omega$ mà không tháo hẳn đi để tụ khỏi xả chút nào?</strong><ul>
+<li>Nếu tháo hẳn $R_{2}$ ($R_{2} \to \infty$), khi biên độ sóng vào đột ngột giảm (ví dụ từ $5\text{ V}$ xuống $2\text{ V}$), điện tích trên $C_{1}$ không có đường thoát nên tụ vẫn kẹt ở mức áp cũ $6{,}3\text{ V}$, làm đáy sóng trôi khỏi mức ghim $V_{C} - 0{,}7\text{ V}$. Giá trị $R_{2} = 100\text{ k}\Omega$ vừa đảm bảo $\tau = 100\,T$ giữ phẳng trong một chu kỳ, vừa giúp mạch tự bám lại mức ghim mới sau khoảng $0{,}3\text{–}0{,}5\text{ s}$.</li>
+<li><em>Từ khóa cần nói:</em> đường xả điện tích, thay đổi biên độ vào, đánh đổi $\tau \gg T$ và tốc độ bám mức mới.</li>
+</ul>
+</li>
+<li><strong>Tại sao trên màn hình dao động ký ở mạch hạn chế <code>A1-4</code>, chỏm bị xén không phẳng ngang tuyệt đối mà vẫn hơi cong vồng lên?</strong><ul>
+<li>Trên bo <code>A1-4</code>, nguồn <code>Vc</code> đi qua điện trở bảo vệ $R_{3} = 220\text{ }\Omega$ rồi mới tới thanh <code>U</code>. Khi diode dẫn dòng $i_{D}$, dòng này gây sụt áp $i_{D}R_{3}$ làm điện thế thanh <code>U</code> tăng nhẹ theo đỉnh sóng vào; bộ chia áp $R_{1}$–$R_{3}$ giữ lại $\frac{R_{3}}{R_{1}+R_{3}} \approx 18\%$ phần áp vượt ngưỡng (cộng thêm một phần nhỏ do điện trở động $r_{d}$ của diode). Nếu cấp <code>Vc</code> trực tiếp vào nút <code>U</code> bỏ qua $R_{3}$, phần đỉnh xén sẽ phẳng hơn rõ rệt.</li>
+<li><em>Từ khóa cần nói:</em> điện trở bảo vệ $R_{3} = 220\text{ }\Omega$, sụt áp $i_{D}R_{3}$, tỷ lệ chia áp $R_{3}/(R_{1}+R_{3})$, điện trở động $r_{d}$.</li>
+</ul>
+</li>
+<li><strong>Đặt $V_{C} = 0\text{ V}$ trong mạch hạn chế dương (<code>J1</code>) thì ngưỡng cắt có bằng $0\text{ V}$ không? Nếu cấp $V_{C} = -2\text{ V}$ trong khi vẫn nối <code>J1</code> thì sóng ra trông thế nào?</strong><ul>
+<li>Với $V_{C} = 0\text{ V}$, ngưỡng cắt vẫn là $+0{,}7\text{ V}$ vì diode Si cần vượt sụt áp thuận $V_{D,\text{on}}$ mới dẫn. Nếu cấp $V_{C} = -2\text{ V}$ khi vẫn nối <code>J1</code>, công thức $v_{\text{out}} = \min(v_{\text{in}}, V_{C} + 0{,}7\text{ V})$ vẫn đúng: ngưỡng xén trên hạ xuống $-1{,}3\text{ V}$, cắt sạch toàn bộ bán kỳ dương và phần trên của bán kỳ âm, chỉ còn nhú lại chỏm đáy âm từ $-1{,}3\text{ V}$ xuống $-5\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> sụt áp mở thuận $0{,}7\text{ V}$, công thức $\min(v_{\text{in}}, V_{C} + V_{D,\text{on}})$, cắt cả bán kỳ dương.</li>
+</ul>
+</li>
+<li><strong>Trên bo <code>A1-4</code>, đóng đồng thời cả <code>J1</code> và <code>J2</code> có tạo thành mạch hạn chế hai phía đối xứng $\pm 2{,}7\text{ V}$ như hình lý thuyết không?</strong><ul>
+<li>Không. Hai nhánh <code>J1</code> và <code>J2</code> trên bo <code>A1-4</code> nối vào <strong>cùng một thanh nguồn <code>U</code></strong> (cùng một giá trị $V_{C}$), nên khi đóng cả hai jumper, tín hiệu bị kẹp chặt trong một cửa sổ hẹp $[V_{C} - 0{,}7\text{ V},\; V_{C} + 0{,}7\text{ V}]$ rộng chỉ $1{,}4\text{ V}$ quanh $V_{C}$. Muốn hạn chế đối xứng $\pm(V_{0} + 0{,}7\text{ V})$, hai nhánh diode phải nối tới hai nguồn ngược dấu $+V_{0}$ và $-V_{0}$ độc lập (hoặc dùng hai diode <a href="../../Khai%20niem/On_ap_Zener.html" class="wiki" data-id="Khai niem/On_ap_Zener">ổn áp Zener</a> mắc nối tiếp ngược chiều nhau).</li>
+<li><em>Từ khóa cần nói:</em> cùng thanh thiên áp <code>U</code>, cửa sổ hẹp $1{,}4\text{ V}$, cần hai nguồn ngược dấu hoặc cặp Zener.</li>
+</ul>
+</li>
+<li><strong>Làm sao phân biệt ngay mạch dịch mức dương và dịch mức âm khi chỉ nhìn chiều diode, mà không bị nhầm với mạch hạn chế?</strong><ul>
+<li>Cả hai mạch đều dùng chung một quy tắc ghim của diode: đầu cathode (mũi tên) hướng về phía nguồn chuẩn <code>Vc</code> (<code>D1</code>, jumper <code>J1</code>) thì diode dẫn khi <code>OUT</code> cao hơn <code>Vc</code>, tức là <strong>ghim đỉnh trên</strong> (vào <code>A</code> thì xén trên, vào <code>B</code> thì dịch toàn bộ sóng xuống âm). Ngược lại, đầu anode hướng về <code>Vc</code> (<code>D2</code>, jumper <code>J2</code>) thì diode dẫn khi <code>OUT</code> thấp hơn <code>Vc</code>, tức là <strong>ghim đáy dưới</strong> (vào <code>A</code> thì xén dưới, vào <code>B</code> thì dịch toàn bộ sóng lên dương).</li>
+<li><em>Từ khóa cần nói:</em> cathode hướng về <code>Vc</code> ghim đỉnh, anode hướng về <code>Vc</code> ghim đáy, chiều dịch ngược chiều mũi tên diode.</li>
+</ul>
+</li>
+<li><strong>Vì sao trong bài thí nghiệm chọn $f = 1\text{ kHz}$ cho mạch dịch mức? Nếu giảm xuống $10\text{ Hz}$ thì sao?</strong><ul>
+<li>Với $R_{2} = 100\text{ k}\Omega$ và $C_{1} = 1\text{ }\mu\text{F}$, hằng số thời gian xả là $\tau = 100\text{ ms}$ (tần số cắt thông cao $f_{c} = \frac{1}{2\pi R_{2}C_{1}} \approx 1{,}59\text{ Hz}$). Ở $f = 1\text{ kHz}$ ($T = 1\text{ ms}$), tỷ số $\tau/T = 100 \gg 1$ nên điện áp tụ gần như không đổi trong cả chu kỳ. Nếu giảm xuống $10\text{ Hz}$ ($T = 100\text{ ms} = \tau$), tụ xả mạnh ngay trong mỗi chu kỳ làm dạng sóng bị sụt nghiêng và méo nặng.</li>
+<li><em>Từ khóa cần nói:</em> điều kiện $\tau = R_{2}C_{1} \gg T$, $\tau = 100\text{ ms}$, độ sụt đỉnh (tilt/droop).</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

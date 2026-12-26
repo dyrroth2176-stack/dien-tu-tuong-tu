@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1050" font-family="Arial, sans-serif">
+  <!-- Bo A9-1 · OPTOCOUPLER (Đồng bộ điểm 0). Vẽ theo ảnh Bai 9/Ly thuyet/hinh/A9-1_bo.png và bo AE-109. -->
+  <defs>
+    <filter id="A9-1-bong" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="2" dy="3" stdDeviation="2.5" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+    <radialGradient id="A9-1-kim" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#f4f6f7"/><stop offset=".55" stop-color="#b9c0c5"/><stop offset="1" stop-color="#6d767c"/>
+    </radialGradient>
+    <linearGradient id="A9-1-than-r" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e2bd"/><stop offset=".5" stop-color="#dcc18e"/><stop offset="1" stop-color="#b99c66"/>
+    </linearGradient>
+    <linearGradient id="A9-1-than-rv" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f3e2bd"/><stop offset=".5" stop-color="#dcc18e"/><stop offset="1" stop-color="#b99c66"/>
+    </linearGradient>
+    <linearGradient id="A9-1-glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fdba74"/><stop offset=".4" stop-color="#ea580c"/><stop offset="1" stop-color="#9a3412"/>
+    </linearGradient>
+    <linearGradient id="A9-1-ic" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#333840"/><stop offset=".5" stop-color="#1c1f24"/><stop offset="1" stop-color="#111316"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Mặt bo AE-109 cụm A9-1 -->
+  <rect x="10" y="10" width="980" height="1030" rx="18" fill="#f7f5ec" stroke="#1d1d1d" stroke-width="5"/>
+  <line x1="10" y1="84" x2="990" y2="84" stroke="#1d1d1d" stroke-width="4"/>
+  <text x="38" y="60" font-size="33" font-weight="700" fill="#111">OPTOCOUPLER</text>
+  <text x="962" y="60" font-size="33" font-weight="700" fill="#111" text-anchor="end">A9-1</text>
+
+  <!-- Đường mạch in (giống mặt bo AE-109) -->
+  <g fill="none" stroke="#111" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- VAC1 -> R1 -> LED_A -> IC1 pin 1 -->
+    <path d="M96 340 H188 M292 340 H420"/>
+    <!-- Nhánh D2 (1N4148) giữa LED_A và đường VAC2 -->
+    <path d="M356 340 V430 M356 595 V730"/>
+    <!-- VAC2 -> IC1 pin 2 (cathode) -->
+    <path d="M96 730 H392 V420 H420"/>
+    <!-- +12V -> R2 -> node OUT1 -> IC1 pin 5 & OUT1 -->
+    <path d="M904 220 H756 V256 M756 382 V520 H904"/>
+    <path d="M600 420 H756"/>
+    <!-- IC1 pin 4 (emitter) -> GND -->
+    <path d="M600 490 H668 V820 H904"/>
+    <!-- Ký hiệu đất tại GND -->
+    <path d="M668 820 V864 M640 864 H696 M650 876 H686 M660 888 H676" stroke-width="4"/>
+    <!-- Ký hiệu diode cạnh D2 (hướng lên: anode dưới, cathode trên) -->
+    <path d="M312 490 V532 M298 504 H326" stroke-width="3"/>
+    <polygon points="312,504 298,524 326,524" fill="none" stroke="#111" stroke-width="3"/>
+  </g>
+
+  <!-- Điểm nối mạch -->
+  <g fill="#111">
+    <circle cx="356" cy="340" r="7.5"/>
+    <circle cx="356" cy="730" r="7.5"/>
+    <circle cx="756" cy="420" r="7.5"/>
+    <circle cx="668" cy="820" r="7.5"/>
+  </g>
+
+  <!-- R1 4K7 (vàng - tím - đỏ, vàng kim) -->
+  <g filter="url(#A9-1-bong)">
+    <circle cx="188" cy="340" r="8" fill="#111"/><circle cx="292" cy="340" r="8" fill="#111"/>
+    <line x1="188" y1="340" x2="292" y2="340" stroke="#9ea4a8" stroke-width="3.5"/>
+    <rect x="200" y="325" width="80" height="30" rx="12" fill="url(#A9-1-than-r)" stroke="#8a7146" stroke-width="1.2"/>
+    <rect x="213" y="325" width="7" height="30" fill="#eab308"/>
+    <rect x="226" y="325" width="7" height="30" fill="#7c3aed"/>
+    <rect x="239" y="325" width="7" height="30" fill="#dc2626"/>
+    <rect x="260" y="325" width="6" height="30" fill="#c9a227"/>
+  </g>
+  <text x="240" y="308" font-size="20" font-weight="700" text-anchor="middle" fill="#111">R1</text>
+  <text x="240" y="384" font-size="19" text-anchor="middle" fill="#111">4K7</text>
+
+  <!-- D2 1N4148: vỏ thủy tinh cam, vạch đen cathode ở TRÊN (nối về pin 1 / R1) -->
+  <g filter="url(#A9-1-bong)">
+    <circle cx="356" cy="430" r="8" fill="#111"/><circle cx="356" cy="595" r="8" fill="#111"/>
+    <line x1="356" y1="430" x2="356" y2="595" stroke="#9ea4a8" stroke-width="3.5"/>
+    <rect x="342" y="472" width="28" height="72" rx="6" fill="url(#A9-1-glass)" stroke="#7c2d12" stroke-width="1.2"/>
+    <rect x="342" y="480" width="28" height="11" fill="#111"/>
+    <rect x="347" y="497" width="18" height="14" rx="2" fill="#f59e0b" opacity=".55"/>
+  </g>
+  <text x="285" y="505" font-size="20" font-weight="700" text-anchor="end" fill="#111">D2</text>
+  <text x="285" y="530" font-size="18" text-anchor="end" fill="#111">1N4148</text>
+
+  <!-- R2 220K (đỏ - đỏ - vàng, vàng kim) đặt đứng -->
+  <g filter="url(#A9-1-bong)">
+    <circle cx="756" cy="256" r="8" fill="#111"/><circle cx="756" cy="382" r="8" fill="#111"/>
+    <line x1="756" y1="256" x2="756" y2="382" stroke="#9ea4a8" stroke-width="3.5"/>
+    <rect x="741" y="276" width="30" height="86" rx="12" fill="url(#A9-1-than-rv)" stroke="#8a7146" stroke-width="1.2"/>
+    <rect x="741" y="290" width="30" height="7" fill="#dc2626"/>
+    <rect x="741" y="303" width="30" height="7" fill="#dc2626"/>
+    <rect x="741" y="316" width="30" height="7" fill="#eab308"/>
+    <rect x="741" y="339" width="30" height="6" fill="#c9a227"/>
+  </g>
+  <text x="726" y="314" font-size="20" font-weight="700" text-anchor="end" fill="#111">R2</text>
+  <text x="726" y="340" font-size="19" text-anchor="end" fill="#111">220K</text>
+
+  <!-- IC1 4N35 DIP-6 -->
+  <g filter="url(#A9-1-bong)">
+    <!-- 6 chân DIP kim loại -->
+    <g fill="url(#A9-1-kim)" stroke="#555" stroke-width="1.2">
+      <rect x="418" y="330" width="24" height="20" rx="2"/>
+      <rect x="418" y="410" width="24" height="20" rx="2"/>
+      <rect x="418" y="480" width="24" height="20" rx="2"/>
+      <rect x="578" y="330" width="24" height="20" rx="2"/>
+      <rect x="578" y="410" width="24" height="20" rx="2"/>
+      <rect x="578" y="480" width="24" height="20" rx="2"/>
+    </g>
+    <!-- Thân IC DIP-6 -->
+    <rect x="442" y="292" width="136" height="244" rx="8" fill="url(#A9-1-ic)" stroke="#050505" stroke-width="2"/>
+    <path d="M490 292 A20 20 0 0 0 530 292 Z" fill="#0d0e11" stroke="#4b5563" stroke-width="1"/>
+    <circle cx="465" cy="318" r="7" fill="#9ca3af"/>
+  </g>
+  <text x="510" y="274" font-size="22" font-weight="700" text-anchor="middle" fill="#111">IC1</text>
+  <text x="510" y="405" font-size="28" font-weight="700" text-anchor="middle" fill="#e5e7eb" letter-spacing="2">4N35</text>
+  <text x="510" y="440" font-size="15" text-anchor="middle" fill="#9ca3af">OPTOCOUPLER</text>
+  <g font-size="15" font-weight="700" fill="#cbd5e1">
+    <text x="452" y="346">1 A</text>
+    <text x="452" y="426">2 K</text>
+    <text x="452" y="496">3 NC</text>
+    <text x="568" y="346" text-anchor="end">B 6</text>
+    <text x="568" y="426" text-anchor="end">C 5</text>
+    <text x="568" y="496" text-anchor="end">E 4</text>
+  </g>
+
+  <!-- Ký hiệu sơ đồ cách ly quang bên dưới IC1 -->
+  <g stroke="#555" stroke-width="2" fill="none">
+    <rect x="442" y="560" width="136" height="92" rx="6" stroke-dasharray="6 4"/>
+    <line x1="464" y1="606" x2="494" y2="606"/>
+    <polygon points="478,592 496,606 478,620" fill="#555"/>
+    <line x1="496" y1="590" x2="496" y2="622"/>
+    <path d="M503 595 L517 586 M503 610 L517 601" stroke="#c62828"/>
+    <line x1="532" y1="582" x2="532" y2="630"/>
+    <path d="M532 595 L556 576 M532 617 L556 636"/>
+  </g>
+  <text x="510" y="676" font-size="16" font-weight="700" text-anchor="middle" fill="#555">Cách ly quang 50 Hz</text>
+
+  <!-- Nhãn 5 chốt cắm -->
+  <g font-size="28" font-weight="700" fill="#111" text-anchor="middle">
+    <text x="96" y="294">VAC1</text>
+    <text x="96" y="794">VAC2</text>
+    <text x="904" y="176">+12V</text>
+    <text x="904" y="476">OUT1</text>
+    <text x="904" y="884">GND</text>
+  </g>
+
+  <!-- 5 chốt cắm chuẩn -->
+  <g data-chot="VAC1" filter="url(#A9-1-bong)">
+    <circle cx="96" cy="340" r="24" fill="#d97706" stroke="#2b2b2b" stroke-width="2"/>
+    <circle cx="96" cy="340" r="18" fill="url(#A9-1-kim)" stroke="#444" stroke-width="1.5"/>
+    <circle cx="96" cy="340" r="8" fill="#151515"/>
+  </g>
+  <g data-chot="VAC2" filter="url(#A9-1-bong)">
+    <circle cx="96" cy="730" r="24" fill="#d97706" stroke="#2b2b2b" stroke-width="2"/>
+    <circle cx="96" cy="730" r="18" fill="url(#A9-1-kim)" stroke="#444" stroke-width="1.5"/>
+    <circle cx="96" cy="730" r="8" fill="#151515"/>
+  </g>
+  <g data-chot="VCC" filter="url(#A9-1-bong)">
+    <circle cx="904" cy="220" r="24" fill="#c62828" stroke="#2b2b2b" stroke-width="2"/>
+    <circle cx="904" cy="220" r="18" fill="url(#A9-1-kim)" stroke="#444" stroke-width="1.5"/>
+    <circle cx="904" cy="220" r="8" fill="#151515"/>
+  </g>
+  <g data-chot="OUT1" filter="url(#A9-1-bong)">
+    <circle cx="904" cy="520" r="24" fill="#1d4ed8" stroke="#2b2b2b" stroke-width="2"/>
+    <circle cx="904" cy="520" r="18" fill="url(#A9-1-kim)" stroke="#444" stroke-width="1.5"/>
+    <circle cx="904" cy="520" r="8" fill="#151515"/>
+  </g>
+  <g data-chot="GND" filter="url(#A9-1-bong)">
+    <circle cx="904" cy="820" r="24" fill="#1f2937" stroke="#2b2b2b" stroke-width="2"/>
+    <circle cx="904" cy="820" r="18" fill="url(#A9-1-kim)" stroke="#444" stroke-width="1.5"/>
+    <circle cx="904" cy="820" r="8" fill="#151515"/>
+  </g>
+
+  <text x="38" y="1008" font-size="18" fill="#555">AE-109 · Bộ liên kết quang 4N35 · Ngõ vào VAC1–VAC2 cách ly</text>
+</svg>

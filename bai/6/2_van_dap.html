@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 2-Bài 6 · Khảo sát mạch tích phân</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Câu 2-Bài 6 · Vấn đáp</div><h1>Khảo sát mạch tích phân</h1><ul class="de-cau"><li><b>a)</b> Phần thực hành: Khảo sát mạch tích phân trong sơ đồ A6-1. Cho tín hiệu lối vào là xung vuông, quan sát tín hiệu lối ra và giải thích.</li><li><b>b)</b> Viết biểu thức biểu diễn quan hệ lối ra theo lối vào và giải thích hoạt động của mạch. So sánh mạch tích phân dùng các linh kiện RC và mạch tích phân dùng khuếch đại thuật toán.</li><li><b>c)</b> Câu hỏi tùy chọn của cán bộ hỏi thi.</li></ul><p class="mach-cau">Mạch trên bo: <a target="_top" href="../../index.html#b6/A6-1/ly_thuyet">A6-1 · Mạch tích phân và vi phân dùng KĐTT</a>. Lý thuyết của mạch xem ở chế độ Lý thuyết.</p></section><article>
+<blockquote>
+<p>Mạch <code>A6-1</code> · <a href="A6-1_ly_thuyet.html" class="wiki" data-id="bai/6/A6-1_ly_thuyet">Lý thuyết A6-1</a> · <a href="A6-1_lab.html" class="wiki" data-id="bai/6/A6-1_lab">Lab A6-1</a></p>
+</blockquote>
+<h2>1. Ý chính</h2>
+<ul>
+<li>Nhánh tích phân trên <code>A6-1</code> (đóng <code>J8</code>, mở <code>J7</code> và <code>D1</code>–<code>D3</code>) lấy nguyên hàm điện áp vào theo thời gian và đảo dấu: $v_{\text{out}}(t) = -\frac{1}{RC}\int_{0}^{t} v_{\text{in}}(\tau)\,d\tau + v_{\text{out}}(0)$.</li>
+<li>Nhờ nút đất ảo chân $2$ ($v_{-} \approx 0\text{ V}$), dòng nạp $i = v_{\text{in}}/R$ không bị điện áp tụ trừ ngược nên với xung vuông vào đối xứng, ngõ ra có hai sườn dốc <strong>thẳng tuyến tính</strong> đối xứng nhau.</li>
+<li>Với xung vuông $1{,}00\text{ kHz}$, $4{,}00\text{ V}_{\text{pp}}$ ($\pm 2{,}00\text{ V}$), tụ nhỏ (<code>I1</code>–<code>I3</code>, <code>I1+J9</code>) làm ngõ ra chạm bão hòa $\pm 10{,}8\text{ V}$ tạo <strong>hình thang</strong>; tăng $\tau = RC$ (<code>I2+J9</code> $= 56{,}1\ \mu\text{s}$, <code>I3+J9</code> $= 110\ \mu\text{s}$) thu được <strong>tam giác</strong> ($17{,}83\text{ V}_{\text{pp}}$ và $9{,}09\text{ V}_{\text{pp}}$).</li>
+<li>Trên <code>I3+J9</code>, xung chuyển từ hình thang sang tam giác nhọn tại $f_{\text{ngưỡng}} = 421\text{ Hz}$ ($T/2 = 1{,}188\text{ ms}$); tăng tần số cao hơn nữa thì biên độ giảm tỉ lệ nghịch $1/f$.</li>
+</ul>
+<h2>2. a) Phần thực hành</h2>
+<p>Làm và nói theo thứ tự:</p>
+<ol>
+<li>Cấp nguồn $\pm 12\text{ V}$ và nối chung <code>GND</code> cho <code>A6-1</code>; <strong>đóng <code>J8</code></strong>, mở hoàn toàn <code>J7</code> và <code>D1</code>–<code>D3</code>.</li>
+<li>Đặt máy phát sóng vuông $1{,}00\text{ kHz}$, $4{,}00\text{ V}_{\text{pp}}$ ($\pm 2{,}00\text{ V}$), chỉnh <code>DC Offset = 0,00 V</code>, nối vào <code>IN A</code> và <code>CH1</code>; nối <code>OUT C</code> vào <code>CH2</code> chế độ <strong><code>DC</code></strong>.</li>
+<li>Lần lượt đóng từng jumper <code>I1</code> ($1{,}0\text{ k}\Omega$), <code>I2</code> ($5{,}1\text{ k}\Omega$), <code>I3</code> ($10{,}0\text{ k}\Omega$) khi mở <code>J9</code> ($C_{4} = 1{,}0\text{ nF}$), rồi khi đóng <code>J9</code> ($C = 11{,}0\text{ nF}$): đọc $\Delta V_{0}$ và $t_{r}$ điền <code>Bảng A6-B1</code> (hình thang $\pm 10{,}8\text{ V}$ ở <code>I1</code>–<code>I3</code>, <code>I1+J9</code>; tam giác $17{,}83\text{ V}_{\text{pp}}$ ở <code>I2+J9</code> và $9{,}09\text{ V}_{\text{pp}}$ ở <code>I3+J9</code>).</li>
+<li>Giữ <code>I3+J9</code> đóng: hạ tần số xuống dưới $421\text{ Hz}$ để thấy đỉnh phẳng, tăng dần qua $421\text{ Hz}$ để chỉ điểm chuyển sang tam giác nhọn ($T/2 = 1{,}188\text{ ms}$), rồi tăng lên $2\text{–}5\text{ kHz}$ cho cán bộ thấy biên độ giảm theo $1/f$.</li>
+</ol>
+<p>Thao tác chi tiết: <a href="A6-1_lab.html" class="wiki" data-id="bai/6/A6-1_lab">Lab A6-1</a> mục 6.</p>
+<h2>3. b) Trả lời mẫu</h2>
+<h3>3.1 Nguyên lý</h3>
+<p><a href="../../Khai%20niem/Bo_tich_phan.html" class="wiki" data-id="Khai niem/Bo_tich_phan">Bộ tích phân</a> đảo <code>A6-1</code> dùng <code>IC1</code> (<a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a>) nối đất chân $3$, nên tụ $C$ giữ chân $2$ ở <a href="../../Khai%20niem/Dat_ao.html" class="wiki" data-id="Khai niem/Dat_ao">đất ảo</a> $0\text{ V}$. Dòng $i = v_{\text{in}}/R$ nạp trọn vào $C$ ($i = -C\,dv_{\text{out}}/dt$), nên xung vuông đối xứng $\pm V_{p}$ cho độ dốc hằng $\mp V_{p}/(RC)$, tạo sóng tam giác hoặc hình thang nếu chạm $\pm 10{,}8\text{ V}$. Khác mạch RC thụ động bị điện áp tụ cản lại nên sườn cong hàm mũ, biên độ nhỏ khi $\tau \gg T$ và phụ thuộc tải, mạch KĐTT cho sườn thẳng tuyến tính, biên độ lớn, trở ra $\approx 0\ \Omega$ nhưng nhạy lệch DC.</p>
+<h3>3.2 Vai trò linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Vai trò</th>
+<th>Bỏ đi hoặc thay đổi thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IC1</code> (<a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a>)</td>
+<td>Giữ đất ảo chân $2$, cấp dòng nạp/xả tụ tới $\pm 10{,}8\text{ V}$</td>
+<td>Giới hạn $SR = 0{,}50\text{ V}/\mu\text{s}$ kìm sườn nhanh ở <code>I1</code> từ $10{,}8\ \mu\text{s}$ chậm thành $43{,}2\ \mu\text{s}$</td>
+</tr>
+<tr>
+<td><code>J8</code> (và mở <code>J7</code>)</td>
+<td>Đóng nhánh tích phân vào chân $2$</td>
+<td>Đóng chung <code>J7</code> và <code>J8</code>: $R_{5}$ chập song song tụ làm mất tích phân</td>
+</tr>
+<tr>
+<td>$R_{1}=1{,}0\text{ k}\Omega$ (<code>I1</code>), $R_{2}=5{,}1\text{ k}\Omega$ (<code>I2</code>), $R_{3}=10{,}0\text{ k}\Omega$ (<code>I3</code>)</td>
+<td>Biến điện áp vào thành dòng nạp hằng $i = v_{\text{in}}/R$</td>
+<td>Tăng $R$ làm giảm độ dốc tỉ lệ nghịch và tăng $t_{r}$; mở hết <code>I1</code>–<code>I3</code> thì trôi về $\pm 10{,}8\text{ V}$</td>
+</tr>
+<tr>
+<td>$C_{4} = 1{,}0\text{ nF}$</td>
+<td>Tụ hồi tiếp tích điện cố định của nhánh tích phân</td>
+<td>Đứt hở $C_{4}$ (khi mở <code>J9</code>): mất hồi tiếp, mạch thành bộ so sánh đảo $\pm 10{,}8\text{ V}$</td>
+</tr>
+<tr>
+<td><code>J9</code>–$C_{5} = 10\text{ nF}$</td>
+<td>Ghép song song thêm $10\text{ nF}$ nâng điện dung lên $11{,}0\text{ nF}$</td>
+<td>Đóng <code>J9</code> giảm độ dốc $11$ lần, chuyển <code>I2</code> và <code>I3</code> từ hình thang thành tam giác</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tín hiệu thu được</h3>
+<p>Xung vuông $1{,}00\text{ kHz}$, $4{,}00\text{ V}_{\text{pp}}$ ($V_{\text{in}} = 2{,}00\text{ V}$, $V_{\text{sat}} = \pm 10{,}8\text{ V}$, $SR = 0{,}50\text{ V}/\mu\text{s}$):</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tổ hợp</th>
+<th style="text-align: right;">$\tau$ ($\mu\text{s}$)</th>
+<th>Dạng sóng</th>
+<th style="text-align: right;">$\Delta V_{0}$ ($\text{V}_{\text{pp}}$)</th>
+<th>$t_{r}$ ($\mu\text{s}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>I1</code></td>
+<td style="text-align: right;">$1{,}00$</td>
+<td>Hình thang</td>
+<td style="text-align: right;">$21{,}6$</td>
+<td>$43{,}2$ <em>(lý tưởng $10{,}8$)</em></td>
+</tr>
+<tr>
+<td><code>I2</code></td>
+<td style="text-align: right;">$5{,}10$</td>
+<td>Hình thang</td>
+<td style="text-align: right;">$21{,}6$</td>
+<td>$55{,}1$</td>
+</tr>
+<tr>
+<td><code>I3</code></td>
+<td style="text-align: right;">$10{,}0$</td>
+<td>Hình thang</td>
+<td style="text-align: right;">$21{,}6$</td>
+<td>$108$</td>
+</tr>
+<tr>
+<td><code>I1+J9</code></td>
+<td style="text-align: right;">$11{,}0$</td>
+<td>Hình thang</td>
+<td style="text-align: right;">$21{,}6$</td>
+<td>$118{,}8$</td>
+</tr>
+<tr>
+<td><code>I2+J9</code></td>
+<td style="text-align: right;">$56{,}1$</td>
+<td>Tam giác</td>
+<td style="text-align: right;">$17{,}83$</td>
+<td>$500$</td>
+</tr>
+<tr>
+<td><code>I3+J9</code></td>
+<td style="text-align: right;">$110$</td>
+<td>Tam giác</td>
+<td style="text-align: right;">$9{,}09$</td>
+<td>$500$</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Dạng sóng mạch tích phân A6-1" src="hinh/A6-1_dang_song.svg" /></p>
+<h3>3.4 Công thức viết lên giấy</h3>
+<ul>
+<li>Tích phân lý tưởng: $v_{\text{out}}(t) = -\dfrac{1}{RC}\int_{0}^{t} v_{\text{in}}(\tau)\,d\tau + v_{\text{out}}(0)$ ($R \in \{R_{1}, R_{2}, R_{3}\}$, $C = C_{4}$ hoặc $C_{4}+C_{5}$).</li>
+<li>Thời gian sườn dốc: $t_{r(\text{tính})} = \dfrac{V_{0}\,RC}{V_{\text{in}}}$ (với $V_{\text{in}}$ là biên độ đỉnh $V_{p}$, $V_{0}$ là chiều cao đỉnh-đỉnh $\Delta V_{0}$).</li>
+<li>Biên độ đỉnh-đỉnh tam giác khi chưa bão hòa: $\Delta V_{0} = \min\!\left(2V_{\text{sat}},\; \dfrac{V_{\text{in}}}{2fRC}\right)$.</li>
+</ul>
+<h2>4. c) Câu hỏi thêm của cán bộ</h2><p class="goi-y">Tự trả lời trước, rồi bấm vào câu hỏi để xem đáp án.</p>
+<details class="hoi"><summary>Vì sao sóng ra trên <code>A6-1</code> có sườn tăng và sườn giảm thẳng tuyến tính, đối xứng nhau, không cong hàm mũ như mạch tích phân RC thụ động?</summary><div class="dap">
+<p>Nhờ đất ảo tại chân $2$ ($v_{-} \approx 0\text{ V}$), điện áp trên tụ không trừ ngược lại nguồn vào nên dòng nạp ở nửa chu kỳ dương ($+V_{p}/R$) và dòng xả ở nửa chu kỳ âm ($-V_{p}/R$) cùng giữ độ lớn không đổi và đi qua chung một cặp $R, C$. Vì thế $\left|\frac{dv_{\text{out}}}{dt}\right| = \frac{V_{p}}{RC}$ là hằng số đối xứng ở hai sườn, còn ở mạch RC thụ động dòng $i(t) = (v_{\text{in}} - v_{C})/R$ giảm dần theo hàm mũ.</p>
+<p><strong>Từ khóa:</strong> đất ảo chân $2$, dòng nạp hằng, cùng một $R$ và $C$.</p>
+</div></details><details class="hoi"><summary>Nhẩm nhanh biên độ đỉnh-đỉnh của sóng tam giác ở cấu hình <code>I3 + J9</code> với xung vuông $1{,}00\text{ kHz}$, $4{,}00\text{ V}_{\text{pp}}$?</summary><div class="dap">
+<p>Với <code>I3 + J9</code>, $R_{3} = 10{,}0\text{ k}\Omega$ và $C = 11{,}0\text{ nF}$ cho $\tau = 110\ \mu\text{s}$. Trong nửa chu kỳ $T/2 = 500\ \mu\text{s}$, biên độ đỉnh-đỉnh bằng $\Delta V_{0} = \frac{V_{\text{in}}}{\tau}\cdot\frac{T}{2} = \frac{2{,}00}{110\ \mu\text{s}} \times 500\ \mu\text{s} \approx 9{,}09\text{ V}_{\text{pp}}$ ($\pm 4{,}55\text{ V}$), nhỏ hơn $21{,}6\text{ V}_{\text{pp}}$ nên không bão hòa.</p>
+<p><strong>Từ khóa:</strong> $\tau = 110\ \mu\text{s}$, $\Delta V_{0} = 9{,}09\text{ V}_{\text{pp}}$, $\pm 4{,}55\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Ở cấu hình <code>I3 + J9</code>, xung hình thang chuyển thành tam giác nhọn tại tần số ngưỡng nào, và nếu tiếp tục tăng tần số lên $2\text{–}5\text{ kHz}$ thì sao?</summary><div class="dap">
+<p>Điểm chuyển xảy ra khi nửa chu kỳ $T/2$ bằng đúng thời gian sườn quét hết dải bão hòa $21{,}6\text{ V}_{\text{pp}}$: $T/2 = \frac{21{,}6 \times 110\ \mu\text{s}}{2{,}00} = 1{,}188\text{ ms}$, ứng với $f_{\text{ngưỡng}} = 421\text{ Hz}$ (hoặc $842\text{ Hz}$ nếu đặt $V_{p} = 4{,}00\text{ V}$). Tăng tiếp tần số vượt qua $f_{\text{ngưỡng}}$, tụ chưa nạp kịp tới bão hòa thì xung vào đã đảo chiều nên sóng ra giữ nguyên dạng tam giác nhưng biên độ giảm tỉ lệ nghịch $1/f$.</p>
+<p><strong>Từ khóa:</strong> $T/2 = t_{r,\max} = 1{,}188\text{ ms}$, $f_{\text{ngưỡng}} = 421\text{ Hz}$, biên độ tỉ lệ $1/f$.</p>
+</div></details><details class="hoi"><summary>Tại sao ở cấu hình <code>I1</code> ($\tau = 1{,}00\ \mu\text{s}$), thời gian tăng $t_{r}$ quan sát thực tế chậm hơn khoảng $4$ lần so với $10{,}8\ \mu\text{s}$ tính từ $V_{0}RC/V_{\text{in}}$?</summary><div class="dap">
+<p>Với $V_{\text{in}} = 2{,}00\text{ V}$ và $\tau = 1{,}00\ \mu\text{s}$, sườn lý tưởng đòi hỏi độ dốc $2{,}00\text{ V}/\mu\text{s}$, gấp $4$ lần <a href="../../Khai%20niem/Toc_do_bien_thien.html" class="wiki" data-id="Khai niem/Toc_do_bien_thien">tốc độ biến thiên</a> tối đa $SR = 0{,}50\text{ V}/\mu\text{s}$ của <code>LM741</code>. Tầng khuếch đại bên trong bị giới hạn dòng nạp tụ bù nội $30\text{ pF}$ nên kìm độ dốc thực xuống $0{,}50\text{ V}/\mu\text{s}$, làm $t_{r}$ kéo dài thành $21{,}6 / 0{,}50 = 43{,}2\ \mu\text{s}$.</p>
+<p><strong>Từ khóa:</strong> Slew Rate $0{,}50\text{ V}/\mu\text{s}$, tụ bù $30\text{ pF}$, $t_{r,\min} = 43{,}2\ \mu\text{s}$.</p>
+</div></details><details class="hoi"><summary>Vì sao trên bộ tích phân <code>A6-1</code>, bo không lắp sẵn điện trở xả $R_{p}$ song song với tụ $C_{4}$ dù mạch dễ trôi bão hòa DC?</summary><div class="dap">
+<p>Nếu gắn sẵn điện trở xả nhỏ (ví dụ $R_{p} = 100\text{ k}\Omega$), mạch sẽ bị cắt dải tích phân tần số thấp từ $f_{0} = \frac{1}{2\pi R_{p}C_{4}} \approx 1{,}59\text{ kHz}$ khi mở <code>J9</code>, làm méo hàm mũ ngay tại tần số thí nghiệm $1{,}00\text{ kHz}$. Để $C_{4}, C_{5}$ thuần tụ giúp thu được sườn thẳng chuẩn ở $1\text{ kHz}$ và minh họa trực tiếp hiện tượng trôi DC của KĐTT thực.</p>
+<p><strong>Từ khóa:</strong> tần số cắt dưới $f_{0} = 1/(2\pi R_{p}C)$, giữ sườn thẳng tại $1{,}00\text{ kHz}$, đánh đổi trôi DC.</p>
+</div></details><details class="hoi"><summary>Khi tài liệu ghi đặt máy phát "biên độ ra $4\text{ V}$", cần kiểm tra gì trên <code>CH1</code> và chỉnh ghép kênh thế nào cho <code>CH2</code>?</summary><div class="dap">
+<p>Một số máy phát đặt mức theo $V_{\text{pp}}$ hoặc theo tải $50\ \Omega$, nên phải kiểm trực tiếp trên <code>CH1</code> để biết đang cấp $4{,}00\text{ V}_{\text{pp}}$ ($\pm 2{,}00\text{ V}$) hay $\pm 4{,}00\text{ V}$ ($8{,}00\text{ V}_{\text{pp}}$ — nếu chọn $4{,}00\text{ V}$ đỉnh thì <code>I3+J9</code> tại $1\text{ kHz}$ cho tam giác $18{,}18\text{ V}_{\text{pp}}$). Cả hai kênh đều ghép <strong><code>DC</code></strong> (<code>5 V/div</code> hoặc <code>2 V/div</code> cho <code>I3+J9</code>) để phát hiện ngay sóng bị trôi lệch chạm $\pm 10{,}8\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> đọc <code>CH1</code>, phân biệt $4{,}00\text{ V}_{\text{pp}}$ vs $\pm 4{,}00\text{ V}$, ghép <code>DC</code>.</p>
+</div></details><details class="hoi"><summary>Sóng tam giác bị kéo lệch một phía hoặc biến mất thành đường thẳng nằm sát $+10{,}8\text{ V}$ hay $-10{,}8\text{ V}$ — nguyên nhân và cách xử lý?</summary><div class="dap">
+<p>Vì không có điện trở xả song song tụ nên độ lợi DC của mạch bằng độ lợi vòng hở $A_{0} = 2 \times 10^{5}$; chỉ vài milivôn lệch DC đã đẩy ngõ ra trôi kịch trần. Cần kiểm tra <code>DC Offset</code> máy phát và chỉnh về đúng $0{,}00\text{ V}$, xác nhận <code>CH2</code> đang ghép <code>DC</code>, và kiểm tra đã đóng đúng một jumper <code>I1</code>–<code>I3</code> hay chưa.</p>
+<p><strong>Từ khóa:</strong> độ lợi DC $A_{0} = 2 \times 10^{5}$, <code>DC Offset = 0,00 V</code>, thiếu jumper <code>I1</code>–<code>I3</code>.</p>
+</div></details><details class="hoi"><summary>Đang đóng <code>J8</code> nhưng sóng tam giác bị sụt biên độ, có gai nhỏ ở cạnh xung, hoặc biến thành xung biên độ nhỏ — cần kiểm tra jumper nào?</summary><div class="dap">
+<p>Nếu quên mở <code>D1</code>–<code>D3</code>, nhánh <code>C1</code>–<code>C3</code>, $R_{4}, R_{5}$ rẽ thẳng từ <code>IN A</code> sang <code>OUT C</code> gây gai nhỏ và sụt nhẹ ở các cạnh chuyển sườn. Nặng hơn, nếu đóng nhầm đồng thời cả <code>J7</code> và <code>J8</code>, tụ $C_{4}, C_{5}$ bị chập song song với $R_{5} = 1{,}0\text{ k}\Omega$ biến mạch thành lọc trễ hằng số thời gian nhỏ, làm mất hoàn toàn sóng tam giác.</p>
+<p><strong>Từ khóa:</strong> mở <code>D1</code>–<code>D3</code>, cấm đóng chung <code>J7</code> và <code>J8</code>, $R_{5}$ chập song song tụ.</p>
+</div></details><details class="hoi"><summary>Nếu quên không đóng jumper nào trong <code>I1</code>–<code>I3</code>, hoặc bị đứt hở $C_{4}$ khi <code>J8</code> đang đóng thì <code>OUT C</code> ra gì?</summary><div class="dap">
+<p>Khi <code>J8</code> đóng mà mở hết <code>I1</code>–<code>I3</code>, không có dòng tín hiệu vào nhưng dòng phân cực $I_{B} \approx 80\text{ nA}$ và điện áp lệch $V_{OS}$ vẫn nạp tụ, kéo <code>OUT C</code> trôi chậm về một mức bão hòa $\pm 10{,}8\text{ V}$. Nếu đứt hở $C_{4}$ (và mở <code>J9</code>), mạch mất hoàn toàn hồi tiếp âm và biến thành bộ so sánh đảo vòng hở, lật thành xung vuông bão hòa $\pm 10{,}8\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> dòng phân cực $I_{B}$ gây trôi, đứt $C_{4}$ thành so sánh đảo.</p>
+</div></details><details class="hoi"><summary>Đổi jumper từ <code>I1</code> sang <code>I3</code> (giữ nguyên <code>J9</code> mở), hoặc từ <code>I3</code> đóng thêm <code>J9</code> thì độ dốc và thời gian $t_{r}$ thay đổi thế nào?</summary><div class="dap">
+<p>Chuyển từ <code>I1</code> ($1{,}0\text{ k}\Omega$) sang <code>I3</code> ($10{,}0\text{ k}\Omega$) làm tăng $R$ và $\tau$ lên $10$ lần, giảm độ dốc lý tưởng từ $2{,}00\text{ V}/\mu\text{s}$ xuống $0{,}200\text{ V}/\mu\text{s}$, nên $t_{r}$ lý tưởng tăng $10$ lần từ $10{,}8\ \mu\text{s}$ lên $108\ \mu\text{s}$. Từ <code>I3</code> đóng thêm <code>J9</code> ghép song song $C_{5} = 10\text{ nF}$ nâng tổng $C$ lên $11{,}0\text{ nF}$ ($\tau = 110\ \mu\text{s}$), kéo độ dốc xuống $18{,}18\text{ V/ms}$ nên ở $1{,}00\text{ kHz}$ mạch không kịp bão hòa và xuất sóng tam giác.</p>
+<p><strong>Từ khóa:</strong> $\tau = RC$ tăng $10$ lần, đóng <code>J9</code> tăng $C$ gấp $11$ lần.</p>
+</div></details><details class="hoi"><summary>Nếu đưa sóng sin $1{,}00\text{ kHz}$ thay cho xung vuông vào <code>IN A</code> ở cấu hình <code>I3 + J9</code>, ngõ ra <code>OUT C</code> thu được gì?</summary><div class="dap">
+<p>Nguyên hàm của $\sin(\omega t)$ kèm dấu đảo là $+\frac{1}{\omega RC}\cos(\omega t)$, nên ngõ ra vẫn là sóng sin cùng tần số $1{,}00\text{ kHz}$ nhưng <strong>dịch pha $+90^{\circ}$</strong> (trễ pha $-90^{\circ}$ cộng đảo pha $180^{\circ}$). Khi tăng tần số sóng sin, biên độ ngõ ra suy giảm tỉ lệ nghịch với $f$ ($-20\text{ dB/decade}$).</p>
+<p><strong>Từ khóa:</strong> tích phân sin thành cos, dịch pha $90^{\circ}$, suy giảm $1/f$.</p>
+</div></details><details class="hoi"><summary>Trong công thức $t_{r(\text{tính})} = V_{0}RC/V_{\text{in}}$ của <code>Bảng A6-B1</code>, nếu thay nhầm $V_{\text{in}} = 4{,}00\text{ V}_{\text{pp}}$ thay vì $2{,}00\text{ V}$ đỉnh thì sai số ra sao?</summary><div class="dap">
+<p>Trong nửa chu kỳ dương, điện áp đặt lên $R$ chỉ là mức đỉnh $+2{,}00\text{ V}$, còn $V_{0}$ là toàn bộ khoảng quét đỉnh-đỉnh $\Delta V_{0}$ ($21{,}6\text{ V}$ hoặc $9{,}09\text{ V}$). Nếu lấy nhầm $V_{\text{in}} = 4{,}00\text{ V}$ trong khi vẫn giữ $\Delta V_{0}$ đỉnh-đỉnh thì $t_{r(\text{tính})}$ sẽ bị nhỏ đi đúng một nửa (ví dụ <code>I3</code> ra $54{,}0\ \mu\text{s}$ thay vì $108\ \mu\text{s}$).</p>
+<p><strong>Từ khóa:</strong> $V_{\text{in}}$ là biên độ đỉnh $V_{p}$, $V_{0}$ là đỉnh-đỉnh, sai hệ số $2$.</p>
+</div></details><details class="hoi"><summary>So sánh mạch tích phân <code>A6-1</code> với mạch khuếch đại đảo ở Bài 5 (<code>A5-2</code>) về linh kiện hồi tiếp và đáp ứng ở DC lẫn tần số cao?</summary><div class="dap">
+<p><code>A6-1</code> thay điện trở hồi tiếp $R_{f}$ của <a href="../../Khai%20niem/Khuech_dai_dao.html" class="wiki" data-id="Khai niem/Khuech_dai_dao">khuếch đại đảo</a> bằng tụ điện $C$. Vì thế ở DC ($f = 0$), tụ hở mạch khiến độ lợi DC của <code>A6-1</code> vọt lên $A_{0} = 2 \times 10^{5}$ dễ trôi bão hòa (trong khi <code>A5-2</code> ổn định ở $-R_{f}/R_{1}$); còn ở tần số cao, dung kháng $1/(\omega C)$ nhỏ dần làm độ lợi giảm $-20\text{ dB/decade}$, giúp tích phân tự nén nhiễu cao tần tốt hơn khuếch đại phẳng.</p>
+<p><strong>Từ khóa:</strong> thay $R_{f}$ bằng $C$, độ lợi DC vòng hở, nén nhiễu cao tần.</p>
+</div></details><details class="hoi"><summary>Trên bo <code>A6-1</code>, các chân của <code>IC1 = LM741</code> nối thế nào, tụ $C_{4}, C_{5}$ có phân cực không và cần chú ý giới hạn nào?</summary><div class="dap">
+<p>Trên <code>A6-1</code>, <code>IC1 = LM741</code> (PDIP-8) có chân $2$ (<code>IN−</code>) nhận <code>J8</code>, chân $3$ (<code>IN+</code>) nối <code>GND</code>, chân $6$ (<code>OUT</code>) nối bản phải $C_{4}, C_{5}$ và <code>OUT C</code>, chân $7$ nối <code>+12V</code> và chân $4$ nối <code>-12V</code>. Hai tụ $C_{4} = 1{,}0\text{ nF}$ và $C_{5} = 10\text{ nF}$ đều là tụ không phân cực hàn cố định; khi đo cần nhớ giới hạn bão hòa $\pm 10{,}8\text{ V}$ và $SR = 0{,}50\text{ V}/\mu\text{s}$ của <code>LM741</code>.</p>
+<p><strong>Từ khóa:</strong> <code>LM741</code> chân $2(-), 3(+), 6(\text{OUT}), 7/4(\pm 12\text{ V})$, tụ không phân cực.</p>
+</div></details><details class="hoi"><summary>Nếu chỉ có điện áp lệch tĩnh $V_{OS} = 2{,}0\text{ mV}$ ở cấu hình <code>I1</code> ($R_{1} = 1{,}0\text{ k}\Omega, C_{4} = 1{,}0\text{ nF}$), chỉ trong bao lâu sau khi bật nguồn mạch bị trôi chạm bão hòa $\pm 10{,}8\text{ V}$?</summary><div class="dap">
+<p>Với $\tau = 1{,}0\ \mu\text{s}$, $V_{OS} = 2{,}0\text{ mV}$ tạo độ dốc trôi $V_{OS}/\tau = 2\text{ V/ms}$ liên tục một chiều trên tụ $C_{4}$. Chỉ cần chưa tới $6\text{ ms}$ sau khi cấp nguồn (cộng thêm sai số dòng $I_{B}$), đầu ra <code>OUT C</code> đã lao thẳng tới mức bão hòa $\pm 10{,}8\text{ V}$ nếu tín hiệu vào bằng $0\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> độ dốc trôi $V_{OS}/(RC)$, bão hòa trong vài mili-giây.</p>
+</div></details><details class="hoi"><summary>Để chống trôi DC mà vẫn tích phân chính xác tại $1{,}00\text{ kHz}$ trên $C_{4} = 1{,}0\text{ nF}$, cần mắc điện trở xả $R_{p}$ song song tụ tối thiểu cỡ bao nhiêu và đánh đổi gì?</summary><div class="dap">
+<p>Cần đặt tần số cắt dưới $f_{0} = \frac{1}{2\pi R_{p}C_{4}}$ nhỏ hơn $1{,}00\text{ kHz}$ ít nhất $10$ lần (tức $f_{0} \le 100\text{ Hz}$), đòi hỏi $R_{p} \ge 2\text{–}10\text{ M}\Omega$ (đối lập với $100\text{ k}\Omega$ vốn cho $f_{0} = 1{,}59\text{ kHz}$). Đánh đổi là $R_{p}$ quá lớn làm độ lợi sai số DC $1 + R_{p}/R_{1}$ lên hàng nghìn lần, vẫn giữ sai số lệch tĩnh đáng kể ở đầu ra.</p>
+<p><strong>Từ khóa:</strong> $f_{0} \ll 1{,}00\text{ kHz}$, $R_{p} \ge 2\text{–}10\text{ M}\Omega$, độ lợi offset DC lớn.</p>
+</div></details><details class="hoi"><summary>Vì sao ngay cả khi đã chỉnh <code>DC Offset = 0,00 V</code> trên máy phát, nếu xung vuông vào có hệ số đầy xung lệch khỏi $50\%$ thì sóng tam giác vẫn trôi kịch bão hòa?</summary><div class="dap">
+<p>Khi hệ số đầy xung khác $50\%$ (ví dụ $55\%$), thời gian nửa dương dài hơn nửa âm nên giá trị trung bình (thành phần DC) của chuỗi xung khác $0\text{ V}$. Sau mỗi chu kỳ, tụ tích lũy thêm một lượng điện tích ròng không triệt tiêu, đẩy sóng tam giác dịch dần lên hoặc xuống cho tới khi chạm trần $\pm 10{,}8\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> hệ số đầy xung lệch $50\%$, thành phần trung bình khác $0$, trôi tích lũy.</p>
+</div></details><details class="hoi"><summary>Ở cấu hình <code>I1</code> hoặc <code>I2</code> khi ngõ ra bị xén thành hình thang phẳng ở $\pm 10{,}8\text{ V}$, trong đoạn đỉnh phẳng bão hòa đó chân $2$ (<code>I-</code>) có còn giữ được đất ảo $0\text{ V}$ không?</summary><div class="dap">
+<p>Không. Khi <code>OUT C</code> kẹt cứng tại $\pm 10{,}8\text{ V}$, <code>IC1</code> không còn biến thiên áp để bù dòng nạp từ $v_{\text{in}}/R$, nên hồi tiếp âm tạm thời bị đứt và điện áp tại chân $2$ trôi rời khỏi $0\text{ V}$ hướng về $v_{\text{in}}$. Chỉ khi xung vào đảo dấu kéo tụ phóng ngược khỏi vùng bão hòa, nút chân $2$ mới quay lại đất ảo.</p>
+<p><strong>Từ khóa:</strong> đứt hồi tiếp khi bão hòa, mất đất ảo tạm thời tại đoạn đỉnh phẳng.</p>
+</div></details><h2>5. Lỗi hay gặp khi trả lời</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nói sai</th>
+<th>Nói đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Sóng vào dương thì sóng tam giác ra cũng đi lên"</td>
+<td>Bộ tích phân <code>A6-1</code> là mạch đảo ($-$): vào dương thì ra đi xuống, vào âm thì ra đi lên</td>
+</tr>
+<tr>
+<td>"Sóng ra tam giác nên công thức tính giống mạch lọc thông thấp RC"</td>
+<td>Mạch RC thụ động cong hàm mũ; KĐTT giữ đất ảo chân $2$ nên dòng nạp hằng và sườn thẳng tuyến tính</td>
+</tr>
+<tr>
+<td>"Lấy $V_{\text{in}} = 4\text{ V}_{\text{pp}}$ thay vào $t_{r} = V_{0}RC/V_{\text{in}}$ cùng $V_{0}$ đỉnh-đỉnh"</td>
+<td>$V_{\text{in}}$ là biên độ đỉnh $V_{p} = 2{,}00\text{ V}$, còn $V_{0}$ là độ biến thiên đỉnh-đỉnh $\Delta V_{0}$</td>
+</tr>
+<tr>
+<td>"Ở <code>I1</code>, $t_{r}$ luôn bằng $10{,}8\ \mu\text{s}$"</td>
+<td>$10{,}8\ \mu\text{s}$ đòi $2{,}00\text{ V}/\mu\text{s} &gt; SR$; <code>LM741</code> kìm xuống $0{,}50\text{ V}/\mu\text{s}$ nên thực tế là $43{,}2\ \mu\text{s}$</td>
+</tr>
+<tr>
+<td>"Để <code>CH2</code> ở <code>AC</code> vẫn kiểm tra được mạch có bị trôi bão hòa không"</td>
+<td>Ghép <code>AC</code> chặn mức DC khiến tia quét nằm ở $0\text{ V}$ khi kẹt bão hòa; phải ghép <code>DC</code></td>
+</tr>
+</tbody>
+</table></div></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

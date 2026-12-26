@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 4-Bài 7 · Khảo sát mạch dao động cao tần LC</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Câu 4-Bài 7 · Vấn đáp</div><h1>Khảo sát mạch dao động cao tần LC</h1><ul class="de-cau"><li><b>a)</b> Phần thực hành: khảo sát mạch dao động cao tần LC trong sơ đồ A7-5 và đo tần số dao động của mạch.</li><li><b>b)</b> Trình bày các điều kiện dao động của mạch tạo dao động. Cách thực hiện các điều kiện dao động trong sơ đồ trên.</li><li><b>c)</b> Câu hỏi tùy chọn của cán bộ hỏi thi.</li></ul><p class="mach-cau">Mạch trên bo: <a target="_top" href="../../index.html#b7/A7-5/ly_thuyet">A7-5 · Mạch dao động RC dịch pha ba mắt C–R</a>. Lý thuyết của mạch xem ở chế độ Lý thuyết.</p></section><article>
+<blockquote>
+<p>Mạch <code>A7-5</code> · <a href="A7-5_ly_thuyet.html" class="wiki" data-id="bai/7/A7-5_ly_thuyet">Lý thuyết A7-5</a> · <a href="A7-5_lab.html" class="wiki" data-id="bai/7/A7-5_lab">Lab A7-5</a></p>
+</blockquote>
+<h2>1. Ý chính</h2>
+<ul>
+<li><strong>Đính chính lỗi in trong đề cương:</strong> Đề cương <code>Câu 4-Bài 7</code> in nhầm chữ <em>"dao động cao tần LC trong sơ đồ A7-5"</em>. Thực tế trên bo <code>AE-107</code>, <code>A7-5</code> mang tên <strong><code>PHASE SHIFT OSCILLATOR</code></strong> — <strong>mạch dao động RC dịch pha $3$ mắt thông cao C–R</strong> ($C_{1} = C_{2} = C_{3} = 10\text{ nF}$), không có cuộn cảm <code>L</code>.</li>
+<li>Mạch thỏa hai <a href="../../Khai%20niem/Dieu_kien_dao_dong.html" class="wiki" data-id="Khai niem/Dieu_kien_dao_dong">điều kiện Barkhausen</a> bằng một tầng CE <code>T1</code> (<code>C1815</code>) đảo pha $\varphi_{A} = 180^{\circ}$ (emitter nối thẳng đất) và chuỗi $3$ mắt <code>C–R</code> nối tiếp qua <code>J1</code> dịch thêm $\varphi_{\beta} = +180^{\circ}$ thành $360^{\circ}$.</li>
+<li>Mỗi mắt <code>C–R</code> dịch pha nhỏ hơn $90^{\circ}$ nên cần ít nhất $3$ mắt ($\sim 60^{\circ}$/mắt). Nếu $3$ mắt đều nhau $R = 4{,}7\text{ k}\Omega, C = 10\text{ nF}$, tần số lý thuyết là $f_{0} = \frac{1}{2\pi\sqrt{6}\,RC} = 1{,}38\text{ kHz}$ và mạng suy hao $29$ lần (cần $|A| \ge 29$).</li>
+<li>Trên bo, mắt thứ ba chịu tải trực tiếp bởi trở vào $r_{\pi} \approx 1{,}77\text{ k}\Omega$ của <code>T1</code> nên tần số dịch lên $2{,}20\text{–}3{,}34\text{ kHz}$ khi vặn <code>P1</code> từ $2\text{ k}\Omega$ về $0\ \Omega$; vặn <code>P1</code> sát <code>MAX</code> ($5\text{ k}\Omega$) làm $|T| \approx 0{,}23 &lt; 1$ và tắt dao động.</li>
+<li>Phải mở <code>J1</code> đo kiểm dòng tĩnh trên $R_{1} = 4{,}7\text{ k}\Omega$ ($I_{C} \approx 2{,}19\text{ mA}$, $V_{R1} \approx 10{,}36\text{ V}$) trước khi đóng <code>J1</code> đo dao động.</li>
+</ul>
+<h2>2. a) Phần thực hành</h2>
+<p>Làm và nói theo thứ tự:</p>
+<ol>
+<li>Nêu rõ với cán bộ ngay từ đầu rằng đề cương ghi nhầm <em>"dao động cao tần LC"</em>, còn sơ đồ <code>A7-5</code> trên bo là mạch dao động RC dịch pha $3$ mắt thông cao C–R phát ở dải âm tần.</li>
+<li>Cấp $+12\text{ V}$ và <code>GND</code> cho mảng <code>A7-5</code>, giữ <code>J1</code> mở. Dùng đồng hồ DC đo sụt áp hai đầu $R_{1} = 4{,}7\text{ k}\Omega$ và $V_{CE}$ kiểm tra điểm tĩnh <code>T1</code> ($V_{R1} \approx 10{,}36\text{ V}$, $V_{CE} \approx 1{,}64\text{ V}$, $I_{C} \approx 2{,}19\text{ mA}$).</li>
+<li>Đặt <code>CH1</code> dao động ký ghép <code>AC</code>, que <code>1:10</code> (thang $0{,}5\text{ V/div}$, $0{,}1\text{–}0{,}2\text{ ms/div}$), nối vào chốt <code>OUT</code> và <code>GND</code>.</li>
+<li>Tắt nguồn, cắm jumper <code>J1</code> khép chuỗi $3$ mắt <code>C–R</code> từ collector về base <code>T1</code>, bật lại; xoay chậm <code>P1</code> từ vị trí giữa về phía <code>MIN</code> đến khi bật lên sóng sin sạch, không bẹt đáy.</li>
+<li>Đo chu kỳ $T$ trên màn (vùng $0{,}30\text{–}0{,}46\text{ ms}$), tính $f = 1/T$ (vùng $2{,}20\text{–}3{,}34\text{ kHz}$) và trình bày hai điều kiện dao động trên sơ đồ <code>A7-5</code>.</li>
+</ol>
+<p>Thao tác chi tiết: <a href="A7-5_lab.html" class="wiki" data-id="bai/7/A7-5_lab">Lab A7-5</a> mục 6.</p>
+<h2>3. b) Trả lời mẫu</h2>
+<h3>3.1 Nguyên lý</h3>
+<p>Mạch <code>A7-5</code> là dao động <a href="../../Khai%20niem/Dao_dong_RC.html" class="wiki" data-id="Khai niem/Dao_dong_RC">RC dịch pha</a> (không phải LC như đề cương in nhầm), vận hành theo hai <a href="../../Khai%20niem/Dieu_kien_dao_dong.html" class="wiki" data-id="Khai niem/Dieu_kien_dao_dong">điều kiện Barkhausen</a>. Tầng <a href="../../Khai%20niem/Khuech_dai_CE.html" class="wiki" data-id="Khai niem/Khuech_dai_CE">CE</a> <code>T1</code> emitter nối đất đảo pha $\varphi_{A} = 180^{\circ}$ và đạt độ lợi cao nhờ <a href="../../Khai%20niem/Phan_cuc_BJT.html" class="wiki" data-id="Khai niem/Phan_cuc_BJT">phân cực</a> $R_{2} = 68\text{ k}\Omega$. Chuỗi $3$ mắt thông cao <code>C–R</code> qua <code>J1</code> mỗi mắt sớm pha dưới $90^{\circ}$ nên ba mắt cộng lại dịch đúng $\varphi_{\beta} = +180^{\circ}$ tại $f_{0}$, tạo hồi tiếp dương $360^{\circ}$. Với $3$ mắt đều nhau, mạng suy hao $29$ lần (cần $|A| \ge 29$). Trên bo, mắt cuối chịu tải trở vào $r_{\pi} \approx 1{,}77\text{ k}\Omega$ nên $f_{0}$ dịch lên $2{,}20\text{–}3{,}34\text{ kHz}$ và <code>P1</code> chỉnh độ lợi vượt $1$ giữ sin sạch.</p>
+<h3>3.2 Vai trò linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Vai trò</th>
+<th>Bỏ đi hoặc thay đổi thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code> (<code>2SC1815</code>)</td>
+<td>Tầng CE emitter nối đất đảo pha $180^{\circ}$, độ lợi lớn vượt ngưỡng $29$</td>
+<td>$\beta$ quá thấp hoặc thêm trở emitter: $\lvert A\rvert &lt; 29$, mạch tắt</td>
+</tr>
+<tr>
+<td>$R_{1}$ (<code>4,7 kΩ</code>)</td>
+<td>Trở tải collector quyết định độ lợi <code>T1</code> và điểm đo dòng tĩnh $I_{C}$</td>
+<td>Chập $R_{1}$: mất độ lợi và quá dòng <code>T1</code></td>
+</tr>
+<tr>
+<td>$R_{2}$ (<code>68 kΩ</code>)</td>
+<td>Điện trở hồi tiếp DC ổn định dòng tĩnh collector–base</td>
+<td>Hở $R_{2}$: <code>T1</code> mất phân cực, bị khóa hoàn toàn</td>
+</tr>
+<tr>
+<td><code>J1</code></td>
+<td>Đóng cắt vòng hồi tiếp dịch pha từ collector về base <code>T1</code></td>
+<td>Mở <code>J1</code>: mạch ngắt hồi tiếp, đứng yên ở chế độ DC</td>
+</tr>
+<tr>
+<td>$C_{1}, C_{2}, C_{3}$ (<code>10 nF</code>)</td>
+<td>Ba tụ nối tiếp trong chuỗi dịch pha thông cao C–R và chặn DC giữa tầng</td>
+<td>Nối tắt một tụ (còn $2$ mắt): dịch pha $&lt; 180^{\circ}$, tắt dao động</td>
+</tr>
+<tr>
+<td>$R_{3}$ (<code>4,7 kΩ</code>)</td>
+<td>Điện trở rẽ mắt dịch pha thứ nhất xuống <code>GND</code></td>
+<td>Đứt $R_{3}$: hở nhánh rẽ mắt 1, sai pha và ngừng phát</td>
+</tr>
+<tr>
+<td><code>P1</code> (<code>5 kΩ</code>), $R_{4}$ (<code>1 kΩ</code>)</td>
+<td>Trở rẽ điều chỉnh của mắt thứ hai ($1\text{–}6\text{ k}\Omega$); $R_{4}$ chống chập nút xuống đất</td>
+<td><code>P1</code> sát <code>MAX</code>: $\lvert T\rvert \approx 0{,}23 &lt; 1$, tắt sóng. <code>P1 = 0</code>: tần số cao, chớm xén đáy</td>
+</tr>
+<tr>
+<td>$C_{4}$ (<code>22 µF</code>), $C_{7}$ (<code>100 µF</code>)</td>
+<td>$C_{4}$ ghép sóng ra <code>OUT</code> ($X_{C4} \approx 5{,}2\ \Omega$); $C_{7}$ lọc nhiễu nguồn <code>+12V</code></td>
+<td>Đứt $C_{4}$: mất sóng <code>OUT</code>. Đứt $C_{7}$: nhiễu hoặc dao động ký sinh</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tín hiệu thu được</h3>
+<p>Tại <code>OUT</code> thu sóng sin dự đoán $V_{pp} \approx 2{,}8\text{ V}$ khi đóng <code>J1</code> ($C = 10\text{ nF}$, $\beta = 150$):</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Cấu hình</th>
+<th style="text-align: right;">$R_{\text{giữa}}$ (kΩ)</th>
+<th style="text-align: right;">$f_{0}$ (kHz)</th>
+<th style="text-align: right;">$T_{0}$ (ms)</th>
+<th>Độ lợi vòng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$3$ mắt đều</td>
+<td style="text-align: right;">$4{,}7$</td>
+<td style="text-align: right;">$1{,}38$</td>
+<td style="text-align: right;">$0{,}723$</td>
+<td>$\lvert A\rvert_{\min} = 29$</td>
+</tr>
+<tr>
+<td><code>P1 = 2 kΩ</code></td>
+<td style="text-align: right;">$3{,}0$</td>
+<td style="text-align: right;">$2{,}20$</td>
+<td style="text-align: right;">$0{,}455$</td>
+<td>$\lvert T\rvert \approx 1{,}45$</td>
+</tr>
+<tr>
+<td><code>P1 = 1 kΩ</code></td>
+<td style="text-align: right;">$2{,}0$</td>
+<td style="text-align: right;">$2{,}56$</td>
+<td style="text-align: right;">$0{,}390$</td>
+<td>$\lvert T\rvert \approx 1{,}79$</td>
+</tr>
+<tr>
+<td><code>P1 = 0 Ω</code></td>
+<td style="text-align: right;">$1{,}0$</td>
+<td style="text-align: right;">$3{,}34$</td>
+<td style="text-align: right;">$0{,}299$</td>
+<td>$\lvert T\rvert \approx 1{,}76$</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Đáp ứng pha và dạng sóng dịch pha A7-5" src="hinh/A7-5_dang_song.svg" /></p>
+<h3>3.4 Công thức viết lên giấy</h3>
+<ul>
+<li>Tần số và suy hao chuỗi $3$ mắt <code>C–R</code> đồng nhất: $f_{0} = \dfrac{1}{2\pi\sqrt{6}\,RC}$, $|\beta| = \dfrac{1}{29} \implies |A| \ge 29$.</li>
+<li>Góc dịch pha của một mắt thông cao <code>C–R</code>: $\varphi_{i} = \arctan\dfrac{1}{\omega R_{i}C_{i}} &lt; 90^{\circ}$.</li>
+<li>Dòng phân cực tĩnh hồi tiếp collector–base: $I_{B} = \dfrac{V_{CC} - V_{BE}}{R_{2} + (\beta + 1)R_{1}}$, $I_{C} = \beta I_{B}$ ($V_{BE} \approx 0{,}65\text{ V}$).</li>
+</ul>
+<h2>4. c) Câu hỏi thêm của cán bộ</h2><p class="goi-y">Tự trả lời trước, rồi bấm vào câu hỏi để xem đáp án.</p>
+<details class="hoi"><summary>Tại sao mạch dịch pha <code>A7-5</code> bắt buộc dùng ít nhất ba mắt C–R mà không dùng một hoặc hai mắt?</summary><div class="dap">
+<p>Mỗi mắt thông cao <code>C–R</code> bậc một tạo góc sớm pha $\varphi = \arctan\frac{1}{\omega RC} &lt; 90^{\circ}$ với mọi tần số hữu hạn khác $0$. Vì vậy hai mắt nối tiếp chỉ dịch được tối đa nhỏ hơn $180^{\circ}$, không bao giờ bù đủ góc đảo pha $180^{\circ}$ của tầng CE <code>T1</code>; phải có ít nhất $3$ mắt (mỗi mắt $\sim 60^{\circ}$) mới đạt tổng pha $\varphi_{\beta} = +180^{\circ}$ tại một $\omega_{0} &gt; 0$.</p>
+<p><strong>Từ khóa:</strong> mỗi mắt $&lt; 90^{\circ}$, hai mắt $&lt; 180^{\circ}$, ba mắt $\sim 60^{\circ} \times 3 = 180^{\circ}$.</p>
+</div></details><details class="hoi"><summary>Vì sao thay $R = 4{,}7\text{ k}\Omega, C = 10\text{ nF}$ vào công thức tính ra $1{,}38\text{ kHz}$ nhưng sóng đo trên bo lại vào vùng $2{,}20\text{–}3{,}34\text{ kHz}$?</summary><div class="dap">
+<p>Công thức $\frac{1}{2\pi\sqrt{6}\,RC}$ giả thiết cả ba mắt có điện trở $4{,}7\text{ k}\Omega$ giống nhau và không bị tải. Trên bo <code>A7-5</code>, điện trở mắt thứ ba chính là trở vào $r_{\pi} \approx 1{,}2\text{–}2{,}3\text{ k}\Omega$ của <code>T1</code> (nhỏ hơn nhiều $4{,}7\text{ k}\Omega$), còn mắt giữa là $P_{1}+R_{4}$ chỉnh từ $1$ đến $6\text{ k}\Omega$, khiến góc dịch pha ở $1{,}38\text{ kHz}$ vượt quá $60^{\circ}$ và buộc tần số cân bằng pha dịch lên cao.</p>
+<p><strong>Từ khóa:</strong> tải trở vào $r_{\pi}$, bất đối xứng ba mắt, dịch pha $\arctan(1/\omega RC)$.</p>
+</div></details><details class="hoi"><summary>Ước lượng nhanh tần số lý thuyết $3$ mắt đều ($4{,}7\text{ k}\Omega, 10\text{ nF}$) và cách nhẩm dòng tĩnh $I_{C}$ khi đo $V_{R1}$?</summary><div class="dap">
+<p>Tích $RC = 4{,}7 \times 10^{3} \times 10^{-8} = 47\ \mu\text{s}$; nhẩm $2\pi\sqrt{6} \approx 15$ nhân $47\ \mu\text{s}$ được chu kỳ $T_{0} \approx 0{,}7\text{ ms}$ (tính đúng $0{,}723\text{ ms}$), suy ra $f_{0} = 1/T_{0} \approx 1{,}4\text{ kHz}$ (chính xác $1{,}38\text{ kHz}$). Khi đo sụt áp tĩnh $V_{R1} \approx 10{,}36\text{ V}$ trên $R_{1} = 4{,}7\text{ k}\Omega$, chia nhẩm ra dòng $I_{E} \approx I_{C} \approx 2{,}2\text{ mA}$ (chính xác $2{,}19\text{ mA}$).</p>
+<p><strong>Từ khóa:</strong> $RC = 47\ \mu\text{s}$, hệ số $2\pi\sqrt{6}$, $I_{C} \approx V_{R1}/4{,}7\text{ k}\Omega$.</p>
+</div></details><details class="hoi"><summary>Vì sao trên <code>A7-5</code>, xoay một biến trở <code>P1</code> lại đổi đồng thời cả tần số phát lẫn điều kiện khởi động?</summary><div class="dap">
+<p><code>P1</code> là nhánh rẽ của mắt dịch pha thứ hai: thay đổi <code>P1</code> làm đổi tần số mà tổng pha chuỗi đạt $180^{\circ}$. Khi tăng <code>P1</code> lên phía <code>MAX</code> ($5\text{ k}\Omega$), tần số cắt pha hạ về $1{,}71\text{ kHz}$ khiến dung kháng $X_{C3} \approx 9{,}3\text{ k}\Omega$ quá lớn so với $r_{\pi} \approx 1{,}8\text{ k}\Omega$, tín hiệu qua mắt $3$ suy giảm mạnh làm $|T| \approx 0{,}23 &lt; 1$ và tắt dao động.</p>
+<p><strong>Từ khóa:</strong> <code>P1</code> ở mắt $2$, $X_{C3} \approx 9{,}3\text{ k}\Omega$ so với $r_{\pi}$, $|T| &lt; 1$ khi <code>P1</code> lớn.</p>
+</div></details><details class="hoi"><summary>Nếu đổi ngược cấu trúc ba mắt từ thông cao <code>C–R</code> sang ba mắt thông thấp <code>R–C</code> (trở nối tiếp, tụ xuống đất) thì sao?</summary><div class="dap">
+<p>Với ba mắt <code>R–C</code> đồng nhất, mỗi mắt trễ pha tối đa $90^{\circ}$ và tổng pha đạt $-180^{\circ}$ tại $f_{0} = \frac{\sqrt{6}}{2\pi RC}$ — cao hơn đúng $6$ lần công thức <code>C–R</code> dù vẫn đòi hỏi $|A| \ge 29$. Tuy nhiên, chuỗi <code>R–C</code> dẫn thẳng dòng DC nên không thể nối trực tiếp từ collector về base mà phải thêm tụ chặn DC.</p>
+<p><strong>Từ khóa:</strong> R–C trễ pha, $f_{0}$ cao hơn $6$ lần, mất cách ly DC.</p>
+</div></details><details class="hoi"><summary>Nếu nối tắt một tụ (ví dụ <code>C1</code>) để chỉ còn $2$ mắt, hoặc bỏ $R_{4}$ ($1\text{ k}\Omega$) khi vặn <code>P1 = 0 Ω</code> thì chuyện gì xảy ra?</summary><div class="dap">
+<p>Nối tắt <code>C1</code> rút chuỗi hồi tiếp xuống còn $2$ mắt nên góc dịch pha tối đa luôn nhỏ hơn $180^{\circ}$, không bao giờ thỏa cân bằng pha và mạch tắt hoàn toàn. Nếu bỏ điện trở bảo vệ $R_{4} = 1\text{ k}\Omega$ mà vặn <code>P1 = 0 Ω</code>, nút giữa $C_{2}$ và $C_{3}$ bị nối thẳng xuống đất làm mất tín hiệu hồi tiếp về base.</p>
+<p><strong>Từ khóa:</strong> còn $2$ mắt $&lt; 180^{\circ}$, vai trò $R_{4}$ chống nối tắt đất.</p>
+</div></details><details class="hoi"><summary>Nếu đứt tụ lọc nguồn $C_{7}$ ($100\ \mu\text{F}$) hoặc nối thêm một điện trở emitter không thoát tụ vào <code>T1</code> thì hiện tượng thế nào?</summary><div class="dap">
+<p>Đứt $C_{7}$ khiến trở kháng nguồn <code>+12V</code> không còn bằng $0$ ở dải âm tần khi dây nguồn dài, dễ gây rung nhiễu hoặc tự kích ký sinh qua nguồn. Nếu chèn thêm điện trở emitter không thoát tụ vào <code>T1</code>, hồi tiếp âm dòng làm độ lợi tầng giảm xuống dưới ngưỡng $29$ và mạch ngừng dao động.</p>
+<p><strong>Từ khóa:</strong> $C_{7}$ lọc nhiễu nguồn, trở emitter làm $|A| &lt; 29$.</p>
+</div></details><details class="hoi"><summary>Nên đặt đồng hồ vạn năng và dao động ký ở chế độ, thang đo nào khi thực hành <code>A7-5</code>?</summary><div class="dap">
+<p>Đo $V_{R1}$ và $V_{CE}$ khi mở <code>J1</code> bằng đồng hồ số thang DC $20\text{ V}$. Khi đóng <code>J1</code> đo <code>OUT</code>, đặt <code>CH1</code> ghép <code>AC</code>, que <code>1:10</code> (đồng bộ <code>10X</code>), thang dọc $0{,}5\text{ V/div}$ ($V_{pp} = 2{,}8\text{ V}$ chiếm $5{,}60$ ô) và thang ngang $0{,}1\text{ ms/div}$ để một chu kỳ $2{,}20\text{ kHz}$ chiếm $4{,}55$ ô.</p>
+<p><strong>Từ khóa:</strong> DC $20\text{ V}$, <code>CH1</code> ghép <code>AC</code>, $0{,}5\text{ V/div}$ và $0{,}1\text{ ms/div}$.</p>
+</div></details><details class="hoi"><summary>Sau khi đóng <code>J1</code> nhưng <code>OUT</code> vẫn chỉ có đường thẳng $0\text{ V}$ AC dù $V_{R1} \approx 10\text{ V}$, cần kiểm tra gì trước?</summary><div class="dap">
+<p>Trước tiên kiểm tra vị trí <code>P1</code>: nếu <code>P1</code> đang đặt gần <code>MAX</code> ($5\text{ k}\Omega$) thì $|T| \approx 0{,}23 &lt; 1$ nên mạch không tự khởi động; hãy xoay chậm <code>P1</code> từ vùng giữa về <code>MIN</code>. Tiếp theo kiểm tra chân jumper <code>J1</code> có lỏng hoặc mất tiếp xúc không.</p>
+<p><strong>Từ khóa:</strong> <code>P1</code> gần <code>MAX</code>, $|T| &lt; 1$, tiếp xúc <code>J1</code>.</p>
+</div></details><details class="hoi"><summary>Vì sao khi vặn <code>P1</code> sát <code>MIN</code> ($0\ \Omega$) thì tần số lên trên $3\text{ kHz}$ và nửa chu kỳ âm (đáy sóng) bị xén phẳng trước?</summary><div class="dap">
+<p>Ở chế độ tĩnh $\beta = 150$, điện thế collector chỉ ở $V_{CEQ} \approx 1{,}64\text{ V}$, nằm gần mức bão hòa hơn nhiều so với nguồn $+12\text{ V}$. Khi vặn <code>P1</code> về $0\ \Omega$, độ lợi vòng dư lớn ($|T| \approx 1{,}76$) đẩy đáy sóng sin ở collector chạm nhanh vào ngưỡng bão hòa nên bị cắt bẹt đáy trước khi đỉnh bị xén.</p>
+<p><strong>Từ khóa:</strong> $V_{CEQ} \approx 1{,}64\text{ V}$, chạm ngưỡng bão hòa, xén đáy trước.</p>
+</div></details><details class="hoi"><summary>So sánh mạch dịch pha <code>A7-5</code> với mạch cầu Wien <a href="A7-4_ly_thuyet.html" class="wiki" data-id="bai/7/A7-4_ly_thuyet"><code>A7-4</code></a> về độ lợi yêu cầu, độ méo và cách chỉnh tần?</summary><div class="dap">
+<p><code>A7-5</code> chỉ cần $1$ transistor CE nhưng mạng $3$ mắt suy hao tới $29$ lần nên dễ bị biến thiên $\beta$ làm tắt hoặc xén sóng, và xoay <code>P1</code> thay đổi đồng thời cả pha lẫn độ lợi. Cầu Wien <code>A7-4</code> dùng $2$ tầng đồng pha nhưng suy hao ít ($\beta = 1/3$ ở cầu đối xứng, còn trên bo nâng $\beta_{\max}$ lên cao hơn nhờ cầu bất đối xứng), sóng sin ít méo hơn và <code>P2</code> chỉnh tần số độc lập.</p>
+<p><strong>Từ khóa:</strong> $|\beta| = 1/29$ ($|A| \ge 29$) vs cầu Wien, $1$ tầng vs $2$ tầng, độ méo sóng.</p>
+</div></details><details class="hoi"><summary>So sánh mạch RC <code>A7-5</code> với mạch LC (<code>A7-1</code>, <code>A7-2</code>) và mạch thạch anh <a href="A7-3_ly_thuyet.html" class="wiki" data-id="bai/7/A7-3_ly_thuyet"><code>A7-3</code></a> về dải tần và độ ổn định?</summary><div class="dap">
+<p><code>A7-5</code> (cũng như <code>A7-4</code>) là dao động RC dải âm tần ($1{,}4\text{–}3{,}3\text{ kHz}$) có phẩm chất tương đương nhỏ ($Q &lt; 1$), nên tần số dễ trôi vài phần trăm khi nhiệt độ hoặc $\beta$ đổi — khác hẳn lời in nhầm <em>"cao tần LC"</em> trong đề cương. Mạch LC <code>A7-1</code>, <code>A7-2</code> phát chục đến trăm $\text{kHz}$ với $Q \sim 50\text{–}100$, còn <a href="A7-3_ly_thuyet.html" class="wiki" data-id="bai/7/A7-3_ly_thuyet">thạch anh <code>A7-3</code></a> ($4\text{ MHz}$) đạt $Q = 10^{4}\text{–}10^{5}$, khóa tần số ổn định hơn LC hàng nghìn lần.</p>
+<p><strong>Từ khóa:</strong> RC âm tần ($Q &lt; 1$), LC trung/cao tần ($Q \sim 50\text{–}100$), thạch anh ($Q = 10^{4}\text{–}10^{5}$).</p>
+</div></details><details class="hoi"><summary>Trên <code>A7-5</code>, điện trở $R_{2} = 68\text{ k}\Omega$ nối từ collector về base mà mạch vẫn dao động, còn trên <a href="A7-3_ly_thuyet.html" class="wiki" data-id="bai/7/A7-3_ly_thuyet"><code>A7-3</code></a> nếu thay thạch anh bằng trở $50\ \Omega$ lại tắt hẳn — vì sao?</summary><div class="dap">
+<p>Trên <code>A7-5</code>, $R_{2} = 68\text{ k}\Omega$ lớn gấp khoảng $38$ lần trở vào $r_{\pi} \approx 1{,}77\text{ k}\Omega$ nên chủ yếu ổn định phân cực DC và chỉ hồi tiếp âm nhỏ về AC, để tín hiệu qua nhánh <code>J1</code>–$C_{1..3}$ thắng thế tại $f_{0}$. Trái lại trên <code>A7-3</code>, thay <code>XT</code> bằng trở nhỏ $50\ \Omega$ biến nhánh hồi tiếp chính thành hồi tiếp âm thuần trở toàn dải tần nên mạch tắt ngay.</p>
+<p><strong>Từ khóa:</strong> $R_{2} = 68\text{ k}\Omega \gg r_{\pi}$, ổn định DC, hồi tiếp âm thuần trở.</p>
+</div></details><details class="hoi"><summary>Vì sao trên <code>A7-5</code> lại cần dùng <code>2SC1815</code> có $h_{FE}$ đủ cao; thứ tự chân và giới hạn an toàn thế nào?</summary><div class="dap">
+<p>Mạng $3$ mắt <code>C–R</code> suy giảm tới $29$ lần lại chịu tải bởi $R_{1}$ nên cần transistor có hệ số khuếch đại dòng đủ lớn (như <code>2SC1815</code> hạng phổ biến $120\text{–}400$) để $|A| \ge 29$; nếu $\beta$ quá nhỏ mạch sẽ không tự khởi động. Theo <a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">thẻ 2SC1815</a>, vỏ TO-92 nhìn mặt phẳng có chữ <code>C1815</code> hướng xuống cho thứ tự chân <code>E – C – B</code> từ trái sang phải ($V_{CEO} = 50\text{ V}$, $I_{C,\max} = 150\text{ mA}$).</p>
+<p><strong>Từ khóa:</strong> cần $h_{FE}$ đủ thắng suy hao $29$, thứ tự chân <code>E – C – B</code>, $V_{CEO} = 50\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Nếu thay <code>T1</code> bằng <code>2SC1815</code> có $\beta$ thấp (như hạng <code>O</code> $\beta \approx 70$) thay cho $\beta = 150$, mạch <code>A7-5</code> thay đổi thế nào?</summary><div class="dap">
+<p>Khi $\beta$ giảm mạnh xuống dưới $100$, dòng tĩnh $I_{C}$ giảm nhẹ khiến $r_{\pi} = \beta/g_{m}$ tụt xuống thấp hơn mức $1\,236\ \Omega$ (lúc $\beta = 100$), làm mắt <code>C–R</code> thứ ba bị tải nặng hơn hẳn. Khi đó suy hao qua chuỗi vượt xa mức $29$ lần trong khi độ lợi vòng giảm, khiến mạch rất khó tự khởi động trừ khi vặn <code>P1</code> thật nhỏ hoặc chọn transistor hạng <code>Y</code>/<code>GR</code> có $\beta$ cao hơn.</p>
+<p><strong>Từ khóa:</strong> $\beta$ nhỏ làm tụt $r_{\pi}$, tải nặng mắt thứ ba, không đủ độ lợi vòng.</p>
+</div></details><details class="hoi"><summary>Vì sao biên độ sóng sin ra tại <code>OUT</code> trên <code>A7-5</code> chỉ khoảng $2{,}8\text{ V}_{pp}$, nhỏ hơn nhiều so với <code>A7-1</code> hay <code>A7-4</code>?</summary><div class="dap">
+<p>Ở chế độ tĩnh $\beta = 150$, điện thế tĩnh tại collector <code>T1</code> chỉ là $V_{CEQ} \approx 1{,}64\text{ V}$, nằm rất gần mức bão hòa $V_{CE,\text{sat}} \approx 0{,}2\text{ V}$. Khoảng biến thiên đối xứng phía dưới trước khi bị xén đáy chỉ còn khoảng $1{,}4\text{ V}$ biên độ đỉnh (tức $V_{pp} \approx 2{,}8\text{ V}$), trong khi $V_{R1} \approx 10{,}36\text{ V}$ đã chiếm gần hết nguồn $+12\text{ V}$ (còn <code>A7-1</code> dùng cuộn cảm nâng đỉnh vượt $+12\text{ V}$ và <code>A7-4</code> có $V_{CE2}$ rộng hơn nhiều).</p>
+<p><strong>Từ khóa:</strong> $V_{CEQ} \approx 1{,}64\text{ V}$ sát bão hòa, giới hạn biên độ $\pm 1{,}4\text{ V}$, $V_{R1} \approx 10{,}36\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Trước khi đóng <code>J1</code> có mức tĩnh $V_{R1} \approx 10{,}36\text{ V}$; nếu đóng <code>J1</code> nhưng mạch chưa kịp dao động thì $V_{R1}$ có đổi không?</summary><div class="dap">
+<p>Không đổi. Ba tụ $C_{1}, C_{2}, C_{3}$ trong chuỗi dịch pha đều hở mạch hoàn toàn đối với dòng một chiều, nên việc đóng <code>J1</code> không tạo thêm bất kỳ nhánh rò dòng DC nào vào base <code>T1</code>. Điểm tĩnh DC chỉ do $R_{1}, R_{2}$ và <code>T1</code> quyết định; điện thế trung bình tại collector chỉ hơi dịch nhẹ nếu sóng dao động bị xén lệch một phía.</p>
+<p><strong>Từ khóa:</strong> $C_{1}\text{–}C_{3}$ chặn DC, điểm tĩnh độc lập <code>J1</code>, chỉ dịch khi xén lệch.</p>
+</div></details><h2>5. Lỗi hay gặp khi trả lời</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nói sai</th>
+<th>Nói đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Theo đề cương, <code>A7-5</code> là mạch dao động cao tần LC có cuộn cảm"</td>
+<td>Đề cương in nhầm <em>"cao tần LC"</em>; <code>A7-5</code> là dao động RC dịch pha $3$ mắt thông cao <code>C–R</code>, không có cuộn <code>L</code></td>
+</tr>
+<tr>
+<td>"Tần số dao động dịch pha là $f = \frac{1}{2\pi RC}$"</td>
+<td>Thiếu $\sqrt{6}$: công thức ba mắt <code>C–R</code> đồng nhất là $f_{0} = \frac{1}{2\pi\sqrt{6}\,RC}$</td>
+</tr>
+<tr>
+<td>"Dùng $2$ mắt C–R cũng dịch đủ $180^{\circ}$"</td>
+<td>Mỗi mắt <code>C–R</code> dịch $&lt; 90^{\circ}$ nên $2$ mắt $&lt; 180^{\circ}$; bắt buộc phải có ít nhất $3$ mắt</td>
+</tr>
+<tr>
+<td>"Tần số đo thực trên bo phải bằng đúng $1{,}38\text{ kHz}$"</td>
+<td>Do mắt cuối chịu tải $r_{\pi} \approx 1{,}77\text{ k}\Omega$ và <code>P1+R4</code> nhỏ hơn $4{,}7\text{ k}\Omega$, bo phát ở vùng $2{,}20\text{–}3{,}34\text{ kHz}$</td>
+</tr>
+<tr>
+<td>"Vặn <code>P1</code> lên <code>MAX</code> để mạch dễ phát nhất"</td>
+<td><code>P1</code> ở <code>MAX</code> ($5\text{ k}\Omega$) làm $\lvert T\rvert \approx 0{,}23 &lt; 1$ khiến mạch tắt; phải giảm <code>P1</code> từ giữa về <code>MIN</code></td>
+</tr>
+</tbody>
+</table></div></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

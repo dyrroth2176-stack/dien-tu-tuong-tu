@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A10-1 · Bộ điều biên AM dùng diode có mạch cộng hưởng lối ra</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A10-1</div><h1>A10-1 · Bộ điều biên AM dùng diode có mạch cộng hưởng lối ra</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b10/A10-1/ly_thuyet">A10-1 · Bộ điều biên AM dùng diode có mạch cộng hưởng lối ra</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-10-1">Câu 1-Bài 10</h4>
+<blockquote>
+<p><strong>Câu 1-Bài 10:</strong><br>
+a) Phần thực hành: Khảo sát mạch điều biên trong sơ đồ A10-1 và giải điều biên trong sơ đồ A10-3<br>
+b) Giải thích nguyên lý hoạt động của từng sơ đồ và vai trò các linh kiện trong sơ đồ.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li><strong>Khảo sát điều biên trên <code>A10-1</code>:</strong> Đặt <code>CH2</code> tại <code>AM OUT</code> (que <code>10X</code>, chế độ <code>AC</code>), nối máy phát HF ($1\text{ V}_{pp}$) vào <code>CARRIER FREQUENCY</code> – <code>GND</code>. Quét tần số HF tìm đúng đỉnh cộng hưởng $f_{0}$ của khung <code>TF3</code>–$C_{1}$ và tăng biên độ HF tối đa trước khi méo. Giữ $f_{c} = f_{0}$, nối máy phát LF ($500\text{ Hz}\text{–}1\text{ kHz}$, $1\text{ V}_{pp}$) vào <code>TONE SIGNAL</code> và <code>CH1</code> (đồng bộ theo <code>CH1</code>). Chỉnh biên độ hai máy phát để quan sát sóng AM chuẩn (có thể đảo hai chốt HF nếu cần), đọc $A$ và $B$ để tính $m = (A - B)/(A + B)$.</li>
+<li><strong>Ghép giải điều biên sang <a href="A10-3_ly_thuyet.html" class="wiki" data-id="bai/10/A10-3_ly_thuyet">A10-3</a>:</strong> Nối <code>AM OUT</code> của <code>A10-1</code> sang <code>AM SIGNAL IN</code> của <code>A10-3</code> và nối chung <code>GND</code> (đảm bảo biên độ sóng AM đủ lớn vượt ngưỡng diode $\sim 0{,}6\text{–}0{,}7\text{ V}$). Nối <code>CH2</code> vào <code>SIGNAL OUT</code> của <code>A10-3</code> để quan sát tín hiệu âm tần khôi phục và so sánh tần số, pha, dạng sóng với tín hiệu LF gốc ở <code>CH1</code>.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý <code>A10-1</code>:</em> Hai biến áp <code>TF1</code> và <code>TF2</code> cộng nối tiếp $v_{m}(t) + v_{c}(t)$ đặt lên phần tử phi tuyến <code>D1</code> (<code>1N4148</code>). Dòng xung phi tuyến qua <code>D1</code> chứa các thành phần tích tần số $f_{c}, f_{c} \pm f_{m}$ cùng âm tần và hài bậc cao; khung cộng hưởng song song $C_{1} \parallel \text{TF3}$ điều chỉnh đúng $f_{0} = f_{c}$ chỉ giữ lại sóng AM quanh $f_{c}$ và truyền sang thứ cấp ra <code>AM OUT</code>.</li>
+<li><em>Vai trò linh kiện <code>A10-1</code>:</em> <code>TF1</code> ghép cách ly tín hiệu âm tần; <code>TF2</code> ghép sóng mang cao tần; <code>D1</code> (<code>1N4148</code>) là phần tử phi tuyến chuyển mạch nhanh tạo phổ trộn tần; $R_{1} = 100\ \Omega$ hạn dòng qua <code>D1</code> và giảm tải lên khung cộng hưởng; $C_{1} = 220\text{ pF}$ và sơ cấp <code>TF3</code> lập khung cộng hưởng lọc chọn tần tại $f_{c}$, còn thứ cấp <code>TF3</code> ghép tín hiệu AM ra <code>AM OUT</code>.</li>
+<li><em>Nguyên lý và linh kiện <code>A10-3</code> (chi tiết tại <a href="A10-3_ly_thuyet.html" class="wiki" data-id="bai/10/A10-3_ly_thuyet">A10-3</a>):</em> Biến áp điểm giữa <code>TF1</code> tách sóng AM vào thành hai nửa ngược pha cấp cho hai diode <code>D1, D2</code> (<code>1N4148</code>) chỉnh lưu toàn sóng về <code>GND</code>, tạo điện áp đường bao cực tính âm tại điểm giữa nối <code>SIGNAL OUT</code>. Mắt lọc $R_{1} = 33\text{ k}\Omega \parallel C_{1} = 470\text{ pF}$ ($\tau = 15{,}51\ \mu\text{s}$) thỏa mãn $1/f_{c} \ll RC \ll 1/f_{m}$, giữ phẳng gợn sóng mang $2f_{c}$ mà vẫn xả kịp theo đường bao âm tần $f_{m}$ không bị méo cắt đường chéo.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao trên <code>A10-1</code> phải dùng diode xung <code>1N4148</code> chứ không dùng diode chỉnh lưu nguồn <code>1N4001</code>/<code>1N4007</code> như Bài 1?</strong><ul>
+<li>Ở tần số sóng mang hàng trăm $\text{kHz}$ tới $1\text{ MHz}$, chu kỳ chỉ khoảng $1\text{–}2\ \mu\text{s}$. Diode <code>1N4001</code> có thời gian phục hồi ngược $t_{rr}$ vài microgiây và điện dung tiếp giáp hàng chục $\text{pF}$, nên không kịp khóa ở nửa chu kỳ âm và làm ngắn mạch khung cộng hưởng; ngược lại <code>1N4148</code> có $t_{rr} \le 4\text{ ns}$ và $C_{d} \le 4\text{ pF}$, đóng cắt sạch ở cao tần.</li>
+<li><em>Từ khóa cần nói:</em> thời gian phục hồi ngược $t_{rr} \le 4\text{ ns}$, điện dung tiếp giáp $C_{d} \le 4\text{ pF}$, chu kỳ sóng mang cao tần.</li>
+</ul>
+</li>
+<li><strong>Nếu bỏ hẳn khung cộng hưởng (tháo $C_{1} = 220\text{ pF}$ hoặc thay <code>TF3</code> bằng điện trở thuần) thì có thu được sóng AM không?</strong><ul>
+<li>Không thu được sóng AM chuẩn. Nếu không có khung cộng hưởng chọn tần, phổ sau diode vẫn còn nguyên tín hiệu âm tần $f_{m}$, hài $2f_{m}$ và sóng mang bội $2f_{c}, 3f_{c}$ với biên độ lớn; chỉ khi đi qua bộ lọc thông dải $C_{1} \parallel \text{TF3}$ cộng hưởng tại $f_{c}$, các thành phần ngoài băng thông mới bị triệt tiêu để còn lại đúng ba vạch $f_{c}, f_{c} \pm f_{m}$.</li>
+<li><em>Từ khóa cần nói:</em> lọc thông dải, triệt âm tần $f_{m}$ và hài bậc cao $2f_{c}$, dao động tự do lấp nửa chu kỳ âm.</li>
+</ul>
+</li>
+<li><strong>Vì sao khi nối thẳng <code>A10-1</code> sang <code>A10-3</code>, đôi lúc thấy tín hiệu tách sóng yếu hơn hẳn so với khi dùng <code>A10-2</code>?</strong><ul>
+<li><code>A10-1</code> là mạch thụ động không có khuếch đại công suất và bị sụt áp trên <code>D1</code>, $R_{1}$ và tổn hao biến áp; nếu biên độ đỉnh tại thứ cấp <code>TF1</code> của <code>A10-3</code> nhỏ hơn ngưỡng mở $\approx 0{,}6\text{–}0{,}7\text{ V}$ của cặp <code>1N4148</code>, diode tách sóng rơi vào vùng phi tuyến yếu (tách sóng tín hiệu nhỏ bậc hai) làm méo và suy giảm mạnh tín hiệu ra. Muốn giải điều biên tốt sau <code>A10-1</code>, phải tăng biên độ máy phát HF hoặc khuếch đại trung gian như mạch transistor <code>A10-2</code>.</li>
+<li><em>Từ khóa cần nói:</em> mạch thụ động, sụt áp ngưỡng $0{,}6\text{–}0{,}7\text{ V}$ của <code>1N4148</code>, tách sóng tín hiệu lớn so với tín hiệu nhỏ.</li>
+</ul>
+</li>
+<li><strong>Điện trở $R_{1} = 100\ \Omega$ nối tiếp sau <code>D1</code> đóng vai trò gì về mặt chất lượng khung cộng hưởng?</strong><ul>
+<li>Khi <code>D1</code> mở dẫn, nội trở động nhỏ của diode và trở cuộn dây <code>TF1</code>–<code>TF2</code> sẽ mắc nối tiếp với $R_{1}$ song song vào khung <code>TF3</code>–$C_{1}$. Nhờ có $R_{1} = 100\ \Omega$ kìm dòng xung và tăng trở kháng nhánh nguồn trong phần dẫn, hệ số phẩm chất có tải $Q_{\text{tải}}$ của khung cộng hưởng không bị sụt quá mạnh và dòng qua <code>D1</code> được giới hạn an toàn.</li>
+<li><em>Từ khóa cần nói:</em> giảm hiệu ứng tải (damping) lên khung LC, bảo toàn hệ số phẩm chất $Q$, hạn dòng đỉnh <code>D1</code>.</li>
+</ul>
+</li>
+<li><strong>Làm sao biết đang xảy ra quá điều chế ($m &gt; 1$) trên màn hình dao động ký và hậu quả lên mạch tách sóng <code>A10-3</code> là gì?</strong><ul>
+<li>Trên dao động ký theo thời gian, quá điều chế biểu hiện bằng đoạn đường bao thắt ngang chạm trục $0\text{ V}$ rồi phồng ngược lên thành các bướu nhỏ (sóng cao tần bị đảo pha $180^{\circ}$ tại giao điểm). Nếu đưa sóng này vào tách sóng đường bao <code>A10-3</code>, bộ chỉnh lưu chỉ bám theo $|1 + m\cos(\omega_{m}t)|$, làm nửa đỉnh âm bị lật ngược lên thành gợn méo nặng không thể khôi phục nguyên bản.</li>
+<li><em>Từ khóa cần nói:</em> đảo pha $180^{\circ}$, đường bao giao cắt, tách sóng trị tuyệt đối $|1 + m\cos\omega_{m}t|$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

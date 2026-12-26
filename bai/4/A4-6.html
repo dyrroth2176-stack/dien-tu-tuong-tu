@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A4-6 · Khuếch đại MOSFET cực cổng chung (CG)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A4-6 · Khuếch đại MOSFET cực cổng chung (CG)</h1>
+<blockquote>
+<p>Bo AE-104 · mảng <code>A4-6</code> · Liên hệ đề cương: Phần (b) Câu 4-Bài 4</p>
+<p>Mảng mạch <code>A4-6</code> khảo sát tầng khuếch đại không đảo pha mắc kiểu cực cổng chung (Common Gate — CG) dùng <a href="../../Khai%20niem/MOSFET.html" class="wiki" data-id="Khai niem/MOSFET">MOSFET</a> kênh N cảm ứng <code>BS170</code>, tương ứng tầng <a href="../../Khai%20niem/Khuech_dai_CB.html" class="wiki" data-id="Khai niem/Khuech_dai_CB">khuếch đại CB</a> của BJT. Tầng CG nối đất xoay chiều cực cổng <code>G</code>, nhận tín hiệu tại cực nguồn <code>S</code> và lấy ra tại cực máng <code>D</code>, nổi bật với tổng trở vào thấp và khả năng triệt hiệu ứng Miller nên thường dùng trong tiền khuếch đại cao tần RF, mạch phối hợp cáp đồng trục $50\text{–}75\text{ }\Omega$ và nửa trên của tầng cascode.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A4-6_bo.png" target="_blank"><img src="hinh/A4-6_bo.png" alt="Mảng mạch A4-6 trên bo thực nghiệm"></a><figcaption>Mảng mạch A4-6 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 4).</figcaption></figure>
+<p>Mảng <code>A4-6</code> (<code>CG MOS-FET AMP</code>) giữ nguyên cặp phân áp cổng $680\text{ k}\Omega / 220\text{ k}\Omega$ giống <code>A4-4</code> và <code>A4-5</code> nhưng bổ sung tụ thoát $C_{2} = 4{,}7\text{ }\mu\text{F}$ song song $R_{10}$ để khóa cực cổng <code>G</code> xuống đất xoay chiều. Tín hiệu từ <code>IN A</code> đi qua $C_{1} = 1\text{ }\mu\text{F}$ vào cực nguồn <code>S</code> (có $R_{8} = 220\text{ }\Omega$ xuống đất) và lấy ra tại cực máng <code>D</code> (<code>OUT C</code>) với tải $R_{11} = 1{,}2\text{ k}\Omega$.</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A4-6" src="hinh/A4-6_so_do.svg" /></p>
+<p><em>Sơ đồ nguyên lý mảng <code>A4-6</code> vẽ lại theo ký hiệu chuẩn từ bo thực nghiệm.</em></p>
+<h3>1.2 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt / jumper</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chốt <code>+12V</code></td>
+<td>Cực nguồn dương</td>
+<td>Thanh ngang <code>+12V</code> trên cùng (cấp chung đầu trên $R_{9}$ và đầu trái $R_{11}$)</td>
+</tr>
+<tr>
+<td>Chốt <code>GND</code>, chốt <code>D</code></td>
+<td>Đất chung</td>
+<td>Thanh ngang <code>GND</code> ở đáy (nối ký hiệu đất, đầu dưới $R_{8}$, đầu dưới $R_{10}$ // $C_{2}$ và chốt <code>-</code> đồng hồ <code>V</code>)</td>
+</tr>
+<tr>
+<td>Chốt <code>IN A</code></td>
+<td>Lối vào tín hiệu AC</td>
+<td>Bản trái của tụ $C_{1}$ (<code>1uF</code>)</td>
+</tr>
+<tr>
+<td>Chốt <code>OUT</code> / <code>C</code> (<code>OUT C</code>)</td>
+<td>Lối ra tín hiệu</td>
+<td>Cực máng <code>D</code> của <code>T1</code>, chốt <code>-</code> đồng hồ <code>mA</code> và chốt <code>+</code> đồng hồ <code>V</code></td>
+</tr>
+<tr>
+<td>Cặp chốt <code>mA</code></td>
+<td><code>+</code> / <code>-</code> (nối tiếp)</td>
+<td><code>+</code> nối đầu phải $R_{11}$ (<code>1.2K</code>); <code>-</code> nối cực máng <code>D</code> của <code>T1</code> và đường ra <code>OUT C</code></td>
+</tr>
+<tr>
+<td>Cặp chốt <code>V</code></td>
+<td><code>+</code> / <code>-</code> (song song)</td>
+<td><code>+</code> nối đường cực máng <code>D</code> – <code>OUT C</code>; <code>-</code> nối thanh <code>GND</code></td>
+</tr>
+<tr>
+<td>$R_{11}$ (<code>1.2K</code>)</td>
+<td>Trái / Phải</td>
+<td>Trái nối nút chung từ <code>+12V</code> và đầu trên $R_{9}$; phải nối chốt <code>+</code> đồng hồ <code>mA</code></td>
+</tr>
+<tr>
+<td>$R_{9}$ (<code>680K</code>)</td>
+<td>Trên / Dưới</td>
+<td>Trên nối nút chung từ <code>+12V</code> và đầu trái $R_{11}$; dưới bắc cung nhảy qua dây $C_{1}$–<code>S</code> để nối tới cực cổng <code>G</code> của <code>T1</code> và đầu trên $R_{10}$</td>
+</tr>
+<tr>
+<td>$R_{10}$ (<code>220K</code>)</td>
+<td>Trên / Dưới</td>
+<td>Trên nối cực cổng <code>G</code> của <code>T1</code> và đầu dưới $R_{9}$; dưới nối thanh <code>GND</code></td>
+</tr>
+<tr>
+<td>$C_{2}$ (<code>4.7uF</code>)</td>
+<td>Trên / Dưới</td>
+<td>Đặt song song bên trái $R_{10}$ giữa cực cổng <code>G</code> và thanh <code>GND</code></td>
+</tr>
+<tr>
+<td>$C_{1}$ (<code>1uF</code>)</td>
+<td>Trái / Phải</td>
+<td>Trái nối <code>IN A</code>; phải nối nút chung cực nguồn <code>S</code> của <code>T1</code> và đầu trên $R_{8}$</td>
+</tr>
+<tr>
+<td>$R_{8}$ (<code>220</code>)</td>
+<td>Trên / Dưới</td>
+<td>Trên nối nút chung bản phải $C_{1}$ và cực nguồn <code>S</code> của <code>T1</code>; dưới nối thanh <code>GND</code></td>
+</tr>
+<tr>
+<td><code>T1</code> (<code>BS170</code>, N-MOSFET)</td>
+<td><code>S</code> / <code>D</code> / <code>G</code></td>
+<td>Trên bo vẽ xoay ngang: cực nguồn <code>S</code> (trái) nối $C_{1}$–$R_{8}$; cực máng <code>D</code> (phải) nối <code>mA</code> <code>-</code> / <code>V</code> <code>+</code> / <code>OUT C</code>; cực cổng <code>G</code> (dưới) nối $R_{9}$–$R_{10}$–$C_{2}$</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Trên hình mặt bo <code>A4-6</code>, hai chân của tụ $C_{2}$ (<code>4.7uF</code>) được vẽ đặt ngay bên trái $R_{10}$ (<code>220K</code>) mà không hiện rõ hai nét dây nối ngang sang đầu trên/dưới của $R_{10}$; về mặt mạch điện trên bo, $C_{2}$ mắc song song với $R_{10}$ giữa cực cổng <code>G</code> và <code>GND</code> (xem thêm mục 8). Đường dây từ đầu dưới $R_{9}$ đi xuống cực cổng <code>G</code> có cung nhảy bắc qua đường tín hiệu từ $C_{1}$ vào cực nguồn <code>S</code>.</p>
+</blockquote>
+<h3>1.3 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code></td>
+<td><a href="../../Linh%20kien/BS170.html" class="wiki" data-id="Linh kien/BS170">BS170</a> (N-MOSFET cảm ứng)</td>
+<td>Phần tử khuếch đại cổng chung, truyền dòng vào từ cực nguồn <code>S</code> lên tải cực máng <code>D</code></td>
+<td>Cực cổng nối đất AC che chắn điện dung giữa ngõ vào <code>S</code> và ngõ ra <code>D</code>, loại bỏ hiệu ứng Miller ở tần số cao</td>
+</tr>
+<tr>
+<td>$R_{9}, R_{10}$</td>
+<td>$R_{9} = 680\text{ k}\Omega$, $R_{10} = 220\text{ k}\Omega$</td>
+<td>Cầu phân áp đặt điện thế cổng tĩnh $V_{G} = 2{,}93\text{ V}$</td>
+<td>Đồng nhất phân cực với <code>A4-4, A4-5</code>, tạo điện áp mở kênh thích hợp với dòng tĩnh cỡ $1{,}0\text{ mA}$ trên $R_{8} = 220\text{ }\Omega$</td>
+</tr>
+<tr>
+<td>$C_{2}$</td>
+<td>$4{,}7\text{ }\mu\text{F}$</td>
+<td>Tụ thoát cực cổng song song với $R_{10}$, nối đất xoay chiều cho cực <code>G</code></td>
+<td>Ở $1\text{ kHz}$, $X_{C2} = 33{,}9\text{ }\Omega \ll R_{9} \parallel R_{10} = 166{,}2\text{ k}\Omega$ (tần số cắt $0{,}20\text{ Hz}$), giữ $v_{g} \approx 0$ AC trên toàn dải đo</td>
+</tr>
+<tr>
+<td>$C_{1}$</td>
+<td>$1\text{ }\mu\text{F}$</td>
+<td>Tụ ghép lối vào từ <code>IN A</code> tới cực nguồn <code>S</code></td>
+<td>Chặn thế DC $V_{SQ} \approx 0{,}22\text{ V}$ về máy phát; lưu ý do $R_{\text{in}} \approx 135\text{ }\Omega$ nhỏ nên $C_{1}$ tạo tần số cắt dưới lên tới $f_{L} = 1{,}18\text{ kHz}$</td>
+</tr>
+<tr>
+<td>$R_{8}$</td>
+<td>$220\text{ }\Omega$</td>
+<td>Điện trở cực nguồn tạo đường thoát dòng tĩnh DC cho <code>T1</code></td>
+<td>Đủ nhỏ để không bóp mạnh $V_{GSQ}$ ($V_{SQ} = 0{,}22\text{ V}$, giữ $I_{DQ} \approx 1{,}0\text{ mA}$), đồng thời nằm song song $1/g_{m}$ ấn định $R_{\text{in}} = 135{,}3\text{ }\Omega$</td>
+</tr>
+<tr>
+<td>$R_{11}$</td>
+<td>$1{,}2\text{ k}\Omega$</td>
+<td>Điện trở tải cực máng biến biến thiên dòng máng thành áp ra tại <code>OUT C</code></td>
+<td>Cho độ lợi dải giữa $A_{v} = +g_{m}R_{11} \approx +3{,}41\text{ lần}$ trong khi sụt áp tĩnh chỉ $1{,}21\text{ V}$ ($V_{DQ} = 10{,}79\text{ V}$)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<ol>
+<li><strong>Cấp nguồn và mắc hai đồng hồ đo:</strong> Nối <code>+12V</code> và <code>GND</code> (<code>GND</code> hoặc chốt <code>D</code>) cho mảng <code>A4-6</code>. Mắc đồng hồ dòng số (thang <code>mA</code>) nối tiếp vào cặp chốt <code>mA</code>, mắc vôn kế số (thang <code>V</code>) vào cặp chốt <code>V</code> (đo điện thế cực máng $V_{D}$ so với <code>GND</code>). <em>Lý do:</em> Để hở cặp chốt <code>mA</code> sẽ ngắt hoàn toàn dòng cấp cho <code>T1</code>.</li>
+<li><strong>Ghi dòng tĩnh ban đầu:</strong> Bật nguồn và đọc dòng $I_{DQ}$ trên đồng hồ <code>mA</code> cùng $V_{DQ}$ trên đồng hồ <code>V</code>.</li>
+<li><strong>Chọn tần số máy phát và nối dao động ký:</strong> Đặt máy phát dạng sóng sin ở <strong>$f = 10\text{ kHz}$</strong> (tránh đo ở $1\text{ kHz}$ vì $f_{L} = 1{,}18\text{ kHz}$ làm hụt $35\%$ biên độ do tụ $C_{1}$). Nối máy phát vào <code>IN A</code>. Nối <code>CH1</code> dao động ký vào điểm <code>A</code> (que đất vào <code>D</code> — ký hiệu <code>A/D</code> trong tài liệu hướng dẫn) và <code>CH2</code> vào điểm <code>C</code> (que đất vào <code>D</code> — ký hiệu <code>C/D</code>), đặt chế độ ghép <code>AC</code> khi đo biên độ nhỏ hoặc <code>DC</code> khi quan sát cắt đỉnh ở <code>+12V</code>. <em>Lý do:</em> Do $R_{\text{in}} \approx 135\text{ }\Omega$ khá gần nội trở $50\text{ }\Omega$ của máy phát, phải đọc trực tiếp $V_{\text{in}}$ trên <code>CH1</code> ngay tại <code>IN A</code>, không lấy theo số hiển thị trên máy phát.</li>
+<li><strong>Đo Bảng <code>A4-B10</code>:</strong> Thay đổi $V_{\text{in}}$ (đọc trên <code>CH1</code>) lần lượt qua $0{,}1;\; 1;\; 2;\; 3;\; 4;\; 5\text{ V}$, đo biên độ $V_{\text{out}}$ trên <code>CH2</code>, tính $A = V_{\text{out}}/V_{\text{in}}$ và vẽ dạng sóng vào – ra (cùng pha ở biên độ nhỏ, cắt đỉnh dương mạnh từ $1\text{ V}$ trở lên).</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Phân tích tín hiệu nhỏ tầng CG được trình bày trong <a href="../../Khai%20niem/Khuech_dai_FET.html" class="wiki" data-id="Khai niem/Khuech_dai_FET">Khuếch đại FET</a> và <a href="../../Khai%20niem/Loc_RC_bac_mot.html" class="wiki" data-id="Khai niem/Loc_RC_bac_mot">Lọc RC bậc một</a>. Trên mảng <code>A4-6</code>, đường đi dòng điện và các đặc tính cốt lõi như sau:</p>
+<ul>
+<li><strong>Chế độ một chiều DC:</strong> Dòng tĩnh $I_{DQ}$ chảy từ <code>+12V</code> $\to R_{11}\,(1{,}2\text{ k}\Omega) \to$ <code>mA</code> $\to$ cực máng <code>D</code> $\to$ kênh dẫn <code>BS170</code> $\to$ cực nguồn <code>S</code> $\to R_{8}\,(220\text{ }\Omega) \to$ <code>GND</code>. Cực cổng giữ cố định $V_{G} = 2{,}93\text{ V}$ qua $R_{9}, R_{10}$.</li>
+<li><strong>Khuếch đại cùng pha ($A_{v} &gt; 0$):</strong> Ở tín hiệu xoay chiều, tụ $C_{2} = 4{,}7\text{ }\mu\text{F}$ giữ cực cổng ở thế đất xoay chiều ($v_{g} = 0$). Khi điện áp $v_{s} = v_{\text{in}}$ tại cực nguồn tăng dương, hiệu thế cổng–nguồn $v_{gs} = v_{g} - v_{s} = -v_{\text{in}}$ giảm đi làm kênh khép bớt; dòng rút từ <code>+12V</code> qua $R_{11}$ giảm làm điện thế cực máng <code>OUT C</code> tăng lên <strong>cùng pha</strong> với đầu vào:
+  <div class="math-khoi">$$A_{v,\text{CG}} = +g_{m}(R_{11} \parallel r_{d}) \approx +g_{m}R_{11}, \qquad R_{\text{in,CG}} = R_{8} \parallel \frac{1}{g_{m}}.$$</div></li>
+<li><strong>Suy hao tần thấp và méo ở biên độ lớn (Bảng <code>A4-B10</code>):</strong><ul>
+<li>Vì tín hiệu bơm thẳng vào cực nguồn <code>S</code> nên $R_{\text{in,CG}} = 135{,}3\text{ }\Omega$ thấp; kết hợp với tụ $C_{1} = 1\text{ }\mu\text{F}$ tạo mạch lọc thông cao có $f_{L} = \frac{1}{2\pi R_{\text{in}}C_{1}} = 1{,}18\text{ kHz}$.</li>
+<li>Khi $V_{\text{in}}$ tăng lên $1\text{–}5\text{ V}$ (Bảng <code>A4-B10</code>), ở bán kỳ dương ngay khi $v_{s}$ vượt quá điện áp quá ngưỡng tĩnh $V_{OV} = 0{,}711\text{ V}$, <code>BS170</code> ngắt hoàn toàn ($v_{GS} &lt; V_{\text{th}}$) làm đỉnh dương sóng ra <strong>bị xén phẳng tại $+12{,}0\text{ V}$</strong> (biên độ tăng dương tối đa chỉ $+1{,}21\text{ V}$ trên mức tĩnh $10{,}79\text{ V}$). Ngược lại ở bán kỳ âm, $v_{s}$ âm làm tăng mạnh $v_{GS} = V_{G} - v_{s}$, kéo cực máng rơi sâu vào vùng ohmic bám theo $v_{s} + v_{DS,\text{ohmic}}$ (có thể xuống dưới $0\text{ V}$ mà diode thân vẫn phân cực ngược vì $v_{D} &gt; v_{S}$).</li>
+</ul>
+</li>
+</ul>
+<p><img alt="Đáp ứng tần số dải thấp và đặc tuyến biên độ lớn A4-6" src="hinh/A4-6_dac_tuyen.svg" /></p>
+<p><em>Hình 1. Tính toán cho mảng <code>A4-6</code> (<code>BS170</code>: $V_{\text{th}} = 2{,}00\text{ V},\; k_{n} = 4{,}0\text{ mA/V}^{2}$, $R_{8} = 220\text{ }\Omega,\; R_{11} = 1{,}2\text{ k}\Omega$): (a) Đáp ứng tần số dải thấp cho thấy tại $1\text{ kHz}$ độ lợi bị hụt $35\%$ còn $2{,}21$ do $f_{L} = 1{,}18\text{ kHz}$, còn tại $10\text{ kHz}$ đạt $3{,}39$ sát dải giữa $3{,}41$; (b) Đặc tuyến biên độ lớn ở $10\text{ kHz}$ (Bảng <code>A4-B10</code>) với đỉnh dương bị xén tại $+12\text{ V}$ khi $V_{\text{in}} &gt; 0{,}71\text{ V}$ và đỉnh âm vào vùng ohmic từ $V_{\text{in}} \ge 2\text{ V}$.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> Giữ nguyên mẫu <code>BS170</code> ($V_{\text{th}} = 2{,}00\text{ V},\; k_{n} = 4{,}00\text{ mA/V}^{2},\; \lambda = 0$); nguồn $+12{,}0\text{ V}$; sóng sin đo tại $f = 10\text{ kHz}$ ($X_{C1} = 15{,}9\text{ }\Omega \ll R_{\text{in}} = 135{,}3\text{ }\Omega$, $V_{\text{in}}$ đọc trực tiếp tại <code>IN A</code> trên <code>CH1</code>).</p>
+<h3>4.1 Điểm làm việc tĩnh và thông số tín hiệu nhỏ</h3>
+<p>Phương trình tự phân cực qua $R_{8} = 0{,}22\text{ k}\Omega$: $0{,}44\,u^{2} + u - 0{,}9333 = 0 \implies u = V_{OV} = 0{,}7109\text{ V}$:</p>
+<ul>
+<li>Dòng tĩnh ban đầu: $I_{DQ} = 2{,}0 \times 0{,}7109^{2} = 1{,}011\text{ mA}$;</li>
+<li>Điện thế các cực: $V_{SQ} = I_{DQ}R_{8} = 0{,}222\text{ V}$; $V_{DQ} = 12{,}0 - 1{,}011 \times 1{,}2 = 10{,}79\text{ V}$; $V_{DSQ} = 10{,}56\text{ V} \gg u$;</li>
+<li>Độ hỗ dẫn: $g_{m} = 4{,}0 \times 0{,}7109 = 2{,}844\text{ mS}$ ($\frac{1}{g_{m}} = 351{,}6\text{ }\Omega$);</li>
+<li>Độ lợi dải giữa: $A_{v0} = +g_{m}R_{11} = +3{,}41\text{ lần}$ (cùng pha);</li>
+<li>Tổng trở vào $R_{\text{in,CG}} = 220 \parallel 351{,}6 = 135{,}3\text{ }\Omega$; tần số cắt dưới $f_{L} = \frac{1}{2\pi \cdot 135{,}3 \cdot 10^{-6}} = 1{,}18\text{ kHz}$ (tại $1\text{ kHz}$ hệ số tụ $C_{1}$ là $0{,}648 \implies A_{v}(1\text{ kHz}) = +2{,}21$; tại $10\text{ kHz}$ là $0{,}993 \implies A_{v}(10\text{ kHz}) = +3{,}39$); tổng trở ra $R_{\text{out}} = R_{11} = 1{,}20\text{ k}\Omega$.</li>
+</ul>
+<h3>4.2 Bảng <code>A4-B10</code> (tại $f = 10\text{ kHz}$, bỏ qua sụt áp nhỏ trên $C_{1}$)</h3>
+<p>Ở $V_{\text{in}} = 0{,}1\text{ V}$, mạch hoạt động tuyến tính ($A = 3{,}41$). Từ $1{,}0\text{ V}$ trở lên, nửa dương bị cắt tại $+12{,}00\text{ V}$ còn nửa âm mở rộng theo luật bình phương (ở $1\text{ V}$) rồi đi vào vùng ohmic (từ $2\text{ V}$ đến $5\text{ V}$), khiến biên độ hiệu dụng $V_{m,\text{out}} = \frac{V_{D,\max} - V_{D,\min}}{2}$ tăng chậm dần và tỉ số $A$ giảm xuống $1{,}62$:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{\text{in}}$ (<code>IN</code>)</th>
+<th style="text-align: right;">$0{,}1\text{ V}$</th>
+<th style="text-align: right;">$1{,}0\text{ V}$</th>
+<th style="text-align: right;">$2{,}0\text{ V}$</th>
+<th style="text-align: right;">$3{,}0\text{ V}$</th>
+<th style="text-align: right;">$4{,}0\text{ V}$</th>
+<th style="text-align: right;">$5{,}0\text{ V}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$V_{D,\max}$ / $V_{D,\min}$ (V)</td>
+<td style="text-align: right;">$11{,}10$ / $10{,}42$</td>
+<td style="text-align: right;">$12{,}00$ / $4{,}97$</td>
+<td style="text-align: right;">$12{,}00$ / $-0{,}53$</td>
+<td style="text-align: right;">$12{,}00$ / $-1{,}89$</td>
+<td style="text-align: right;">$12{,}00$ / $-3{,}06$</td>
+<td style="text-align: right;">$12{,}00$ / $-4{,}15$</td>
+</tr>
+<tr>
+<td><strong>Biên độ $V_{\text{out}}$ (V)</strong></td>
+<td style="text-align: right;"><strong>$0{,}341$</strong></td>
+<td style="text-align: right;"><strong>$3{,}51$</strong></td>
+<td style="text-align: right;"><strong>$6{,}26$</strong></td>
+<td style="text-align: right;"><strong>$6{,}95$</strong></td>
+<td style="text-align: right;"><strong>$7{,}53$</strong></td>
+<td style="text-align: right;"><strong>$8{,}08$</strong></td>
+</tr>
+<tr>
+<td><strong>$A = V_{\text{out}}/V_{\text{in}}$ (lần)</strong></td>
+<td style="text-align: right;"><strong>$3{,}41$</strong></td>
+<td style="text-align: right;"><strong>$3{,}51$</strong></td>
+<td style="text-align: right;"><strong>$3{,}13$</strong></td>
+<td style="text-align: right;"><strong>$2{,}32$</strong></td>
+<td style="text-align: right;"><strong>$1{,}88$</strong></td>
+<td style="text-align: right;"><strong>$1{,}62$</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên dao động ký / đồng hồ</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quên cắm đồng hồ <code>mA</code> (hoặc không nối tắt cặp chốt <code>mA</code>)</td>
+<td>$I_{D} = 0$, đồng hồ <code>V</code> chỉ $0\text{ V}$, mất hoàn toàn tín hiệu ra <code>OUT C</code></td>
+<td>Cặp chốt <code>mA</code> mắc nối tiếp giữa $R_{11}$ và cực máng <code>D</code>, để hở sẽ cắt nguồn cấp cho <code>T1</code></td>
+</tr>
+<tr>
+<td>Giữ tần số máy phát ở $f = 1\text{ kHz}$ (hoặc thấp hơn, ví dụ $200\text{ Hz}$)</td>
+<td>Hệ số khuếch đại nhỏ hơn dự đoán dải giữa: chỉ đạt $2{,}21$ ở $1\text{ kHz}$ và tụt còn $0{,}57$ ở $200\text{ Hz}$, đồng thời sóng ra sớm pha hơn sóng vào</td>
+<td>Tụ $C_{1} = 1\text{ }\mu\text{F}$ nối tiếp trở vào nhỏ $R_{\text{in}} = 135{,}3\text{ }\Omega$ tạo mạch lọc thông cao có $f_{L} = 1{,}18\text{ kHz}$</td>
+</tr>
+<tr>
+<td>Hở tụ thoát cực cổng $C_{2} = 4{,}7\text{ }\mu\text{F}$</td>
+<td>Hệ số khuếch đại giảm rõ rệt ở tần số cao (do $C_{gs}$ nối ghép ngược lên cực cổng đang trở kháng cao $166\text{ k}\Omega$), sóng ra dễ bị nhiễu $50\text{ Hz}$</td>
+<td>Cực cổng không còn được khóa chặt xuống đất xoay chiều ($v_{g} \ne 0$), phá vỡ điều kiện mạch cổng chung</td>
+</tr>
+<tr>
+<td>Đứt điện trở $R_{8} = 220\text{ }\Omega$</td>
+<td>Dòng tĩnh $I_{D} = 0$, $V_{DQ} = +12\text{ V}$, không có tín hiệu khuếch đại</td>
+<td>Cực nguồn mất đường thoát dòng DC xuống <code>GND</code> nên không thiết lập được điểm làm việc tĩnh</td>
+</tr>
+<tr>
+<td>Chập điện trở $R_{8} = 220\text{ }\Omega$</td>
+<td>Tín hiệu xoay chiều tại cực nguồn bị nối tắt xuống đất ($v_{s} = 0$), không có sóng ra ở <code>OUT C</code> dù dòng tĩnh tăng lên $1{,}74\text{ mA}$</td>
+<td>Nguồn tín hiệu bị ngắn mạch trực tiếp xuống <code>GND</code> sau tụ $C_{1}$</td>
+</tr>
+<tr>
+<td>Đặt nhầm dây đo <code>CH1</code> trước khi nối vào bo (đọc biên độ không tải của máy phát $R_{s} = 50\text{ }\Omega$)</td>
+<td>Giá trị $A$ tính ra bị hụt thêm khoảng $27\%$ so với đo trực tiếp tại <code>IN A</code></td>
+<td>Bộ chia áp giữa $R_{s} = 50\text{ }\Omega$ và $R_{\text{in}} = 135{,}3\text{ }\Omega$ chỉ truyền $\frac{135{,}3}{185{,}3} = 73{,}0\%$ biên độ không tải vào chốt <code>IN A</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 4.3 (cuối Bảng <code>A4-B10</code>):</strong> <em>"Vẽ dạng tín hiệu vào và ra."</em><ul>
+<li><strong>Trả lời:</strong> Ở biên độ nhỏ ($0{,}1\text{ V}$, tần số $10\text{ kHz}$), tín hiệu ra tại <code>OUT C</code> là sóng sin <strong>cùng pha ($0^{\circ}$)</strong> với tín hiệu vào tại <code>IN A</code> và lớn gấp khoảng $3{,}4$ lần. Khi tăng $V_{\text{in}}$ lên $1\text{–}5\text{ V}$, nửa dương sóng ra bị cắt phẳng tại trần $+12\text{ V}$ còn nửa âm kéo sâu bất đối xứng (méo nặng).</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<p>Không có câu đề cương riêng; liên quan trực tiếp tới phần (b) của <strong>Câu 4-Bài 4</strong> (xem toàn văn đề và bảng so sánh chi tiết ba cấu hình CS, CD, CG tại trang <a href="A4-5_ly_thuyet.html" class="wiki" data-id="bai/4/A4-5_ly_thuyet">A4-5 · Khuếch đại MOSFET cực máng chung</a>). Ý cốt lõi cần nắm về cấu hình CG (<code>A4-6</code>) khi trả lời Câu 4b-Bài 4:</p>
+<ul>
+<li><strong>Đặc điểm chính:</strong> Khuếch đại điện áp lớn hơn $1$ và <strong>cùng pha</strong> ($A_{v} = +g_{m}R_{D}$); hệ số khuếch đại dòng gần bằng $1$ ($A_{i} \approx 1$); <strong>tổng trở vào nhỏ</strong> ($R_{\text{in}} = R_{S} \parallel \frac{1}{g_{m}} \approx 135\text{ }\Omega$); tổng trở ra trung bình đến lớn ($\approx R_{D} = 1{,}2\text{ k}\Omega$); băng thông cao tần rộng do không bị hiệu ứng Miller.</li>
+<li><strong>Ứng dụng:</strong> Khuếch đại tín hiệu cao tần (RF/VHF), phối hợp trở kháng trực tiếp với cáp đồng trục $50\text{–}75\text{ }\Omega$, và ghép nối tiếp phía trên tầng CS để tạo tầng khuếch đại cascode vừa có trở vào lớn vừa có băng thông rộng.</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao mọi người thường nói "MOSFET có tổng trở vào vô cùng lớn", nhưng trên mạch <code>A4-6</code> tổng trở vào lại chỉ khoảng $135\text{ }\Omega$?</strong><ul>
+<li>Tổng trở vào vô cùng lớn chỉ đúng khi đưa tín hiệu vào <strong>cực cổng <code>G</code></strong> (cấu hình <a href="A4-4_ly_thuyet.html" class="wiki" data-id="bai/4/A4-4_ly_thuyet">CS <code>A4-4</code></a> và <a href="A4-5_ly_thuyet.html" class="wiki" data-id="bai/4/A4-5_ly_thuyet">CD <code>A4-5</code></a>). Trên <code>A4-6</code>, cực cổng đã bị nối đất xoay chiều qua $C_{2}$, còn tín hiệu bơm thẳng vào <strong>cực nguồn <code>S</code></strong> — tức phải trực tiếp kéo dòng kênh dẫn $i_{d} = -g_{m}v_{s}$ — nên nguồn tín hiệu nhìn thấy điện trở động $1/g_{m} \approx 352\text{ }\Omega$ mắc song song $R_{8} = 220\text{ }\Omega$, tổng cộng chỉ còn $135\text{ }\Omega$.</li>
+<li><em>Từ khóa cần nói:</em> tín hiệu vào cực nguồn <code>S</code>, trở động $1/g_{m}$ song song $R_{8}$, phân biệt với vào cực cổng <code>G</code>.</li>
+</ul>
+</li>
+<li><strong>Tại sao cùng dùng tụ ghép vào $C_{1} = 1\text{ }\mu\text{F}$ như <code>A4-4</code> và <code>A4-5</code>, nhưng trên <code>A4-6</code> đo ở $1\text{ kHz}$ độ lợi lại bị sụt tới $35\%$?</strong><ul>
+<li>Tần số cắt dưới $f_{L} = \frac{1}{2\pi R_{\text{in}}C_{1}}$ tỉ lệ nghịch với tổng trở vào. Trên <code>A4-4</code> và <code>A4-5</code>, $R_{\text{in}} = 166\text{ k}\Omega$ nên $f_{L} = 0{,}96\text{ Hz} \ll 1\text{ kHz}$; còn trên <code>A4-6</code>, $R_{\text{in}}$ tụt xuống $135\text{ }\Omega$ đẩy $f_{L}$ vọt lên $1{,}18\text{ kHz}$ (cao hơn cả tần số $1\text{ kHz}$), khiến dung kháng $X_{C1} = 159\text{ }\Omega$ ăn mất $35\%$ biên độ trước khi vào cực nguồn. Muốn đo đúng $A_{v0}$, cần nâng tần số lên $10\text{ kHz}$ (hoặc tăng $C_{1}$ lên $22\text{–}47\text{ }\mu\text{F}$).</li>
+<li><em>Từ khóa cần nói:</em> $f_{L} = 1/(2\pi R_{\text{in}}C_{1}) = 1{,}18\text{ kHz}$, $X_{C1} = 159\text{ }\Omega$ ở $1\text{ kHz}$, nâng tần số lên $10\text{ kHz}$.</li>
+</ul>
+</li>
+<li><strong>Trên <code>A4-6</code>, vì sao tầng CG không bị hiệu ứng Miller ở tần số cao như tầng CS <code>A4-4</code>?</strong><ul>
+<li>Trong tầng CS đảo pha, điện dung ký sinh $C_{gd}$ bắc cầu trực tiếp giữa đầu vào (<code>G</code>) và đầu ra đảo pha (<code>D</code>), nên dòng nạp qua $C_{gd}$ tỉ lệ với $(1 + |A_{v}|)$ lần điện áp vào. Trong tầng CG, cực cổng nối đất xoay chiều chắn giữa cực nguồn (<code>S</code>, đầu vào) và cực máng (<code>D</code>, đầu ra), tách $C_{gs}$ về hoàn toàn phía vào và $C_{gd}$ về hoàn toàn phía ra (không có tụ hồi tiếp bắc cầu giữa vào và ra).</li>
+<li><em>Từ khóa cần nói:</em> cực cổng nối đất làm màn chắn AC, không có tụ nối giữa <code>S</code> và <code>D</code>, triệt hiệu ứng Miller.</li>
+</ul>
+</li>
+<li><strong>Trong Bảng <code>A4-B10</code> khi tăng $V_{\text{in}}$ lên $2\text{–}5\text{ V}$, tại sao nửa dương bị xén sớm hơn nhiều so với nửa âm?</strong><ul>
+<li>Tại điểm tĩnh $Q$, điện thế cực máng $V_{DQ} = 10{,}79\text{ V}$ nằm sát nguồn $+12\text{ V}$ (dư địa tăng dương chỉ $1{,}21\text{ V}$, tương ứng $v_{s} = +0{,}71\text{ V}$ là <code>BS170</code> tắt dòng), trong khi dư địa giảm âm xuống vùng ohmic lớn gấp nhiều lần (trên $10\text{ V}$). Vì vậy chỉ cần $V_{\text{in}} &gt; 0{,}71\text{ V}$ là đỉnh dương đã bị xén phẳng ở $+12\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> điểm tĩnh $V_{DQ} = 10{,}79\text{ V}$ lệch gần $+12\text{ V}$, $V_{OV} = 0{,}71\text{ V}$, xén cắt dòng nửa dương.</li>
+</ul>
+</li>
+<li><strong>Ký hiệu <code>A/D</code> và <code>C/D</code> trong bước nối dây dao động ký của mục 4.3 có nghĩa là gì?</strong><ul>
+<li>Trên mặt bo <code>A4-6</code>, chốt vào ghi <code>IN A</code>, chốt ra ghi <code>OUT C</code>, còn chốt đất góc dưới bên phải ghi <code>D</code> (nối liền thanh <code>GND</code>). Vì vậy <code>A/D</code> chỉ phép đo điện áp giữa chốt <code>A</code> và đất <code>D</code> (kênh 1), còn <code>C/D</code> chỉ phép đo giữa chốt <code>C</code> và đất <code>D</code> (kênh 2).</li>
+<li><em>Từ khóa cần nói:</em> chốt <code>D</code> là thanh <code>GND</code>, đo <code>A</code> so với <code>D</code> và <code>C</code> so với <code>D</code>.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Cách vẽ tụ $C_{2} = 4{,}7\text{ }\mu\text{F}$ trên hình mặt bo <code>A4-6</code>:</strong> Trên bản vẽ in lụa của <code>A4-6</code>, hai chân tụ $C_{2}$ được vẽ đặt sát bên trái điện trở $R_{10} = 220\text{ k}\Omega$ mà không hiện rõ nét nối ngang sang $R_{10}$; về mặt mạch điện trên bo, $C_{2}$ mắc song song $R_{10}$ từ cực cổng <code>G</code> xuống <code>GND</code> để nối đất xoay chiều cho cực cổng.</li>
+<li><strong>Tần số đo cho Bảng <code>A4-B10</code>:</strong> Tài liệu hướng dẫn không ghi rõ tần số cho mục 4.3; nếu giữ $1\text{ kHz}$ từ các mục trước, hệ số khuếch đại nhỏ dự đoán chỉ đạt khoảng $2{,}21$ thay vì $3{,}41$ do $f_{L} = 1{,}18\text{ kHz}$. Bảng ở mục 4.2 tính cho tần số dải giữa $f = 10\text{ kHz}$ để thể hiện đúng độ lợi nội tại của tầng CG.</li>
+<li><strong>Dải biên độ lớn của Bảng <code>A4-B10</code>:</strong> Các mốc $1\text{–}5\text{ V}$ vượt xa giới hạn tuyến tính ($0{,}71\text{ V}$) của tầng CG <code>A4-6</code>, nên sóng ra ở các cột này bị xén đỉnh dương nặng; sinh viên cần giảm nhỏ $V_{\text{in}}$ xuống $50\text{–}200\text{ mV}$ nếu muốn kiểm chứng đúng hệ số khuếch đại tuyến tính $A_{v0} = +g_{m}R_{11}$.</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 4</h2><ul><li><a href="A4-1.html" class="wiki" data-id="bai/4/A4-1_ly_thuyet">A4-1 · Khuếch đại JFET cực nguồn chung (CS)</a></li><li><a href="A4-2.html" class="wiki" data-id="bai/4/A4-2_ly_thuyet">A4-2 · Khóa tương tự nối tiếp dùng JFET</a></li><li><a href="A4-3.html" class="wiki" data-id="bai/4/A4-3_ly_thuyet">A4-3 · Khóa tương tự song song dùng JFET</a></li><li><a href="A4-4.html" class="wiki" data-id="bai/4/A4-4_ly_thuyet">A4-4 · Khuếch đại MOSFET cực nguồn chung (CS)</a></li><li><a href="A4-5.html" class="wiki" data-id="bai/4/A4-5_ly_thuyet">A4-5 · Khuếch đại MOSFET cực máng chung (CD)</a></li><li><strong class="hien-mach">A4-6 · Khuếch đại MOSFET cực cổng chung (CG)</strong></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

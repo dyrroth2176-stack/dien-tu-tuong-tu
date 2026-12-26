@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<script>if (window.top !== window) document.documentElement.className = "nhung";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triac — Thư viện Điện tử tương tự</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<header><button id="nut-ben" aria-label="Mở danh mục">☰</button><a class="logo" href="../thu_vien.html">Điện tử tương tự</a>
+<input id="tim" type="search" placeholder="Tìm khái niệm…" autocomplete="off"><div id="ket-qua"></div></header>
+<div class="khung"><aside id="ben"><nav><a class="muc-lon" href="../thu_vien.html">Thư viện</a><details open><summary>Khái niệm <span class='dem'>75</span></summary><ul><li><a href="../Khai%20niem/Anh_huong_nhiet_do_diode.html">Ảnh hưởng của nhiệt độ lên diode</a></li><li><a href="../Khai%20niem/BJT_lam_khoa.html">BJT làm khóa chuyển mạch điện tử</a></li><li><a href="../Khai%20niem/Bo_chia_ap.html">Bộ chia áp</a></li><li><a href="../Khai%20niem/Bo_cong.html">Bộ cộng điện áp (Mạch lấy tổng đại số)</a></li><li><a href="../Khai%20niem/Ghep_quang.html">Bộ ghép quang</a></li><li><a href="../Khai%20niem/Bo_logarit_ham_mu.html">Bộ lôgarit và hàm mũ</a></li><li><a href="../Khai%20niem/Bo_so_sanh.html">Bộ so sánh</a></li><li><a href="../Khai%20niem/Bo_tich_phan.html">Bộ tích phân</a></li><li><a href="../Khai%20niem/Bo_tru.html">Bộ trừ điện áp (Mạch khuếch đại hiệu)</a></li><li><a href="../Khai%20niem/Bo_vi_phan.html">Bộ vi phân</a></li><li><a href="../Khai%20niem/Chinh_luu.html">Chỉnh lưu</a></li><li><a href="../Khai%20niem/Cong_huong_LC.html">Cộng hưởng LC</a></li><li><a href="../Khai%20niem/Dac_tuyen_BJT.html">Đặc tuyến BJT</a></li><li><a href="../Khai%20niem/Dap_ung_tan_so.html">Đáp ứng tần số của bộ khuếch đại</a></li><li><a href="../Khai%20niem/Dat_ao.html">Đất ảo</a></li><li><a href="../Khai%20niem/Decibel.html">Decibel</a></li><li><a href="../Khai%20niem/Diem_lam_viec_duong_tai.html">Điểm làm việc và đường tải</a></li><li><a href="../Khai%20niem/Dien_tro_dong.html">Điện trở động của diode</a></li><li><a href="../Khai%20niem/Dieu_bien_AM.html">Điều biên AM</a></li><li><a href="../Khai%20niem/Dieu_khien_pha.html">Điều khiển pha</a></li><li><a href="../Khai%20niem/Dieu_kien_dao_dong.html">Điều kiện dao động</a></li><li><a href="../Khai%20niem/Dieu_tan_FM.html">Điều tần FM</a></li><li><a href="../Khai%20niem/Dinh_luat_Kirchhoff.html">Định luật Kirchhoff</a></li><li><a href="../Khai%20niem/Dinh_luat_Ohm.html">Định luật Ohm</a></li><li><a href="../Khai%20niem/LED.html">Diode phát quang (LED)</a></li><li><a href="../Khai%20niem/FET_lam_khoa.html">FET làm khóa tương tự</a></li><li><a href="../Khai%20niem/Ghep_tang.html">Ghép tầng trong bộ khuếch đại nhiều tầng</a></li><li><a href="../Khai%20niem/CMRR.html">Hệ số nén tín hiệu đồng pha (CMRR)</a></li><li><a href="../Khai%20niem/Hoi_tiep_am.html">Hồi tiếp âm trong mạch khuếch đại</a></li><li><a href="../Khai%20niem/Khuech_dai_CB.html">Khuếch đại Base chung (CB)</a></li><li><a href="../Khai%20niem/Khuech_dai_CC.html">Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</a></li><li><a href="../Khai%20niem/Khuech_dai_dao.html">Khuếch đại đảo dùng KĐTT</a></li><li><a href="../Khai%20niem/Khuech_dai_FET.html">Khuếch đại dùng FET (CS, CD, CG)</a></li><li><a href="../Khai%20niem/Khuech_dai_CE.html">Khuếch đại Emitter chung (CE)</a></li><li><a href="../Khai%20niem/KD_khong_dao_va_lap_lai.html">Khuếch đại không đảo và bộ lặp lại điện thế</a></li><li><a href="../Khai%20niem/KDTT_ly_tuong.html">Khuếch đại thuật toán lý tưởng</a></li><li><a href="../Khai%20niem/Khuech_dai_vi_sai.html">Khuếch đại vi sai dùng BJT</a></li><li><a href="../Khai%20niem/Loc_RC_bac_mot.html">Lọc RC bậc một</a></li><li><a href="../Khai%20niem/Loc_tu_gon_song.html">Lọc tụ gợn sóng</a></li><li><a href="../Khai%20niem/Da_hai_doi.html">Mạch đa hài đợi</a></li><li><a href="../Khai%20niem/Da_hai_BJT.html">Mạch đa hài tự dao động dùng BJT</a></li><li><a href="../Khai%20niem/Da_hai_KDTT.html">Mạch đa hài tự dao động dùng KĐTT</a></li><li><a href="../Khai%20niem/Dao_dong_LC.html">Mạch dao động LC</a></li><li><a href="../Khai%20niem/Dao_dong_RC.html">Mạch dao động RC</a></li><li><a href="../Khai%20niem/Mach_dich_muc.html">Mạch dịch mức</a></li><li><a href="../Khai%20niem/Mach_dieu_bien.html">Mạch điều biên</a></li><li><a href="../Khai%20niem/Mach_han_che_bien_do.html">Mạch hạn chế biên độ</a></li><li><a href="../Khai%20niem/Xung_rang_cua.html">Mạch tạo xung răng cưa</a></li><li><a href="../Khai%20niem/Mach_tuong_duong_Thevenin.html">Mạch tương đương Thevenin</a></li><li><a href="../Khai%20niem/May_phat_ham.html">Máy phát hàm dùng KĐTT</a></li><li><a href="../Khai%20niem/Mo_hinh_gan_dung_diode.html">Mô hình gần đúng diode</a></li><li><a href="../Khai%20niem/Mo_hinh_tin_hieu_nho_BJT.html">Mô hình tín hiệu nhỏ BJT</a></li><li><a href="../Khai%20niem/Nguon_dong_guong_dong.html">Nguồn dòng và gương dòng BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_BJT.html">Nguyên lý BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_xep_chong.html">Nguyên lý xếp chồng</a></li><li><a href="../Khai%20niem/On_ap_Zener.html">Ổn áp dùng diode Zener</a></li><li><a href="../Khai%20niem/Phan_cuc_BJT.html">Phân cực BJT</a></li><li><a href="../Khai%20niem/Phuong_trinh_Shockley.html">Phương trình Shockley</a></li><li><a href="../Khai%20niem/Qua_do_RC.html">Quá độ RC</a></li><li><a href="../Khai%20niem/Sai_so_DC_KDTT.html">Sai số một chiều (DC) của KĐTT: Điện áp lệch và dòng phân cực</a></li><li><a href="../Khai%20niem/Tach_song_duong_bao.html">Tách sóng đường bao</a></li><li><a href="../Khai%20niem/Thach_anh.html">Thạch anh và mạch dao động thạch anh</a></li><li><a href="../Khai%20niem/Thoi_gian_phuc_hoi_nguoc.html">Thời gian phục hồi ngược</a></li><li><a href="../Khai%20niem/Thyristor.html">Thyristor (SCR)</a></li><li><a href="../Khai%20niem/Tich_he_so_dai_thong.html">Tích hệ số khuếch đại – dải thông (GBW)</a></li><li><a href="../Khai%20niem/Tiep_giap_pn.html">Tiếp giáp p-n</a></li><li><a href="../Khai%20niem/Toc_do_bien_thien.html">Tốc độ biến thiên cực đại (Slew Rate)</a></li><li><a href="../Khai%20niem/MOSFET.html">Transistor trường cực cổng cách ly (MOSFET)</a></li><li><a href="../Khai%20niem/JFET.html">Transistor trường tiếp giáp (JFET)</a></li><li><a href="../Khai%20niem/Tri_hieu_dung_va_trung_binh.html">Trị hiệu dụng và giá trị trung bình</a></li><li><a href="../Khai%20niem/Triac.html" class=hien>Triac</a></li><li><a href="../Khai%20niem/Trigger_Schmitt.html">Trigger Schmitt</a></li><li><a href="../Khai%20niem/Tro_khang_xoay_chieu.html">Trở kháng xoay chiều</a></li><li><a href="../Khai%20niem/Tu_dien_va_cuon_cam.html">Tụ điện và cuộn cảm</a></li><li><a href="../Khai%20niem/IC_555.html">Vi mạch định thời IC 555</a></li></ul></details><details><summary>Linh kiện <span class='dem'>17</span></summary><ul><li><a href="../Linh%20kien/1N4001.html">1N4001 — Diode chỉnh lưu tiếp mặt Silic công dụng chung</a></li><li><a href="../Linh%20kien/1N4007.html">1N4007 — Diode chỉnh lưu tiếp mặt Silic điện áp ngược cao</a></li><li><a href="../Linh%20kien/1N4148.html">1N4148 — Diode chuyển mạch nhanh tín hiệu nhỏ Silic</a></li><li><a href="../Linh%20kien/2SA1015.html">2SA1015 — Transistor lưỡng cực BJT loại PNP tần số âm tần</a></li><li><a href="../Linh%20kien/2SC1815.html">2SC1815 — Transistor lưỡng cực BJT loại NPN tần số âm tần</a></li><li><a href="../Linh%20kien/2SC535.html">2SC535 — Transistor lưỡng cực BJT loại NPN cao tần VHF</a></li><li><a href="../Linh%20kien/2SC828.html">2SC828 — Transistor lưỡng cực BJT loại NPN tín hiệu nhỏ và chuyển mạch</a></li><li><a href="../Linh%20kien/2SD468.html">2SD468 — Transistor lưỡng cực BJT loại NPN khuếch đại công suất tần số thấp</a></li><li><a href="../Linh%20kien/2SK30A.html">2SK30A — Transistor trường tiếp giáp N-JFET tín hiệu nhỏ tạp âm thấp</a></li><li><a href="../Linh%20kien/4N35.html">4N35 — Vi mạch ghép quang LED hồng ngoại – Phototransistor NPN</a></li><li><a href="../Linh%20kien/BS170.html">BS170 — Transistor trường N-MOSFET kênh cảm ứng tín hiệu nhỏ</a></li><li><a href="../Linh%20kien/BT136.html">BT136 — Triac cổng nhạy 4 góc phần tư 4 A</a></li><li><a href="../Linh%20kien/BT151.html">BT151 — Thyristor (SCR) công suất trung bình 12 A</a></li><li><a href="../Linh%20kien/BZX55C8V2.html">BZX55C8V2 — Diode Zener ổn áp 8,2 V – 500 mW</a></li><li><a href="../Linh%20kien/LM311.html">LM311 — Vi mạch so sánh điện áp vi sai chuyên dụng</a></li><li><a href="../Linh%20kien/LM555.html">LM555 — Vi mạch định thời đa năng (Timer 555)</a></li><li><a href="../Linh%20kien/LM741.html">LM741 — Bộ khuếch đại thuật toán đa dụng</a></li></ul></details><a class="muc-lon" href="../index.html#/bai">Bài học</a><ul class="bai"><li><a href="../index.html#/bai/1">Bài 1</a></li><li><a href="../index.html#/bai/2">Bài 2</a></li><li><a href="../index.html#/bai/3">Bài 3</a></li><li><a href="../index.html#/bai/4">Bài 4</a></li><li><a href="../index.html#/bai/5">Bài 5</a></li><li><a href="../index.html#/bai/6">Bài 6</a></li><li><a href="../index.html#/bai/7">Bài 7</a></li><li><a href="../index.html#/bai/8">Bài 8</a></li><li><a href="../index.html#/bai/9">Bài 9</a></li><li><a href="../index.html#/bai/10">Bài 10</a></li></ul></nav></aside><main><article><h1>Triac</h1>
+<blockquote>
+<p><strong>Triac</strong> (<em>Triode for Alternating Current</em>) là linh kiện bán dẫn công suất 3 cực có cấu trúc tích hợp tương đương <strong>hai <a href="Thyristor.html" class="wiki" data-id="Khai niem/Thyristor">thyristor</a> mắc song song ngược chiều nhau trên cùng một đơn tinh thể silic và dùng chung một cực điều khiển <code>G</code></strong>. Nhờ dẫn điện có điều khiển theo cả hai chiều và kích mở được bằng cả xung cổng dương lẫn âm, Triac khắc phục triệt để hạn chế chỉ dẫn một nửa chu kỳ của SCR để điều khiển trọn vẹn cả hai nửa chu kỳ lưới điện xoay chiều. Trên bo mạch <code>AE-109</code> của Bài 9, Triac được khảo sát đặc tuyến $I\text{–}V$ hai chiều ở cả 4 góc phần tư kích mở thông qua sơ đồ <code>A9-2</code> nối khối <code>A9-5</code> (<code>Câu 1-Bài 9</code> Đề cương).</p>
+</blockquote>
+<div class="math-khoi">$$
+\boxed{\;\text{Triac} \;\equiv\; \text{SCR}_{1}\text{ (thuận)} \;\parallel_{\text{ngược}}\; \text{SCR}_{2}\text{ (ngược)} \quad (\text{chung cực cổng } G,\;\text{đặc tuyến } I\text{–}V \text{ đối xứng gốc } O)\;}
+$$</div>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu</th>
+<th>Ý nghĩa</th>
+<th>Đơn vị</th>
+<th>Giá trị gặp trong bài</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MT1</code>, <code>MT2</code>, <code>G</code> (slide: <code>T2</code>, <code>T1</code>, <code>G</code>)</td>
+<td>Hai cực dòng chính (<em>Main Terminals</em>) và cực cổng điều khiển (<em>Gate</em>)</td>
+<td>—</td>
+<td>Trên <code>A9-2</code>/<code>A9-5</code>: <code>F</code> (<code>GND</code>) nối <code>T2</code>, <code>E</code> nối <code>T1</code>, <code>G</code> nối <code>G</code></td>
+</tr>
+<tr>
+<td>$U_{T}, I_{T}$</td>
+<td>Điện áp rơi giữa hai cực chính và dòng tải qua Triac</td>
+<td>$\text{V}$, $\text{mA}\text{–}\text{A}$</td>
+<td>Khi dẫn: $|U_{T,\text{on}}| \approx 1{,}0\text{–}1{,}5\text{ V}$ ở cả hai chiều</td>
+</tr>
+<tr>
+<td>$\pm U_{BO}$</td>
+<td>Điện áp mở tự phát hai chiều khi để hở cổng ($I_{G} = 0$)</td>
+<td>$\text{V}$</td>
+<td>$\pm 400\text{ V}$ đến $\pm 800\text{ V}$ (họ <code>BT136</code>, <code>BTA16</code>)</td>
+</tr>
+<tr>
+<td>$I_{GT(\text{I..IV})}$</td>
+<td>Dòng kích cổng tối thiểu ứng với 4 góc phần tư I, II, III, IV</td>
+<td>$\text{mA}$</td>
+<td>Nhạy ở I, II, III ($\sim 5\text{–}35\text{ mA}$); kém nhạy nhất ở IV</td>
+</tr>
+<tr>
+<td>$I_{H(+)}, I_{H(-)}$</td>
+<td>Dòng duy trì ở nhánh dẫn dương và nhánh dẫn âm</td>
+<td>$\text{mA}$</td>
+<td>Cỡ vài $\text{mA}$ đến vài chục $\text{mA}$ (có thể hơi lệch nhau)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>1. Hình dung vật lý</h2>
+<p>Nếu một <a href="Thyristor.html" class="wiki" data-id="Khai niem/Thyristor">thyristor</a> (SCR) là cánh cửa một chiều có chốt gài — chỉ cho dòng chảy từ Anode sang Cathode ở nửa chu kỳ dương và bỏ phí hoàn toàn nửa chu kỳ âm — thì để điều khiển toàn sóng xoay chiều bằng SCR rời, bạn buộc phải lắp hai con SCR ngược chiều nhau. Rắc rối lớn nhất của cặp SCR rời là <strong>hai cực Cathode của chúng nằm ở hai nút điện thế ngược nhau</strong>, khiến mạch kích cổng bắt buộc phải có hai cuộn biến áp xung cách ly riêng biệt!</p>
+<p><strong>Triac</strong> giải quyết bài toán đó bằng một thiết kế bán dẫn 5 lớp khéo léo (Hình 9.14 trang 133 slide Bài 9): trên nền ba lớp chính <code>P1-N2-P2</code>, người ta khuếch tán cài đan xen vùng <code>N1</code> ở mặt trên và hai vùng <code>N3, N4</code> ở mặt dưới sao cho dưới mỗi bản cực kim loại đều tiếp xúc đồng thời với cả bán dẫn loại <code>P</code> lẫn loại <code>N</code>! Hãy hình dung Triac như <strong>một cánh cửa xoay hai chiều đặt giữa hành lang xoay chiều</strong>, dùng <strong>một ổ khóa chốt duy nhất (<code>G</code>) tham chiếu theo bản lề gốc</strong>:</p>
+<ul>
+<li>Khi gió thổi chiều thuận (nửa chu kỳ dương), nửa cấu trúc <code>P1-N2-P2-N4</code> đóng vai trò <code>SCR_1</code> dẫn dòng dương.</li>
+<li>Khi gió đảo chiều ngược lại (nửa chu kỳ âm), nửa cấu trúc <code>P2-N2-P1-N1</code> tự động tiếp quản vai trò <code>SCR_2</code> dẫn dòng âm.</li>
+<li>Đặc biệt hơn nữa, nhờ hai vùng phụ <code>N3</code> và <code>P2</code> cùng chạm vào điện cực cổng <code>G</code>, bạn <strong>đẩy chìa khóa vào ($I_{G} &gt; 0$) hay kéo chìa khóa ra ($I_{G} &lt; 0$) đều rút được chốt</strong> cho cánh cửa xoay mở!</li>
+</ul>
+<p><em>(Chú thích cực kỳ quan trọng đối chiếu ký hiệu chân giữa slide Bài 9 và datasheet quốc tế:</em></p>
+<ul>
+<li><em>Trong tất cả datasheet quốc tế của STMicroelectronics, Nexperia, Littelfuse (ví dụ <code>BT136</code>, <code>BTA16</code>), cực gốc dùng làm mốc tham chiếu chung cho cả dòng cổng <code>G</code> lẫn áp tải luôn được gọi là </em><em><code>MT1</code> (hay <code>T1</code>/<code>A1</code>, chân số 1 vỏ TO-220)</em><em>, còn cực chính nối lên phía tải gọi là </em><em><code>MT2</code> (hay <code>T2</code>/<code>A2</code>, chân số 2 gắn tản nhiệt)</em><em>; bốn góc phần tư được định nghĩa theo dấu của $V_{MT2\text{-}MT1}$ và $I_{G}$ so với <code>MT1</code>.</em></li>
+<li><em>Trong slide Bài 9 (Hình 9.14, 9.16 và hướng dẫn đấu dây <code>A9-2</code> nối <code>A9-5</code> trang 137: <code>G–G, E–T1, F–T2</code>), tài liệu thí nghiệm </em><em>đánh số ngược tên gọi hai cực chính</em><em>: cực nối vào chốt đất tham chiếu <code>F</code> (<code>GND</code>) được ký hiệu là </em><em><code>T2</code></em><em>, còn cực nối vào chốt áp tải <code>E</code> được ký hiệu là </em><em><code>T1</code></em><em> (đo hiệu thế $U_{T} = U_{T1T2}$ và thế cổng $U_{GT2}$ đều lấy <code>T2</code> làm gốc).</em></li>
+<li><em>Bản chất vật lý hoàn toàn thống nhất: </em><em>mọi góc phần tư đều lấy cực chính nằm cùng phía tiếp giáp điều khiển cổng (cực nối chốt <code>F</code> trên <code>A9-2</code>, tức <code>MT1</code> theo quốc tế hay <code>T2</code> theo hình vẽ slide) làm mốc $0\text{ V}$ tham chiếu!</em><em> Dưới đây ta viết rõ cả hai cách gọi để bạn đối chiếu trơn tru vừa trên bo <code>AE-109</code> vừa trên datasheet).</em></li>
+</ul>
+<h2>2. Thiết lập</h2>
+<p><strong>Bước 1 — Sự hình thành đặc tuyến $I\text{–}V$ đối xứng hai chiều qua gốc tọa độ.</strong>
+Gọi cực tham chiếu nối đất (chốt <code>F</code> trên <code>A9-2</code>) là mốc $0\text{ V}$ và điện áp đặt lên cực chính kia (chốt <code>E</code> trên <code>A9-2</code>) là $U_{T}$:</p>
+<ol>
+<li><strong>Ở vùng $U_{T} &gt; 0$ (Góc phần tư thứ nhất của đồ thị $I_{T}\text{–}U_{T}$):</strong> Tổ hợp bốn lớp <code>P1-N2-P2-N4</code> phân cực thuận giống hệt một SCR chuẩn có tiếp giáp giữa <code>N2-P2</code> bị phân cực ngược chặn dòng. Khi $I_{G} = 0$, dòng qua Triac chỉ là dòng rò nhỏ cho tới khi $U_{T}$ chạm ngưỡng đánh thủng thuận $+U_{BO}$; vượt mốc này, Triac sập chốt sang dẫn thuận với sụt áp thấp $U_{T,\text{on}} \approx +1{,}1\text{ V}$ và duy trì dẫn chừng nào $I_{T} &gt; I_{H(+)}$.</li>
+<li><strong>Ở vùng $U_{T} &lt; 0$ (Góc phần tư thứ ba của đồ thị $I_{T}\text{–}U_{T}$):</strong> Tổ hợp bốn lớp đối diện <code>P2-N2-P1-N1</code> chuyển sang phân cực thuận (lần này tiếp giáp <code>P1-N2</code> đóng vai trò tiếp giáp giữa phân cực ngược chặn dòng). Khi $I_{G} = 0$ và điện áp âm vượt quá $-U_{BO}$, nhánh SCR ngược sập chốt sang dẫn dòng âm ($I_{T} &lt; 0$) với sụt áp $U_{T,\text{on}} \approx -1{,}1\text{ V}$ và tự giữ chừng nào $|I_{T}| &gt; I_{H(-)}$.</li>
+</ol>
+<p>Như vậy, trên mặt phẳng tọa độ $(U_{T}, I_{T})$, đặc tuyến tĩnh của Triac <strong>đối xứng tâm qua gốc tọa độ $O$</strong> (nằm ở góc phần tư I và III của mặt phẳng $I\text{–}V$, trong khi góc phần tư II và IV của mặt phẳng $I\text{–}V$ trống không vì linh kiện thụ động không tự phát năng lượng!). Khi cấp dòng kích cổng $|I_{G}| &gt; 0$, cả hai ngưỡng mở $\pm U_{BO}$ đều co lùi về sát trục tung, cho phép mở Triac ở điện áp chỉ vài vôn theo cả hai chiều.</p>
+<p><strong>Bước 2 — Bốn chế độ (4 góc phần tư) kích mở cực cổng <code>G</code> và cơ chế hạt dẫn.</strong>
+Khác với mặt phẳng đặc tuyến $I_{T}\text{–}U_{T}$, thuật ngữ <strong>"4 góc phần tư kích mở (Quadrants I, II, III, IV)"</strong> của Triac được định nghĩa trên mặt phẳng dấu của cặp đại lượng điều khiển <strong>$(U_{T},\; I_{G})$</strong> (cùng lấy cực gốc tại chốt <code>F</code> làm mốc $0\text{ V}$), tương ứng chính xác với <strong>4 bảng đo thực nghiệm <code>A9-B4</code> đến <code>A9-B7</code></strong> trên trang 138 slide Bài 9:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Chế độ (Góc phần tư kích)</th>
+<th>Dấu áp tải $U_{T}$ (<code>E</code> so với <code>F</code>)</th>
+<th>Dấu dòng cổng $I_{G}$ (<code>G</code> so với <code>F</code>)</th>
+<th>Bảng đo trên <code>A9-2</code></th>
+<th>Cơ chế mồi bán dẫn bên trong</th>
+<th>Độ nhạy kích mở ($I_{GT}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Góc phần tư I (<code>I+</code>)</strong></td>
+<td>$U_{T} &gt; 0$ (<code>0..+15 V</code>)</td>
+<td>$I_{G} &gt; 0$</td>
+<td><code>Bảng A9-B5</code></td>
+<td>Bơm lỗ trống trực tiếp vào gốc <code>P2</code> làm tiếp giáp <code>P2-N4</code> phun điện tử thẳng vào vùng nghèo, giống hệt SCR chuẩn</td>
+<td><strong>Nhạy nhất</strong> ($I_{GT}$ nhỏ nhất)</td>
+</tr>
+<tr>
+<td><strong>Góc phần tư II (<code>I-</code>)</strong></td>
+<td>$U_{T} &gt; 0$ (<code>0..+15 V</code>)</td>
+<td>$I_{G} &lt; 0$</td>
+<td><code>Bảng A9-B4</code></td>
+<td>Cổng âm phân cực thuận tiếp giáp phụ <code>P2-N3</code>, khởi phát dẫn cục bộ quanh cổng rồi kéo <code>P2-N4</code> chốt mở toàn phần</td>
+<td><strong>Rất nhạy</strong> ($I_{GT}$ khá nhỏ)</td>
+</tr>
+<tr>
+<td><strong>Góc phần tư III (<code>III-</code>)</strong></td>
+<td>$U_{T} &lt; 0$ (<code>0..-15 V</code>)</td>
+<td>$I_{G} &lt; 0$</td>
+<td><code>Bảng A9-B6</code></td>
+<td>Mồi cổng xa (<em>remote gate</em>): <code>P2-N3</code> thuận phun điện tử băng qua <code>P2</code> sang vùng nghèo <code>P2-N2</code> để nuôi gốc <code>N2</code> của SCR ngược</td>
+<td><strong>Nhạy tốt</strong> (cặp đôi chuẩn với Q-I)</td>
+</tr>
+<tr>
+<td><strong>Góc phần tư IV (<code>III+</code>)</strong></td>
+<td>$U_{T} &lt; 0$ (<code>0..-15 V</code>)</td>
+<td>$I_{G} &gt; 0$</td>
+<td><code>Bảng A9-B7</code></td>
+<td><code>P2-N4</code> thuận ở xa vùng chuyển tiếp chính, hạt thiểu số đi đường vòng dài bị tái hợp mất nhiều trước khi kích được <code>N2</code></td>
+<td><strong>Kém nhạy nhất</strong> ($I_{GT}$ lớn gấp $2\text{–}4$ lần, <strong>nên tránh</strong>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Chú thích đính chính lỗi đánh máy nhỏ trong slide Bài 9 trang 134: ở dòng chữ mô tả "Góc phần tư thứ tư", văn bản gõ nhầm "$U_{T}$ âm, $U_{G.T2}$ âm" lặp lại của góc thứ ba; tuy nhiên ngay trên </em><em>Hình 9.16</em><em> góc dưới bên phải cùng trang 134 đã in đúng <code>$U_{T1-T2} &lt; 0,\; U_{GT2} &gt; 0$</code> (<code>+G</code>) và quy trình thực hành </em><em>Bảng <code>A9-B7</code></em><em> trang 138 cũng hướng dẫn đúng: chỉnh dòng cổng dương $I_{G} &gt; 0$ với nguồn âm <code>0 ... -15 V</code>!).</em></p>
+<h2>Đường đi của dòng điện</h2>
+<p>Khi khảo sát Triac trên bản mạch <strong><code>A9-2</code> nối với Triac trong <code>A9-5</code></strong> (đấu dây <code>G–G</code>, <code>E–T1</code>, <code>F–T2</code> với <code>F</code> nối <code>GND</code>, xem trang 137–138 slide Bài 9):</p>
+<ul>
+<li><strong>Ở nửa dương nguồn tải (<code>0 ... +15 V</code> cấp vào chốt <code>V</code>, khảo sát Q-I và Q-II):</strong> Dòng tải dương $I_{T} &gt; 0$ đi từ cực dương nguồn <code>+V</code> qua điện trở hạn dòng công suất $R_{4}$, qua đồng hồ <code>mA (E)</code> vào chốt <code>E</code>, đi xuyên qua nhánh SCR thuận bên trong Triac rồi thoát ra cực gốc ở chốt <code>F</code> xuống <code>GND</code> về nguồn. Trong lúc đó, tùy con chạy biến trở $P_{1}$ nằm ở nửa trên hay nửa dưới của cầu phân áp $\pm 12\text{ V}$ ($R_{1}=R_{2}=470\text{ }\Omega, P_{1}=1\text{ k}\Omega$), dòng cổng $I_{G}$ hoặc chảy từ $P_{1}$ qua $R_{3} = 100\text{ }\Omega$ <strong>đi vào <code>G</code></strong> ra <code>F</code> xuống đất (<strong>Q-I</strong>, <code>Bảng A9-B5</code>), hoặc chảy từ đất tại <code>F</code> vào trong Triac rồi <strong>đi ngược ra chân <code>G</code></strong> qua $R_{3}$ về phía nhánh âm của $P_{1}$ (<strong>Q-II</strong>, <code>Bảng A9-B4</code>).</li>
+<li><strong>Ở nửa âm nguồn tải (<code>0 ... -15 V</code> cấp vào chốt <code>V</code>, khảo sát Q-III và Q-IV):</strong> Điện thế tại chốt <code>V</code> âm hơn đất, nên dòng tải thực tế đảo chiều chảy <strong>từ đất <code>GND</code> đi lên chốt <code>F</code></strong>, xuyên ngược qua nhánh SCR thứ hai bên trong Triac sang chốt <code>E</code>, qua đồng hồ <code>mA (E)</code> và trở $R_{4}$ chảy về thanh nguồn âm <code>-V</code>! Đồng hồ dòng và vôn kế trên <code>A9-2</code> đổi dấu âm ($U_{T} &lt; 0, I_{T} &lt; 0$), dựng nên nhánh góc phần tư thứ ba của đặc tuyến $I\text{–}V$.</li>
+</ul>
+<h2>3. Đọc hiểu</h2>
+<ul>
+<li><strong>Vì sao trong mạch thực tế người ta ưu tiên kích Triac ở cặp <code>(Q-I + Q-III)</code> hoặc <code>(Q-II + Q-III)</code>, tuyệt đối né <code>Q-IV</code>?</strong><ul>
+<li>Trong các bộ chiết áp đèn (<em>dimmer</em>) hay điều tốc quạt xoay chiều dùng mạch RC + <strong>Diac</strong> nối từ phía tải vào cổng <code>G</code>: ở nửa chu kỳ dương áp tải dương và xung cổng dương (<strong>Q-I</strong>); ở nửa chu kỳ âm áp tải âm và xung cổng cũng âm theo (<strong>Q-III</strong>). Cả Q-I lẫn Q-III đều rất nhạy nên góc mở hai nửa chu kỳ cân xứng.</li>
+<li>Còn khi điều khiển Triac trực tiếp từ vi điều khiển ($0\text{ V} / +5\text{ V}$ hoặc $0\text{ V} / -5\text{ V}$): người thiết kế luôn nối nguồn logic sao cho vi điều khiển <strong>hút dòng cổng âm ($I_{G} &lt; 0$) ra khỏi chân <code>G</code></strong> ở cả hai nửa chu kỳ AC! Nhờ vậy nửa dương làm việc ở <strong>Q-II</strong> ($U_{T}&gt;0, I_{G}&lt;0$) và nửa âm làm việc ở <strong>Q-III</strong> ($U_{T}&lt;0, I_{G}&lt;0$) — cả hai nửa đều rơi vào vùng nhạy cao và né hoàn toàn vùng "điếc" Q-IV ($U_{T}&lt;0, I_{G}&gt;0$)! Thậm chí nhiều dòng Triac công nghiệp hiện đại (loại <em>3-Quadrant / Snubberless / Hi-Com</em>) nhà sản xuất cố tình bỏ hẳn khả năng kích Q-IV để tăng khả năng chống nhiễu.</li>
+</ul>
+</li>
+<li><strong>Sự bất đối xứng nhỏ trên linh kiện thực tế:</strong> Như slide trang 133 lưu ý trên Hình 9.15, vì các lớp khuếch tán <code>N1</code> và <code>N3, N4</code> quanh cực cổng không đối xứng hình học tuyệt đối như hai SCR rời, nên dù $|U_{BO+}| \approx |U_{BO-}|$, hai ngưỡng dòng duy trì $I_{H(+)}$ và $I_{H(-)}$ (cũng như ngưỡng $I_{GT}$ ở 4 bảng đo <code>A9-B4..B7</code>) khi sinh viên đo thực tế trên bo <code>AE-109</code> sẽ chênh nhau rõ rệt — đây là kết quả vật lý hoàn toàn bình thường chứ không phải sai số đồng hồ!</li>
+</ul>
+<h2>4. Phạm vi / giới hạn</h2>
+<ol>
+<li><strong>Nguy cơ trượt khóa khi đóng cắt tải cảm ($dV/dt$ chuyển mạch — <em>commutating $dV/dt$</em>):</strong> Đây là điểm yếu chí mạng của Triac so với hai SCR rời! Vì cả hai nhánh SCR thuận và ngược nằm chung trong cùng một miếng tinh thể silic, khi dòng qua tải cảm ($L$) vừa về $0$ để đổi chiều, điện áp nguồn xoay chiều lúc đó <strong>đã vọt lên gần đỉnh cực đại của nửa chu kỳ ngược lại</strong> (do dòng chậm pha sau áp!). Một bước nhảy áp ngược cực gắt đặt ngay lên khối silic vẫn còn đầy hạt dẫn dư từ nửa chu kỳ trước chưa kịp tái hợp sẽ <strong>kích mở nhầm luôn nhánh SCR kia</strong>, khiến Triac mất điều khiển và dẫn thông suốt cả hai nửa chu kỳ! Với tải động cơ/cuộn cảm lớn, bắt buộc phải mắc mạch dập $R\text{–}C$ (<em>snubber</em>) hoặc dùng hai SCR rời đấu song song ngược.</li>
+<li><strong>Giới hạn công suất và tần số:</strong> Triac chủ yếu dùng cho tải xoay chiều công suất nhỏ và vừa (tới vài chục ampe ở lưới $50/60\text{ Hz}$); ở công suất hàng trăm kilowatt công nghiệp, người ta luôn quay về cặp hai SCR độc lập để tản nhiệt tốt hơn và tách biệt hoàn toàn quá trình khóa.</li>
+</ol>
+<h2>5. Ví dụ số</h2>
+<p><strong>Ví dụ 1 — Giải thích sự khác biệt độ nhạy ở 4 bảng đo <code>A9-B4..B7</code> trên mạch <code>A9-2</code> (<code>AE-109</code>).</strong>
+Giả sử Triac lắp trên khối <code>A9-5</code> thuộc họ công suất vừa phổ biến (tương tự thông số điển hình họ <code>BT136-600</code>) có thế mở cổng $|V_{GT}| = 0{,}80\text{ V}$ và dòng kích cổng thực tế tại bốn chế độ lần lượt là: $I_{GT(\text{I})} = 5{,}0\text{ mA}$, $I_{GT(\text{II})} = 8{,}0\text{ mA}$, $I_{GT(\text{III})} = 10{,}0\text{ mA}$ và $I_{GT(\text{IV})} = 25{,}0\text{ mA}$.</p>
+<ul>
+<li>Trên mạch phân cực cổng <code>A9-2</code> ($R_{1}=R_{2}=470\text{ }\Omega$, $P_{1}=1\text{ k}\Omega$, $R_{3}=100\text{ }\Omega$, nguồn $\pm 12\text{ V}$), thế Thevenin tối đa tại hai đầu mút biến trở là $|V_{Th,\max}| = 6{,}186\text{ V}$ với $R_{Th} = 356{,}1\text{ }\Omega$ (đã tính từ cầu chia áp).</li>
+<li>Biên độ dòng cổng tối đa mà mạch <code>A9-2</code> có thể bơm vào hoặc hút ra khỏi cực <code>G</code> là:
+  <div class="math-khoi">$$|I_{G,\max}| = \frac{|V_{Th,\max}| - |V_{GT}|}{R_{Th} + R_{3}} = \frac{6{,}186 - 0{,}80}{356{,}1 + 100} \approx 11{,}81\text{ mA}.$$</div></li>
+<li>Đối chiếu với 4 bảng thực hành trang 138:<ul>
+<li>Ở <code>Bảng A9-B5</code> (Q-I, cần $5{,}0\text{ mA}$), <code>Bảng A9-B4</code> (Q-II, cần $8{,}0\text{ mA}$) và <code>Bảng A9-B6</code> (Q-III, cần $10{,}0\text{ mA}$): dòng $|I_{G,\max}| = 11{,}81\text{ mA}$ đều vượt ngưỡng $I_{GT}$, nên chỉ cần vặn <code>P1</code> vừa phải là Triac mở ngay ở điện áp tải rất thấp!</li>
+<li>Riêng ở <strong><code>Bảng A9-B7</code> (Q-IV, cần tới $25{,}0\text{ mA}$)</strong>: dòng cổng tối đa $11{,}81\text{ mA}$ chưa chạm nổi $I_{GT(\text{IV})}$ ở áp thấp, nên sinh viên sẽ thấy phải vặn <code>P1</code> kịch cỡ đồng thời đẩy nguồn âm <code>0 ... -15 V</code> lên cao hơn hẳn thì Triac mới chịu mở (hoặc nếu dùng loại Triac cổng nhạy <em>logic-level</em> có $I_{GT(\text{IV})} \le 10\text{ mA}$ thì vẫn thấy rõ ngưỡng dòng mở của <code>Bảng A9-B7</code> đòi hỏi lớn nhất trong cả 4 bảng!).</li>
+</ul>
+</li>
+</ul>
+<p><strong>Ví dụ 2 — Công suất toàn sóng của Triac so với nửa sóng của SCR trên tải đèn.</strong>
+Mắc một bóng đèn sợi đốt quy đổi thuần trở $R_{L} = 24\text{ }\Omega$ với nguồn xoay chiều cách ly $V_{\text{rms}} = 9{,}0\text{ V}$ ($V_{m} = 9{,}0\sqrt{2} \approx 12{,}73\text{ V}$) trên bàn thực tập Bài 9, kích mở ngay từ đầu mỗi nửa chu kỳ ($\alpha \approx 0^{\circ}$, coi sụt áp dẫn không đáng kể so với nguồn để so sánh chuẩn):</p>
+<ul>
+<li>Với <strong>Triac dẫn cả hai nửa chu kỳ</strong>: điện áp trên tải là toàn bộ hình sin nên theo <a href="Tri_hieu_dung_va_trung_binh.html" class="wiki" data-id="Khai niem/Tri_hieu_dung_va_trung_binh">trị hiệu dụng và trung bình</a>, dòng hiệu dụng là $I_{\text{rms}} = \frac{9{,}0}{24} = 0{,}375\text{ A} = 375\text{ mA}$, công suất đèn sáng tối đa $P_{\text{Triac}} = \frac{V_{\text{rms}}^{2}}{R_{L}} = \frac{9{,}0^{2}}{24} = 3{,}375\text{ W}$ (trong khi giá trị trung bình một chiều cả chu kỳ $I_{\text{tb}} = 0\text{ A}$, không gây từ hóa một chiều lõi biến áp nguồn!).</li>
+<li>Nếu chỉ dùng <strong>1 SCR như sơ đồ <code>A9-4</code></strong> ($\alpha \approx 0^{\circ}$): nửa chu kỳ âm bị cắt mất nên công suất đèn chỉ đạt tối đa một nửa: $P_{\text{SCR}} = \frac{3{,}375}{2} \approx 1{,}688\text{ W}$ (đèn chỉ sáng lờ mờ bằng nửa công suất!).</li>
+</ul>
+<h2>6. Sai lầm thường gặp</h2>
+<ul>
+<li><strong>Đấu đảo nhầm hai chân chính <code>MT1</code> và <code>MT2</code> (<code>T2</code> và <code>T1</code> trên khối <code>A9-5</code>):</strong> Sinh viên rất hay nghĩ <em>"Triac dẫn hai chiều đối xứng thì hai chân chính cắm xuôi hay ngược chiều nào chẳng giống nhau!"</em> — <strong>SAI HOÀN TOÀN!</strong> Hai cực chính chỉ đối xứng với dòng tải, nhưng <strong>bất đối xứng hoàn toàn đối với cực cổng <code>G</code></strong>! Cực cổng <code>G</code> chỉ điều khiển thông qua tiếp giáp với cực gốc (<code>T2</code> nối chốt <code>F</code> trên <code>A9-2</code>, tức <code>MT1</code> quốc tế). Nếu bạn cắm đảo dây <code>E</code> và <code>F</code>, dòng cổng lại bị ép đi xuyên qua cả điện trở tải và nguồn chính mới khép mạch được, khiến Triac không thể kích mở (hoặc mở loạn theo áp tải).</li>
+<li><strong>Quên reset nguồn tải <code>0 ... ±15 V</code> về $0\text{ V}$ giữa hai lần đo:</strong> Giống hệt SCR, một khi Triac đã chốt dẫn ở một chiều ($|I_{T}| &gt; I_{H}$), cực cổng <code>G</code> mất hoàn toàn tác dụng khóa; muốn thử mức dòng cổng mới phải hạ nguồn tải về $0\text{ V}$ để dòng tụt dưới $I_{H}$.</li>
+<li><strong>Dùng đồng hồ thang đo DC để đo dòng tải xoay chiều qua Triac:</strong> Vì dòng qua Triac trong mạch AC đối xứng hai nửa dương – âm có trị trung bình $I_{\text{tb}} = 0$, đồng hồ vạn năng để thang <code>DC V</code> hoặc <code>DC mA</code> sẽ chỉ xấp xỉ $0$ dù bóng đèn đang sáng rực! Bắt buộc phải chuyển đồng hồ sang thang <strong><code>AC</code> (tốt nhất là True-RMS)</strong> hoặc quan sát trên dao động ký.</li>
+</ul><section class="nguoc"><h2>Liên quan (5)</h2><ul><li><a href="../bai/9/A9-2_ly_thuyet.html" class="wiki" data-id="bai/9/A9-2_ly_thuyet">A9-2 · Khảo sát đặc tuyến I–V của Thyristor và Triac</a></li><li><a href="Ghep_quang.html" class="wiki" data-id="Khai niem/Ghep_quang">Bộ ghép quang</a></li><li><a href="../Linh%20kien/BT136.html" class="wiki" data-id="Linh kien/BT136">BT136 — Triac cổng nhạy 4 góc phần tư 4 A</a></li><li><a href="../bai/9/1_van_dap.html" class="wiki" data-id="bai/9/1_van_dap">Câu 1-Bài 9 · Vấn đáp · Đặc tuyến I–V của Thyristor và Triac</a></li><li><a href="Dieu_khien_pha.html" class="wiki" data-id="Khai niem/Dieu_khien_pha">Điều khiển pha</a></li></ul></section></article></main></div>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../";</script>
+<script src="../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

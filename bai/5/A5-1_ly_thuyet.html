@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A5-1 · Đặc trưng cơ bản và bộ lặp lại điện thế dùng KĐTT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A5-1 · Đặc trưng cơ bản và bộ lặp lại điện thế dùng KĐTT</h1>
+<blockquote>
+<p>Bo AE-105 · mảng <code>A5-1</code> · Câu đề cương: Câu 1-Bài 5, Câu 2-Bài 5</p>
+<p>Mảng mạch <code>A5-1</code> khảo sát trực tiếp các thông số cốt lõi của vi mạch khuếch đại thuật toán <code>LM741</code> (điện áp lệch tĩnh offset, đặc tuyến truyền đạt biên độ vòng hở, đáp ứng tần số, tốc độ biến thiên, trở vào $R_{\text{in}}$ và trở ra $R_{o}$) cùng cấu hình <strong>bộ lặp lại điện thế</strong> ($A_{v} = 1$). Trong thực tế kỹ thuật, bộ lặp lại điện thế được dùng rộng rãi làm tầng đệm cách ly trở kháng giữa cảm biến, mạch chia áp hay tầng lọc có nội trở lớn với tải tiêu thụ dòng phía sau.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A5-1_bo.png" target="_blank"><img src="hinh/A5-1_bo.png" alt="Mảng mạch A5-1 trên bo thực nghiệm"></a><figcaption>Mảng mạch A5-1 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 5).</figcaption></figure>
+<p>Mảng <code>A5-1</code> (<code>OPAMP CHARACTERISTICS</code>) cấp nguồn lưỡng cực $\pm 12\text{ V}$ cho <code>IC1</code> (<code>LM741</code>); phía trái bố trí hai cụm biến trở tạo điện áp DC (<code>P1</code> tinh chỉnh quanh $0\text{ V}$ ra chốt <code>H</code>; <code>P2</code> quét dương $0\text{–}12\text{ V}$ ra chốt <code>E</code>) và chốt tín hiệu xoay chiều <code>IN A</code> (nối trong bo tới <code>F</code>), còn phía phải có các chốt nối dây cấu hình <code>I+</code>, <code>I-</code>, <code>O</code>, cặp chốt đất <code>K</code>, <code>L</code> và nhánh tải thử <code>J1</code>–$R_{4}$.</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A5-1" src="hinh/A5-1_so_do.svg" /></p>
+<p><em>Sơ đồ nguyên lý mảng <code>A5-1</code> dựng lại theo đúng các nút nối trên bo thực nghiệm.</em></p>
+<h3>1.2 Sơ đồ khối</h3>
+<p><img alt="Sơ đồ khối A5-1" src="hinh/A5-1_khoi.svg" /></p>
+<p><em>Sơ đồ khối chức năng mảng <code>A5-1</code> gồm khối nguồn DC thử chuẩn, khối lối vào AC &amp; trở mẫu, lõi KĐTT <code>LM741</code> (có hồi tiếp <code>O → I-</code> ở chế độ lặp lại thế) và ngõ ra kèm tải thử.</em></p>
+<h3>1.3 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt / jumper</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+12V</code>, <code>-12V</code></td>
+<td>Hai chốt nguồn góc phải</td>
+<td>Thanh nguồn <code>+12V</code> nối đầu trên $R_{1}$, đầu trên <code>P2</code> và chân 7 <code>IC1</code>; thanh nguồn <code>-12V</code> nối đầu dưới $R_{2}$ và chân 4 <code>IC1</code></td>
+</tr>
+<tr>
+<td><code>K</code>, <code>L</code></td>
+<td>Hai chốt đất phía dưới <code>IC1</code></td>
+<td>Nối liền nhau và nối thẳng tới <code>GND</code> chung của mảng <code>A5-1</code></td>
+</tr>
+<tr>
+<td><code>R1</code>, <code>P1</code>, <code>R2</code></td>
+<td>$R_{1} = 22\text{ k}\Omega$, <code>P1</code> $= 500\text{ }\Omega$, $R_{2} = 22\text{ k}\Omega$</td>
+<td>Mắc nối tiếp từ <code>+12V</code> $\to R_{1} \to P_{1} \to R_{2} \to$ <code>-12V</code>; con chạy của <code>P1</code> nối tới chốt <code>H</code></td>
+</tr>
+<tr>
+<td><code>P2</code></td>
+<td>Biến trở $10\text{ k}\Omega$</td>
+<td>Đầu trên nối thanh <code>+12V</code>, đầu dưới nối <code>GND</code>, con chạy nối tới chốt <code>E</code></td>
+</tr>
+<tr>
+<td><code>IN A</code>, <code>F</code></td>
+<td>Chốt vào xoay chiều và chốt <code>F</code></td>
+<td><code>IN A</code> nối thẳng trong bo tới <code>F</code> (dây nhảy qua đường nối $R_{1}$–<code>P1</code>, không nối nhau)</td>
+</tr>
+<tr>
+<td><code>G</code>, <code>R3</code>, <code>I+</code></td>
+<td>Chốt <code>G</code>, $R_{3} = 100\text{ k}\Omega$, chốt <code>I+</code></td>
+<td><code>G</code> nối qua $R_{3}$ tới chốt <code>I+</code>; chốt <code>I+</code> nối thẳng vào chân 3 (<code>+</code>) của <code>IC1</code></td>
+</tr>
+<tr>
+<td><code>I-</code></td>
+<td>Chốt vào đảo</td>
+<td>Nối thẳng vào chân 2 (<code>-</code>) của <code>IC1</code></td>
+</tr>
+<tr>
+<td><code>IC1</code></td>
+<td><code>LM741</code> (DIP-8)</td>
+<td>Chân 2 (<code>-</code>) $\to$ <code>I-</code>; chân 3 (<code>+</code>) $\to$ <code>I+</code>; chân 7 $\to$ <code>+12V</code>; chân 4 $\to$ <code>-12V</code>; chân 6 $\to$ nút ngõ ra (<code>OUT/C</code>, <code>O</code>, <code>J1</code>)</td>
+</tr>
+<tr>
+<td><code>O</code>, <code>OUT/C</code></td>
+<td>Chốt hồi tiếp <code>O</code> và chốt ra <code>OUT/C</code></td>
+<td>Chân 6 <code>IC1</code> nối tới <code>OUT/C</code> và rẽ lên chốt <code>O</code> (dây từ <code>O</code> nhảy qua đường nguồn <code>+12V</code>–chân 7, không nối nhau)</td>
+</tr>
+<tr>
+<td><code>J1</code>, <code>R4</code></td>
+<td>Jumper 2 chân và tải $R_{4} = 560\text{ }\Omega$</td>
+<td>Một đầu <code>J1</code> nối nút ngõ ra (<code>OUT/C</code>), đầu còn lại nối qua $R_{4}$ xuống <code>GND</code>; đóng <code>J1</code> để mắc tải $560\text{ }\Omega$ từ ngõ ra xuống đất</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Trên mặt bo <code>A5-1</code>, các ký hiệu <code>P2</code> và <code>P1</code> in dưới núm vặn xoay bị chấm hàn chân giữa che một phần nhưng nhãn giá trị bên cạnh ký hiệu biến trở (<code>P2 10K</code>, <code>P1 500</code>) đọc rõ. Mảng <code>A5-1</code> không có chốt tròn riêng mang nhãn <code>GND</code>; hai chốt <code>K</code> và <code>L</code> đóng vai trò chốt đất cắm dây ngoài.</p>
+</blockquote>
+<h3>1.4 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IC1</code></td>
+<td><a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a> (DIP-8)</td>
+<td>Khuếch đại thuật toán đa dụng có tụ bù nội $30\text{ pF}$ (tài liệu gọi <code>uA-741</code> / <code>IC-741</code>)</td>
+<td>Độ lợi vòng hở điển hình $A_{0} = 2 \times 10^{5}$, $R_{D} = 2\text{ M}\Omega$, $R_{o} = 75\text{ }\Omega$, $GBW = 1\text{ MHz}$, $SR = 0{,}5\text{ V}/\mu\text{s}$; có bảo vệ ngắn mạch đầu ra liên tục</td>
+</tr>
+<tr>
+<td>$R_{1}, R_{2}$</td>
+<td>$22\text{ k}\Omega$</td>
+<td>Hai điện trở hạn dải mắc nối tiếp hai đầu <code>P1</code> giữa $+12\text{ V}$ và $-12\text{ V}$</td>
+<td>Tạo dòng chuỗi $I = \frac{24\text{ V}}{44{,}5\text{ k}\Omega} \approx 0{,}539\text{ mA}$, nén dải chỉnh tại chốt <code>H</code> xuống $\pm 134{,}8\text{ mV}$ để dò chính xác vùng lật vài milivôn của $V_{OS}$</td>
+</tr>
+<tr>
+<td><code>P1</code></td>
+<td>$500\text{ }\Omega$</td>
+<td>Biến trở tinh chỉnh điện áp DC đối xứng quanh $0\text{ V}$ ra chốt <code>H</code> (mục 1.2)</td>
+<td>Trị số nhỏ hơn $R_{1}, R_{2}$ gần $44$ lần giúp bước xoay tay đủ mịn để quét qua vùng chuyển tiếp hẹp $108\text{ }\mu\text{V}$</td>
+</tr>
+<tr>
+<td><code>P2</code></td>
+<td>$10\text{ k}\Omega$</td>
+<td>Biến trở nối giữa $+12\text{ V}$ và <code>GND</code>, cấp điện áp DC $0 \dots +12\text{ V}$ ra chốt <code>E</code> (mục 2)</td>
+<td>Tiêu thụ dòng tĩnh nhỏ ($1{,}20\text{ mA}$), đồng thời có nội trở Thevenin lớn tại điểm giữa ($2{,}50\text{ k}\Omega$) để làm nổi bật ưu thế cách ly tải của bộ lặp lại thế</td>
+</tr>
+<tr>
+<td>$R_{3}$</td>
+<td>$100\text{ k}\Omega$</td>
+<td>Điện trở mẫu nối giữa chốt <code>G</code> và <code>I+</code> (chân 3 <code>+</code> của <code>IC1</code>)</td>
+<td>Tạo cầu chia áp với $R_{\text{in}}$ khi nối <code>F</code>–<code>G</code> ở mục 1.4; khi nối <code>G</code>–<code>L</code> ở mục 1.3 và 1.5 thì trở thành điện trở thoát dòng phân cực $I_{B+}$ xuống đất</td>
+</tr>
+<tr>
+<td>$R_{4}$, <code>J1</code></td>
+<td>$560\text{ }\Omega$, jumper</td>
+<td>Tải thử đầu ra nối từ <code>OUT/C</code> (chân 6) xuống <code>GND</code> khi đóng <code>J1</code> (mục 1.5)</td>
+<td>Đủ nhỏ để dòng tải đạt $8{,}9\text{ mA}$ ở biên độ $5\text{ V}$ (còn dưới ngưỡng hạn dòng $\approx 25\text{ mA}$ của <code>LM741</code>), thuận tiện kiểm tra khả năng giữ áp của tầng đệm</td>
+</tr>
+<tr>
+<td><code>K</code>, <code>L</code>, <code>O</code>, <code>I-</code>, <code>I+</code></td>
+<td>Chốt cắm</td>
+<td><code>K</code>, <code>L</code> nối chung <code>GND</code>; <code>O</code> nối liền <code>OUT/C</code> (chân 6); <code>I-</code>, <code>I+</code> nối chân 2, 3 của <code>IC1</code></td>
+<td>Chuyển nhanh giữa chế độ vòng hở (<code>1.1</code>, <code>1.2</code>) và vòng kín lặp lại thế (<code>1.3</code>–<code>2</code>) mà không cần tháo hàn</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<p>Cấp nguồn lưỡng cực $\pm 12\text{ V}$ đúng cực tính vào chốt <code>+12V</code>, <code>-12V</code> và nối chung đất (<code>K</code>/<code>L</code>) với toàn bộ thiết bị đo trước khi thực hiện từng mục:</p>
+<ol>
+<li><strong>Mục 1.1 — Đo thế offset ($V_{\text{offset}}$):</strong> Nối <code>I+</code> với <code>L</code> và <code>I-</code> với <code>K</code> (nối đất cả hai lối vào, <strong>không</strong> nối máy phát vào mạch); để mở <code>J1</code>. Dùng vôn kế DC (thang $20\text{ V}$) đo $V_{\text{offset(ra)}}$ tại <code>OUT/C</code>. <em>Lý do:</em> Đặt $v_{P} = v_{N} = 0\text{ V}$ ở vòng hở để kiểm tra độ lệch điểm không tĩnh.</li>
+<li><strong>Mục 1.2 — Đo đáp ứng biên độ (<code>Bảng A5-B1</code>):</strong> Tháo dây <code>I+</code>–<code>L</code>, nối <code>I+</code> với <code>H</code> (từ <code>P1</code>), giữ <code>I-</code> nối <code>K</code> (<code>GND</code>). Dùng đồng hồ số đo đồng thời $U_{\text{vào}}(H)$ (thang mV) và $U_{\text{ra}}(C)$ (thang $20\text{ V}$); xoay chậm <code>P1</code> quanh vị trí giữa $0\text{ V}$ để bắt vùng chuyển trạng thái. <em>Lý do:</em> Giữ chân đảo cố định ở $0\text{ V}$ và quét chậm $v_{D} = U_{\text{vào}}(H)$ qua ngưỡng lật.</li>
+<li><strong>Mục 1.3 — Đo đáp ứng tần số (<code>Bảng A5-B2</code>):</strong> Tháo dây <code>H</code> và <code>K</code>; nối <code>I+</code> với <code>F</code>, <code>G</code> với <code>L</code>, và <code>I-</code> với <code>O</code> (bộ lặp lại thế); để mở <code>J1</code>. Nối máy phát sóng sin dải tới $2\text{ MHz}$ vào <code>IN A</code> và <code>CH1</code>, đặt biên độ nhỏ ($U_{\text{vào}} \approx 100\text{ mV}_{pp}$); nối <code>OUT/C</code> vào <code>CH2</code> (chế độ <code>AC</code> hoặc <code>DC</code>, que <code>1:10</code>). <em>Lý do:</em> Biên độ nhỏ tránh vướng giới hạn tốc độ biến thiên ở tần số cao; nối <code>G</code>–<code>L</code> tạo đường thoát dòng $I_{B+}$ qua $R_{3} = 100\text{ k}\Omega$ mà không làm suy hao tín hiệu.</li>
+<li><strong>Mục 1.4 — Đo điện trở vào $R_{\text{in}}$:</strong> Đặt máy phát sóng vuông $1\text{ kHz}$ vào <code>IN A</code>; tháo dây <code>I+</code>–<code>F</code> và <code>G</code>–<code>L</code>, nối <code>F</code> với <code>G</code>, giữ <code>I-</code> nối <code>O</code>. Đặt dao động ký thang <code>0,1 V/div</code>, quét <code>1 ms/div</code>, <strong>bắt buộc bật que đo <code>1:10</code></strong>; nối <code>CH1</code> vào <code>IN A</code> ($V_{iF}$) và <code>CH2</code> vào <code>I+</code> ($V_{i}$). <em>Lý do:</em> Chèn $R_{3} = 100\text{ k}\Omega$ nối tiếp trước <code>I+</code> tạo cầu chia áp; que <code>1:10</code> tăng tổng trở đo từ $1\text{ M}\Omega$ lên $10\text{ M}\Omega$ để hạn chế tải phụ lên nút <code>I+</code>.</li>
+<li><strong>Mục 1.5 — Đo điện trở ra $R_{o}$:</strong> Chuyển lại cách nối <code>I+</code>–<code>F</code>, <code>G</code>–<code>L</code>, <code>I-</code>–<code>O</code>; nối <code>CH1</code> vào <code>IN A</code>, <code>CH2</code> vào <code>OUT/C</code> (thang <code>2 V/div</code>). Đo $V_{0}$ khi mở <code>J1</code> (không tải) và $V_{0f}$ khi đóng <code>J1</code> (nối tải $R_{4} = 560\text{ }\Omega$). <em>Lý do:</em> So sánh độ sụt áp khi đóng tải $R_{4}$ theo <a href="../../Khai%20niem/Mach_tuong_duong_Thevenin.html" class="wiki" data-id="Khai niem/Mach_tuong_duong_Thevenin">mạch tương đương Thevenin</a>.</li>
+<li><strong>Mục 2 — Khảo sát bộ lặp lại thế (<code>Bảng A5-B3</code>):</strong> Tháo máy phát và các dây ở <code>F</code>, <code>G</code>, <code>L</code>; nối <code>I-</code> với <code>O</code> và <code>I+</code> với <code>E</code> (từ <code>P2</code>). Dùng vôn kế DC đo $U_{\text{vào}}(E)$ và $U_{\text{ra}}(C)$ khi vặn <code>P2</code> từ <code>MIN</code> ($0\text{ V}$) tới <code>MAX</code> ($+12\text{ V}$), có thể thử đóng/mở <code>J1</code> để kiểm chứng độ ổn định điện áp dưới tải. <em>Lý do:</em> Kiểm tra độ tuyến tính $U_{\text{ra}} = U_{\text{vào}}$ và ngưỡng bão hòa dương của tầng đệm.</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Cơ sở lý thuyết tổng quát được trình bày trong các ghi chú <a href="../../Khai%20niem/KDTT_ly_tuong.html" class="wiki" data-id="Khai niem/KDTT_ly_tuong">KĐTT lý tưởng</a>, <a href="../../Khai%20niem/Sai_so_DC_KDTT.html" class="wiki" data-id="Khai niem/Sai_so_DC_KDTT">sai số DC của KĐTT</a>, <a href="../../Khai%20niem/Tich_he_so_dai_thong.html" class="wiki" data-id="Khai niem/Tich_he_so_dai_thong">tích hệ số khuếch đại – dải thông</a>, <a href="../../Khai%20niem/Toc_do_bien_thien.html" class="wiki" data-id="Khai niem/Toc_do_bien_thien">tốc độ biến thiên</a> và <a href="../../Khai%20niem/KD_khong_dao_va_lap_lai.html" class="wiki" data-id="Khai niem/KD_khong_dao_va_lap_lai">khuếch đại không đảo và bộ lặp lại điện thế</a>. Áp dụng trực tiếp trên bo <code>A5-1</code>:</p>
+<ul>
+<li><strong>Chế độ vòng hở (<code>1.1</code>, <code>1.2</code>):</strong> <code>IC1</code> không có đường hồi tiếp nên làm việc như một <a href="../../Khai%20niem/Bo_so_sanh.html" class="wiki" data-id="Khai niem/Bo_so_sanh">bộ so sánh</a> có hệ số khuếch đại vi sai $A_{0} \approx 2 \times 10^{5}$. Điện áp ra tuân theo $U_{\text{ra}} = \text{clip}\bigl(A_{0}(U_{H} - V_{OS}),\; V_{\text{sat}}^{-},\; V_{\text{sat}}^{+}\bigr)$. Do sụt áp trên tầng đẩy kéo của <code>LM741</code>, mức bão hòa đạt $\pm 10{,}8\text{ V}$ với nguồn $\pm 12\text{ V}$. Dòng tĩnh từ thanh $+12\text{ V}$ đi qua $R_{1} \to P_{1} \to R_{2}$ xuống $-12\text{ V}$, còn dòng rẽ từ chốt <code>H</code> vào chân <code>I+</code> chỉ cỡ dòng phân cực $I_{B+} \approx 80\text{ nA}$ (gây sụt áp dưới $0{,}1\text{ mV}$ trên nội trở của <code>P1</code>).</li>
+<li><strong>Chế độ bộ lặp lại thế (<code>1.3</code>, <code>1.4</code>, <code>1.5</code>, <code>2</code>):</strong> Nối dây <code>I-</code> với <code>O</code> tạo vòng <a href="../../Khai%20niem/Hoi_tiep_am.html" class="wiki" data-id="Khai niem/Hoi_tiep_am">hồi tiếp âm</a> $100\%$ ($\beta = 1$). Tín hiệu từ <code>IN A</code> (hoặc <code>E</code>) đặt mức điện thế điều khiển lên chân 3 với dòng vào rất nhỏ ($i_{+} \approx 0$); dòng tải đi ra từ nguồn $+12\text{ V}$ qua chân 7 và tầng công suất bên trong <code>IC1</code> tới chân 6 (<code>OUT/C</code>), đi qua $R_{4} = 560\text{ }\Omega$ (khi đóng <code>J1</code>) về <code>GND</code> ở bán kỳ dương (và ngược lại từ <code>GND</code> qua $R_{4}$ vào chân 6 về nguồn $-12\text{ V}$ qua chân 4 ở bán kỳ âm). Hồi tiếp $\beta = 1$ đẩy băng thông tín hiệu nhỏ lên tối đa $BW_{f} = GBW = 1{,}00\text{ MHz}$, nâng trở vào lên $R_{D}(1 + A_{0})$ và kéo trở ra xuống $R_{o,\text{hở}}/(1 + A_{0})$. Khi tín hiệu lớn có sườn dốc vượt $SR = 0{,}50\text{ V}/\mu\text{s}$, tầng đầu bão hòa dòng nạp tụ bù nội $30\text{ pF}$, làm sườn xung vuông vát nghiêng thành hình thang và sóng sin méo thành tam giác từ tần số $f_{\max} = \frac{SR}{2\pi V_{m}}$.</li>
+</ul>
+<p><img alt="Đặc tuyến tính toán cho mảng A5-1" src="hinh/A5-1_dac_tuyen.svg" /></p>
+<p><em>Hình 1. Các đặc trưng tính toán của <code>LM741</code> trên mảng <code>A5-1</code> (nguồn $\pm 12\text{ V}$, $A_{0} = 2 \times 10^{5}$, $V_{\text{sat}}^{\pm} = \pm 10{,}8\text{ V}$, $GBW = 1\text{ MHz}$, $SR = 0{,}50\text{ V}/\mu\text{s}$): (a) Đáp ứng biên độ vòng hở với $V_{OS} = +2{,}0\text{ mV}$ và dải tuyến tính rộng $108\text{ }\mu\text{V}$; (b) Đáp ứng tần số bộ lặp lại thế cho tín hiệu nhỏ $100\text{ mV}_{pp}$ so với sóng lớn $4\text{ V}_{pp}$ bị chặn sớm bởi $SR$; (c) Sườn nghiêng $8{,}0\text{ }\mu\text{s}$ do $SR$ trên xung vuông $\pm 2\text{ V}$; (d) Đặc tuyến DC bộ lặp lại thế (<code>Bảng A5-B3</code>) giữ nguyên đường thẳng tới $+10{,}8\text{ V}$ ngay cả khi đóng tải $560\text{ }\Omega$, đối lập với sự sụt áp mạnh khi nối trực tiếp tải vào biến trở <code>P2</code>.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> <code>IC1 = LM741</code> (datasheet TI <code>SNOSC25</code>, $25^{\circ}\text{C}$), nguồn nuôi $\pm 12{,}0\text{ V}$; $A_{0} = A_{D} = 2{,}0 \times 10^{5}$; $V_{\text{sat}}^{\pm} = \pm 10{,}8\text{ V}$; $R_{D} = 2{,}0\text{ M}\Omega$; $R_{o,\text{hở}} = 75\text{ }\Omega$; $GBW = 1{,}00\text{ MHz}$; $SR = 0{,}50\text{ V}/\mu\text{s}$; minh họa $V_{OS} = +2{,}00\text{ mV}$; que đo dao động ký <code>1:10</code> có $R_{\text{scope}} = 10{,}0\text{ M}\Omega$.</p>
+<h3>4.1 Mục 1.1 &amp; 1.2 — Thế offset và đáp ứng biên độ (<code>Bảng A5-B1</code>)</h3>
+<ul>
+<li><strong>Ngưỡng bão hòa ở mục 1.1:</strong> Giá trị tối đa để đầu ra vòng hở chưa bão hòa là $|V_{OS}|_{\text{ngưỡng}} = \frac{10{,}8\text{ V}}{2 \times 10^{5}} = 54{,}0\text{ }\mu\text{V}$. Với <code>LM741</code> có $V_{OS} = +2{,}00\text{ mV} \gg 54{,}0\text{ }\mu\text{V}$, khi nối đất cả <code>I+</code> và <code>I-</code>, đầu ra dự đoán bão hòa tại $V_{\text{offset(ra)}} = -10{,}8\text{ V}$ (hoặc $+10{,}8\text{ V}$ tùy dấu $V_{OS}$ từng IC).</li>
+<li><strong>Dải chỉnh <code>P1</code> và thông số đặc tuyến mục 1.2:</strong> Biên độ tại chốt <code>H</code> quét trong $\pm 12{,}0 \times \frac{250}{22\,250} = \pm 134{,}8\text{ mV}$; tỉ lệ biên độ ra so với nguồn là $\frac{10{,}8}{12{,}0} \times 100\% = 90{,}0\%$; bề rộng vùng chuyển tiếp tuyến tính (độ nhạy chuyển vùng) là $\Delta U_{\text{vào}} = \frac{21{,}6\text{ V}}{2 \times 10^{5}} = 108\text{ }\mu\text{V} = 0{,}108\text{ mV}$.</li>
+<li><strong>Bảng <code>A5-B1</code> (minh họa quanh điểm lật $V_{OS} = +2{,}00\text{ mV}$):</strong></li>
+</ul>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Đại lượng</th>
+<th style="text-align: right;">Mốc 1</th>
+<th style="text-align: right;">Mốc 2</th>
+<th style="text-align: right;">Mốc 3</th>
+<th style="text-align: right;">Mốc 4</th>
+<th style="text-align: right;">Mốc 5</th>
+<th style="text-align: right;">Mốc 6</th>
+<th style="text-align: right;">Mốc 7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$U_{\text{vào}}(H)$ (mV)</td>
+<td style="text-align: right;">$-50{,}0$</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$+1{,}973$</td>
+<td style="text-align: right;">$+2{,}000$</td>
+<td style="text-align: right;">$+2{,}027$</td>
+<td style="text-align: right;">$+5{,}00$</td>
+<td style="text-align: right;">$+50{,}0$</td>
+</tr>
+<tr>
+<td>$U_{\text{ra}}(C)$ dự đoán (V)</td>
+<td style="text-align: right;">$-10{,}8$</td>
+<td style="text-align: right;">$-10{,}8$</td>
+<td style="text-align: right;">$-5{,}40$</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$+5{,}40$</td>
+<td style="text-align: right;">$+10{,}8$</td>
+<td style="text-align: right;">$+10{,}8$</td>
+</tr>
+<tr>
+<td>Vùng hoạt động</td>
+<td style="text-align: right;">Bão hòa âm</td>
+<td style="text-align: right;">Bão hòa âm</td>
+<td style="text-align: right;">Tuyến tính</td>
+<td style="text-align: right;">Điểm không ($V_{OS}$)</td>
+<td style="text-align: right;">Tuyến tính</td>
+<td style="text-align: right;">Bão hòa dương</td>
+<td style="text-align: right;">Bão hòa dương</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2 Mục 1.3 — Đáp ứng tần số (<code>Bảng A5-B2</code>) và tốc độ biến thiên</h3>
+<ul>
+<li><strong>Giả thiết tín hiệu nhỏ:</strong> Sóng sin $U_{\text{vào}} = 100\text{ mV}_{pp}$ ($V_{m} = 50\text{ mV} \implies f_{\max,SR} = \frac{0{,}50 \times 10^{6}}{2\pi \times 0{,}050} = 1{,}59\text{ MHz} &gt; 1{,}00\text{ MHz}$). Với bộ lặp lại thế ($BW_{f} = f_{T} = 1{,}00\text{ MHz}$), công thức $K(f) = \frac{1}{\sqrt{1 + (f/f_{T})^{2}}}$ cho bảng tính trước:</li>
+</ul>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tần số $f$</th>
+<th style="text-align: right;">$100\text{ Hz}$</th>
+<th style="text-align: right;">$1\text{ kHz}$</th>
+<th style="text-align: right;">$10\text{ kHz}$</th>
+<th style="text-align: right;">$100\text{ kHz}$</th>
+<th style="text-align: right;">$500\text{ kHz}$</th>
+<th style="text-align: right;">$1\text{ MHz}$</th>
+<th style="text-align: right;">$2\text{ MHz}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$U_{\text{vào}}$ ($\text{mV}_{pp}$)</td>
+<td style="text-align: right;">$100$</td>
+<td style="text-align: right;">$100$</td>
+<td style="text-align: right;">$100$</td>
+<td style="text-align: right;">$100$</td>
+<td style="text-align: right;">$100$</td>
+<td style="text-align: right;">$100$</td>
+<td style="text-align: right;">$100$</td>
+</tr>
+<tr>
+<td>$U_{\text{ra}}$ dự đoán ($\text{mV}_{pp}$)</td>
+<td style="text-align: right;">$100$</td>
+<td style="text-align: right;">$100$</td>
+<td style="text-align: right;">$100$</td>
+<td style="text-align: right;">$99{,}5$</td>
+<td style="text-align: right;">$89{,}4$</td>
+<td style="text-align: right;">$70{,}7$</td>
+<td style="text-align: right;">$44{,}7$</td>
+</tr>
+<tr>
+<td>$K = U_{\text{ra}}/U_{\text{vào}}$</td>
+<td style="text-align: right;">$1{,}000$</td>
+<td style="text-align: right;">$1{,}000$</td>
+<td style="text-align: right;">$1{,}000$</td>
+<td style="text-align: right;">$0{,}995$</td>
+<td style="text-align: right;">$0{,}894$</td>
+<td style="text-align: right;">$0{,}707$</td>
+<td style="text-align: right;">$0{,}447$</td>
+</tr>
+<tr>
+<td>Độ lợi (dB)</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$-0{,}043$</td>
+<td style="text-align: right;">$-0{,}97$</td>
+<td style="text-align: right;">$-3{,}01$</td>
+<td style="text-align: right;">$-6{,}99$</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Ảnh hưởng của $SR = 0{,}50\text{ V}/\mu\text{s}$ khi tín hiệu lớn:</strong> Nếu dùng sóng sin $4{,}0\text{ V}_{pp}$ ($V_{m} = 2{,}0\text{ V}$), tần số sin không méo giảm còn $f_{\max} = \frac{0{,}50 \times 10^{6}}{2\pi \times 2{,}0} = 39{,}8\text{ kHz}$; với xung vuông bước nhảy $\Delta V = 4{,}0\text{ V}$ ($V_{pp} = 4{,}0\text{ V}$), thời gian leo sườn là $\Delta t_{\text{sườn}} = \frac{4{,}0}{0{,}50} = 8{,}0\text{ }\mu\text{s}$.</li>
+</ul>
+<h3>4.3 Mục 1.4 &amp; 1.5 — Trở vào $R_{\text{in}}$ và trở ra $R_{o}$</h3>
+<p>Áp dụng thống nhất kết quả tính trong <a href="../../Khai%20niem/KDTT_ly_tuong.html" class="wiki" data-id="Khai niem/KDTT_ly_tuong">KĐTT lý tưởng</a> (Ví dụ 1 và 2):</p>
+<ul>
+<li><strong>Trở vào $R_{\text{in}}$ (mục 1.4, $R_{3} = 100\text{ k}\Omega$, que đo <code>1:10</code> có $10{,}0\text{ M}\Omega$):</strong>
+  <div class="math-khoi">$$R_{\text{in}} = \frac{R_{3}\,V_{i}}{V_{iF} - V_{i}}$$</div>
+  Trở vào lý thuyết của bộ lặp lại là $R_{\text{in,lặp}} = R_{D}(1 + A_{D}) = 2\text{ M}\Omega \times (1 + 2 \times 10^{5}) \approx 4{,}0 \times 10^{11}\text{ }\Omega$. Vì que đo $10{,}0\text{ M}\Omega$ mắc song song tại <code>I+</code>, tải thực tại nút này là $10{,}0\text{ M}\Omega \parallel 4{,}0 \times 10^{11}\text{ }\Omega \approx 10{,}0\text{ M}\Omega$, cho tỉ số biên độ $\frac{V_{i}}{V_{iF}} = \frac{10{,}0\text{ M}\Omega}{10{,}0\text{ M}\Omega + 100\text{ k}\Omega} \approx 0{,}990$ (chỉ sụt $1{,}0\%$, ví dụ $V_{iF} = 400\text{ mV} \implies V_{i} = 396\text{ mV}$). Do đó số đo trên dao động ký chỉ khẳng định $R_{\text{in}} \gg 100\text{ k}\Omega$ (bị chặn trên bởi $10\text{ M}\Omega$ của que đo).</li>
+<li><strong>Trở ra $R_{o}$ (mục 1.5, tải $R_{4} = 560\text{ }\Omega$ khi đóng <code>J1</code>):</strong>
+  <div class="math-khoi">$$R_{o} = \frac{V_{0}\,R_{4}}{V_{0f}} - R_{4} = R_{4}\left(\frac{V_{0}}{V_{0f}} - 1\right)$$</div>
+  Trở ra vòng kín của bộ lặp lại là $R_{o,\text{kín}} = \frac{75\text{ }\Omega}{1 + 2 \times 10^{5}} \approx 0{,}375\text{ m}\Omega$, cho tỉ số $\frac{V_{0}}{V_{0f}} = 1 + \frac{0{,}375 \times 10^{-3}}{560} \approx 1{,}0000007$: biên độ không tải và có tải gần như trùng khít. Tại biên độ ra $5{,}0\text{ V}$, dòng tải qua $R_{4}$ là $\frac{5{,}0}{560} \approx 8{,}9\text{ mA} &lt; 25\text{ mA}$, chưa chạm ngưỡng hạn dòng của <code>LM741</code>.</li>
+</ul>
+<h3>4.4 Mục 2 — Bộ lặp lại thế DC (<code>Bảng A5-B3</code>)</h3>
+<p>Nối <code>I+</code>–<code>E</code> và <code>I-</code>–<code>O</code>; <code>P2</code> quét từ $0{,}00\text{ V}$ tới $+12{,}00\text{ V}$:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Đại lượng</th>
+<th style="text-align: right;">Mốc 1</th>
+<th style="text-align: right;">Mốc 2</th>
+<th style="text-align: right;">Mốc 3</th>
+<th style="text-align: right;">Mốc 4</th>
+<th style="text-align: right;">Mốc 5</th>
+<th style="text-align: right;">Mốc 6</th>
+<th style="text-align: right;">Mốc 7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$U_{\text{vào}}(E)$ (V)</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$2{,}00$</td>
+<td style="text-align: right;">$4{,}00$</td>
+<td style="text-align: right;">$6{,}00$</td>
+<td style="text-align: right;">$8{,}00$</td>
+<td style="text-align: right;">$10{,}00$</td>
+<td style="text-align: right;">$12{,}00$</td>
+</tr>
+<tr>
+<td>$U_{\text{ra}}(C)$ dự đoán (V)</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$2{,}00$</td>
+<td style="text-align: right;">$4{,}00$</td>
+<td style="text-align: right;">$6{,}00$</td>
+<td style="text-align: right;">$8{,}00$</td>
+<td style="text-align: right;">$10{,}00$</td>
+<td style="text-align: right;">$10{,}80$</td>
+</tr>
+<tr>
+<td>Độ lệch $|U_{\text{ra}} - U_{\text{vào}}|$ (V)</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$0{,}00$</td>
+<td style="text-align: right;">$1{,}20$</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Khoảng làm việc tuyến tính:</strong> Từ $0\text{ V}$ tới khoảng $+10{,}0\text{–}10{,}8\text{ V}$ (bị chặn bởi mức bão hòa dương $V_{\text{sat}}^{+} \approx +10{,}8\text{ V}$ và dải điện áp đồng pha vào $V_{ICR} \approx +9\text{–}10\text{ V}$ của <code>LM741</code> ở nguồn $\pm 12\text{ V}$).</li>
+<li><strong>Đối chiếu tải $R_{4} = 560\text{ }\Omega$ tại $U_{\text{vào}}(E) = 6{,}00\text{ V}$:</strong> Điểm giữa <code>P2</code> có $R_{Th} = 5{,}0 \parallel 5{,}0 = 2{,}50\text{ k}\Omega$; nối thẳng tải vào <code>P2</code> khiến áp sụt còn $6{,}00 \times \frac{560}{2\,500 + 560} = 1{,}10\text{ V}$ (mất $81{,}7\%$), còn qua bộ lặp lại thế <code>LM741</code> dòng tải $10{,}7\text{ mA}$ chỉ gây sụt áp $4{,}02\text{ }\mu\text{V}$ nên điện áp tải giữ nguyên $6{,}00\text{ V}$.</li>
+</ul>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên dao động ký / đồng hồ</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Để que đo <code>CH2</code> ở nấc <code>1:1</code> ($1{,}0\text{ M}\Omega$) khi đo $R_{\text{in}}$ (mục 1.4)</td>
+<td>$V_{i}$ tụt rõ xuống $0{,}909\,V_{iF}$ (mất $9{,}1\%$), tính ra $R_{\text{in}} \approx 1{,}00\text{ M}\Omega$</td>
+<td>Tổng trở $1{,}0\text{ M}\Omega$ của que đo mắc song song với <code>I+</code> chi phối hoàn toàn cầu chia áp với $R_{3} = 100\text{ k}\Omega$</td>
+</tr>
+<tr>
+<td>Quên nối <code>I-</code> với <code>O</code> ở mục 1.3, 1.4, 1.5 hoặc 2</td>
+<td>Lối ra nhảy kịch $\pm 10{,}8\text{ V}$ (xung vuông bão hòa hoặc kẹt một cực) bất chấp biên độ vào nhỏ</td>
+<td>Hở vòng hồi tiếp âm khiến <code>IC1</code> chạy ở độ lợi vòng hở $2 \times 10^{5}$ như bộ so sánh</td>
+</tr>
+<tr>
+<td>Quên tháo dây <code>I+</code>–<code>F</code> khi chuyển từ mục 1.3 sang mục 1.4 (vẫn nối <code>F</code>–<code>G</code>)</td>
+<td>$V_{i}$ bằng hệt $V_{iF}$ ($V_{iF} - V_{i} = 0$), không tính được $R_{\text{in}}$</td>
+<td>Dây <code>I+</code>–<code>F</code> nối tắt trực tiếp hai đầu điện trở mẫu $R_{3} = 100\text{ k}\Omega$</td>
+</tr>
+<tr>
+<td>Quên nối <code>G</code> với <code>L</code> ở mục 1.3 khi máy phát có tụ ghép AC (hoặc khi rút dây máy phát)</td>
+<td>Tín hiệu ra trôi lệch DC mạnh rồi kẹt dần vào một thanh bão hòa $\pm 10{,}8\text{ V}$</td>
+<td>Chân <code>I+</code> mất đường thoát DC xuống đất; dòng phân cực $I_{B+} \approx 80\text{ nA}$ nạp tụ ghép đẩy thế chân 3 vượt dải đồng pha</td>
+</tr>
+<tr>
+<td>Đặt sóng sin biên độ lớn ($4\text{ V}_{pp}$) khi đo đáp ứng tần số mục 1.3</td>
+<td>Biên độ ra sụt sớm ngay từ $\approx 40\text{ kHz}$ và sóng sin biến dạng thành tam giác</td>
+<td>Vướng giới hạn tốc độ biến thiên $f_{\max} = \frac{SR}{2\pi V_{m}} \approx 39{,}8\text{ kHz}$, không còn là đáp ứng tuyến tính $GBW$</td>
+</tr>
+<tr>
+<td>Mất một nhánh nguồn nuôi (ví dụ tuột dây <code>-12V</code>)</td>
+<td>Đáp ứng biên độ mục 1.2 không xuống được mức âm; ở mục 2 lối ra kẹt cao ở mức $\approx +1{,}5\text{–}2\text{ V}$ ngay cả khi vặn <code>P2</code> về $0\text{ V}$</td>
+<td><code>LM741</code> không kéo được điện áp ra sát thanh nguồn âm (thiếu khoảng đệm $1{,}5\text{–}2\text{ V}$ và mất dải đồng pha gần $0\text{ V}$)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 1.1:</strong> <em>"Tính giá trị $V_{\text{offset(vào)}} = V_{\text{offset(ra)}} / A_{0}$."</em><ul>
+<li><strong>Trả lời:</strong> Công thức đúng khi đầu ra vòng hở chưa bão hòa ($|V_{\text{offset(ra)}}| &lt; 10{,}8\text{ V}$). Với <code>LM741</code> ($A_{0} \approx 2 \times 10^{5}$), nếu số đo tại <code>OUT/C</code> đã kịch trần $\pm 10{,}8\text{ V}$ thì phép chia ra $54{,}0\text{ }\mu\text{V}$ chỉ là giới hạn dưới; cần chuyển sang mục 1.2 đọc trực tiếp $U_{\text{vào}}(H)$ tại $U_{\text{ra}}(C) = 0\text{ V}$ để xác định $V_{OS}$ thật (thường $1\text{–}2\text{ mV}$).</li>
+</ul>
+</li>
+<li><strong>Mục 1.2 (<code>Bảng A5-B1</code>):</strong> <em>"Xác định giá trị điện thế ra cực đại và cực tiểu của IC, tính % so với thế nguồn; xác định độ nhạy và hệ số khuếch đại hở."</em><ul>
+<li><strong>Trả lời:</strong> Với nguồn $\pm 12\text{ V}$, mức ra cực đại/cực tiểu dự đoán đạt $\pm 10{,}8\text{ V}$, chiếm $90{,}0\%$ điện áp nguồn. Độ nhạy chuyển vùng (khoảng chênh áp vi sai đưa đầu ra từ $-10{,}8\text{ V}$ lên $+10{,}8\text{ V}$) chỉ bằng $\Delta U_{\text{vào}} = 108\text{ }\mu\text{V}$. Độ dốc đoạn tuyến tính $\frac{\Delta U_{\text{ra}}}{\Delta U_{\text{vào}}}$ cho hệ số khuếch đại vòng hở $A_{0} \approx 2 \times 10^{5}$.</li>
+</ul>
+</li>
+<li><strong>Mục 1.3 (<code>Bảng A5-B2</code>):</strong> <em>"Xác định khoảng tần số làm việc của sơ đồ khuếch đại thuật toán."</em><ul>
+<li><strong>Trả lời:</strong> Với bộ lặp lại thế dùng <code>LM741</code> ($GBW = 1{,}00\text{ MHz}$), khoảng tần số làm việc tín hiệu nhỏ tính theo mức cắt $-3\text{ dB}$ ($K = 0{,}707$) kéo từ $0\text{ Hz}$ (DC) đến $BW_{f} \approx 1{,}00\text{ MHz}$ (vùng phẳng gần như tuyệt đối $K \ge 0{,}995$ tới $100\text{ kHz}$).</li>
+</ul>
+</li>
+<li><strong>Mục 1.4 &amp; 1.5:</strong> <em>"Tính $R_{\text{in}} = \frac{R_{3}V_{i}}{V_{iF} - V_{i}}$ và $R_{o} = \frac{V_{0}R_{4}}{V_{0f}} - R_{4}$."</em><ul>
+<li><strong>Trả lời:</strong> Theo tính toán mục 4.3, với bộ lặp lại thế thì $R_{\text{in,lặp}} \approx 4{,}0 \times 10^{11}\text{ }\Omega \gg 100\text{ k}\Omega$ (nên $V_{i}/V_{iF} \approx 0{,}990$ bị chi phối bởi que đo $10\text{ M}\Omega$) và $R_{o,\text{kín}} \approx 0{,}375\text{ m}\Omega \ll 560\text{ }\Omega$ (nên $V_{0f} \approx V_{0}$). Kết luận đúng: $R_{\text{in}}$ rất lớn (lớn hơn nhiều $100\text{ k}\Omega$) và $R_{o}$ rất nhỏ (nhỏ hơn nhiều $560\text{ }\Omega$).</li>
+</ul>
+</li>
+<li><strong>Mục 2 (<code>Bảng A5-B3</code>):</strong> <em>"Xác định độ lệch cực đại so với đường thẳng, khoảng làm việc tuyến tính và ưu điểm của bộ lặp lại thế trên OP-AMP so với bộ chia thế biến trở."</em><ul>
+<li><strong>Trả lời:</strong> Trong khoảng $0 \dots +10{,}8\text{ V}$, đường đặc trưng bám sát đường thẳng $U_{\text{ra}} = U_{\text{vào}}$ (sai số tĩnh cỡ vài milivôn do $V_{OS}$); phía trên $+10{,}8\text{ V}$ đầu ra bão hòa nên tại $U_{\text{vào}} = 12{,}0\text{ V}$ độ lệch cực đại đạt $1{,}20\text{ V}$. Ưu điểm quyết định so với bộ chia thế biến trở là cách ly hoàn toàn tải: khi đóng $R_{4} = 560\text{ }\Omega$ tại mức $6{,}00\text{ V}$, bộ chia thế <code>P2</code> sụt mất $81{,}7\%$ (còn $1{,}10\text{ V}$), còn bộ lặp lại thế giữ nguyên $6{,}00\text{ V}$ vì dòng tải do nguồn nuôi cấp qua tầng ra trở kháng cực thấp.</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3><p class="sang-van-dap">Mạch này dùng cho <a target="_top" href="../../index.html#b5/c1/van_dap">Câu 1-Bài 5</a>, <a target="_top" href="../../index.html#b5/c2/van_dap">Câu 2-Bài 5</a>. Đề và phần trả lời xem ở chế độ Vấn đáp.</p><h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao trên bo <code>A5-1</code> cần mắc hai điện trở $R_{1} = R_{2} = 22\text{ k}\Omega$ hai bên biến trở $P_{1} = 500\text{ }\Omega$ thay vì nối thẳng $P_{1}$ vào $\pm 12\text{ V}$?</strong><ul>
+<li>Nếu nối thẳng $P_{1}$ vào $\pm 12\text{ V}$, công suất tiêu tán trên biến trở lên tới $\frac{24^{2}}{500} = 1{,}15\text{ W}$ (dễ cháy biến trở) và một góc xoay $1^{\circ}$ đã làm điện áp nhảy gần $90\text{ mV}$, không thể bắt nổi điểm lật rộng $108\text{ }\mu\text{V}$. Cặp $22\text{ k}\Omega$ vừa hạn dòng xuống $0{,}539\text{ mA}$, vừa thu hẹp toàn thang xoay về $\pm 134{,}8\text{ mV}$ để dò chính xác $V_{OS}$.</li>
+<li><em>Từ khóa cần nói:</em> thu hẹp thang chỉnh $\pm 134{,}8\text{ mV}$, vùng tuyến tính $108\text{ }\mu\text{V}$, hạn dòng bảo vệ biến trở.</li>
+</ul>
+</li>
+<li><strong>Tại sao ở mục 1.3 và 1.5 tài liệu lại yêu cầu nối thêm chốt <code>G</code> với chốt đất <code>L</code> khi tín hiệu vào đã nối thẳng <code>F</code> với <code>I+</code>?</strong><ul>
+<li>Trên bo <code>A5-1</code>, $R_{3} = 100\text{ k}\Omega$ hàn cố định giữa <code>G</code> và <code>I+</code>. Khi nối <code>G</code>–<code>L</code>, $R_{3}$ nối từ chân <code>+</code> xuống đất, đóng vai trò đường thoát dòng phân cực tĩnh $I_{B+} \approx 80\text{ nA}$ (tránh trôi DC nếu nguồn phát ghép tụ) và không để đầu <code>G</code> lơ lửng thu nhiễu; đồng thời $100\text{ k}\Omega \gg R_{s} = 50\text{ }\Omega$ nên không làm sụt tín hiệu máy phát.</li>
+<li><em>Từ khóa cần nói:</em> đường thoát dòng phân cực $I_{B+}$, tránh hở chốt <code>G</code>, $R_{3} \gg R_{s}$.</li>
+</ul>
+</li>
+<li><strong>Trong phép đo $R_{\text{in}}$ ở mục 1.4, nếu tăng $R_{3}$ lên $10\text{ M}\Omega$ thì có đo chính xác được $R_{\text{in}} \approx 4 \times 10^{11}\text{ }\Omega$ của bộ lặp lại không?</strong><ul>
+<li>Không. Kể cả khi tăng $R_{3}$ lên $10\text{ M}\Omega$, que đo dao động ký <code>1:10</code> ($10\text{ M}\Omega$) vẫn mắc song song tại <code>I+</code>, khiến $V_{i}$ sụt một nửa ($0{,}5\,V_{iF}$) hoàn toàn do trở vào của chính que đo; chưa kể điện dung que đo ($\approx 10\text{–}15\text{ pF}$) kết hợp $R_{3} = 10\text{ M}\Omega$ tạo lọc thông thấp cắt ngay quanh $1\text{ kHz}$. Muốn đo $R_{\text{in}}$ cỡ $\text{G}\Omega$, phải chuyển que đo sang <code>OUT/C</code> (sau tầng đệm, vì $v_{\text{out}} \approx v_{i}$) thay vì chạm trực tiếp vào <code>I+</code>.</li>
+<li><em>Từ khóa cần nói:</em> tải song song của que đo $10\text{ M}\Omega$, điện dung que đo, đo gián tiếp tại <code>OUT/C</code>.</li>
+</ul>
+</li>
+<li><strong>Phân biệt nguyên nhân sụt biên độ ở tần số cao do $GBW$ và do $SR$ trong mục 1.3.</strong><ul>
+<li>Giới hạn $GBW$ ($BW_{f} = 1\text{ MHz}$) là hiệu ứng tuyến tính của tụ bù nội: không phụ thuộc biên độ, sóng sin đi qua vẫn giữ dạng sin trơn chỉ giảm biên độ và trễ pha. Ngược lại, giới hạn $SR = 0{,}50\text{ V}/\mu\text{s}$ là hiệu ứng phi tuyến do bão hòa dòng tầng đầu: tỉ lệ nghịch biên độ đỉnh ($f_{\max} = \frac{SR}{2\pi V_{m}}$) và biến sóng sin thành sóng tam giác.</li>
+<li><em>Từ khóa cần nói:</em> tuyến tính vs phi tuyến, phụ thuộc biên độ $V_{m}$, sóng sin giữ dạng vs méo tam giác.</li>
+</ul>
+</li>
+<li><strong>Làm thế nào để triệt điện áp offset $V_{OS}$ trên chính con IC <code>LM741</code> mà không cần cộng áp ngoài vào chân <code>+</code>?</strong><ul>
+<li><code>LM741</code> có hai chân chuyên dụng là chân 1 (<code>OFFSET N1</code>) và chân 5 (<code>OFFSET N2</code>) nối vào cực emitter cặp gương dòng tầng đầu. Mắc hai đầu cố định của biến trở $10\text{ k}\Omega$ vào chân 1 và chân 5, nối con chạy về nguồn âm <code>-12V</code> (chân 4), nối đất đầu vào rồi chỉnh cho đầu ra về đúng $0{,}000\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> chân 1 và chân 5, biến trở $10\text{ k}\Omega$, con chạy nối về <code>-12V</code> (chân 4).</li>
+</ul>
+</li>
+<li><strong>Vì sao ở mục 2 (bộ lặp lại thế) với nguồn $\pm 12\text{ V}$, đặc tuyến $U_{\text{ra}}(C)$ bị bẻ ngang ở khoảng $+10{,}8\text{ V}$ chứ không đạt tới $+12\text{ V}$?</strong><ul>
+<li>Có hai giới hạn đồng thời ở <code>LM741</code>: thứ nhất là sụt áp $V_{BE} + V_{CE,\text{sat}} \approx 1{,}2\text{ V}$ trên tầng đẩy kéo đầu ra khóa mức trần tại $V_{\text{sat}}^{+} \approx +10{,}8\text{ V}$; thứ hai là dải điện áp đồng pha đầu vào $V_{ICR}$ của tầng vi sai cũng phải cách thanh nguồn $+12\text{ V}$ khoảng $2\text{ V}$ (điển hình) mới giữ được chế độ tuyến tính.</li>
+<li><em>Từ khóa cần nói:</em> sụt áp tầng đẩy kéo, mức bão hòa $V_{\text{sat}}^{+}$, dải đồng pha đầu vào $V_{ICR}$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Bước dư trong mục 1.1 của tài liệu gốc:</strong> Tài liệu ghi thêm dòng <em>"Đặt máy phát tín hiệu ở chế độ: phát sóng dạng vuông, tần số phát 1 kHz, biên độ ra 4 V"</em> ngay trong mục 1.1, nhưng bước đo offset tĩnh nối cả <code>I+</code>, <code>I-</code> xuống đất (<code>K</code>, <code>L</code>) và không đưa máy phát vào mạch. Chỉ sử dụng cài đặt máy phát này khi chuyển sang các bước đo xoay chiều ở mục 1.3–1.5.</li>
+<li><strong>Bão hòa vòng hở khi áp dụng công thức mục 1.1:</strong> Công thức $V_{\text{offset(vào)}} = V_{\text{offset(ra)}}/A_{0}$ chỉ đúng khi lối ra chưa bão hòa ($|V_{\text{offset(ra)}}| &lt; 10{,}8\text{ V}$). Nếu đầu ra đã chạm $\pm 10{,}8\text{ V}$, cần xác định $V_{OS}$ bằng mục 1.2 (vặn <code>P1</code> tìm điểm $U_{\text{ra}} = 0\text{ V}$).</li>
+<li><strong>Biên độ tín hiệu ở mục 1.3 và cực tính biến trở <code>P2</code> ở mục 2:</strong> Tài liệu không nêu biên độ sóng vào của <code>Bảng A5-B2</code>; cần chọn sóng sin biên độ nhỏ ($\approx 100\text{ mV}_{pp}$) để đo đúng $GBW$ mà không dính méo Slew Rate. Trên mặt bo <code>A5-1</code>, biến trở <code>P2</code> ($10\text{ k}\Omega$) nối giữa <code>+12V</code> và <code>GND</code> nên chốt <code>E</code> chỉ quét điện áp đơn cực dương $0 \dots +12\text{ V}$. <em>(Tài liệu in nhầm chính tả "từ giá trị thấp đến ca" ở mục 2, hiểu là "từ giá trị thấp đến cao"; tên linh kiện trong chữ là <code>uA-741</code> / <code>IC-741</code>, trên bo in <code>LM741</code> — tương đương chân và đặc tính).</em></li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 5</h2><ul><li><strong class="hien-mach">A5-1 · Đặc trưng cơ bản và bộ lặp lại điện thế dùng KĐTT</strong></li><li><a href="A5-2.html" class="wiki" data-id="bai/5/A5-2_ly_thuyet">A5-2 · Bộ khuếch đại không đảo và khuếch đại đảo dùng KĐTT</a></li><li><a href="A5-3.html" class="wiki" data-id="bai/5/A5-3_ly_thuyet">A5-3 · Bộ lấy tổng đại số và bộ khuếch đại hiệu</a></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

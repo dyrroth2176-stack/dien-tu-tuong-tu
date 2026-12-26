@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A7-4 · Lab · Mạch dao động RC dịch pha zero (Cầu Wien)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="7/A7-4"><h1>A7-4 · Lab · Mạch dao động RC dịch pha zero (Cầu Wien)</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#7/A7-4">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-107 · mảng <code>A7-4</code> · Câu đề cương: Câu 2-Bài 7</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A7-4_ly_thuyet.html" class="wiki" data-id="bai/7/A7-4_ly_thuyet">Lý thuyết A7-4</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A7-4_bo.png" target="_blank"><img src="hinh/A7-4_bo.png" alt="Mảng mạch A7-4 trên bo thực nghiệm"></a><figcaption>Mảng mạch A7-4 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC $+12\text{ V}$, máy phát tín hiệu sin ($1\text{ kHz}$, $100\text{ mV}_{pp}$), đồng hồ vạn năng số, dao động ký hai kênh (que <code>1:10</code>), dây nối.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây. Kiểm tra đúng cực $+12\text{ V}$ và <code>GND</code> trước khi nối mảng <code>A7-4</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hai jumper <code>J1</code>, <code>J2</code> đều mở.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Kẹp đất nguồn, máy phát và dao động ký nối chung chốt <code>GND</code> của mảng <code>A7-4</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đặt <code>CH1</code>, <code>CH2</code> ở chế độ ghép <code>AC</code>, tắt nút đảo pha kênh; gạt que đo và cài đặt trên máy đồng bộ (<code>10X</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát (cho bước kiểm khuếch đại): sóng sin $f = 1\text{ kHz}$, $100\text{ mV}_{pp}$ đọc trên <code>CH1</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đặt biến trở <code>P1</code> ở khoảng vị trí giữa; đặt biến trở <code>P2</code> về cực tiểu (<code>MIN</code>).</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Kiểm tra bộ khuếch đại hai tầng và chế độ một chiều (mục 4 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ <code>J1</code>, <code>J2</code> mở; nối máy phát ($1\text{ kHz}$, $100\text{ mV}_{pp}$, ghép qua tụ ngoài nếu máy phát có nội trở DC nối đất) vào <code>IN / A</code> và <code>CH1</code>, bật nguồn $+12\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Chạm <code>CH2</code> (<code>AC</code>) vào collector <code>T1</code>, chỉnh <code>P1</code> thu sóng sin khuếch đại không méo: phải thấy sóng ở collector <code>T1</code> <strong>ngược pha $180^{\circ}$</strong> với <code>CH1</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Chuyển <code>CH2</code> sang <code>OUT</code> (collector <code>T2</code> qua $C_{6}$): phải thấy sóng ra <strong>cùng pha $0^{\circ}$</strong> với <code>CH1</code>. Sau đó <strong>ngắt hoàn toàn máy phát khỏi <code>IN / A</code></strong>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn, cắm jumper <code>J1</code> (mở <code>J2</code>, hở <code>IN / A</code>), bật nguồn; dùng đồng hồ số thang DC đo sụt áp trên $R_{3}$ (<code>4K7</code>) và $R_{7}$ (<code>4K7</code>), tính $I_{C1} = V_{R3}/4{,}7\text{ k}\Omega$ và $I_{C2} = V_{R7}/4{,}7\text{ k}\Omega$ (tham chiếu <code>P1 = P2 = 500 Ω</code>: $V_{R3} \approx 3{,}34\text{ V}$, $V_{R7} \approx 1{,}73\text{ V}$); ghi vào Bảng 1.</li>
+</ul>
+<h3>2.2 Khảo sát dao động cầu Wien — <code>Bảng A7-B1</code> (mục 4 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ <code>J1</code> đóng, <code>J2</code> mở, hở <code>IN / A</code>; nối <code>CH1</code> (<code>AC</code>, $1\text{ ms/div}$) vào <code>OUT</code> và <code>GND</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Xoay <code>P1</code> để sóng sin ra tại <code>OUT</code> tròn đều, không bị xén phẳng thành dạng xung.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đặt <code>P2</code> lần lượt tại $3$ vị trí: <strong><code>MIN</code></strong>, <strong>giữa</strong>, và <strong><code>MAX</code></strong>; ở mỗi vị trí, chỉnh nhẹ <code>P1</code> nếu cần để giữ sin sạch, đo chu kỳ $T$ và tính $F = 1/T$; ghi vào 3 hàng đầu của Bảng 2 (<code>Bảng A7-B1</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; giữ <code>J1</code> đóng và cắm thêm <code>J2</code> ($C_{1} = 0{,}1\ \mu\text{F}$ song song $C_{2}$), bật nguồn; đặt thang ngang $2\text{ ms/div}$ và chỉnh <code>P1</code> cho sóng sin sạch.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Lặp lại phép đo tại 3 vị trí <code>P2</code> (<code>MIN</code>, giữa, <code>MAX</code>), đo chu kỳ $T$ và tính $F = 1/T$ ghi vào 3 hàng cuối của Bảng 2.</li>
+</ul>
+<p><img alt="Đáp ứng cầu Wien và dạng sóng A7-4" src="hinh/A7-4_dac_tuyen.svg" /></p>
+<p><em>Đáp ứng cầu Wien và dạng sóng dự đoán tại <code>OUT</code> trên mảng <code>A7-4</code>: (a) biên độ $\lvert\beta\rvert$ và pha cầu tại <code>P2</code> giữa (<code>J1</code> và <code>J1+J2</code>); (b) sóng sin chuẩn khi chỉnh <code>P1</code> vừa ngưỡng so với xén thành xung khi giảm <code>P1</code> quá nhỏ.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị tính toán lấy từ Lý thuyết mục 4 ($V_{CC} = 12{,}0\text{ V}$, $C_{5} = 0{,}22\ \mu\text{F}$, $R_{9} = 2{,}7\text{ k}\Omega$, $R_{2} = 8{,}2\text{ k}\Omega$, $P_{2} = 0\text{–}1{,}0\text{ k}\Omega$, $C_{2} = 33\text{ nF}$, $C_{1} = 0{,}1\ \mu\text{F}$).</p>
+<p><strong>Bảng 1 — Chế độ một chiều khi đóng <code>J1</code> (tham chiếu <code>P1 = P2 = 500 Ω</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Transistor</th>
+<th style="text-align: right;">$V_{R}$ lý tưởng (V)</th>
+<th>Số đo $V_{R}$ (V)</th>
+<th style="text-align: right;">$I_{C}$ lý tưởng (mA)</th>
+<th>Số đo $I_{C}$ (mA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code> ($R_{3} = 4{,}7\text{ k}\Omega$)</td>
+<td style="text-align: right;">3,34</td>
+<td></td>
+<td style="text-align: right;">0,710</td>
+<td></td>
+</tr>
+<tr>
+<td><code>T2</code> ($R_{7} = 4{,}7\text{ k}\Omega$)</td>
+<td style="text-align: right;">1,73</td>
+<td></td>
+<td style="text-align: right;">0,369</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2 — Chu kỳ và tần số dao động (<code>Bảng A7-B1</code>, công thức cầu Wien lý tưởng)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Cấu hình (<code>Bảng A7-B1</code>)</th>
+<th style="text-align: right;">$T_{0}$ lý tưởng (ms)</th>
+<th>Số đo (ms)</th>
+<th style="text-align: right;">$f$ tính toán (Hz)</th>
+<th>Số đo (Hz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nối <code>J1</code>, <code>P2 min</code></td>
+<td style="text-align: right;">2,52</td>
+<td></td>
+<td style="text-align: right;">397</td>
+<td></td>
+</tr>
+<tr>
+<td>Nối <code>J1</code>, <code>P2 giữa</code></td>
+<td style="text-align: right;">2,59</td>
+<td></td>
+<td style="text-align: right;">385</td>
+<td></td>
+</tr>
+<tr>
+<td>Nối <code>J1</code>, <code>P2 max</code></td>
+<td style="text-align: right;">2,67</td>
+<td></td>
+<td style="text-align: right;">375</td>
+<td></td>
+</tr>
+<tr>
+<td>Nối <code>J1, J2</code>, <code>P2 min</code></td>
+<td style="text-align: right;">5,06</td>
+<td></td>
+<td style="text-align: right;">198</td>
+<td></td>
+</tr>
+<tr>
+<td>Nối <code>J1, J2</code>, <code>P2 giữa</code></td>
+<td style="text-align: right;">5,21</td>
+<td></td>
+<td style="text-align: right;">192</td>
+<td></td>
+</tr>
+<tr>
+<td>Nối <code>J1, J2</code>, <code>P2 max</code></td>
+<td style="text-align: right;">5,36</td>
+<td></td>
+<td style="text-align: right;">187</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Công thức <code>Bảng A7-B1</code> bỏ qua tải của <code>T1</code> và trở collector <code>R7</code>; trên bo thực, số đo tần số thường thấp hơn cột tính toán khoảng $25\text{–}30\%$ ($273\text{–}280\text{ Hz}$ với <code>J1</code>, $136\text{–}141\text{ Hz}$ với <code>J1+J2</code>).</p>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn ($8 \times 10$ ô, vạch giữa là $0\text{ V}$ AC)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiểm khuếch đại <code>IN / A</code> ($1\text{ kHz}$)</td>
+<td><code>CH1</code>, <code>AC</code></td>
+<td>$50\text{ mV/div}$, $0{,}2\text{ ms/div}$</td>
+<td>$100\text{ mV}_{pp}$ chiếm $2{,}00$ ô dọc ($\pm 1{,}00$ ô); $1$ chu kỳ $1{,}00\text{ ms}$ chiếm $5{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Sóng ra <code>OUT</code> (biên độ)</td>
+<td><code>CH1</code>/<code>CH2</code>, <code>AC</code></td>
+<td>$2\text{ V/div}$</td>
+<td>Với $V_{pp} = 6{,}4\text{ V}$ ($\pm 3{,}2\text{ V}$) chiếm $3{,}20$ ô dọc ($\pm 1{,}60$ ô)</td>
+</tr>
+<tr>
+<td>Tự kích nối <code>J1</code> ($385\text{ Hz}$)</td>
+<td><code>CH1</code>, <code>AC</code></td>
+<td>$1\text{ ms/div}$ (hoặc $0{,}5\text{ ms/div}$)</td>
+<td>$1$ chu kỳ $2{,}52\text{–}2{,}67\text{ ms}$ chiếm $2{,}52\text{–}2{,}67$ ô ngang (mốc giữa $2{,}59$ ô ở $1\text{ ms/div}$; $5{,}19$ ô ở $0{,}5\text{ ms/div}$)</td>
+</tr>
+<tr>
+<td>Tự kích nối <code>J1+J2</code> ($192\text{ Hz}$)</td>
+<td><code>CH1</code>, <code>AC</code></td>
+<td>$2\text{ ms/div}$ (hoặc $1\text{ ms/div}$)</td>
+<td>$1$ chu kỳ $5{,}06\text{–}5{,}36\text{ ms}$ chiếm $2{,}53\text{–}2{,}68$ ô ngang ở $2\text{ ms/div}$ (mốc giữa $2{,}61$ ô; $5{,}21$ ô ở $1\text{ ms/div}$)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đo $V_{R3}$ và $V_{R7}$ ở mục 2.1 bằng đồng hồ vạn năng số thang DC $20\text{ V}$.</p>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đóng <code>J1</code> nhưng <code>OUT</code> không tự kích hoặc luôn theo tần số $1\text{ kHz}$</td>
+<td>Quên ngắt dây máy phát khỏi <code>IN / A</code> → rút hoàn toàn dây máy phát trước khi đóng <code>J1</code></td>
+</tr>
+<tr>
+<td>Mở <code>J1</code>, đưa sin vào <code>IN / A</code> nhưng <code>T1</code> mất khuếch đại</td>
+<td>Máy phát nội trở DC $50\ \Omega$ kéo base <code>T1</code> về $0\text{ V}$ → ghép qua tụ ngoài hoặc dùng ngõ ra ghép AC</td>
+</tr>
+<tr>
+<td>Sóng sin phình lớn rồi xén phẳng thành gần như xung vuông</td>
+<td><code>P1</code> vặn quá nhỏ (độ lợi vòng $\lvert\beta A_{0}\rvert \gg 1$) → xoay tăng dần <code>P1</code> về phía <code>MAX</code></td>
+</tr>
+<tr>
+<td>Đóng <code>J2</code> thì mạch tắt dao động khi <code>P1</code> ở <code>MAX</code></td>
+<td>Độ lợi ở <code>P1 = 1 kΩ</code> sát ngưỡng $1{,}93$ → xoay giảm nhẹ <code>P1</code> để tăng độ lợi</td>
+</tr>
+<tr>
+<td>Không có sóng ra ở bước đóng <code>J1</code> dù thử khuếch đại bình thường</td>
+<td>Chân jumper <code>J1</code> lỏng hoặc hở tiếp xúc → cắm chặt <code>J1</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt $C_{4}$, $C_{3}$ hoặc hỏng <code>T1</code>, <code>T2</code>): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 2-Bài 7 — mạch dao động RC cầu Wien.</strong> Cấp $+12\text{ V}$ và <code>GND</code> cho <code>A7-4</code>, mở <code>J1</code>, <code>J2</code>. Nếu cán bộ yêu cầu kiểm khuếch đại vòng hở, cấp sin $1\text{ kHz}$, $100\text{ mV}_{pp}$ vào <code>IN / A</code>, chỉ rõ collector <code>T1</code> ngược pha $180^{\circ}$ và <code>OUT</code> cùng pha $0^{\circ}$ với lối vào, rồi <strong>ngắt máy phát</strong>. Tắt nguồn, đóng <code>J1</code>, bật nguồn; đo nhanh $V_{R3}, V_{R7}$ kiểm tra phân cực, rồi nối <code>OUT</code> vào <code>CH1</code> (<code>AC</code>, $1\text{ ms/div}$), chỉnh <code>P1</code> thu sóng sin sạch. Vặn <code>P2</code> từ <code>MIN</code> qua giữa đến <code>MAX</code> chỉ cho cán bộ tần số giảm dần ($397 \to 375\text{ Hz}$ lý thuyết; $\sim 273\text{–}280\text{ Hz}$ trên bo), rồi tắt nguồn đóng thêm <code>J2</code> để chỉ tần số giảm tiếp gần một nửa ($198 \to 187\text{ Hz}$ lý thuyết). Khi được hỏi hai đặc điểm phát xung, xoay <code>P1</code> về <code>MIN</code> để chỉ độ lợi vượt xa ngưỡng ($A \gg 1/\beta_{\max}$) và phản hồi dương mạnh gây xén hai đầu.</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Khi mở <code>J1</code> và để hở <code>IN / A</code>, <code>T1</code> mất trở kéo đất <code>R2 + P2</code> nên bão hòa DC ($V_{R3} \approx 7{,}5\text{ V}$); đo kiểm điểm làm việc bình thường của <code>T1</code> thực hiện khi đóng <code>J1</code> (đã ngắt máy phát).</li>
+<li>Bắt buộc rút dây máy phát khỏi <code>IN / A</code> trước khi đóng <code>J1</code> để đo chế độ tự kích.</li>
+<li><code>Bảng A7-B1</code> dùng công thức cầu Wien không tải; trên bo thực tế tần số quan sát thường thấp hơn bảng tính toán khoảng $25\text{–}30\%$ (Lý thuyết mục 8).</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

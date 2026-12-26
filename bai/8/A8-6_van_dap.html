@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A8-6 · Máy phát hàm dùng KĐTT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A8-6</div><h1>A8-6 · Máy phát hàm dùng KĐTT</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b8/A8-6/ly_thuyet">A8-6 · Máy phát hàm dùng KĐTT</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-8-4">Câu 4-Bài 8</h4>
+<blockquote>
+<p><strong>Câu 4-Bài 8:</strong><br>
+a) Phần thực hành: Khảo sát máy phát xung tổng hợp (máy phát tạo hàm) trong sơ đồ A8-6.<br>
+b) Giải thích nguyên lý hoạt động của mạch và nêu tác dụng của các linh kiện trong mạch?<br>
+c) Câu hỏi tùy chọn của cán bộ coi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp nguồn đối xứng <code>+12V</code>, <code>-12V</code>, <code>GND</code> cho mảng <code>A8-6</code>; nối <code>CH1</code> vào <code>01</code> (sóng vuông) và <code>CH2</code> vào <code>02</code> (sóng tam giác) ở chế độ <code>DC</code>.</li>
+<li>Đặt <code>P1 (AMP)</code> và <code>P2 (FREQ)</code> ở giữa để quan sát cặp sóng đối xứng ($f \approx 120{,}6\text{ Hz}$, $|V_{01}| \approx 8{,}96\text{ V}$, $V_{m}(02) \approx 4{,}07\text{ V}$).</li>
+<li>Lần lượt chỉnh <code>P1</code> qua <code>min / giữa / max</code> (giữ <code>P2</code> ở giữa) và chỉnh <code>P2</code> qua <code>min / giữa / max</code> (giữ <code>P1</code> ở giữa) để đo biên độ đỉnh–đỉnh và tần số hoàn thành <code>Bảng A8-B3</code>.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý hoạt động:</em> <code>IC1</code> (Trigger Schmitt đảo) tạo tín hiệu chuyển trạng thái hai mức có ngưỡng lật $\pm \alpha_{\text{eff}}V_{\text{sat}}$ điều chỉnh bởi <code>P1</code>; <code>IC2</code> khuếch đại đảo với độ lợi $-2{,}20$ xuất sóng vuông <code>01</code> ổn định pha cho vòng kín; <code>IC3</code> tích phân sóng vuông <code>01</code> qua hằng số $(R_{6}+P_{2})C_{1}$ thành sóng tam giác <code>02</code> đưa về chân <code>2</code> của <code>IC1</code>. Mỗi lần <code>02</code> chạm ngưỡng $\pm V_{m}(02)$, <code>IC1</code> và <code>IC2</code> đảo dấu đồng thời, lặp lại chu kỳ liên tục.</li>
+<li><em>Tác dụng các linh kiện:</em> <code>IC1</code>, <code>IC2</code>, <code>IC3</code> (<code>LM741</code>) làm Trigger Schmitt, khuếch đại đảo và bộ tích phân; <code>R1, P1 (AMP), R2</code> điều chỉnh đồng thời biên độ sóng tam giác và xung vuông; <code>R3, R5</code> đặt độ lợi $-2{,}20$ cho <code>IC2</code>; <code>P2 (FREQ), R6, C1</code> đặt hằng số thời gian tích phân chỉnh tần số phát (<code>R6</code> bảo vệ tránh nối tắt <code>01</code> vào đất ảo <code>IC3</code>); <code>R4, R7</code> cân bằng dòng thiên áp cho <code>IC2</code> và <code>IC3</code>.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao trong vùng tuyến tính khi chỉnh chiết áp <code>AMP</code> (<code>P1</code>), biên độ cả sóng vuông và tam giác thay đổi nhưng tần số hầu như không đổi — còn vặn lên sát cực đại lại làm sụt tần số?</strong><ul>
+<li>Trong vùng tuyến tính ($\alpha_{\text{eff}} \le 0{,}4545$), cả biên độ tam giác $V_{m}(02)$ lẫn biên độ vuông $|V_{01}| = 2{,}20\,V_{m}(02)$ cùng tăng giảm theo một tỷ lệ chung, nên thời gian quét từ $-V_{m}$ lên $+V_{m}$ rút gọn mất $\alpha_{\text{eff}}$ ($f = 0{,}550/(RC_{1})$ không đổi). Khi <code>P1</code> vượt $x &gt; 0{,}649$, <code>IC2</code> bị cắt đỉnh bão hòa ở $\pm 11{,}0\text{ V}$ nên tốc độ tích phân dừng tăng trong khi $V_{m}(02)$ tiếp tục tăng lên $8{,}05\text{ V}$, khiến tần số giảm mạnh xuống $74{,}9\text{ Hz}$.</li>
+<li><em>Từ khóa cần nói:</em> triệt tiêu tỷ lệ biên độ trong vùng tuyến tính, <code>IC2</code> bão hòa tại $\alpha_{\text{eff}} &gt; 0{,}4545$, <code>01</code> ghim $\pm 11\text{ V}$ nên tần số tụt.</li>
+</ul>
+</li>
+<li><strong>Tại sao mạch phải lắp thêm tầng khuếch đại đảo <code>IC2</code> giữa <code>IC1</code> và <code>IC3</code> chứ không nối thẳng con chạy <code>P1</code> vào bộ tích phân <code>IC3</code>?</strong><ul>
+<li>Thứ nhất, <code>IC1</code> là Trigger Schmitt đảo và <code>IC3</code> là bộ tích phân đảo — nếu nối thẳng hai tầng thì tổng đảo dấu là chẵn ($+1$), tạo hồi tiếp dương ở DC thay vì hồi tiếp âm tự kích dao động nên mạch bị kẹt cứng; phải có <code>IC2</code> đảo pha một lần nữa để vòng kín có 3 lần đảo dấu (lẻ). Thứ hai, <code>IC2</code> cách ly tải tích phân <code>R6+P2</code> khỏi cầu chia áp <code>P1</code> và giữ dạng sóng vuông tại <code>01</code> có trở kháng ra thấp.</li>
+<li><em>Từ khóa cần nói:</em> tổng 3 lần đảo dấu khép vòng hồi tiếp âm đúng pha, tách cầu <code>P1</code> khỏi trở tích phân, xuất sóng vuông <code>01</code>.</li>
+</ul>
+</li>
+<li><strong>Ở chân <code>3</code> (<code>+</code>) của <code>IC2</code> và <code>IC3</code>, điện trở <code>R4 = 10 kΩ</code> và <code>R7 = 10 kΩ</code> có bắt buộc phải có để mạch dao động không? Nếu nối thẳng chân <code>3</code> xuống đất thì sao?</strong><ul>
+<li>Nối thẳng chân <code>3</code> của <code>IC2</code>, <code>IC3</code> xuống <code>GND</code> mạch vẫn dao động được vì tín hiệu xoay chiều vẫn qua đất chuẩn $0\text{ V}$. Tuy nhiên <code>R4</code> và <code>R7</code> giữ nhiệm vụ cân bằng trở kháng hai ngõ vào cho <code>LM741</code> nhằm triệt tiêu điện áp lệch (offset) sinh ra bởi dòng thiên áp ngõ vào, giúp sóng vuông <code>01</code> và tam giác <code>02</code> đối xứng đẹp quanh $0\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> bù dòng thiên áp ngõ vào (<code>input bias current</code>), giảm trôi offset DC quanh $0\text{ V}$.</li>
+</ul>
+</li>
+<li><strong>Trong biểu thức $\alpha_{\text{eff}}$, vì sao không thể lấy trực tiếp $(R_{2} + xP_{1})/(R_{1}+P_{1}+R_{2})$ mà phải ghép thêm song song $R_{3} = 10\text{ k}\Omega$?</strong><ul>
+<li>Vì chân <code>2</code> (<code>−</code>) của <code>IC2</code> đang ở trạng thái <strong>đất ảo</strong> ($v_{-} = 0\text{ V}$) nhờ hồi tiếp âm <code>R5</code>. Do đó đầu phải của $R_{3} = 10\text{ k}\Omega$ thực chất đang ghim về $0\text{ V}$, khiến $R_{3}$ mắc song song trực tiếp với đoạn trở dưới $(R_{2} + xP_{1})$ của cầu chia áp <code>P1</code>.</li>
+<li><em>Từ khóa cần nói:</em> đất ảo ở chân <code>2</code> <code>IC2</code>, $R_{3} = 10\text{ k}\Omega$ mắc song song xuống đất ảo.</li>
+</ul>
+</li>
+<li><strong>Muốn mở rộng máy phát hàm <code>A8-6</code> tạo thêm sóng sin (tổng hợp đủ vuông – tam giác – sin) thì cần thêm khâu gì sau chốt <code>02</code>?</strong><ul>
+<li>Đưa sóng tam giác <code>02</code> qua một mạch <strong>uốn cong phi tuyến diode – điện trở</strong> (hoặc tầng vi sai dùng cặp BJT bão hòa mềm $\tanh$) để làm tròn hai đỉnh nhọn của tam giác thành đường sin độ méo hài thấp ($\text{THD} \sim 1\text{–}2\%$), vì lọc thông thấp bậc một sẽ làm biến thiên mạnh biên độ mỗi khi vặn nút <code>FREQ</code>.</li>
+<li><em>Từ khóa cần nói:</em> mạch tạo dạng sóng phi tuyến diode–trở hoặc cặp vi sai $\tanh$ làm tròn đỉnh tam giác, giữ biên độ ổn định khi quét tần số.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

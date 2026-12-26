@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A9-4 · Lab · Mạch điều khiển đồng bộ Thyristor theo góc pha</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="9/A9-4"><h1>A9-4 · Lab · Mạch điều khiển đồng bộ Thyristor theo góc pha</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#9/A9-4">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-109 · mảng <code>A9-4</code> (phối hợp <code>A9-1</code>, <code>A9-3</code>, <code>A9-5</code>) · Câu đề cương: Câu 2-Bài 9</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A9-4_ly_thuyet.html" class="wiki" data-id="bai/9/A9-4_ly_thuyet">Lý thuyết A9-4</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A9-4_bo.png" target="_blank"><img src="hinh/A9-4_bo.png" alt="Mảng mạch A9-4 trên bo thực nghiệm"></a><figcaption>Mảng mạch A9-4 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC $+12\text{ V}$ và $\pm 12\text{ V}$, nguồn xoay chiều cách ly $\sim 9\text{ V} - 0\text{ V}$ ($50\text{ Hz}$), máy phát xung vuông ($1\text{ kHz}$), dao động ký hai kênh, dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Tắt nguồn trước khi đổi dây.</strong></li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>An toàn nguồn xoay chiều <code>VAC1–VAC2</code> ($\sim 9\text{ V}$):</strong> tách bạch dây xoay chiều <code>~9V – ~0V</code> nối <code>VAC1–VAC2</code> (<code>A9-1</code>) và vòng tải <code>L1–L2–A–K</code> với các đường nguồn DC <code>±12V</code>. <strong>KHÔNG</strong> chập đất que đo sang phía AC khác cuộn cách ly hoặc nguồn lưới không cách ly; chỉ kẹp chung <code>VAC2</code> với <code>GND</code> khi nguồn $\sim 9\text{ V}$ lấy từ cuộn thứ cấp cách ly của thiết bị chính.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>An toàn tải đèn <code>LAMP</code> (<code>A9-3</code>):</strong> <strong>KHÔNG</strong> chạm tay trực tiếp vào bóng đèn sợi đốt <code>LAMP</code> khi đèn đang sáng hoặc mới tắt để tránh bỏng.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đặt biến trở <code>P1</code> ($10\text{ k}\Omega$) trên <code>A9-4</code> về gần <code>MIN</code> (nằm trong $1/3$ đầu dải chỉnh); đóng jumper <code>J1</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> ghép <code>DC</code>; khi chưa có tín hiệu, đặt vệt hai kênh trùng vạch giữa màn ($0\text{ V}$); hệ số que đo khớp máy ($1{:}1$ hoặc $1{:}10$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát (tạm tắt ngõ ra): xung vuông đơn cực $0 \dots +5{,}00\text{ V}$, tần số $f = 1{,}00\text{ kHz}$ ($T = 1{,}00\text{ ms}$).</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Đấu dây hệ thống <code>A9-1</code> + <code>A9-4</code> + <code>A9-5</code> + <code>A9-3</code> (mục 4 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Khối điều khiển DC:</strong> cấp <code>+12V</code>, <code>GND</code> cho <code>A9-1</code>; cấp <code>+12V</code>, <code>-12V</code>, <code>GND</code> cho <code>A9-4</code> (nối chung <code>GND</code>); nối <code>OUT1</code> (<code>A9-1</code>) với <code>IN2</code> (<code>A9-4</code>); kiểm tra <code>J1</code> đã đóng.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Tín hiệu đồng bộ và xung băm:</strong> nối nguồn xoay chiều cách ly <code>~9V – ~0V</code> ($50\text{ Hz}$) vào <code>VAC1</code> (<code>~9V</code>) và <code>VAC2</code> (<code>~0V</code>) trên <code>A9-1</code>; nối máy phát ($1\text{ kHz}$, $0 \dots +5\text{ V}$) vào chốt <code>CLTR</code> (<code>CTRL</code>) và <code>GND</code> của <code>A9-4</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Mạch lực <code>A9-5</code> và đèn tải <code>A9-3</code>:</strong> nối <code>H</code> (<code>A9-4</code>) $\to$ <code>G</code> (<code>THYRYSTOR</code>, <code>A9-5</code>) và <code>I</code> (<code>A9-4</code>) $\to$ <code>K</code> (<code>A9-5</code>); nối <code>K</code> (<code>A9-5</code>) về <code>VAC2</code> (<code>~0V</code>); nối <code>A</code> (<code>A9-5</code>) $\to$ <code>L2</code> (<code>A9-3</code>), nối <code>L1</code> (<code>A9-3</code>) về <code>VAC1</code> (<code>~9V</code>).</li>
+</ul>
+<h3>2.2 Kiểm tra $7$ điểm đo và chỉnh góc mở theo <code>P1</code></h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối <code>CH1</code> vào <code>VAC1</code> (<code>IN1</code>, kẹp đất tại <code>VAC2</code>/<code>GND</code>, ghép <code>DC</code>, $5\text{ V/div}$) để làm chuẩn đồng bộ $50\text{ Hz}$, trigger theo sườn lên <code>CH1</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Bật nguồn chính và máy phát $1\text{ kHz}$; vặn <code>P1</code> trong $1/3$ đầu hành trình sao cho đèn <code>LAMP</code> sáng vừa và LED <code>D4</code> nhấp nháy.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Dùng <code>CH2</code> (ghép <code>DC</code>) đo lần lượt <code>A</code> (<code>IN2</code>), <code>B</code> (chốt tròn không nhãn nút <code>T1/T2/C1</code>), <code>C</code> (chân $7$ <code>LM311</code> / đầu trái <code>J1</code>), <code>CTRL</code> (<code>CLTR</code>), <code>D</code> (collector <code>T4</code>, mặt bo in nhãn <code>C</code>) và <code>E</code> (chốt <code>A</code> của <code>SCR</code>): đối chiếu cực tính, biên độ với Bảng 1 và vẽ giản đồ $7$ kênh cùng pha.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Xoay <code>P1</code> từ <code>MIN</code> qua các mốc $\alpha = 30^{\circ}, 60^{\circ}, 90^{\circ}, 120^{\circ}, 150^{\circ}$ (giữ <code>CH1</code> ở <code>IN1</code> hoặc <code>B</code>, <code>CH2</code> ở <code>C</code> rồi <code>E</code>): phải thấy $V_{\text{chuẩn}}$ tăng từ $0{,}582\text{ V}$ lên $3{,}09\text{ V}$, cửa sổ <code>VC</code> co hẹp từ $8{,}33\text{ ms}$ xuống $1{,}67\text{ ms}$, phần sin cắt trên <code>E</code> tăng dần và đèn tối dần (tắt hẳn khi $V_{\text{chuẩn}} &gt; 3{,}58\text{ V}$). Ghi Bảng 2.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Vặn <code>P1</code> về <code>MIN</code>, tắt nguồn chính và máy phát trước khi tháo dây.</li>
+</ul>
+<p><img alt="Giản đồ xung 7 điểm đo của hệ thống A9-4" src="hinh/A9-4_dang_song.svg" /></p>
+<p><em>Giản đồ xung tính toán đồng thời tại $7$ điểm đo (<code>IN1</code>, <code>A</code>, <code>B</code>, <code>C</code>, <code>CTRL</code>, <code>D</code>, <code>E</code>) ở $\alpha \approx 60^{\circ}$ và hiệu ứng dịch góc cắt khi chỉnh <code>P1</code>.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 ($V_{\text{rms}} = 9{,}0\text{ V}$, $V_{\text{LED}} = 1{,}90\text{ V}$, $I_{C1} = 82{,}9\ \mu\text{A}$, $S = 0{,}377\text{ V/ms}$, $V_{\text{on,SCR}} = 1{,}00\text{ V}$).</p>
+<p><strong>Bảng 1 — Điện áp đặc trưng tại $7$ điểm đo (<code>J1</code> đóng, $V_{\text{chuẩn}} \approx 1{,}21\text{ V}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Điểm đo (ký hiệu trên bo)</th>
+<th>Đại lượng kiểm tra</th>
+<th style="text-align: right;">Dự đoán (V)</th>
+<th>Số đo (V)</th>
+<th>Dạng sóng quan sát</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IN1</code> (<code>VAC1–VAC2</code>)</td>
+<td>Biên độ đỉnh dương</td>
+<td style="text-align: right;">12,73</td>
+<td></td>
+<td>Sin $50\text{ Hz}$ ($V_{pp} = 25{,}46\text{ V}$)</td>
+</tr>
+<tr>
+<td><code>A</code> (<code>OUT1 = IN2</code>)</td>
+<td>Mức thấp (<code>4N35</code> bão hòa)</td>
+<td style="text-align: right;">0,30</td>
+<td></td>
+<td>Xung vuông $50\text{ Hz}$ ($t_{\text{low}} = 9{,}22\text{ ms}$)</td>
+</tr>
+<tr>
+<td><code>A</code> (<code>OUT1 = IN2</code>)</td>
+<td>Mức cao (<code>T2</code> ghim <code>B–E</code>)</td>
+<td style="text-align: right;">0,70</td>
+<td></td>
+<td>Ghim bởi tiếp giáp <code>B–E</code> của <code>T2</code></td>
+</tr>
+<tr>
+<td><code>B</code> (nút <code>T1/T2/C1</code>)</td>
+<td>Đáy tĩnh răng cưa</td>
+<td style="text-align: right;">0,10</td>
+<td></td>
+<td>Xả nhanh qua <code>T2</code> trong $0{,}116\text{ ms}$</td>
+</tr>
+<tr>
+<td><code>B</code> (nút <code>T1/T2/C1</code>)</td>
+<td>Đỉnh răng cưa ($9{,}22\text{ ms}$)</td>
+<td style="text-align: right;">3,58</td>
+<td></td>
+<td>Nạp tuyến tính $S = 0{,}377\text{ V/ms}$</td>
+</tr>
+<tr>
+<td><code>C</code> (chân $7$ <code>LM311</code> / <code>J1</code>)</td>
+<td>Mức thấp ($V_{B} &lt; V_{\text{chuẩn}}$)</td>
+<td style="text-align: right;">0,20</td>
+<td></td>
+<td>Trước góc kích $\alpha$ ($0 \to \alpha$)</td>
+</tr>
+<tr>
+<td><code>C</code> (chân $7$ <code>LM311</code> / <code>J1</code>)</td>
+<td>Mức cao (<code>J1</code> đóng)</td>
+<td style="text-align: right;">9,62</td>
+<td></td>
+<td>Cửa sổ $[\alpha, \pi]$ ($+12{,}0\text{ V}$ nếu mở <code>J1</code>)</td>
+</tr>
+<tr>
+<td><code>CTRL</code> (<code>CLTR</code>)</td>
+<td>Mức cao xung $1\text{ kHz}$</td>
+<td style="text-align: right;">5,00</td>
+<td></td>
+<td>Xung vuông $0 \dots +5{,}00\text{ V}$ từ máy phát</td>
+</tr>
+<tr>
+<td><code>D</code> (col. <code>T4</code>, bo in <code>C</code>)</td>
+<td>Mức nghỉ (<code>T4</code> tắt)</td>
+<td style="text-align: right;">12,0</td>
+<td></td>
+<td>Phẳng $+12{,}0\text{ V}$ ngoài $[\alpha, \pi]$</td>
+</tr>
+<tr>
+<td><code>D</code> (col. <code>T4</code>, bo in <code>C</code>)</td>
+<td>Đáy chùm xung $1\text{ kHz}$</td>
+<td style="text-align: right;">0,20</td>
+<td></td>
+<td>Sập xung trong $[\alpha, \pi]$ (gai kẹp $+12{,}8\text{ V}$)</td>
+</tr>
+<tr>
+<td><code>E</code> (Anode <code>A</code> của <code>SCR</code>)</td>
+<td>Sụt áp khi SCR dẫn $[\alpha, \pi]$</td>
+<td style="text-align: right;">1,00</td>
+<td></td>
+<td>Cắt phần sin dương từ $\alpha \to \pi$</td>
+</tr>
+<tr>
+<td><code>E</code> (Anode <code>A</code> của <code>SCR</code>)</td>
+<td>Đáy bán kỳ âm ($\pi \to 2\pi$)</td>
+<td style="text-align: right;">-12,73</td>
+<td></td>
+<td>SCR khóa ngược, bám trọn nửa sin âm</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Đoạn sin dương trước góc mở $0 \to \alpha$ trên <code>E</code> đạt đỉnh $12{,}73\sin\alpha$ (lên tới $+12{,}73\text{ V}$ khi $\alpha \ge 90^{\circ}$).</em></p>
+<p><strong>Bảng 2 — Thay đổi góc mở $\alpha$ theo ngưỡng đặt <code>P1</code> ($\sim 9\text{ V}_{\text{rms}}$, $50\text{ Hz}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Góc mở $\alpha$</th>
+<th style="text-align: right;">$V_{\text{chuẩn}}$ chân $3$ (V)</th>
+<th>Số đo (V)</th>
+<th style="text-align: right;">$t_{\alpha}$ dự đoán (ms)</th>
+<th>Số đo (ms)</th>
+<th style="text-align: right;">Độ rộng <code>VC</code> dự đoán (ms)</th>
+<th>Số đo (ms)</th>
+<th>Trạng thái đèn <code>LAMP</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$30^{\circ}$ ($\pi/6$)</td>
+<td style="text-align: right;">0,582</td>
+<td></td>
+<td style="text-align: right;">1,67</td>
+<td></td>
+<td style="text-align: right;">8,33</td>
+<td></td>
+<td>Sáng mạnh ($\approx 8$ xung)</td>
+</tr>
+<tr>
+<td>$60^{\circ}$ ($\pi/3$)</td>
+<td style="text-align: right;">1,21</td>
+<td></td>
+<td style="text-align: right;">3,33</td>
+<td></td>
+<td style="text-align: right;">6,67</td>
+<td></td>
+<td>Sáng vừa ($6\text{–}7$ xung)</td>
+</tr>
+<tr>
+<td>$90^{\circ}$ ($\pi/2$)</td>
+<td style="text-align: right;">1,84</td>
+<td></td>
+<td style="text-align: right;">5,00</td>
+<td></td>
+<td style="text-align: right;">5,00</td>
+<td></td>
+<td>Sáng trung bình ($5$ xung)</td>
+</tr>
+<tr>
+<td>$120^{\circ}$ ($2\pi/3$)</td>
+<td style="text-align: right;">2,47</td>
+<td></td>
+<td style="text-align: right;">6,67</td>
+<td></td>
+<td style="text-align: right;">3,33</td>
+<td></td>
+<td>Sáng yếu ($3$ xung)</td>
+</tr>
+<tr>
+<td>$150^{\circ}$ ($5\pi/6$)</td>
+<td style="text-align: right;">3,09</td>
+<td></td>
+<td style="text-align: right;">8,33</td>
+<td></td>
+<td style="text-align: right;">1,67</td>
+<td></td>
+<td>Rất mờ ($1\text{–}2$ xung)</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Khi vặn <code>P1</code> vượt $3{,}58\text{ V}$ ($&gt; 35\%$ hành trình), $V_{\text{chuẩn}}$ cao hơn đỉnh răng cưa nên $\alpha = 180^{\circ}$ và đèn tắt hẳn.</em></p>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IN1</code> và <code>E</code></td>
+<td><code>CH1</code>, <code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$, $2\text{ ms/div}$</td>
+<td>Đỉnh $\pm 12{,}73\text{ V}$ ở $\pm 2{,}55$ ô ($V_{pp} = 5{,}09$ ô); dẫn SCR $1{,}00\text{ V}$ ở $+0{,}20$ ô; $T = 10{,}0$ ô ngang</td>
+</tr>
+<tr>
+<td>Điểm <code>A</code> (<code>OUT1 = IN2</code>)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$0{,}2\text{ V/div}$, $2\text{ ms/div}$</td>
+<td>Đáy $0{,}30\text{ V}$ ở $+1{,}50$ ô, đỉnh $0{,}70\text{ V}$ ở $+3{,}50$ ô; $t_{\text{low}} = 9{,}22\text{ ms}$ chiếm $4{,}61$ ô ngang</td>
+</tr>
+<tr>
+<td>Điểm <code>B</code> (răng cưa)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$1\text{ V/div}$, $2\text{ ms/div}$</td>
+<td>Từ $+0{,}10$ ô lên đỉnh $+3{,}58$ ô (đổi sang $2\text{ V/div}$ $\to +1{,}79$ ô nếu vượt mép trên)</td>
+</tr>
+<tr>
+<td>Điểm <code>C</code> (<code>LM311</code>)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$, $2\text{ ms/div}$</td>
+<td>Đáy $+0{,}040$ ô, đỉnh $+1{,}92$ ô ($9{,}62\text{ V}$); độ rộng <code>VC</code> từ $4{,}17$ ô ($30^{\circ}$) xuống $1{,}67$ ô ($120^{\circ}$)</td>
+</tr>
+<tr>
+<td><code>CTRL</code> (<code>1 kHz</code>)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$2\text{ V/div}$, $0{,}5\text{ ms/div}$</td>
+<td>Đỉnh $+5{,}00\text{ V}$ ở $+2{,}50$ ô; $1$ chu kỳ $1{,}00\text{ ms}$ chiếm $2{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Điểm <code>D</code> (col. <code>T4</code>)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$, $0{,}5\text{ ms/div}$</td>
+<td>Nghỉ $+12{,}0\text{ V}$ ở $+2{,}40$ ô, sập $0{,}20\text{ V}$ ở $+0{,}040$ ô (gai $+12{,}8\text{ V}$ ở $+2{,}56$ ô)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>C</code> có xung vuông theo <code>P1</code>, nhưng <code>D</code> phẳng $+12\text{ V}$, <code>D4</code> và <code>LAMP</code> tắt</td>
+<td>Quên đóng jumper <code>J1</code> (hoặc dây kích <code>CLTR</code> kẹt mức cao liên tục làm <code>T3</code> dẫn khóa <code>T4</code>)</td>
+</tr>
+<tr>
+<td><code>B</code> có răng cưa $0{,}1\text{–}3{,}58\text{ V}$, nhưng <code>C</code> kẹt ở $0{,}20\text{ V}$, đèn tắt</td>
+<td><code>P1</code> đang vặn quá $1/3$ hành trình ($V_{\text{chuẩn}} &gt; 3{,}6\text{ V}$) → vặn <code>P1</code> ngược về <code>MIN</code></td>
+</tr>
+<tr>
+<td><code>D</code> chỉ sập một lần đầu $[\alpha, \pi]$ rồi giữ $+12\text{ V}$, <code>LAMP</code> tắt hoặc chập chờn</td>
+<td>Chưa nối xung $1\text{ kHz}$ vào <code>CLTR</code> hoặc quên bật ngõ ra máy phát</td>
+</tr>
+<tr>
+<td><code>D</code> có chùm xung $1\text{ kHz}$ và LED <code>D4</code> sáng nhưng <code>LAMP</code> tắt hoàn toàn</td>
+<td>Đảo ngược dây <code>H–I</code> vào <code>G–K</code>, hoặc đảo ngược <code>A–K</code> trên <code>A9-5</code>, hoặc quên nối <code>K–VAC2</code>/<code>L1–VAC1</code></td>
+</tr>
+<tr>
+<td><code>B</code> mất răng cưa, vọt lên $+10\text{ V}$ và mất đồng bộ lưới</td>
+<td>Đứt/quên nối <code>OUT1</code> (<code>A9-1</code>) sang <code>IN2</code> (<code>A9-4</code>), hoặc chưa cấp <code>~9V</code> cho <code>VAC1–VAC2</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt <code>D3</code> làm chết <code>T4</code>, hỏng LED <code>D2</code>, đứt <code>TF1</code>): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 2-Bài 9 — khảo sát mạch điều khiển Thyristor <code>A9-4</code>.</strong> Đấu đủ <code>A9-1</code> (<code>+12V</code>, <code>~9V–~0V</code> vào <code>VAC1–VAC2</code>), <code>OUT1</code> $\to$ <code>IN2</code>, đóng <code>J1</code>, xung vuông $1\text{ kHz}, +5\text{ V}$ vào <code>CLTR</code>, mạch lực <code>H–G</code>, <code>I–K</code>, <code>K–VAC2</code>, <code>A–L2</code>, <code>L1–VAC1</code>. Lần lượt đo <code>CH2</code> (<code>DC</code>) trên $7$ điểm <code>IN1</code>, <code>A</code>, <code>B</code>, <code>C</code>, <code>CTRL</code>, <code>D</code> (in <code>C</code>), <code>E</code> so với <code>IN1</code>: chỉ cho cán bộ thấy vị trí từng khối, ngưỡng chỉnh <code>P1</code> nằm ở $1/3$ đầu dải vặn, và khi tăng <code>P1</code> thì cửa sổ <code>C</code>/chùm xung <code>D</code> co hẹp về cuối bán kỳ dương, đoạn dẫn $1{,}00\text{ V}$ trên <code>E</code> thu ngắn, đèn tối dần.</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li><strong>Sai khác nhãn in trên mặt bo <code>AE-109</code>:</strong> chốt <code>CTRL</code> in nhầm thành <strong><code>CLTR</code></strong>; chốt nối collector <code>T4</code> (điểm đo <strong><code>D</code></strong>) in chữ <strong><code>C</code></strong>; hai chốt thứ cấp <code>TF1</code> đặt <strong><code>I</code> trên, <code>H</code> dưới</strong>; nút răng cưa <strong><code>B</code></strong> là chốt tròn không in chữ; còn điểm đo <strong><code>C</code></strong> nằm ở chân $7$ <code>LM311</code> / bên trái <code>J1</code>.</li>
+<li><strong>Dạng sóng thực tế khác hình minh họa lý thuyết:</strong> <code>D2</code> và <code>D4</code> trên <code>A9-4</code> là LED (không phải Zener $5{,}1\text{ V}$) nên đỉnh răng cưa <code>B</code> chỉ khoảng $3{,}4\text{–}4{,}1\text{ V}$; xung tại <code>D</code> nghỉ ở $+12\text{ V}$ và <strong>sập xuống $0{,}20\text{ V}$</strong> (ngược chiều xung hướng lên trong Hình 9.13).</li>
+<li>Trên <code>A9-3</code> chỉ nối cặp chốt <code>L1–L2</code> của <code>LAMP</code>, không dùng <code>N1–N2</code> (<code>LAMP1, LAMP2</code>).</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

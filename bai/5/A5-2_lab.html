@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A5-2 · Lab · Bộ khuếch đại không đảo và khuếch đại đảo dùng KĐTT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="5/A5-2"><h1>A5-2 · Lab · Bộ khuếch đại không đảo và khuếch đại đảo dùng KĐTT</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#5/A5-2">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-105 · mảng <code>A5-2</code> · Câu đề cương: Câu 3-Bài 5</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A5-2_ly_thuyet.html" class="wiki" data-id="bai/5/A5-2_ly_thuyet">Lý thuyết A5-2</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A5-2_bo.png" target="_blank"><img src="hinh/A5-2_bo.png" alt="Mảng mạch A5-2 trên bo thực nghiệm"></a><figcaption>Mảng mạch A5-2 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC $\pm 12\text{ V}$, máy phát tín hiệu, dao động ký hai kênh, dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nguồn DC kiểm tra đúng cực $+12\text{ V}$, $-12\text{ V}$, <code>GND</code> trước khi nối mảng <code>A5-2</code>. Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tất cả các jumper <code>J1</code>, <code>J2</code>, <code>J3</code> và <code>K1</code>–<code>K4</code> đều mở.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất nguồn, máy phát và dao động ký nối chung chốt <code>GND</code> của mảng <code>A5-2</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> cùng ghép <code>DC</code> (hoặc cùng ghép <code>AC</code>), tắt nút đảo kênh; vệt hai kênh đặt trùng vạch giữa màn ($0\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hệ số que đo cài trên máy khớp với que đang dùng ($1{:}1$ hoặc $1{:}10$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát: sóng vuông đối xứng, $f = 10\text{ kHz}$, biên độ đỉnh ban đầu $V_{\text{in}} = 100\text{ mV}$ ($200\text{ mV}_{pp}$) đọc trên <code>CH1</code>.</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Bộ khuếch đại không đảo (mục 3.1 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối máy phát vào <code>IN/A</code> và <code>CH1</code>; nối <code>OUT C</code> vào <code>CH2</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đóng <code>J1</code> và <code>J3</code>, mở <code>J2</code>; chỉ đóng <strong>một</strong> jumper trong bốn nấc <code>K1</code>–<code>K4</code>, bắt đầu từ <code>K1</code> ($R_{3} = 1\text{ k}\Omega$); bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Quét $V_{\text{in}}$ qua $100;\; 200;\; 300;\; 400;\; 500\text{ mV}$ rồi đổi lần lượt sang <code>K2</code> ($2\text{ k}\Omega$), <code>K3</code> ($5{,}1\text{ k}\Omega$), <code>K4</code> ($10\text{ k}\Omega$); ghi $V_{\text{out}}$ và tính $A_{d} = V_{\text{out}}/V_{\text{in}}$ vào Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Phải thấy sóng ra <strong>cùng pha</strong> sóng vào ($A_{d} = 1 + R_{f}/R_{1}$: $2{,}00;\; 3{,}00;\; 6{,}10;\; 11{,}0$); ở <code>K4</code> tại $400\text{–}500\text{ mV}$, sườn xung vát nghiêng thành hình thang do $SR$.</li>
+</ul>
+<h3>2.2 Bộ khuếch đại đảo và đất ảo (mục 3.2 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; <strong>tháo cả <code>J1</code> và <code>J3</code> trước</strong>, rồi mới đóng <code>J2</code> (tránh chập nguồn phát xuống đất).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đóng một jumper <code>K1</code>–<code>K4</code> (từ <code>K1</code> tới <code>K4</code>), giữ <code>CH1</code> tại <code>IN/A</code>, <code>CH2</code> tại <code>OUT C</code>, bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Quét $V_{\text{in}}$ qua $100;\; 200;\; 300;\; 400;\; 500\text{ mV}$ cho cả 4 nấc <code>K1</code>–<code>K4</code>; ghi $|V_{\text{out}}|$ và tính $A_{d}$ vào Bảng 2. Phải thấy sóng ra <strong>ngược pha $180^{\circ}$</strong> với $|A_{d}| = R_{f}/R_{1}$ ($1{,}00;\; 2{,}00;\; 5{,}10;\; 10{,}0$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Ở nấc <code>K4</code>, chuyển que <code>CH2</code> (thang $50\text{ mV/div}$) chạm <strong>chân 2 của <code>IC1</code></strong> (đầu phải $R_{1}$) đo $|V_{\text{in}-}|$ theo 5 mức $V_{\text{in}}$, ghi vào Bảng 3; phải thấy biên độ rất nhỏ (hài $10\text{ kHz}$ cỡ $10\text{–}50\text{ mV}$ kèm gai sườn).</li>
+</ul>
+<p><img alt="Đặc tuyến và dạng sóng tính toán cho mảng A5-2" src="hinh/A5-2_dac_tuyen.svg" /></p>
+<p><em>Đặc tuyến và dạng sóng tính toán cho mảng <code>A5-2</code>: (a) sóng vuông $10\text{ kHz}$ tại <code>K4</code> cùng pha/ngược pha kèm sườn vát $SR$; (b) so sánh $|A_{d}|$ với $A_{t}$; (c) ảnh hưởng $R_{s}$; (d) băng thông vòng kín <code>K1</code>–<code>K4</code>.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị lý tưởng lấy từ Lý thuyết mục 4 ($A_{t1} = 1{,}00$, $A_{t2} = 2{,}00$, $A_{t3} = 5{,}10$, $A_{t4} = 10{,}0$ với $R_{1} = 1{,}0\text{ k}\Omega$; sóng vuông $10\text{ kHz}$ biên độ đỉnh $V_{\text{in}}$).</p>
+<p><strong>Bảng 1 — Bộ khuếch đại không đảo (<code>Bảng A5-B4</code>, đóng <code>J1</code> + <code>J3</code>, mở <code>J2</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nấc</th>
+<th>$V_{\text{in}}$ (mV)</th>
+<th>$V_{\text{out}}$ lý tưởng (V)</th>
+<th>Số đo (V)</th>
+<th>$A_{d}$ lý tưởng</th>
+<th>Số đo hệ số</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>K1</code></td>
+<td>$100$</td>
+<td>$0{,}20$</td>
+<td></td>
+<td>$+2{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K1</code></td>
+<td>$200$</td>
+<td>$0{,}40$</td>
+<td></td>
+<td>$+2{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K1</code></td>
+<td>$300$</td>
+<td>$0{,}60$</td>
+<td></td>
+<td>$+2{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K1</code></td>
+<td>$400$</td>
+<td>$0{,}80$</td>
+<td></td>
+<td>$+2{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K1</code></td>
+<td>$500$</td>
+<td>1,00</td>
+<td></td>
+<td>$+2{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K2</code></td>
+<td>$100$</td>
+<td>$0{,}30$</td>
+<td></td>
+<td>$+3{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K2</code></td>
+<td>$200$</td>
+<td>$0{,}60$</td>
+<td></td>
+<td>$+3{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K2</code></td>
+<td>$300$</td>
+<td>$0{,}90$</td>
+<td></td>
+<td>$+3{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K2</code></td>
+<td>$400$</td>
+<td>1,20</td>
+<td></td>
+<td>$+3{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K2</code></td>
+<td>$500$</td>
+<td>1,50</td>
+<td></td>
+<td>$+3{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K3</code></td>
+<td>$100$</td>
+<td>$0{,}61$</td>
+<td></td>
+<td>$+6{,}10$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K3</code></td>
+<td>$200$</td>
+<td>1,22</td>
+<td></td>
+<td>$+6{,}10$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K3</code></td>
+<td>$300$</td>
+<td>1,83</td>
+<td></td>
+<td>$+6{,}10$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K3</code></td>
+<td>$400$</td>
+<td>2,44</td>
+<td></td>
+<td>$+6{,}10$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K3</code></td>
+<td>$500$</td>
+<td>3,05</td>
+<td></td>
+<td>$+6{,}10$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K4</code></td>
+<td>$100$</td>
+<td>1,10</td>
+<td></td>
+<td>$+11{,}0$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K4</code></td>
+<td>$200$</td>
+<td>2,20</td>
+<td></td>
+<td>$+11{,}0$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K4</code></td>
+<td>$300$</td>
+<td>3,30</td>
+<td></td>
+<td>$+11{,}0$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K4</code></td>
+<td>$400$</td>
+<td>4,40</td>
+<td></td>
+<td>$+11{,}0$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K4</code></td>
+<td>$500$</td>
+<td>5,50</td>
+<td></td>
+<td>$+11{,}0$</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2 — Bộ khuếch đại đảo (<code>Bảng A5-B5</code>, đóng <code>J2</code>, mở <code>J1</code> + <code>J3</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nấc</th>
+<th>$V_{\text{in}}$ (mV)</th>
+<th>$\lvert V_{\text{out}}\rvert$ lý tưởng (V)</th>
+<th>Số đo (V)</th>
+<th>$A_{d}$ lý tưởng</th>
+<th>Số đo hệ số</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>K1</code></td>
+<td>$100$</td>
+<td>$0{,}10$</td>
+<td></td>
+<td>$-1{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K1</code></td>
+<td>$200$</td>
+<td>$0{,}20$</td>
+<td></td>
+<td>$-1{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K1</code></td>
+<td>$300$</td>
+<td>$0{,}30$</td>
+<td></td>
+<td>$-1{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K1</code></td>
+<td>$400$</td>
+<td>$0{,}40$</td>
+<td></td>
+<td>$-1{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K1</code></td>
+<td>$500$</td>
+<td>$0{,}50$</td>
+<td></td>
+<td>$-1{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K2</code></td>
+<td>$100$</td>
+<td>$0{,}20$</td>
+<td></td>
+<td>$-2{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K2</code></td>
+<td>$200$</td>
+<td>$0{,}40$</td>
+<td></td>
+<td>$-2{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K2</code></td>
+<td>$300$</td>
+<td>$0{,}60$</td>
+<td></td>
+<td>$-2{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K2</code></td>
+<td>$400$</td>
+<td>$0{,}80$</td>
+<td></td>
+<td>$-2{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K2</code></td>
+<td>$500$</td>
+<td>1,00</td>
+<td></td>
+<td>$-2{,}00$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K3</code></td>
+<td>$100$</td>
+<td>$0{,}51$</td>
+<td></td>
+<td>$-5{,}10$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K3</code></td>
+<td>$200$</td>
+<td>1,02</td>
+<td></td>
+<td>$-5{,}10$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K3</code></td>
+<td>$300$</td>
+<td>1,53</td>
+<td></td>
+<td>$-5{,}10$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K3</code></td>
+<td>$400$</td>
+<td>2,04</td>
+<td></td>
+<td>$-5{,}10$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K3</code></td>
+<td>$500$</td>
+<td>2,55</td>
+<td></td>
+<td>$-5{,}10$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K4</code></td>
+<td>$100$</td>
+<td>1,00</td>
+<td></td>
+<td>$-10{,}0$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K4</code></td>
+<td>$200$</td>
+<td>2,00</td>
+<td></td>
+<td>$-10{,}0$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K4</code></td>
+<td>$300$</td>
+<td>3,00</td>
+<td></td>
+<td>$-10{,}0$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K4</code></td>
+<td>$400$</td>
+<td>4,00</td>
+<td></td>
+<td>$-10{,}0$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K4</code></td>
+<td>$500$</td>
+<td>5,00</td>
+<td></td>
+<td>$-10{,}0$</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 3 — Kiểm chứng đất ảo tại chân 2 <code>IC1</code> (<code>K4</code>, $10\text{ kHz}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{\text{in}}$ (mV)</th>
+<th>$\lvert V_{\text{in}-}\rvert$ dự đoán ở $10\text{ kHz}$ (mV)</th>
+<th>Số đo (mV)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$100$</td>
+<td>10,0</td>
+<td></td>
+</tr>
+<tr>
+<td>$200$</td>
+<td>20,0</td>
+<td></td>
+</tr>
+<tr>
+<td>$300$</td>
+<td>30,0</td>
+<td></td>
+</tr>
+<tr>
+<td>$400$</td>
+<td>40,0</td>
+<td></td>
+</tr>
+<tr>
+<td>$500$</td>
+<td>50,0</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng vào <code>IN/A</code></td>
+<td><code>CH1</code>, <code>DC</code></td>
+<td>$0{,}2\text{ V/div}$, $20\ \mu\text{s/div}$</td>
+<td>$100\text{ mV}$ ($0{,}20\text{ V}_{pp}$) chiếm $1{,}00$ ô dọc; $500\text{ mV}$ ($1{,}00\text{ V}_{pp}$) chiếm $5{,}00$ ô dọc ($\pm 2{,}50$ ô); $1$ chu kỳ $100\ \mu\text{s}$ chiếm $5{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Sóng ra <code>K1</code>, <code>K2</code></td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$0{,}5\text{ V/div}$, $20\ \mu\text{s/div}$</td>
+<td>Đỉnh lớn nhất <code>K2</code> không đảo $\pm 1{,}50\text{ V}$ cách vạch giữa $3{,}00$ ô ($6{,}00$ ô dọc cả $V_{pp}$)</td>
+</tr>
+<tr>
+<td>Sóng ra <code>K3</code>, <code>K4</code></td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$2\text{ V/div}$, $20\ \mu\text{s/div}$</td>
+<td>Đỉnh <code>K4</code> không đảo $\pm 5{,}50\text{ V}$ cách vạch giữa $2{,}75$ ô ($5{,}50$ ô dọc); <code>K4</code> đảo $\pm 5{,}00\text{ V}$ cách $2{,}50$ ô; sườn vát $22{,}0\ \mu\text{s}$ chiếm $1{,}10$ ô ngang</td>
+</tr>
+<tr>
+<td>Đất ảo <code>K4</code> (chân 2)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$50\text{ mV/div}$, $20\ \mu\text{s/div}$</td>
+<td>Ở $500\text{ mV}$, hài $10\text{ kHz}$ đỉnh $50{,}0\text{ mV}$ cách vạch giữa $1{,}00$ ô ($2{,}00$ ô dọc), còn khoảng trống cho gai sườn</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cả <code>CH1</code> và <code>CH2</code> mất tín hiệu về $0\text{ V}$ ở mạch đảo</td>
+<td>Đang đóng đồng thời <code>J2</code> và <code>J3</code> (chập <code>IN/A</code> xuống <code>GND</code>) → mở <code>J3</code></td>
+</tr>
+<tr>
+<td>Mạch đảo cho $A_{d} = +1{,}00$ cùng pha ở mọi nấc</td>
+<td>Quên mở <code>J1</code> khi đóng <code>J2</code> → tháo <code>J1</code>, chỉ đóng <code>J2</code></td>
+</tr>
+<tr>
+<td>Mạch không đảo cho $A_{d} = +1{,}00$ ở mọi nấc</td>
+<td>Quên đóng <code>J3</code> → đóng cả <code>J1</code> và <code>J3</code></td>
+</tr>
+<tr>
+<td>Lối ra nhảy kịch $\pm 10{,}8\text{ V}$ bão hòa</td>
+<td>Chưa đóng jumper nào trong <code>K1</code>–<code>K4</code> → đóng đúng một jumper <code>K</code></td>
+</tr>
+<tr>
+<td>Hệ số khuếch đại nhỏ hơn cả <code>K1</code> ($+1{,}67$ hoặc $-0{,}67$)</td>
+<td>Đang đóng đồng thời hai jumper <code>K</code> → chỉ giữ một jumper</td>
+</tr>
+<tr>
+<td>Đỉnh và đáy sóng ra bị cắt phẳng ở $\pm 10{,}8\text{ V}$</td>
+<td>Biên độ vào quá lớn → giữ $V_{\text{in}} \le 500\text{ mV}$ ở <code>K4</code></td>
+</tr>
+<tr>
+<td>Sóng ra mạch đảo giống hệt pha <code>CH1</code></td>
+<td>Nút <code>Invert</code> của <code>CH2</code> đang bật → tắt đảo kênh</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt $R_{1}$, hỏng <code>IC1</code>): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 3-Bài 5 — khảo sát khuếch đại không đảo và đảo.</strong> Cấp nguồn $\pm 12\text{ V}$, máy phát sóng vuông $10\text{ kHz}$ ($V_{\text{in}} = 100\text{–}500\text{ mV}$) vào <code>IN/A</code> và <code>CH1</code>, <code>OUT C</code> vào <code>CH2</code>. Đóng <code>J1</code> và <code>J3</code> (mở <code>J2</code>), đóng lần lượt một jumper <code>K1</code>–<code>K4</code> (<code>K2</code> cho $+3{,}00$, <code>K4</code> cho $+11{,}0$): chỉ cho cán bộ sóng ra cùng pha và $A_{d} = 1 + R_{f}/R_{1}$. Tắt nguồn, mở <code>J1</code> và <code>J3</code>, đóng <code>J2</code>, bật nguồn: chỉ cho cán bộ sóng ra ngược pha $180^{\circ}$ với $|A_{d}| = R_{f}/R_{1}$ (<code>K2</code> cho $-2{,}00$, <code>K4</code> cho $-10{,}0$); chạm que <code>CH2</code> vào chân 2 <code>IC1</code> để chỉ rõ điện thế đất ảo rất nhỏ so với đầu ra.</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Tài liệu ghi "nối <code>K</code> với <code>K1</code>–<code>K4</code>", thực tế trên bo <code>A5-2</code> thì <code>K1</code>–<code>K4</code> là bốn jumper 2 chân độc lập.</li>
+<li>Bo <code>A5-2</code> không có chốt tròn <code>I-</code>; khi đo đất ảo mục 3.2 cần chạm que đo trực tiếp vào chân 2 <code>IC1</code> hoặc đầu phải $R_{1}$.</li>
+<li>Bảng số liệu dùng biên độ đỉnh $V_{\text{in}}$ (sóng vuông $\pm V_{\text{in}}$); nếu đặt máy phát theo $V_{pp}$ thì đọc $V_{\text{out}}$ theo $V_{pp}$ với cùng tỉ số $A_{d}$.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

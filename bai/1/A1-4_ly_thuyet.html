@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A1-4 · Hạn chế biên độ và dịch mức dùng diode</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A1-4 · Hạn chế biên độ và dịch mức dùng diode</h1>
+<blockquote>
+<p>Bo AE-101 · mảng <code>A1-4</code> · Câu đề cương: Câu 1-Bài 1, Câu 2-Bài 1</p>
+<p>Mảng mạch <code>A1-4</code> ghép chung hai mạch sửa dạng sóng kinh điển dùng diode: <strong>mạch dịch mức một chiều</strong> (vào chốt <code>B</code> qua tụ $C_{1}$, nâng hoặc hạ toàn bộ dạng sóng theo mức thiên áp $V_{C}$ mà giữ nguyên biên độ đỉnh-đỉnh) và <strong>mạch hạn chế biên độ</strong> (vào chốt <code>A</code> qua điện trở $R_{1}$, xén phẳng phần chỏm dương hoặc đáy âm vượt quá ngưỡng). Ngoài thực tế, hai mạch này được dùng rộng rãi để bảo vệ đầu vào vi mạch khỏi quá áp, khôi phục mức nền một chiều trong tín hiệu video tương tự và làm tầng đầu cho bộ chỉnh lưu bội áp.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A1-4_bo.png" target="_blank"><img src="hinh/A1-4_bo.png" alt="Mảng mạch A1-4 trên bo thực nghiệm"></a><figcaption>Mảng mạch A1-4 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 1).</figcaption></figure>
+<p>Mảng <code>A1-4</code> dùng chung một khối rẽ nhánh diode ở phía đầu ra (<code>D1</code>, <code>D2</code>, jumper <code>J1</code>, <code>J2</code>, tải $R_{2}$ và nhánh thiên áp <code>Vc</code> qua $R_{3}$ tới thanh <code>U</code>); lối vào <code>A</code> (qua $R_{1}$) chọn cấu hình hạn chế biên độ, còn lối vào <code>B</code> (qua $C_{1}$) chọn cấu hình dịch mức.</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A1-4" src="hinh/A1-4_so_do.svg" /></p>
+<h3>1.2 Sơ đồ khối</h3>
+<p><img alt="Sơ đồ khối A1-4" src="hinh/A1-4_khoi.svg" /></p>
+<h3>1.3 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt / jumper</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chốt <code>Vc</code></td>
+<td>Ngõ vào nguồn thiên áp DC</td>
+<td>Đầu trái điện trở <code>R3</code> (<code>220</code>)</td>
+</tr>
+<tr>
+<td><code>R3</code> (<code>220</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trái nối chốt <code>Vc</code>; đầu phải nối chốt <code>U</code></td>
+</tr>
+<tr>
+<td>Chốt <code>U</code></td>
+<td>Thanh thiên áp chung</td>
+<td>Nối đầu phải <code>R3</code> và thanh ngang trên tới chân trên của <code>J1</code> và <code>J2</code></td>
+</tr>
+<tr>
+<td>Chốt <code>A</code></td>
+<td>Ngõ vào mạch hạn biên</td>
+<td>Đầu trái điện trở <code>R1</code> (<code>1K</code>)</td>
+</tr>
+<tr>
+<td><code>R1</code> (<code>1K</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trái nối chốt <code>A</code>; đầu phải nối vào thanh <code>OUT</code> (chung nút với đầu phải <code>C1</code>)</td>
+</tr>
+<tr>
+<td>Chốt <code>B</code></td>
+<td>Ngõ vào mạch dịch mức</td>
+<td>Đầu trái tụ điện <code>C1</code> (<code>1uF</code>)</td>
+</tr>
+<tr>
+<td><code>C1</code> (<code>1uF</code>)</td>
+<td>Hai cực (không in dấu cực tính trên bo)</td>
+<td>Đầu trái nối chốt <code>B</code>; đầu phải nối vào thanh <code>OUT</code> (chung nút với đầu phải <code>R1</code>)</td>
+</tr>
+<tr>
+<td><code>J1</code></td>
+<td>Hai chốt</td>
+<td>Chân trên nối thanh <code>U</code>; chân dưới nối cathode <code>D1</code>. Cắm <code>J1</code> (mở <code>J2</code>) → nối <code>D1</code> giữa <code>OUT</code> và <code>U</code> (vào <code>A</code> thành hạn chế dương; vào <code>B</code> thành dịch mức âm)</td>
+</tr>
+<tr>
+<td><code>D1</code> (<code>1N4007</code>)</td>
+<td>Cathode (trên) / Anode (dưới)</td>
+<td>Cathode (đầu vuông có vạch) nối chân dưới <code>J1</code>; anode (đầu chấm tròn) nối thanh <code>OUT</code></td>
+</tr>
+<tr>
+<td><code>J2</code></td>
+<td>Hai chốt</td>
+<td>Chân trên nối thanh <code>U</code>; chân dưới nối anode <code>D2</code>. Cắm <code>J2</code> (mở <code>J1</code>) → nối <code>D2</code> giữa <code>U</code> và <code>OUT</code> (vào <code>A</code> thành hạn chế âm; vào <code>B</code> thành dịch mức dương)</td>
+</tr>
+<tr>
+<td><code>D2</code> (<code>1N4007</code>)</td>
+<td>Anode (trên) / Cathode (dưới)</td>
+<td>Anode (đầu chấm tròn) nối chân dưới <code>J2</code>; cathode (đầu vuông có vạch) nối thanh <code>OUT</code></td>
+</tr>
+<tr>
+<td><code>R2</code> (<code>100K</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trên nối thanh <code>OUT</code>; đầu dưới nối thanh <code>GND</code></td>
+</tr>
+<tr>
+<td>Chốt <code>OUT</code></td>
+<td>Ngõ ra tín hiệu</td>
+<td>Nối thanh chung nhận đầu phải <code>R1</code>, đầu phải <code>C1</code>, anode <code>D1</code>, cathode <code>D2</code> và đầu trên <code>R2</code></td>
+</tr>
+<tr>
+<td>Chốt <code>GND</code> (hai chốt trái, phải)</td>
+<td>Thanh đất chung</td>
+<td>Nối thanh đất dưới cùng (có 1 ký hiệu đất) và đầu dưới <code>R2</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Trên bo in rõ chốt sau <code>R3</code> là <code>U</code> (một số đoạn văn bản lý thuyết gọi là <code>V</code>), và tụ <code>C1</code> (<code>1uF</code>) không in ký hiệu phân cực <code>+</code>/<code>−</code>. Khi làm thí nghiệm, chốt ngõ vào không sử dụng (<code>A</code> hoặc <code>B</code>) phải để hở hoàn toàn.</p>
+</blockquote>
+<h3>1.4 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>D1</code>, <code>D2</code></td>
+<td><a href="../../Linh%20kien/1N4007.html" class="wiki" data-id="Linh kien/1N4007">1N4007</a> (Si)</td>
+<td>Van một chiều tự động đóng/mở theo ngưỡng $V_{C} \pm V_{D,\text{on}}$: <code>D1</code> (cathode hướng lên <code>U</code>) xén đỉnh dương hoặc dịch âm; <code>D2</code> (anode hướng lên <code>U</code>) xén đáy âm hoặc dịch dương</td>
+<td>Diode chỉnh lưu phổ thông, điện áp ngược chịu đựng $V_{RRM} = 1000\text{ V} \gg 15\text{ V}$ và dòng thuận $I_{F} = 1\text{ A} \gg 5\text{ mA}$, an toàn tuyệt đối ở tần số $1\text{ kHz}$</td>
+</tr>
+<tr>
+<td><code>J1</code>, <code>J2</code></td>
+<td>Jumper đóng/mở</td>
+<td>Chọn nhánh diode hoạt động: chỉ đóng một jumper tại mỗi thời điểm để chọn cực tính xén hoặc dịch</td>
+<td>Tái sử dụng cùng một khối linh kiện trên mặt bo cho cả $4$ thí nghiệm</td>
+</tr>
+<tr>
+<td>$R_{1}$</td>
+<td>$1\text{ k}\Omega$</td>
+<td>Điện trở nối tiếp của mạch hạn chế (chốt <code>A</code>), hạn dòng qua diode khi dẫn và gánh phần điện áp dư bị xén</td>
+<td>Nằm giữa nội trở động $r_{d}$ (cỡ vài chục $\Omega$) cộng $R_{3} = 220\text{ }\Omega$ và trở tải $R_{2} = 100\text{ k}\Omega$: khi diode khóa chỉ suy hao $\frac{R_{2}}{R_{1}+R_{2}} = 0{,}990$ ($1\%$), còn khi diode dẫn dòng đỉnh ở $V_{m} = 5\text{ V}, V_{C} = 0\text{ V}$ chỉ khoảng $3{,}5\text{ mA}$</td>
+</tr>
+<tr>
+<td>$C_{1}$</td>
+<td>$1\text{ }\mu\text{F}$</td>
+<td>Tụ nối tiếp của mạch dịch mức (chốt <code>B</code>), tích trữ điện áp một chiều $V_{C1}$ đóng vai trò nguồn áp DC nối tiếp cộng vào tín hiệu</td>
+<td>Kết hợp với $R_{2} = 100\text{ k}\Omega$ tạo hằng số thời gian xả $\tau = R_{2}C_{1} = 100\text{ ms} = 100\,T$ tại $f = 1\text{ kHz}$, giữ độ sụt áp trên tụ trong mỗi chu kỳ chỉ xấp xỉ $1\%$</td>
+</tr>
+<tr>
+<td>$R_{2}$</td>
+<td>$100\text{ k}\Omega$</td>
+<td>Điện trở tải đầu ra nối từ <code>OUT</code> xuống <code>GND</code></td>
+<td>Đủ lớn so với $R_{1}$ (gấp $100$ lần) để tránh sụt áp chia thế ở mạch hạn chế, đồng thời đủ lớn để giữ $\tau = R_{2}C_{1} \gg T$ ở mạch dịch mức nhưng vẫn cho tụ xả thích nghi khi giảm biên độ tín hiệu vào</td>
+</tr>
+<tr>
+<td>$R_{3}$</td>
+<td>$220\text{ }\Omega$</td>
+<td>Điện trở bảo vệ mắc nối tiếp giữa chốt nguồn <code>Vc</code> và thanh chung <code>U</code></td>
+<td>Hạn dòng bảo vệ bộ nguồn DC điều chỉnh nếu cắm nhầm dây hoặc nối đồng thời hai nhánh; đổi lại tạo độ dốc nhỏ $\frac{R_{3}}{R_{1}+R_{3}} \approx 18\%$ trên phần đỉnh bị xén ở mạch hạn chế</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<h3>2.1 Mạch dịch mức một chiều (mục 4.1)</h3>
+<ol>
+<li><strong>Thiết lập máy phát tín hiệu:</strong> Chọn sóng sin, tần số $f = 1\text{ kHz}$ ($T = 1{,}00\text{ ms}$), chỉnh biên độ đỉnh $V_{m} = 5{,}00\text{ V}$ (từ $-5{,}00\text{ V}$ đến $+5{,}00\text{ V}$, tức $V_{pp} = 10{,}00\text{ V}$) — kiểm tra trực tiếp trên kênh 1 dao động ký. <em>Lý do:</em> Biên độ đỉnh $5\text{ V}$ đảm bảo ở mọi mốc thiên áp tới $\pm 4\text{ V}$, tín hiệu vẫn đủ lớn so với sụt áp diode $0{,}7\text{ V}$.</li>
+<li><strong>Thiết lập dao động ký:</strong> Đặt <strong>cả kênh 1 và kênh 2 ở chế độ ghép <code>DC</code></strong>, nối chung đất (<code>GND</code>) với mảng <code>A1-4</code>, chọn thang đo $2\text{ V/div}$ hoặc $5\text{ V/div}$ (que đo $1{:}10$ hoặc $1{:}1$ tương ứng). <em>Lý do:</em> Ghép <code>AC</code> sẽ cắt mất chính thành phần dịch mức một chiều cần đo.</li>
+<li><strong>Nối dây vào – ra:</strong> Nối máy phát tín hiệu vào chốt <code>B</code> (qua tụ $C_{1}$) và đồng thời tới <code>CH1</code>; nối <code>OUT</code> tới <code>CH2</code>. Không nối chốt <code>A</code>. <em>Lý do:</em> Chốt <code>B</code> đưa tín hiệu qua tụ $C_{1}$ để tạo mạch dịch mức.</li>
+<li><strong>Chọn chiều dịch và nguồn <code>Vc</code>:</strong> Vặn nguồn DC điều chỉnh về $0\text{ V}$ trước khi nối tới chốt <code>Vc</code> để tránh xung quá áp lúc đóng mạch.<ul>
+<li><strong>Dịch mức dương:</strong> Đóng <code>J2</code>, mở <code>J1</code>, dùng nguồn dương $0 \dots +15\text{ V}$, tăng dần $V_{C} = 0{,}25\text{ V};\, 1\text{ V};\, 2\text{ V};\, 4\text{ V}$.</li>
+<li><strong>Dịch mức âm:</strong> Đóng <code>J1</code>, mở <code>J2</code>, dùng nguồn âm $0 \dots -15\text{ V}$, chỉnh $V_{C} = -0{,}25\text{ V};\, -1\text{ V};\, -2\text{ V};\, -4\text{ V}$.</li>
+</ul>
+</li>
+</ol>
+<h3>2.2 Mạch hạn chế biên độ (mục 4.2)</h3>
+<ol>
+<li><strong>Giữ nguyên cấu hình máy phát và dao động ký:</strong> Sóng sin $1\text{ kHz}$, biên độ đỉnh $\pm 5{,}00\text{ V}$ ($V_{pp} = 10{,}00\text{ V}$); cả <code>CH1</code> và <code>CH2</code> đặt ở chế độ ghép <code>DC</code>. <em>Lý do:</em> Sóng sau khi xén một phía mất đối xứng và có thành phần DC khác $0$; chế độ <code>DC</code> giúp đọc đúng tọa độ ngưỡng xén so với vạch $0\text{ V}$.</li>
+<li><strong>Chuyển lối vào sang chốt <code>A</code>:</strong> Tháo dây khỏi chốt <code>B</code>, nối máy phát tín hiệu vào chốt <code>A</code> (qua $R_{1}$) và đồng thời tới <code>CH1</code>; nối <code>OUT</code> tới <code>CH2</code>. <em>Lý do:</em> Điện trở nối tiếp $R_{1}$ hạn dòng và gánh phần áp dư khi diode mở.</li>
+<li><strong>Chọn chiều hạn chế và nguồn <code>Vc</code>:</strong> Vặn nguồn DC về $0\text{ V}$ trước khi nối tới <code>Vc</code>.<ul>
+<li><strong>Hạn chế dương:</strong> Đóng <code>J1</code>, mở <code>J2</code>, cấp nguồn dương $V_{C} = 0{,}25\text{ V};\, 1\text{ V};\, 2\text{ V};\, 4\text{ V}$.</li>
+<li><strong>Hạn chế âm:</strong> Đóng <code>J2</code>, mở <code>J1</code>, cấp nguồn âm $V_{C} = -0{,}25\text{ V};\, -1\text{ V};\, -2\text{ V};\, -4\text{ V}$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Cơ sở lý thuyết và chứng minh công thức tổng quát đã được trình bày trong hai ghi chú thư viện <a href="../../Khai%20niem/Mach_han_che_bien_do.html" class="wiki" data-id="Khai niem/Mach_han_che_bien_do">Mạch hạn chế biên độ</a> và <a href="../../Khai%20niem/Mach_dich_muc.html" class="wiki" data-id="Khai niem/Mach_dich_muc">Mạch dịch mức</a>, dựa trên <a href="../../Khai%20niem/Mo_hinh_gan_dung_diode.html" class="wiki" data-id="Khai niem/Mo_hinh_gan_dung_diode">mô hình gần đúng diode</a> ($V_{D,\text{on}} \approx 0{,}70\text{ V}$) và <a href="../../Khai%20niem/Qua_do_RC.html" class="wiki" data-id="Khai niem/Qua_do_RC">quá độ RC</a>. Dưới đây là đường đi dòng điện áp dụng trực tiếp trên mặt bo <code>A1-4</code>:</p>
+<ul>
+<li><strong>Hạn chế dương (vào <code>A</code>, nối <code>J1</code>, $V_{C} &gt; 0$):</strong><ul>
+<li>Khi $v_{\text{in}} \le V_{C} + V_{D,\text{on}}$: <code>D1</code> khóa, dòng tín hiệu nhỏ đi từ <code>A</code> $\to R_{1} \to$ <code>OUT</code> $\to R_{2} \to$ <code>GND</code>, đầu ra bám sát lối vào theo <a href="../../Khai%20niem/Bo_chia_ap.html" class="wiki" data-id="Khai niem/Bo_chia_ap">bộ chia áp</a> $R_{2}/(R_{1}+R_{2}) \approx 0{,}990$.</li>
+<li>Khi $v_{\text{in}} &gt; V_{C} + V_{D,\text{on}}$: <code>D1</code> thông thuận, dòng xén đi từ <code>A</code> $\to R_{1} \to$ <code>OUT</code> $\to$ <code>D1</code> $\to$ <code>J1</code> $\to$ thanh <code>U</code> $\to R_{3} \to$ cực dương nguồn <code>Vc</code> về <code>GND</code>. Nút <code>OUT</code> bị ghim gần $V_{C} + V_{D,\text{on}}$, nhưng do dòng này tạo sụt áp $i_{D1}R_{3}$ trên $R_{3} = 220\text{ }\Omega$, phần đỉnh bị cắt hơi vồng lên một tỷ lệ $\frac{R_{3}}{R_{1}+R_{3}} \approx 0{,}180$ của phần áp vượt ngưỡng.</li>
+</ul>
+</li>
+<li><strong>Hạn chế âm (vào <code>A</code>, nối <code>J2</code>, $V_{C} &lt; 0$):</strong> Đối xứng gương: khi $v_{\text{in}} &lt; V_{C} - V_{D,\text{on}}$, <code>D2</code> thông thuận, dòng chảy từ nguồn <code>Vc</code> $\to R_{3} \to$ <code>J2</code> $\to$ <code>D2</code> $\to$ <code>OUT</code> $\to R_{1} \to$ chốt <code>A</code> (đang ở thế âm sâu), ghim đáy sóng gần $V_{C} - V_{D,\text{on}}$ với độ vồng đáy tương ứng.</li>
+<li><strong>Dịch mức dương (vào <code>B</code>, nối <code>J2</code>, $V_{C} \ge 0$):</strong><ul>
+<li>Ở các đáy âm đầu tiên ($v_{\text{in}} = -V_{m}$): <code>D2</code> thông thuận, dòng nạp đi từ nguồn <code>Vc</code> $\to R_{3} \to$ <code>J2</code> $\to$ <code>D2</code> vào bản phải của tụ $C_{1}$, nạp tụ tới hiệu thế một chiều $V_{C1} = V_{m} + V_{C} - V_{D,\text{on}}$ (bản phải dương hơn bản trái) với hằng số thời gian nạp ngắn $\tau_{\text{nạp}} \approx (R_{3} + R_{\text{ng}})C_{1} \approx 0{,}27\text{ ms}$.</li>
+<li>Khi sóng đi lên khỏi đáy: <code>D2</code> khóa kín; tụ xả cực chậm qua $R_{2}$ ($\tau_{\text{xả}} = R_{2}C_{1} = 100\text{ ms} = 100\,T$) nên hoạt động như một nguồn DC hằng $+V_{C1}$ mắc nối tiếp, nâng toàn bộ sóng sin lên $v_{\text{out}}(t) = v_{\text{in}}(t) + V_{C1}$ (đáy ghim tại $V_{C} - V_{D,\text{on}}$, bảo toàn $V_{pp} = 2V_{m}$).</li>
+</ul>
+</li>
+<li><strong>Dịch mức âm (vào <code>B</code>, nối <code>J1</code>, $V_{C} \le 0$):</strong> Ở đỉnh dương $+V_{m}$, dòng nạp đi từ <code>B</code> qua $C_{1} \to$ <code>D1</code> $\to$ <code>J1</code> $\to R_{3} \to$ <code>Vc</code>, nạp bản phải tụ âm hơn bản trái một lượng $V_{m} - V_{C} - V_{D,\text{on}}$, kéo toàn bộ sóng xuống sao cho đỉnh cao nhất bị ghim tại $V_{C} + V_{D,\text{on}}$.</li>
+</ul>
+<p><img alt="Dạng sóng tính toán cho mạch A1-4" src="hinh/A1-4_dang_song.svg" /></p>
+<p><em>Hình 1. Dạng sóng tính toán cho mảng <code>A1-4</code> với sóng sin vào $f = 1\text{ kHz}, V_{m} = 5{,}00\text{ V}$ ($V_{D,\text{on}} = 0{,}70\text{ V}$): (a, b) Hạn chế dương (<code>J1</code>, $V_{C} = +2\text{ V}$) và hạn chế âm (<code>J2</code>, $V_{C} = -2\text{ V}$) so sánh đường lý tưởng $R_{3} = 0$ (xanh dương) với đường thực tế có $R_{3} = 220\text{ }\Omega$ (đỏ, đỉnh đạt $\pm 3{,}12\text{ V}$ thay vì $\pm 2{,}70\text{ V}$); (c, d) Dịch mức dương (<code>J2</code>, $V_{C} = +2\text{ V}$) và dịch mức âm (<code>J1</code>, $V_{C} = -2\text{ V}$) giữ nguyên $V_{pp} = 10{,}00\text{ V}$ và dịch đường trung bình tới $\pm 6{,}30\text{ V}$.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> Tín hiệu vào $v_{\text{in}}(t) = 5{,}00\sin(2\pi \cdot 1000\,t)\text{ V}$ ($V_{m} = 5{,}00\text{ V}$, $V_{pp,\text{in}} = 10{,}00\text{ V}$, $T = 1{,}00\text{ ms}$); sụt áp mở thuận diode Si <code>1N4007</code> lấy hằng $V_{D,\text{on}} = 0{,}70\text{ V}$; dao động ký ghép <code>DC</code>, trở vào $1\text{ M}\Omega \gg R_{2} = 100\text{ k}\Omega$ (bỏ qua dòng que đo).</p>
+<h3>4.1 Mạch dịch mức (vào chốt <code>B</code>, mục 4.1)</h3>
+<p>Hằng số thời gian xả $\tau_{\text{xả}} = R_{2}C_{1} = 100\text{ k}\Omega \times 1\text{ }\mu\text{F} = 100\text{ ms} = 100\,T$, nên độ sụt áp tụ trong một chu kỳ chỉ cỡ $1{,}0\%$. Biên độ đỉnh-đỉnh lối ra lý tưởng luôn giữ nguyên $V_{pp,\text{out}} = 10{,}00\text{ V}$.</p>
+<ul>
+<li><strong>Dịch mức dương (nối <code>J2</code>, mở <code>J1</code>):</strong> $v_{\text{out},\min} = V_{C} - V_{D,\text{on}}$, $V_{\text{tb}} = V_{m} + V_{C} - V_{D,\text{on}}$, $v_{\text{out},\max} = 2V_{m} + V_{C} - V_{D,\text{on}}$.</li>
+</ul>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{C}$ (V)</th>
+<th>Điện áp nạp $V_{C1}$ (V)</th>
+<th>Đáy $v_{\text{out},\min}$ (V)</th>
+<th>Đường trung bình $V_{\text{tb}}$ (V)</th>
+<th>Đỉnh $v_{\text{out},\max}$ (V)</th>
+<th>$V_{pp,\text{out}}$ (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0{,}00$</td>
+<td>$+4{,}30$</td>
+<td>$-0{,}70$</td>
+<td>$+4{,}30$</td>
+<td>$+9{,}30$</td>
+<td>$10{,}00$</td>
+</tr>
+<tr>
+<td>$+0{,}25$</td>
+<td>$+4{,}55$</td>
+<td>$-0{,}45$</td>
+<td>$+4{,}55$</td>
+<td>$+9{,}55$</td>
+<td>$10{,}00$</td>
+</tr>
+<tr>
+<td>$+1{,}00$</td>
+<td>$+5{,}30$</td>
+<td>$+0{,}30$</td>
+<td>$+5{,}30$</td>
+<td>$+10{,}30$</td>
+<td>$10{,}00$</td>
+</tr>
+<tr>
+<td>$+2{,}00$</td>
+<td>$+6{,}30$</td>
+<td>$+1{,}30$</td>
+<td>$+6{,}30$</td>
+<td>$+11{,}30$</td>
+<td>$10{,}00$</td>
+</tr>
+<tr>
+<td>$+4{,}00$</td>
+<td>$+8{,}30$</td>
+<td>$+3{,}30$</td>
+<td>$+8{,}30$</td>
+<td>$+13{,}30$</td>
+<td>$10{,}00$</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Dịch mức âm (nối <code>J1</code>, mở <code>J2</code>):</strong> $v_{\text{out},\max} = V_{C} + V_{D,\text{on}}$, $V_{\text{tb}} = -(V_{m} - V_{C} - V_{D,\text{on}})$, $v_{\text{out},\min} = -2V_{m} + V_{C} + V_{D,\text{on}}$.</li>
+</ul>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{C}$ (V)</th>
+<th>Điện áp tụ $V_{C1}$ (V)</th>
+<th>Đỉnh $v_{\text{out},\max}$ (V)</th>
+<th>Đường trung bình $V_{\text{tb}}$ (V)</th>
+<th>Đáy $v_{\text{out},\min}$ (V)</th>
+<th>$V_{pp,\text{out}}$ (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0{,}00$</td>
+<td>$-4{,}30$</td>
+<td>$+0{,}70$</td>
+<td>$-4{,}30$</td>
+<td>$-9{,}30$</td>
+<td>$10{,}00$</td>
+</tr>
+<tr>
+<td>$-0{,}25$</td>
+<td>$-4{,}55$</td>
+<td>$+0{,}45$</td>
+<td>$-4{,}55$</td>
+<td>$-9{,}55$</td>
+<td>$10{,}00$</td>
+</tr>
+<tr>
+<td>$-1{,}00$</td>
+<td>$-5{,}30$</td>
+<td>$-0{,}30$</td>
+<td>$-5{,}30$</td>
+<td>$-10{,}30$</td>
+<td>$10{,}00$</td>
+</tr>
+<tr>
+<td>$-2{,}00$</td>
+<td>$-6{,}30$</td>
+<td>$-1{,}30$</td>
+<td>$-6{,}30$</td>
+<td>$-11{,}30$</td>
+<td>$10{,}00$</td>
+</tr>
+<tr>
+<td>$-4{,}00$</td>
+<td>$-8{,}30$</td>
+<td>$-3{,}30$</td>
+<td>$-8{,}30$</td>
+<td>$-13{,}30$</td>
+<td>$10{,}00$</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2 Mạch hạn chế biên độ (vào chốt <code>A</code>, mục 4.2)</h3>
+<ul>
+<li><strong>Phía không bị xén:</strong> Tín hiệu đi qua bộ chia áp $R_{1} = 1\text{ k}\Omega$ và $R_{2} = 100\text{ k}\Omega$, biên độ đạt $\pm 5{,}00 \times \frac{100}{101} \approx \pm 4{,}95\text{ V}$.</li>
+<li><strong>Phía bị xén:</strong><ul>
+<li><em>Giá trị lý tưởng ($R_{3} = 0$):</em> $V_{\text{xén}}^{+} = V_{C} + V_{D,\text{on}}$ (hạn chế dương), $V_{\text{xén}}^{-} = V_{C} - V_{D,\text{on}}$ (hạn chế âm).</li>
+<li><em>Giá trị dự đoán có tính $R_{3} = 220\text{ }\Omega$ (bỏ dòng tải nhỏ qua $R_{2}$):</em> Tại đỉnh sóng $v_{\text{in}} = \pm 5{,}00\text{ V}$, dòng đỉnh qua diode là $I_{D,\max} = \frac{|V_{m}| - |V_{\text{xén}}|}{R_{1} + R_{3}}$, tạo độ nhô thêm $\Delta V_{R3} = I_{D,\max} R_{3}$ nên đỉnh ra thực tế tại chốt <code>OUT</code> đạt $V_{\text{out,đỉnh}} = V_{\text{xén}} \pm \Delta V_{R3}$.</li>
+</ul>
+</li>
+</ul>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Cấu hình</th>
+<th>$V_{C}$ (V)</th>
+<th>Ngưỡng lý tưởng $V_{\text{xén}}$ (V)</th>
+<th>Đỉnh dự đoán có $R_{3}$ (V)</th>
+<th>Phía còn lại (V)</th>
+<th>$I_{D,\max}$ (mA)</th>
+<th>$V_{pp,\text{out}}$ có $R_{3}$ (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hạn chế dương (<code>J1</code>)</td>
+<td>$+0{,}25$</td>
+<td>$+0{,}95$</td>
+<td>$+1{,}68$</td>
+<td>$-4{,}95$</td>
+<td>$3{,}32$</td>
+<td>$6{,}63$</td>
+</tr>
+<tr>
+<td>Hạn chế dương (<code>J1</code>)</td>
+<td>$+1{,}00$</td>
+<td>$+1{,}70$</td>
+<td>$+2{,}30$</td>
+<td>$-4{,}95$</td>
+<td>$2{,}70$</td>
+<td>$7{,}25$</td>
+</tr>
+<tr>
+<td>Hạn chế dương (<code>J1</code>)</td>
+<td>$+2{,}00$</td>
+<td>$+2{,}70$</td>
+<td>$+3{,}12$</td>
+<td>$-4{,}95$</td>
+<td>$1{,}89$</td>
+<td>$8{,}07$</td>
+</tr>
+<tr>
+<td>Hạn chế dương (<code>J1</code>)</td>
+<td>$+4{,}00$</td>
+<td>$+4{,}70$</td>
+<td>$+4{,}75$</td>
+<td>$-4{,}95$</td>
+<td>$0{,}246$</td>
+<td>$9{,}70$</td>
+</tr>
+<tr>
+<td>Hạn chế âm (<code>J2</code>)</td>
+<td>$-0{,}25$</td>
+<td>$-0{,}95$</td>
+<td>$-1{,}68$</td>
+<td>$+4{,}95$</td>
+<td>$3{,}32$</td>
+<td>$6{,}63$</td>
+</tr>
+<tr>
+<td>Hạn chế âm (<code>J2</code>)</td>
+<td>$-1{,}00$</td>
+<td>$-1{,}70$</td>
+<td>$-2{,}30$</td>
+<td>$+4{,}95$</td>
+<td>$2{,}70$</td>
+<td>$7{,}25$</td>
+</tr>
+<tr>
+<td>Hạn chế âm (<code>J2</code>)</td>
+<td>$-2{,}00$</td>
+<td>$-2{,}70$</td>
+<td>$-3{,}12$</td>
+<td>$+4{,}95$</td>
+<td>$1{,}89$</td>
+<td>$8{,}07$</td>
+</tr>
+<tr>
+<td>Hạn chế âm (<code>J2</code>)</td>
+<td>$-4{,}00$</td>
+<td>$-4{,}70$</td>
+<td>$-4{,}75$</td>
+<td>$+4{,}95$</td>
+<td>$0{,}246$</td>
+<td>$9{,}70$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên dao động ký (<code>CH2</code>)</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Để <code>CH2</code> ở chế độ ghép <code>AC</code> khi đo mạch dịch mức (4.1)</td>
+<td>Sóng sin luôn nằm đối xứng quanh vạch $0\text{ V}$ dù vặn $V_{C}$ từ $0$ đến $4\text{ V}$</td>
+<td>Tụ ghép đầu vào của dao động ký chặn hoàn toàn thành phần một chiều $V_{\text{tb}}$ vừa tạo ra</td>
+</tr>
+<tr>
+<td>Cắm nhầm máy phát vào chốt <code>B</code> khi làm hạn chế biên độ (hoặc ngược lại)</td>
+<td>Không thấy xén đỉnh mà cả sóng sin dịch lên/xuống (hoặc không dịch mà bị xén đỉnh)</td>
+<td>Chốt <code>A</code> đi qua điện trở $R_{1}$ (tạo mạch xén); chốt <code>B</code> đi qua tụ $C_{1}$ (tạo mạch dịch mức)</td>
+</tr>
+<tr>
+<td>Đóng đồng thời cả <code>J1</code> và <code>J2</code> trên mạch hạn chế (vào <code>A</code>)</td>
+<td>Cả đỉnh dương lẫn đáy âm đều bị cắt sát nhau quanh $V_{C}$, tín hiệu bị kẹp trong dải hẹp $[V_{C}-0{,}7\text{ V},\; V_{C}+0{,}7\text{ V}]$ (có độ nhô nhẹ do $R_{3}$)</td>
+<td><code>D1</code> và <code>D2</code> mắc song song ngược chiều tới cùng một thanh thế <code>U</code>, nên <code>D1</code> kẹp phía trên $V_{C}+0{,}7\text{ V}$ còn <code>D2</code> kẹp phía dưới $V_{C}-0{,}7\text{ V}$</td>
+</tr>
+<tr>
+<td>Quên không nối cả <code>J1</code> lẫn <code>J2</code> (hoặc diode đứt hở mạch)</td>
+<td>Sóng ra trùng dạng với sóng vào ($\pm 4{,}95\text{ V}$ ở chốt <code>A</code>, $\pm 5{,}00\text{ V}$ ở chốt <code>B</code>), không xén và không dịch</td>
+<td>Nhánh diode hở mạch hoàn toàn; ở chốt <code>A</code> chỉ còn bộ chia áp $R_{1}$–$R_{2}$, ở chốt <code>B</code> chỉ còn mạch lọc thông cao $C_{1}$–$R_{2}$ ($f_{c} \approx 1{,}59\text{ Hz} \ll 1\text{ kHz}$)</td>
+</tr>
+<tr>
+<td>Diode <code>D1</code> hoặc <code>D2</code> bị đánh thủng nối tắt (short)</td>
+<td>Ở mạch hạn chế: sóng ra bị ép phẳng gần $V_{C}$ (chỉ còn $18\%$ sóng vào qua cầu chia $R_{1}$–$R_{3}$). Ở mạch dịch mức: sóng ra mất hoàn toàn phần lớn biên độ, chỉ còn tín hiệu yếu quanh $V_{C}$</td>
+<td>Nút <code>OUT</code> bị nối thẳng qua $R_{3} = 220\text{ }\Omega$ về nguồn cứng $V_{C}$ (ở chốt <code>B</code>, $X_{C1} \approx 159\text{ }\Omega$ chia áp với $R_{3} = 220\text{ }\Omega$)</td>
+</tr>
+<tr>
+<td>Hạ tần số máy phát xuống quá thấp (ví dụ $f = 5\text{ Hz}, T = 200\text{ ms}$) ở mạch dịch mức</td>
+<td>Sóng ra bị méo tụt mức về $0\text{ V}$ trong mỗi chu kỳ (với sóng vuông, nóc xung tụt $63{,}2\%$ sau nửa chu kỳ $100\text{ ms} = \tau$)</td>
+<td>Vi phạm điều kiện $R_{2}C_{1} \gg T$; tụ phóng điện mạnh qua $R_{2}$ ngay trong một chu kỳ, mạch thoái hóa dần thành mạch vi phân thông cao</td>
+</tr>
+<tr>
+<td>Đặt nhầm $V_{C} \ge +4{,}30\text{ V}$ (hoặc chỉnh biên độ vào chỉ $V_{pp} = 5\text{ V} \Rightarrow V_{m} = 2{,}5\text{ V}$ với $V_{C} \ge 2\text{ V}$) ở hạn chế dương</td>
+<td>Không thấy hiện tượng xén đỉnh, sóng ra vẫn là hình sin nguyên vẹn</td>
+<td>Ngưỡng mở $V_{C} + 0{,}70\text{ V}$ cao hơn biên độ đỉnh $V_{m}$ của tín hiệu vào nên diode luôn phân cực ngược và khóa suốt chu kỳ</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 4.1 (Dịch mức dương &amp; âm):</strong> <em>"Trên cơ sở đặc tính dẫn dòng của diode khi phân cực thuận, giải thích nguyên tắc dịch mức tín hiệu bằng sơ đồ diode."</em><ul>
+<li><strong>Trả lời:</strong> Ở nửa chu kỳ diode phân cực thuận (đáy âm với <code>D2</code> khi dịch dương; đỉnh dương với <code>D1</code> khi dịch âm), diode dẫn mạnh có điện trở nhỏ nên tụ $C_{1}$ nạp nhanh tới hiệu điện thế một chiều $V_{C1} = V_{m} \pm V_{C} - V_{D,\text{on}}$ ghim cực trị đó vào mức $V_{C} \mp V_{D,\text{on}}$. Sang phần còn lại của chu kỳ, diode khóa và tụ xả rất chậm vì $\tau = R_{2}C_{1} = 100\text{ ms} \gg T = 1\text{ ms}$, nên $C_{1}$ đóng vai trò nguồn DC nối tiếp dịch tịnh tiến toàn bộ dạng sóng mà không làm đổi biên độ đỉnh-đỉnh.</li>
+</ul>
+</li>
+<li><strong>Mục 4.2 (Hạn chế dương &amp; âm):</strong> <em>"Trên cơ sở đặc tính dẫn dòng của diode khi phân cực thuận, giải thích nguyên tắc hạn chế biên độ tín hiệu bằng sơ đồ diode."</em><ul>
+<li><strong>Trả lời:</strong> Khi tín hiệu vào nằm trong vùng chưa vượt ngưỡng ($v_{\text{in}} \le V_{C} + V_{D,\text{on}}$ với <code>D1</code>, hoặc $v_{\text{in}} \ge V_{C} - V_{D,\text{on}}$ với <code>D2</code>), diode phân cực ngược (hở mạch) nên tín hiệu truyền nguyên vẹn qua $R_{1}$ ra <code>OUT</code>. Ngay khi tín hiệu vượt ngưỡng, diode phân cực thuận bật dẫn, ghim nút <code>OUT</code> gần mức $V_{C} \pm V_{D,\text{on}}$, còn toàn bộ phần điện áp dư rơi trên điện trở nối tiếp $R_{1}$.</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3><p class="sang-van-dap">Mạch này dùng cho <a target="_top" href="../../index.html#b1/c1/van_dap">Câu 1-Bài 1</a>, <a target="_top" href="../../index.html#b1/c2/van_dap">Câu 2-Bài 1</a>. Đề và phần trả lời xem ở chế độ Vấn đáp.</p><h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao trong mạch dịch mức vẫn phải có điện trở $R_{2} = 100\text{ k}\Omega$ mà không tháo hẳn đi để tụ khỏi xả chút nào?</strong><ul>
+<li>Nếu tháo hẳn $R_{2}$ ($R_{2} \to \infty$), khi biên độ sóng vào đột ngột giảm (ví dụ từ $5\text{ V}$ xuống $2\text{ V}$), điện tích trên $C_{1}$ không có đường thoát nên tụ vẫn kẹt ở mức áp cũ $6{,}3\text{ V}$, làm đáy sóng trôi khỏi mức ghim $V_{C} - 0{,}7\text{ V}$. Giá trị $R_{2} = 100\text{ k}\Omega$ vừa đảm bảo $\tau = 100\,T$ giữ phẳng trong một chu kỳ, vừa giúp mạch tự bám lại mức ghim mới sau khoảng $0{,}3\text{–}0{,}5\text{ s}$.</li>
+<li><em>Từ khóa cần nói:</em> đường xả điện tích, thay đổi biên độ vào, đánh đổi $\tau \gg T$ và tốc độ bám mức mới.</li>
+</ul>
+</li>
+<li><strong>Tại sao trên màn hình dao động ký ở mạch hạn chế <code>A1-4</code>, chỏm bị xén không phẳng ngang tuyệt đối mà vẫn hơi cong vồng lên?</strong><ul>
+<li>Trên bo <code>A1-4</code>, nguồn <code>Vc</code> đi qua điện trở bảo vệ $R_{3} = 220\text{ }\Omega$ rồi mới tới thanh <code>U</code>. Khi diode dẫn dòng $i_{D}$, dòng này gây sụt áp $i_{D}R_{3}$ làm điện thế thanh <code>U</code> tăng nhẹ theo đỉnh sóng vào; bộ chia áp $R_{1}$–$R_{3}$ giữ lại $\frac{R_{3}}{R_{1}+R_{3}} \approx 18\%$ phần áp vượt ngưỡng (cộng thêm một phần nhỏ do điện trở động $r_{d}$ của diode). Nếu cấp <code>Vc</code> trực tiếp vào nút <code>U</code> bỏ qua $R_{3}$, phần đỉnh xén sẽ phẳng hơn rõ rệt.</li>
+<li><em>Từ khóa cần nói:</em> điện trở bảo vệ $R_{3} = 220\text{ }\Omega$, sụt áp $i_{D}R_{3}$, tỷ lệ chia áp $R_{3}/(R_{1}+R_{3})$, điện trở động $r_{d}$.</li>
+</ul>
+</li>
+<li><strong>Đặt $V_{C} = 0\text{ V}$ trong mạch hạn chế dương (<code>J1</code>) thì ngưỡng cắt có bằng $0\text{ V}$ không? Nếu cấp $V_{C} = -2\text{ V}$ trong khi vẫn nối <code>J1</code> thì sóng ra trông thế nào?</strong><ul>
+<li>Với $V_{C} = 0\text{ V}$, ngưỡng cắt vẫn là $+0{,}7\text{ V}$ vì diode Si cần vượt sụt áp thuận $V_{D,\text{on}}$ mới dẫn. Nếu cấp $V_{C} = -2\text{ V}$ khi vẫn nối <code>J1</code>, công thức $v_{\text{out}} = \min(v_{\text{in}}, V_{C} + 0{,}7\text{ V})$ vẫn đúng: ngưỡng xén trên hạ xuống $-1{,}3\text{ V}$, cắt sạch toàn bộ bán kỳ dương và phần trên của bán kỳ âm, chỉ còn nhú lại chỏm đáy âm từ $-1{,}3\text{ V}$ xuống $-5\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> sụt áp mở thuận $0{,}7\text{ V}$, công thức $\min(v_{\text{in}}, V_{C} + V_{D,\text{on}})$, cắt cả bán kỳ dương.</li>
+</ul>
+</li>
+<li><strong>Trên bo <code>A1-4</code>, đóng đồng thời cả <code>J1</code> và <code>J2</code> có tạo thành mạch hạn chế hai phía đối xứng $\pm 2{,}7\text{ V}$ như hình lý thuyết không?</strong><ul>
+<li>Không. Hai nhánh <code>J1</code> và <code>J2</code> trên bo <code>A1-4</code> nối vào <strong>cùng một thanh nguồn <code>U</code></strong> (cùng một giá trị $V_{C}$), nên khi đóng cả hai jumper, tín hiệu bị kẹp chặt trong một cửa sổ hẹp $[V_{C} - 0{,}7\text{ V},\; V_{C} + 0{,}7\text{ V}]$ rộng chỉ $1{,}4\text{ V}$ quanh $V_{C}$. Muốn hạn chế đối xứng $\pm(V_{0} + 0{,}7\text{ V})$, hai nhánh diode phải nối tới hai nguồn ngược dấu $+V_{0}$ và $-V_{0}$ độc lập (hoặc dùng hai diode <a href="../../Khai%20niem/On_ap_Zener.html" class="wiki" data-id="Khai niem/On_ap_Zener">ổn áp Zener</a> mắc nối tiếp ngược chiều nhau).</li>
+<li><em>Từ khóa cần nói:</em> cùng thanh thiên áp <code>U</code>, cửa sổ hẹp $1{,}4\text{ V}$, cần hai nguồn ngược dấu hoặc cặp Zener.</li>
+</ul>
+</li>
+<li><strong>Làm sao phân biệt ngay mạch dịch mức dương và dịch mức âm khi chỉ nhìn chiều diode, mà không bị nhầm với mạch hạn chế?</strong><ul>
+<li>Cả hai mạch đều dùng chung một quy tắc ghim của diode: đầu cathode (mũi tên) hướng về phía nguồn chuẩn <code>Vc</code> (<code>D1</code>, jumper <code>J1</code>) thì diode dẫn khi <code>OUT</code> cao hơn <code>Vc</code>, tức là <strong>ghim đỉnh trên</strong> (vào <code>A</code> thì xén trên, vào <code>B</code> thì dịch toàn bộ sóng xuống âm). Ngược lại, đầu anode hướng về <code>Vc</code> (<code>D2</code>, jumper <code>J2</code>) thì diode dẫn khi <code>OUT</code> thấp hơn <code>Vc</code>, tức là <strong>ghim đáy dưới</strong> (vào <code>A</code> thì xén dưới, vào <code>B</code> thì dịch toàn bộ sóng lên dương).</li>
+<li><em>Từ khóa cần nói:</em> cathode hướng về <code>Vc</code> ghim đỉnh, anode hướng về <code>Vc</code> ghim đáy, chiều dịch ngược chiều mũi tên diode.</li>
+</ul>
+</li>
+<li><strong>Vì sao trong bài thí nghiệm chọn $f = 1\text{ kHz}$ cho mạch dịch mức? Nếu giảm xuống $10\text{ Hz}$ thì sao?</strong><ul>
+<li>Với $R_{2} = 100\text{ k}\Omega$ và $C_{1} = 1\text{ }\mu\text{F}$, hằng số thời gian xả là $\tau = 100\text{ ms}$ (tần số cắt thông cao $f_{c} = \frac{1}{2\pi R_{2}C_{1}} \approx 1{,}59\text{ Hz}$). Ở $f = 1\text{ kHz}$ ($T = 1\text{ ms}$), tỷ số $\tau/T = 100 \gg 1$ nên điện áp tụ gần như không đổi trong cả chu kỳ. Nếu giảm xuống $10\text{ Hz}$ ($T = 100\text{ ms} = \tau$), tụ xả mạnh ngay trong mỗi chu kỳ làm dạng sóng bị sụt nghiêng và méo nặng.</li>
+<li><em>Từ khóa cần nói:</em> điều kiện $\tau = R_{2}C_{1} \gg T$, $\tau = 100\text{ ms}$, độ sụt đỉnh (tilt/droop).</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Cách diễn đạt biên độ trong tài liệu hướng dẫn:</strong> Tài liệu ghi <em>"biên độ ra $\pm 5\text{ V}$ từ đỉnh tới đỉnh"</em>; hiểu đúng về mặt vật lý để cả bốn mốc $V_{C} = 0{,}25\text{ V};\, 1\text{ V};\, 2\text{ V};\, 4\text{ V}$ đều tạo hiện tượng xén rõ rệt là biên độ đỉnh $V_{m} = 5\text{ V}$ (từ $-5\text{ V}$ đến $+5\text{ V}$, tức $V_{pp} = 10\text{ V}$). Nếu chỉ đặt $V_{pp} = 5\text{ V}$ ($V_{m} = 2{,}5\text{ V}$), ở hai mốc $V_{C} = 2\text{ V}$ và $4\text{ V}$ mạch hạn chế sẽ không cắt sóng.</li>
+<li><strong>Ký hiệu điểm nối nguồn thiên áp:</strong> Trên mặt bo mạch <code>A1-4</code>, nút giữa $R_{3}$ và hai jumper <code>J1</code>, <code>J2</code> được in là <code>U</code>, còn một số đoạn văn bản lý thuyết gọi thanh này là <code>V</code>; cả hai đều chỉ cùng một nút sau điện trở bảo vệ $R_{3} = 220\text{ }\Omega$.</li>
+<li><strong>Ảnh hưởng của $R_{3} = 220\text{ }\Omega$ trong bảng tính:</strong> Bảng mục 4.2 liệt kê đồng thời giá trị lý tưởng ($R_{3} = 0$) và giá trị dự đoán có tính $R_{3} = 220\text{ }\Omega$ (với $V_{D,\text{on}} = 0{,}70\text{ V}$ hằng số). Trong thực tế, $V_{D,\text{on}}$ của <code>1N4007</code> còn giảm nhẹ xuống $\approx 0{,}55\text{–}0{,}65\text{ V}$ khi dòng chỉ cỡ $0{,}25\text{–}3\text{ mA}$ nên số đo có thể lệch vài chục milivôn so với bảng.</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 1</h2><ul><li><a href="A1-1.html" class="wiki" data-id="bai/1/A1-1_ly_thuyet">A1-1 · Khảo sát đặc tuyến I–V của các loại diode</a></li><li><a href="A1-2.html" class="wiki" data-id="bai/1/A1-2_ly_thuyet">A1-2 · Mạch chỉnh lưu và lọc gợn sóng</a></li><li><a href="A1-3.html" class="wiki" data-id="bai/1/A1-3_ly_thuyet">A1-3 · Quá trình chuyển trạng thái của diode</a></li><li><strong class="hien-mach">A1-4 · Hạn chế biên độ và dịch mức dùng diode</strong></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

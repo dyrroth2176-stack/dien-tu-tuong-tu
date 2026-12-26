@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A9-1 · Lab · Bộ liên kết quang</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="9/A9-1"><h1>A9-1 · Lab · Bộ liên kết quang</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#9/A9-1">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-109 · mảng <code>A9-1</code></p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A9-1_ly_thuyet.html" class="wiki" data-id="bai/9/A9-1_ly_thuyet">Lý thuyết A9-1</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A9-1_bo.png" target="_blank"><img src="hinh/A9-1_bo.png" alt="Mảng mạch A9-1 trên bo thực nghiệm"></a><figcaption>Mảng mạch A9-1 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC $+12\text{ V}$, máy phát tín hiệu (sóng sin $50\text{ Hz}$), dao động ký hai kênh, dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Cấp đúng $+12\text{ V}$ vào chốt <code>+12V</code> và đất nguồn vào chốt <code>GND</code> của mảng <code>A9-1</code> (trên mảng không có jumper).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối ngõ ra dương máy phát vào <code>VAC1</code>, dây đất máy phát vào <code>VAC2</code> (nhãn <code>IN 1</code> chỉ chung cặp chốt <code>VAC1</code>–<code>VAC2</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>An toàn cách ly:</strong> tách bạch phần nối <code>VAC1–VAC2</code> với đường nguồn $+12\text{ V}$/<code>GND</code>; chỉ được nối chung đất que đo <code>VAC2</code> với <code>GND</code> khi dùng máy phát tín hiệu cách ly điện áp thấp. <strong>KHÔNG</strong> nối trực tiếp <code>VAC1–VAC2</code> vào lưới $220\text{ V}$ hoặc chập đất que đo sang phía AC khác cuộn cách ly.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> ghép <code>DC</code>; khi chưa có tín hiệu, đặt vệt hai kênh trùng vạch giữa màn ($0\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hệ số que đo cài trên máy khớp que đang dùng ($1{:}1$ hoặc $1{:}10$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát (tạm tắt ngõ ra): sóng sin, $f = 50\text{ Hz}$ ($T = 20{,}0\text{ ms}$), biên độ khởi đầu $2{,}0\text{ V}_{pp}$.</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Kiểm tra ngưỡng mở của opto <code>4N35</code> (mục 1 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối <code>CH1</code> vào <code>VAC1</code> (kẹp đất tại <code>VAC2</code>) và <code>CH2</code> vào <code>OUT1</code> (kẹp đất tại <code>GND</code>); đặt cả hai kênh ghép <code>DC</code>, chọn nguồn trigger theo <code>CH1</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Bật nguồn $+12\text{ V}$ và bật ngõ ra máy phát ở $2{,}0\text{ V}_{pp}$ đọc trên <code>CH1</code> ($V_{m} = 1{,}00\text{ V} &lt; 1{,}30\text{ V}$): phải thấy <code>OUT1</code> giữ đường thẳng DC phẳng tại $+12{,}0\text{ V}$ ($V_{pp,\text{out}} = 0{,}00\text{ V}$). Ghi Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tăng biên độ vào lên $3{,}0\text{ V}_{pp}$ ($V_{m} = 1{,}50\text{ V}$): phải thấy trên chỏm bán kỳ dương xuất hiện xung âm hẹp đáy tròn quanh $+2{,}64\text{ V}$ (biên độ $V_{pp,\text{out}} \approx 9{,}36\text{ V}$; có thể chạm $0{,}30\text{ V}$ nếu $\text{CTR} \ge 125\%$). Ghi Bảng 1.</li>
+</ul>
+<h3>2.2 Quét biên độ bão hòa theo <code>Bảng A9-B1</code></h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tăng lần lượt lên $4{,}0\text{ V}_{pp}$ và $6{,}0\text{ V}_{pp}$ (giữ nguyên $f = 50\text{ Hz}$): phải thấy <code>OUT1</code> chuyển thành xung vuông sườn dốc đứng giữa $+12{,}0\text{ V}$ và $+0{,}30\text{ V}$ ($V_{pp,\text{out}} = 11{,}7\text{ V}$), bề rộng mức thấp tăng từ $4{,}36\text{ ms}$ lên $6{,}54\text{ ms}$. Ghi Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tăng tiếp lên $8{,}0\text{ V}_{pp}$ và $10{,}0\text{ V}_{pp}$: phải thấy biên độ giữ nguyên $11{,}7\text{ V}$, bề rộng mức thấp mở rộng lên $7{,}47\text{ ms}$ ($37{,}3\%$) rồi $7{,}99\text{ ms}$ ($40{,}0\%$ chu kỳ). Ghi Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Ở mức $10{,}0\text{ V}_{pp}$, đặt thang ngang $2\text{ ms/div}$ để đọc chính xác mức cao, đáy bão hòa và ngưỡng chuyển trạng thái vào Bảng 2; xác nhận <code>OUT1</code> chỉ sụt xuống mức thấp trong bán kỳ dương của <code>IN 1</code> (bán kỳ âm bị <code>D2</code> ghim nên <code>OUT1</code> giữ $+12{,}0\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn $+12\text{ V}$ và tắt ngõ ra máy phát trước khi tháo dây.</li>
+</ul>
+<p><img alt="Dạng sóng và đặc tuyến truyền đạt A9-1" src="hinh/A9-1_dang_song.svg" /></p>
+<p><em>Dạng sóng mong đợi trên <code>OUT1</code> theo các mức biên độ <code>Bảng A9-B1</code> ($50\text{ Hz}$) và đặc tuyến truyền đạt tĩnh $V_{\text{OUT1}}(V_{\text{in}})$.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 (<code>4N35</code>: $V_{F} = 1{,}30\text{ V}$, $\text{CTR} = 100\%$, $V_{CE(\text{sat})} = 0{,}30\text{ V}$; nguồn $+12{,}0\text{ V}$; sóng vào sin $50\text{ Hz}$).</p>
+<p><strong>Bảng 1 — Biên độ và bề rộng xung ra <code>OUT1</code> theo <code>Bảng A9-B1</code></strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Biên độ vào ($V_{pp}$)</th>
+<th style="text-align: right;">$V_{pp,\text{out}}$ dự đoán (V)</th>
+<th>Số đo (V)</th>
+<th style="text-align: right;">$t_{\text{low}}$ dự đoán (ms)</th>
+<th>Số đo (ms)</th>
+<th>Dạng tín hiệu ra dự đoán</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$2{,}0\text{ V}_{pp}$ ($V_{m} = 1{,}00\text{ V}$)</td>
+<td style="text-align: right;">0,00</td>
+<td></td>
+<td style="text-align: right;">0,00</td>
+<td></td>
+<td>Đường thẳng DC $+12{,}0\text{ V}$</td>
+</tr>
+<tr>
+<td>$3{,}0\text{ V}_{pp}$ ($V_{m} = 1{,}50\text{ V}$)</td>
+<td style="text-align: right;">9,36</td>
+<td></td>
+<td style="text-align: right;">3,33</td>
+<td></td>
+<td>Xung âm hẹp đáy tròn</td>
+</tr>
+<tr>
+<td>$4{,}0\text{ V}_{pp}$ ($V_{m} = 2{,}00\text{ V}$)</td>
+<td style="text-align: right;">11,7</td>
+<td></td>
+<td style="text-align: right;">4,36</td>
+<td></td>
+<td>Xung vuông ($21{,}8\%$ chu kỳ)</td>
+</tr>
+<tr>
+<td>$6{,}0\text{ V}_{pp}$ ($V_{m} = 3{,}00\text{ V}$)</td>
+<td style="text-align: right;">11,7</td>
+<td></td>
+<td style="text-align: right;">6,54</td>
+<td></td>
+<td>Xung vuông ($32{,}7\%$ chu kỳ)</td>
+</tr>
+<tr>
+<td>$8{,}0\text{ V}_{pp}$ ($V_{m} = 4{,}00\text{ V}$)</td>
+<td style="text-align: right;">11,7</td>
+<td></td>
+<td style="text-align: right;">7,47</td>
+<td></td>
+<td>Xung vuông ($37{,}3\%$ chu kỳ)</td>
+</tr>
+<tr>
+<td>$10{,}0\text{ V}_{pp}$ ($V_{m} = 5{,}00\text{ V}$)</td>
+<td style="text-align: right;">11,7</td>
+<td></td>
+<td style="text-align: right;">7,99</td>
+<td></td>
+<td>Xung vuông ($40{,}0\%$ chu kỳ)</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Ở hàng $3{,}0\text{ V}_{pp}$, $3{,}33\text{ ms}$ là bề rộng đoạn dẫn LED ($\ge 1{,}30\text{ V}$); từ $4{,}0\text{ V}_{pp}$ trở lên là bề rộng đáy bão hòa ở $+0{,}30\text{ V}$.</em></p>
+<p><strong>Bảng 2 — Các mức ngưỡng và trạng thái ở $10{,}0\text{ V}_{pp}$ ($50\text{ Hz}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Thông số</th>
+<th style="text-align: right;">Giá trị dự đoán (V)</th>
+<th>Số đo (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mức cao <code>OUT1</code> (LED tắt)</td>
+<td style="text-align: right;">12,0</td>
+<td></td>
+</tr>
+<tr>
+<td>Mức thấp <code>OUT1</code> (bão hòa)</td>
+<td style="text-align: right;">0,30</td>
+<td></td>
+</tr>
+<tr>
+<td>Ngưỡng đỉnh vào bão hòa $V_{\text{vào,sat}}$</td>
+<td style="text-align: right;">1,55</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng vào ($2{,}0\text{–}3{,}0\text{ V}_{pp}$)</td>
+<td><code>CH1</code>, <code>DC</code></td>
+<td>$1\text{ V/div}$, $5\text{ ms/div}$</td>
+<td>$2{,}0\text{ V}_{pp}$ chiếm $2{,}00$ ô dọc ($\pm 1{,}00$ ô); $1$ chu kỳ $20{,}0\text{ ms}$ chiếm $4{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Sóng vào ($4{,}0\text{–}10{,}0\text{ V}_{pp}$)</td>
+<td><code>CH1</code>, <code>DC</code></td>
+<td>$2\text{ V/div}$, $5\text{ ms/div}$</td>
+<td>$10{,}0\text{ V}_{pp}$ chiếm $5{,}00$ ô dọc ($\pm 2{,}50$ ô); $1$ chu kỳ chiếm $4{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Sóng ra <code>OUT1</code> (tổng quát)</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$, $5\text{ ms/div}$</td>
+<td>Mức cao $+12{,}0\text{ V}$ ở $+2{,}40$ ô; đáy bão hòa $+0{,}30\text{ V}$ ở $+0{,}060$ ô ($V_{pp,\text{out}} = 2{,}34$ ô)</td>
+</tr>
+<tr>
+<td>Đo bề rộng xung $t_{\text{low}}$</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$, $2\text{ ms/div}$</td>
+<td>$1$ chu kỳ chiếm trọn $10{,}0$ ô ngang; $t_{\text{low}}$ từ $2{,}18$ ô ($4{,}0\text{ V}_{pp}$) đến $4{,}00$ ô ($10{,}0\text{ V}_{pp}$)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đọc điện áp và bề rộng xung bằng con trỏ nếu máy có; không có thì đếm ô từ vạch giữa $0\text{ V}$ nhân với thang đo.</p>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OUT1</code> giữ phẳng $+12{,}0\text{ V}$ ở mọi mức $2\text{–}10\text{ V}_{pp}$</td>
+<td>Đã cấp $+12\text{ V}$ và <code>GND</code> chưa; dây máy phát có cắm đúng cặp <code>VAC1–VAC2</code> không; đã bật ngõ ra máy phát chưa</td>
+</tr>
+<tr>
+<td>Sóng vuông <code>OUT1</code> dao động đối xứng quanh vạch $0\text{ V}$</td>
+<td><code>CH2</code> đang ghép <code>AC</code> (lọc mất thành phần DC $+7\text{ V}$) → chuyển <code>CH2</code> sang <code>DC</code></td>
+</tr>
+<tr>
+<td>Đặt $2{,}0\text{ V}$ trên máy phát nhưng <code>OUT1</code> đã bão hòa vuông</td>
+<td>Máy phát đang cài theo biên độ đỉnh $V_{m}$ hoặc $V_{\text{rms}}$ thay vì $V_{pp}$ → chỉnh lại theo số đọc <code>CH1</code></td>
+</tr>
+<tr>
+<td>Hai sóng trên màn nhiễu mạnh hoặc biến dạng ở bán kỳ âm</td>
+<td>Kiểm tra kẹp đất <code>CH1</code> tại <code>VAC2</code> và <code>CH2</code> tại <code>GND</code> (không chạm nhầm <code>VAC1</code>)</td>
+</tr>
+<tr>
+<td>Biên độ trên màn lớn hoặc nhỏ gấp $10$ lần</td>
+<td>Hệ số que đo cài trên máy khác với nấc <code>1:1</code>/<code>1:10</code> của que đang dùng</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt hoặc cắm ngược <code>D2</code>, hỏng <code>4N35</code>, sai $R_{2}$): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p>Mạch không có câu đề cương riêng; kiến thức về ngưỡng dẫn LED GaAs ($V_{F} \approx 1{,}30\text{ V}$), diode bảo vệ ngược <code>D2</code> (<code>1N4148</code>) và cơ chế cách ly – tạo xung đồng bộ $50\text{ Hz}$ của <code>4N35</code> thường được hỏi kèm khối đầu vào của <a href="A9-4_lab.html" class="wiki" data-id="bai/9/A9-4_lab">A9-4</a> trong <strong>Câu 2-Bài 9</strong>. Nếu cán bộ yêu cầu kiểm chứng nhanh trên <code>A9-1</code>: cấp <code>+12V</code>/<code>GND</code>, đưa sin $50\text{ Hz}$ vào <code>VAC1–VAC2</code>, chỉ rõ <code>OUT1</code> giữ <code>+12,0 V</code> khi chưa qua ngưỡng ($2{,}0\text{ V}_{pp}$) và chuyển thành xung vuông $0{,}30\text{–}12{,}0\text{ V}$ từ $4{,}0\text{ V}_{pp}$ trở lên.</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Tài liệu ghi bước đầu đặt <em>"biên độ $2\text{ V}$ đỉnh–đỉnh"</em>, nên Bảng 1 dùng mốc $V_{pp} = 2{,}0;\; 3{,}0;\; 4{,}0;\; 6{,}0;\; 8{,}0;\; 10{,}0\text{ V}$ để thấy rõ ranh giới chưa mở ở $2{,}0\text{ V}_{pp}$ và sụt áp quanh $3{,}0\text{ V}_{pp}$. Nếu máy phát hiển thị theo $V_{m}$ hoặc $V_{\text{rms}}$, phải quy đổi sang $V_{pp}$ trên <code>CH1</code>.</li>
+<li>Giá trị $\text{CTR}_{\min} = 100\%$ của <code>4N35</code> đo tại $I_{F} = 10\text{ mA}$; ở dòng sơ cấp vài chục $\mu\text{A}$, $\text{CTR}$ thực tế thay đổi theo mẫu linh kiện nên mức $3{,}0\text{ V}_{pp}$ có thể đã chạm bão hòa $0{,}30\text{ V}$ hoặc sụt nông hơn $9{,}36\text{ V}$.</li>
+<li>Trên mặt bo <code>A9-1</code>, chữ <code>IN 1</code> chỉ là nhãn cặp chốt <code>VAC1–VAC2</code>, không phải chốt cắm riêng.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

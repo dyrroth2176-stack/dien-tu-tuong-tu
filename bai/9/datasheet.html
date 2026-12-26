@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datasheet linh kiện — Bài 9: Chuyển mạch quang và Thyristor, Triac</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>Datasheet linh kiện — Bài 9: Chuyển mạch quang và Thyristor, Triac</h1>
+<blockquote>
+<p>Tổng hợp linh kiện bán dẫn và vi mạch trên bo thực hành <code>AE-109</code>.</p>
+</blockquote>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu trên bo</th>
+<th>Mảng mạch</th>
+<th>Mã linh kiện</th>
+<th>Loại &amp; vai trò</th>
+<th>Thẻ thông số</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IC1</code></td>
+<td><code>A9-1</code></td>
+<td><code>4N35</code> <em>(bo in <code>OPTOCOUPLER</code>)</em></td>
+<td>Vi mạch ghép quang LED hồng ngoại – phototransistor NPN ($V_{ISO} = 5000\text{ V}_{\text{RMS}}$) — cách ly điện áp và tạo xung vuông đồng bộ pha $50\text{ Hz}$</td>
+<td><a href="../../Linh%20kien/4N35.html" class="wiki" data-id="Linh kien/4N35">4N35</a></td>
+</tr>
+<tr>
+<td><code>D2</code></td>
+<td><code>A9-1</code></td>
+<td><code>1N4148</code></td>
+<td>Diode chuyển mạch nhanh Silic — mắc song song ngược bảo vệ LED sơ cấp của <code>4N35</code> khỏi áp ngược vượt $V_{R,\max} = 6\text{ V}$</td>
+<td><a href="../../Linh%20kien/1N4148.html" class="wiki" data-id="Linh kien/1N4148">1N4148</a></td>
+</tr>
+<tr>
+<td><code>T1</code></td>
+<td><code>A9-4</code></td>
+<td><code>A1015</code> (<code>2SA1015</code>)</td>
+<td>Transistor BJT loại PNP — nguồn dòng hằng nạp tụ $C_{1} = 0{,}22\ \mu\text{F}$ tạo xung răng cưa đồng bộ lưới</td>
+<td><a href="../../Linh%20kien/2SA1015.html" class="wiki" data-id="Linh kien/2SA1015">2SA1015</a></td>
+</tr>
+<tr>
+<td><code>T2</code>, <code>T3</code></td>
+<td><code>A9-4</code></td>
+<td><code>C828</code> (<code>2SC828</code>)</td>
+<td>Transistor BJT loại NPN ($I_{C,\max} = 50\text{ mA}$) — khóa xả tụ răng cưa (<code>T2</code>) và khóa cổng băm chùm xung $1\text{ kHz}$ (<code>T3</code>)</td>
+<td><a href="../../Linh%20kien/2SC828.html" class="wiki" data-id="Linh kien/2SC828">2SC828</a></td>
+</tr>
+<tr>
+<td><code>T4</code></td>
+<td><code>A9-4</code></td>
+<td><code>D468</code> (<code>2SD468</code>)</td>
+<td>Transistor BJT loại NPN công suất trung bình ($I_{C,\max} = 1{,}0\text{ A}$, $V_{CEO} = 20\text{ V}$) — tầng lái cuộn sơ cấp biến áp xung <code>TF1</code></td>
+<td><a href="../../Linh%20kien/2SD468.html" class="wiki" data-id="Linh kien/2SD468">2SD468</a></td>
+</tr>
+<tr>
+<td><code>IC1</code></td>
+<td><code>A9-4</code></td>
+<td><code>LM311</code> <em>(đế IC in <code>LM311N</code>)</em></td>
+<td>Vi mạch so sánh chuyên dụng ngõ ra cực thu hở (<code>pull-up</code> $R_{5} = 1{,}5\text{ k}\Omega$) — so sánh răng cưa với ngưỡng <code>P1</code> để ấn định góc mở $\alpha$</td>
+<td><a href="../../Linh%20kien/LM311.html" class="wiki" data-id="Linh kien/LM311">LM311</a></td>
+</tr>
+<tr>
+<td><code>D3</code></td>
+<td><code>A9-4</code></td>
+<td><code>1N4007</code></td>
+<td>Diode chỉnh lưu Silic điện áp cao ($1000\text{ V}$) — dập xung tự cảm bảo vệ transistor <code>T4</code> ($V_{CEO} = 20\text{ V}$) khi ngắt dòng sơ cấp <code>TF1</code></td>
+<td><a href="../../Linh%20kien/1N4007.html" class="wiki" data-id="Linh kien/1N4007">1N4007</a></td>
+</tr>
+<tr>
+<td><code>THYRYSTOR</code></td>
+<td><code>A9-5</code> <em>(nối <code>A9-2</code>, <code>A9-4</code>, <code>A9-3</code>)</em></td>
+<td>Tham chiếu <code>BT151</code> <em>(bo chỉ in nhãn <code>THYRYSTOR</code>)</em></td>
+<td>Thyristor (SCR) công suất — đo đặc tuyến $I\text{–}V$ trên <code>A9-2</code> và đóng cắt tải đèn $24\text{ V}$ theo góc pha trên <code>A9-4</code></td>
+<td><a href="../../Linh%20kien/BT151.html" class="wiki" data-id="Linh kien/BT151">BT151</a></td>
+</tr>
+<tr>
+<td><code>TRIAC</code></td>
+<td><code>A9-5</code> <em>(nối <code>A9-2</code>)</em></td>
+<td>Tham chiếu <code>BT136</code> <em>(bo chỉ in nhãn <code>TRIAC</code>)</em></td>
+<td>Triac hai chiều — khảo sát đặc tuyến $I\text{–}V$ hai chiều và 4 góc phần tư kích mở trên <code>A9-2</code></td>
+<td><a href="../../Linh%20kien/BT136.html" class="wiki" data-id="Linh kien/BT136">BT136</a></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Ghi chú các linh kiện phụ trợ chưa ghi mã thương mại trên bo:</strong></p>
+<ul>
+<li>Trên mảng <code>A9-4</code>, <strong><code>D2</code></strong> là LED mắc nối tiếp từ $+12\text{ V}$ vào cực Base của <code>T1</code> (<code>A1015</code>) làm điện áp tham chiếu ổn dòng, và <strong><code>D4</code></strong> là LED chỉ thị trạng thái dẫn xung của <code>T4</code> mắc nối tiếp $R_{8} = 1{,}2\text{ k}\Omega$ (cả hai chưa ghi mã thương mại trên mặt bo; xem đặc tính chung tại <a href="../../Khai%20niem/LED.html" class="wiki" data-id="Khai niem/LED">LED</a>).</li>
+<li>Khung <code>A9-3</code> (<code>LAMP</code>, <code>LAMP1</code>, <code>LAMP2</code>) chứa các bóng đèn sợi đốt dùng làm tải xoay chiều và đèn chỉ thị phụ trợ, không phải linh kiện bán dẫn.</li>
+</ul>
+</blockquote>
+<h2>Lưu ý nhận diện chân và giới hạn an toàn</h2>
+<ul>
+<li><strong>Kiểm tra chân và đảo ký hiệu <code>T1/T2</code> trên khối <code>A9-5</code>:</strong><ul>
+<li>Với <code>THYRYSTOR</code> (tham chiếu <code>BT151</code>, vỏ TO-220: <code>1 = K, 2 = A, 3 = G</code>) và <code>TRIAC</code> (tham chiếu <code>BT136</code>, vỏ TO-220: <code>1 = MT1, 2 = MT2, 3 = G</code>), bo mạch không in mã hãng trên mặt lụa; cần đọc mã trực tiếp trên thân linh kiện thực tế và đối chiếu thông mạch với các chốt <code>A, G, K</code> hoặc <code>T1, G, T2</code> trước khi đấu dây.</li>
+<li>Tài liệu thực hành Bài 9 quy ước chốt <code>T2</code> của Triac nối xuống đất tham chiếu <code>F</code> và <code>T1</code> nối lên tải <code>E</code> — quy ước này <strong>ngược tên</strong> với chuẩn quốc tế (<code>MT1</code> là cực gốc tham chiếu cổng, <code>MT2</code> là cực tải).</li>
+</ul>
+</li>
+<li><strong>Nhận diện chân BJT và IC trên <code>A9-1</code>, <code>A9-4</code>:</strong><ul>
+<li><code>A1015</code>, <code>C828</code>, <code>D468</code> cùng theo chuẩn Nhật <strong><code>E – C – B</code></strong> từ trái sang phải khi nhìn mặt phẳng in chữ; không nhầm dòng cực đại của <code>C828</code> ($50\text{ mA}$) với <code>D468</code> ($1{,}0\text{ A}$, nhưng $V_{CEO}$ chỉ $20\text{ V}$).</li>
+<li><code>4N35</code> dùng vỏ DIP-6 (<code>1 = A, 2 = K</code> sơ cấp; <code>4 = E, 5 = C, 6 = B</code> thứ cấp), còn <code>LM311</code> dùng vỏ PDIP-8 (<code>1 = GND, 2 = IN+, 3 = IN−, 4 = V−, 7 = COL OUT, 8 = V+</code>).</li>
+</ul>
+</li>
+<li><strong>An toàn cách ly và nối đất dao động ký (<code>A9-1</code>, <code>A9-4</code>):</strong> Lớp cách ly của <code>4N35</code> chịu tới $5000\text{ V}_{\text{RMS}}$, nhưng không bao giờ được kẹp chung dây <code>GND</code> của dao động ký vào cả phía sơ cấp nguồn lưới (nếu thử với nguồn không cách ly) lẫn <code>GND</code> mạch điều khiển thứ cấp. Trên bàn thực hành chỉ dùng nguồn xoay chiều $\sim 9\text{ V}$ đã cách ly sẵn qua biến áp của thiết bị chính và luôn hạ nguồn <code>0 ... ±15 V</code> trên <code>A9-2</code> về $0\text{ V}$ để tắt SCR/Triac giữa các lần đo.</li>
+</ul></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

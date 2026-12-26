@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A1-1 · Khảo sát đặc tuyến I–V của các loại diode</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A1-1 · Khảo sát đặc tuyến I–V của các loại diode</h1>
+<blockquote>
+<p>Bo AE-101 · mảng <code>A1-1</code> · Không có câu đề cương riêng (nền tảng cho toàn bộ Bài 1)</p>
+<p>Mảng mạch <code>A1-1</code> là bàn đo đặc tuyến tĩnh vôn–ampe $I_{D}(V_{D})$ trong hai vùng phân cực thuận và ngược cho $7$ linh kiện diode đại diện: diode silic (<code>D1</code>), diode germani (<code>D2</code>), diode ổn áp Zener $8{,}2\text{ V}$ (<code>D11</code>/<code>D3</code>) và bốn <a href="../../Khai%20niem/LED.html" class="wiki" data-id="Khai niem/LED">diode phát quang LED</a> màu đỏ, lục, vàng, cam (<code>D4</code>–<code>D7</code>). Kết quả đo trực tiếp làm rõ điện áp mở ngưỡng $V_{\text{ON}}$, vùng đánh thủng ổn áp và nguyên tắc hạn dòng bảo vệ linh kiện bán dẫn.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A1-1_bo.png" target="_blank"><img src="hinh/A1-1_bo.png" alt="Mảng mạch A1-1 trên bo thực nghiệm"></a><figcaption>Mảng mạch A1-1 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 1).</figcaption></figure>
+<p>Mảng <code>A1-1</code> mắc nối tiếp nguồn ngoài <code>V</code> qua điện trở bảo vệ $R_{1} = 680\text{ }\Omega$, biến trở $P_{1} = 100\text{ k}\Omega$ và đồng hồ đo dòng <code>mA</code> tới thanh chung <code>A</code>, từ đó chọn từng diode qua $7$ jumper <code>J1</code>–<code>J7</code> (cả $7$ cathode đều nối cố định xuống thanh <code>GND</code>).</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A1-1" src="hinh/A1-1_so_do.svg" /></p>
+<h3>1.2 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt / jumper</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chốt <code>V</code></td>
+<td>Nguồn DC ngoài (<code>+12 V</code>, <code>-12 V</code>, <code>DC ADJUST</code>)</td>
+<td>Đầu trên điện trở <code>R1</code> (<code>680</code>)</td>
+</tr>
+<tr>
+<td><code>R1</code> (<code>680</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trên nối chốt <code>V</code>; đầu dưới nối đầu trái biến trở <code>P1</code></td>
+</tr>
+<tr>
+<td><code>P1</code> (<code>100K</code>)</td>
+<td>Ba cực (mắc kiểu biến trở 2 đầu)</td>
+<td>Đầu trái nối đầu dưới <code>R1</code>; đầu phải và con chạy nối chung tới nút trước đồng hồ <code>mA</code> và chốt trên đồng hồ <code>V</code></td>
+</tr>
+<tr>
+<td>Cặp chốt <code>V</code> (vôn kế)</td>
+<td>Chốt trên / chốt dưới</td>
+<td>Chốt trên nối nút chung sau <code>P1</code>; chốt dưới nối thanh <code>GND</code></td>
+</tr>
+<tr>
+<td>Cặp chốt <code>mA</code> (ampe kế)</td>
+<td>Chốt trái / chốt phải</td>
+<td>Chốt trái nối nút chung sau <code>P1</code> và chốt trên <code>V</code>; chốt phải nối chốt <code>A</code> (hở mạch khi chưa cắm đồng hồ hoặc dây nối)</td>
+</tr>
+<tr>
+<td>Chốt <code>A</code></td>
+<td>Nút chung thanh trên</td>
+<td>Nối chốt phải của <code>mA</code> và cấp xuống chân trên của cả 7 jumper <code>J1</code>–<code>J7</code></td>
+</tr>
+<tr>
+<td><code>J1</code></td>
+<td>Hai chốt</td>
+<td>Chân trên nối thanh <code>A</code>; chân dưới nối anode <code>D1</code> (<code>Si</code>). Cắm <code>J1</code> → chọn diode silic <code>D1</code> vào mạch đo</td>
+</tr>
+<tr>
+<td><code>J2</code></td>
+<td>Hai chốt</td>
+<td>Chân trên nối thanh <code>A</code>; chân dưới nối anode <code>D2</code> (<code>Ge</code>). Cắm <code>J2</code> → chọn diode germani <code>D2</code> vào mạch đo</td>
+</tr>
+<tr>
+<td><code>J3</code></td>
+<td>Hai chốt</td>
+<td>Chân trên nối thanh <code>A</code>; chân dưới nối anode Zener <code>D11</code> (<code>Z8V2</code>). Cắm <code>J3</code> → chọn diode Zener <code>D11</code> vào mạch đo</td>
+</tr>
+<tr>
+<td><code>J4</code></td>
+<td>Hai chốt</td>
+<td>Chân trên nối thanh <code>A</code>; chân dưới nối anode LED <code>D4</code> (<code>RED</code>). Cắm <code>J4</code> → chọn LED đỏ <code>D4</code> vào mạch đo</td>
+</tr>
+<tr>
+<td><code>J5</code></td>
+<td>Hai chốt</td>
+<td>Chân trên nối thanh <code>A</code>; chân dưới nối anode LED <code>D5</code> (<code>GRN</code>). Cắm <code>J5</code> → chọn LED lục <code>D5</code> vào mạch đo</td>
+</tr>
+<tr>
+<td><code>J6</code></td>
+<td>Hai chốt</td>
+<td>Chân trên nối thanh <code>A</code>; chân dưới nối anode LED <code>D6</code> (<code>YEL</code>). Cắm <code>J6</code> → chọn LED vàng <code>D6</code> vào mạch đo</td>
+</tr>
+<tr>
+<td><code>J7</code></td>
+<td>Hai chốt</td>
+<td>Chân trên nối thanh <code>A</code>; chân dưới nối anode LED <code>D7</code> (<code>ORG</code>). Cắm <code>J7</code> → chọn LED cam <code>D7</code> vào mạch đo</td>
+</tr>
+<tr>
+<td><code>D1</code> (<code>Si</code>), <code>D2</code> (<code>Ge</code>), <code>D11</code> (<code>Z8V2</code>)</td>
+<td>Anode / Cathode</td>
+<td>Anode nối lần lượt chân dưới <code>J1</code>, <code>J2</code>, <code>J3</code>; cathode (đầu vuông có vạch trên <code>D1</code>, <code>D2</code>; đầu vạch Zener trên <code>D11</code>) đều nối thanh <code>GND</code></td>
+</tr>
+<tr>
+<td><code>D4</code> (<code>RED</code>), <code>D5</code> (<code>GRN</code>), <code>D6</code> (<code>YEL</code>), <code>D7</code> (<code>ORG</code>)</td>
+<td>Anode / Cathode</td>
+<td>Anode nối lần lượt chân dưới <code>J4</code>–<code>J7</code>; cathode đều nối thanh <code>GND</code></td>
+</tr>
+<tr>
+<td>Chốt <code>GND</code></td>
+<td>Thanh đất chung dưới cùng</td>
+<td>Nối chốt dưới vôn kế <code>V</code>, hai ký hiệu đất trên mạch in và cathode của cả 7 diode <code>D1</code>, <code>D2</code>, <code>D11</code>, <code>D4</code>–<code>D7</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Trên ảnh bo, cặp chốt cắm vôn kế <code>V</code> nằm <strong>trước</strong> ampe kế <code>mA</code> (đo tổng $V_{D} + I_{D}R_{A}$); chốt <code>A</code> nằm sau <code>mA</code> và nối trực tiếp xuống thanh phân nhánh <code>J1</code>–<code>J7</code>. Hình núm xoay <code>MIN – 100K – MAX</code> ở góc dưới trái chỉ minh họa vị trí núm vặn cơ khí của chính biến trở <code>P1</code> (không phải linh kiện riêng thứ hai), và các ký hiệu <code>A5</code>, <code>A6</code>, <code>A7</code> trong văn bản hướng dẫn tương ứng với việc đóng lần lượt <code>J5</code>, <code>J6</code>, <code>J7</code> trên bo.</p>
+</blockquote>
+<h3>1.3 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$R_{1}$ (văn bản gọi $R_{S}$)</td>
+<td>$680\text{ }\Omega$</td>
+<td>Điện trở bảo vệ hạn dòng cố định nối tiếp nguồn</td>
+<td>Giữ dòng cực đại khi vặn $P_{1} = 0$ ở mức an toàn: với $+12\text{ V}$, $I_{\max} \approx 16{,}6\text{ mA}$ (Si), $17{,}2\text{ mA}$ (Ge), $15{,}0\text{ mA}$ (LED đỏ) — không vượt giới hạn $20\text{ mA}$ của LED và công suất diode</td>
+</tr>
+<tr>
+<td>$P_{1}$</td>
+<td>$100\text{ k}\Omega$</td>
+<td>Biến trở điều chỉnh dòng quét từ vùng dòng nhỏ ($0{,}1\text{ mA}$) lên vùng dẫn mạnh ($\sim 17\text{ mA}$)</td>
+<td>Khi $P_{1} = 100\text{ k}\Omega$, dòng khởi đầu chỉ $\approx 0{,}11\text{ mA}$ (ngay dưới gối mở $V_{\text{ON}}$), cho phép lấy đủ điểm vẽ vùng cong mũ và vùng dẫn dốc</td>
+</tr>
+<tr>
+<td><code>D1</code> (<code>J1</code>), <code>D2</code> (<code>J2</code>)</td>
+<td>Diode Si (<code>D1</code>), diode Ge (<code>D2</code>)</td>
+<td>So sánh ngưỡng mở thuận ($0{,}7\text{ V}$ so với $0{,}3\text{ V}$) và dòng rò ngược ($\text{nA}$ so với $\mu\text{A}$)</td>
+<td>Hai vật liệu bán dẫn nền tảng có bề rộng vùng cấm khác nhau ($1{,}12\text{ eV}$ và $0{,}67\text{ eV}$)</td>
+</tr>
+<tr>
+<td><code>D11</code> (<code>J3</code>, văn bản gọi <code>D3</code>)</td>
+<td>Zener <code>Z8V2</code> ($V_{Z} \approx 8{,}2\text{ V}$, tham chiếu <a href="../../Linh%20kien/BZX55C8V2.html" class="wiki" data-id="Linh kien/BZX55C8V2">BZX55C8V2</a>)</td>
+<td>Khảo sát vùng đánh thủng thuận nghịch và đo hệ số ổn áp $\beta(\%)$</td>
+<td>Mức $8{,}2\text{ V}$ nằm gọn giữa dải nguồn điều chỉnh $0 \dots -15\text{ V}$, cho dải quét đánh thủng rộng $6{,}8\text{ V}$</td>
+</tr>
+<tr>
+<td><code>D4</code>–<code>D7</code> (<code>J4</code>–<code>J7</code>)</td>
+<td>LED <code>RED</code>, <code>GRN</code>, <code>YEL</code>, <code>ORG</code></td>
+<td>So sánh điện áp thuận $V_{F}$ ($1{,}8\text{–}2{,}2\text{ V}$) và ngưỡng phát sáng theo bước sóng ánh sáng</td>
+<td>Minh họa trực tiếp quan hệ lượng tử $V_{F} \approx hc/(q\lambda)$ của bán dẫn vùng cấm trực tiếp</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<blockquote>
+<p><strong>Cách tổ chức đo hiệu quả cho cả $7$ diode:</strong> Thay vì đảo dây nguồn và cực đồng hồ cho từng con diode một ($7 \times 2$ lần), ta giữ nguyên sơ đồ <strong>phân cực thuận (hình a)</strong> để đo liên tiếp cả $7$ diode bằng cách chỉ chuyển duy nhất $1$ jumper từ <code>J1</code> sang <code>J7</code> (tốn $0$ lần đảo cực), sau đó <strong>đảo cực nguồn và hai đồng hồ đúng $1$ lần duy nhất</strong> sang sơ đồ <strong>phân cực ngược (hình b)</strong> để đo ngược <code>D1</code>, <code>D2</code> và <code>D11</code> (không đo ngược bốn LED <code>D4</code>–<code>D7</code>).</p>
+</blockquote>
+<h3>2.1 Đo đặc tuyến I–V của diode Si (<code>D1</code>) và Ge (<code>D2</code>) (mục 1.1)</h3>
+<ol>
+<li><strong>Phân cực thuận (hình a):</strong> Cấp nguồn $+12\text{ V}$ vào chốt <code>V</code>, nối đất nguồn với <code>GND</code>. Cắm đồng hồ đo áp <code>V</code> (dải $\text{V}$, cực <code>+</code> phía trên, <code>-</code> ở <code>GND</code>), đồng hồ đo dòng <code>mA</code> (dải $\text{mA}$, cực <code>+</code> nối phía $P_{1}$, <code>-</code> nối chốt <code>A</code>). Đóng duy nhất <code>J1</code> (hoặc <code>J2</code>). <em>Lý do:</em> Cathode nối cố định xuống <code>GND</code> nên nguồn dương phân cực thuận cho diode.</li>
+<li><strong>Quét dòng:</strong> Vặn $P_{1}$ về cực đại ($100\text{ k}\Omega$) trước khi bật nguồn để khởi đầu ở dòng nhỏ nhất ($\approx 0{,}11\text{ mA}$), sau đó giảm dần $P_{1}$ từng bước, ghi cặp $(V_{D}, I_{D})$, lấy dày điểm quanh vùng gối $V_{\text{ON}}$.</li>
+<li><strong>Phân cực ngược (hình b):</strong> Tắt nguồn, đổi sang nguồn $-12\text{ V}$, đảo cực cả hai đồng hồ và chuyển đồng hồ dòng sang dải $\mu\text{A}$. Vặn $P_{1}$ ghi $(V_{D}, I_{D})$. <em>Lý do:</em> Dòng ngược của diode Si cỡ $\text{nA}$ (số đo có thể bằng $0$ trên thang $\mu\text{A}$), còn diode Ge cỡ vài $\mu\text{A}$.</li>
+</ol>
+<h3>2.2 Đo đặc tuyến I–V của diode Zener <code>D11</code> / <code>D3</code> (mục 1.2)</h3>
+<ol>
+<li><strong>Vùng thuận:</strong> Đóng duy nhất <code>J3</code>, giữ nguyên sơ đồ hình (a) với $+12\text{ V}$, đo như <code>D1</code> (đặc tuyến thuận của Zener giống diode Si thường, $V_{\text{ON}} \approx 0{,}7\text{ V}$).</li>
+<li><strong>Vùng ngược (ổn áp):</strong> Chuyển sang sơ đồ hình (b), dùng nguồn điều chỉnh <code>DC ADJUST</code> ($0 \dots -15\text{ V}$), đồng hồ dòng đặt dải $\text{mA}$. Đặt nguồn ở $-12\text{ V}$, vặn $P_{1}$ để dòng ngược đạt $I_{Z} \approx 5{,}0\text{ mA}$ rồi <strong>giữ cố định $P_{1}$</strong>. <em>Lý do:</em> Chốt tổng trở hạn dòng ở $R_{S,\text{tổng}} \approx 760\text{ }\Omega$ để điểm làm việc nằm gọn trong vùng đánh thủng tuyến tính.</li>
+<li><strong>Quét nguồn:</strong> Giảm nguồn xuống dưới $-8{,}2\text{ V}$, rồi tăng lần lượt qua $-8{,}2;\, -9;\, -10;\, -11;\, -12;\, -13;\, -14;\, -15\text{ V}$, ghi $I_{D}, V_{D}$ vào bảng và tính hệ số ổn áp $\beta(\%)$.</li>
+</ol>
+<h3>2.3 Đo đặc tuyến I–V của bốn LED <code>D4</code>–<code>D7</code> (mục 1.3)</h3>
+<ol>
+<li><strong>Chỉ đo vùng thuận (hình a):</strong> Dùng nguồn <code>DC ADJUST</code> ($0 \dots +15\text{ V}$), đồng hồ dòng dải $20\text{ mA}$, đóng lần lượt <code>J4</code> (đỏ), <code>J5</code> (lục), <code>J6</code> (vàng), <code>J7</code> (cam). <em>Lý do:</em> LED có điện áp đánh thủng ngược rất thấp ($V_{BR} \approx 5\text{ V}$), không cấp nguồn $-12\text{ V}$ đo ngược.</li>
+<li><strong>Quét theo $P_{1}$ và theo nguồn nuôi:</strong> Ghi đặc tuyến thuận khi giảm dần $P_{1}$ từ cực đại. Sau đó đặt nguồn $+12\text{ V}$ (hoặc chỉnh lên $+15\text{ V}$ nếu muốn đạt đúng $16\text{ mA}$, xem mục 8), vặn $P_{1}$ tới mức dòng cực đại, rồi giảm nguồn tới khi LED tắt hẳn và tăng dần nguồn để ghi $3$ mốc độ sáng (<em>bắt đầu sáng</em>, <em>sáng trung bình</em>, <em>sáng rõ</em>) cho cả $4$ màu.</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Cơ sở vật lý của tiếp giáp p-n, quy luật hàm mũ, đánh thủng Zener và phát xạ quang học được trình bày chi tiết trong <a href="../../Khai%20niem/Tiep_giap_pn.html" class="wiki" data-id="Khai niem/Tiep_giap_pn">Tiếp giáp p-n</a>, <a href="../../Khai%20niem/Phuong_trinh_Shockley.html" class="wiki" data-id="Khai niem/Phuong_trinh_Shockley">Phương trình Shockley</a>, <a href="../../Khai%20niem/Diem_lam_viec_duong_tai.html" class="wiki" data-id="Khai niem/Diem_lam_viec_duong_tai">Điểm làm việc và đường tải</a>, <a href="../../Khai%20niem/On_ap_Zener.html" class="wiki" data-id="Khai niem/On_ap_Zener">Ổn áp dùng diode Zener</a> và <a href="../../Khai%20niem/LED.html" class="wiki" data-id="Khai niem/LED">Diode phát quang (LED)</a>.</p>
+<ul>
+<li><strong>Đường đi dòng điện khi phân cực thuận (hình a):</strong> Dòng đi từ nguồn dương (<code>+12 V</code> hoặc <code>DC ADJUST</code>) $\to R_{1} (680\text{ }\Omega) \to P_{1} \to$ đồng hồ <code>mA</code> $\to$ chốt <code>A</code> $\to$ jumper đang đóng (<code>J1</code>–<code>J7</code>) $\to$ từ anode sang cathode của diode $\to$ <code>GND</code>. Thay đổi $P_{1}$ chỉ làm xoay đường tải quanh điểm $(V_{CC}, 0)$, quét điểm giao cắt dọc theo đường đặc tuyến cố định của chính diode.</li>
+<li><strong>Đường đi dòng điện khi phân cực ngược (hình b):</strong> Do cathode gắn cố định xuống <code>GND</code> ($0\text{ V}$), khi cấp nguồn âm <code>V-</code> vào đầu mạch, dòng đánh thủng của Zener <code>Z8V2</code> đi từ <code>GND</code> ($0\text{ V}$) xuyên ngược từ cathode sang anode của <code>D11</code> $\to$ <code>J3</code> $\to$ <code>A</code> $\to$ đồng hồ <code>mA</code> $\to P_{1} \to R_{1} \to$ cực nguồn âm <code>V-</code>.</li>
+</ul>
+<p><img alt="Đặc tuyến I-V tính toán cho mảng mạch A1-1" src="hinh/A1-1_dac_tuyen.svg" /></p>
+<p><em>Hình 1. Đặc tuyến tính toán cho mảng <code>A1-1</code>: (a) Họ đặc tuyến thuận của <code>D2</code> (Ge), <code>D1</code> (Si) và bốn LED <code>D4</code>–<code>D7</code> cắt đường tải giới hạn $R_{1} = 680\text{ }\Omega$ tại $+12\text{ V}$; (b) Đặc tuyến ngược vùng đánh thủng của Zener <code>Z8V2</code> ($V_{Z0} = 8{,}15\text{ V}, r_{z} = 10\text{ }\Omega$) với $7$ điểm quét nguồn từ $-9\text{ V}$ đến $-15\text{ V}$ ($R_{S,\text{tổng}} = 760\text{ }\Omega$), đối chiếu với dòng ngược gần bằng $0$ của diode Si <code>D1</code>.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> Bỏ qua điện trở nội ampe kế ($R_{A} \ll R_{1}$) và dòng rò vôn kế ($R_{V} \ge 10\text{ M}\Omega$). Dùng ngưỡng thuận điển hình $V_{\text{ON,Si}} = 0{,}70\text{ V}$, $V_{\text{ON,Ge}} = 0{,}30\text{ V}$; Zener <code>Z8V2</code> có $V_{Z0} = 8{,}15\text{ V}$, $r_{z} = 10{,}0\text{ }\Omega$; bốn LED có $V_{F} = 1{,}80\text{ V}$ (đỏ), $1{,}95\text{ V}$ (cam), $2{,}05\text{ V}$ (vàng), $2{,}15\text{ V}$ (lục GaP).</p>
+<h3>4.1 Mục 1.1 — Quét thuận diode Si (<code>D1</code>) và Ge (<code>D2</code>) ở $+12\text{ V}$ ($I_{D} = \frac{12 - V_{\text{ON}}}{680 + P_{1}}$)</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Vị trí $P_{1}$ ($\text{k}\Omega$)</th>
+<th>Tổng trở $R_{1}+P_{1}$ ($\text{k}\Omega$)</th>
+<th>$I_{D}$ dự đoán — Si (<code>D1</code>, $V_{D} \approx 0{,}70\text{ V}$)</th>
+<th>$I_{D}$ dự đoán — Ge (<code>D2</code>, $V_{D} \approx 0{,}30\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$100{,}0$</td>
+<td>$100{,}68$</td>
+<td>$0{,}112\text{ mA}$</td>
+<td>$0{,}116\text{ mA}$</td>
+</tr>
+<tr>
+<td>$47{,}0$</td>
+<td>$47{,}68$</td>
+<td>$0{,}237\text{ mA}$</td>
+<td>$0{,}245\text{ mA}$</td>
+</tr>
+<tr>
+<td>$20{,}0$</td>
+<td>$20{,}68$</td>
+<td>$0{,}546\text{ mA}$</td>
+<td>$0{,}566\text{ mA}$</td>
+</tr>
+<tr>
+<td>$10{,}0$</td>
+<td>$10{,}68$</td>
+<td>$1{,}06\text{ mA}$</td>
+<td>$1{,}10\text{ mA}$</td>
+</tr>
+<tr>
+<td>$4{,}7$</td>
+<td>$5{,}38$</td>
+<td>$2{,}10\text{ mA}$</td>
+<td>$2{,}17\text{ mA}$</td>
+</tr>
+<tr>
+<td>$2{,}2$</td>
+<td>$2{,}88$</td>
+<td>$3{,}92\text{ mA}$</td>
+<td>$4{,}06\text{ mA}$</td>
+</tr>
+<tr>
+<td>$1{,}0$</td>
+<td>$1{,}68$</td>
+<td>$6{,}73\text{ mA}$</td>
+<td>$6{,}96\text{ mA}$</td>
+</tr>
+<tr>
+<td>$0{,}0$ (min)</td>
+<td>$0{,}68$</td>
+<td>$16{,}6\text{ mA}$</td>
+<td>$17{,}2\text{ mA}$</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Phân cực ngược ($-12\text{ V}$):</em> $V_{D} \approx -12{,}0\text{ V}$; $I_{R,\text{Si}} \sim \text{nA}$ (hiện $0{,}0\ \mu\text{A}$), $I_{R,\text{Ge}} \sim 1\text{–}10\ \mu\text{A}$.</p>
+<h3>4.2 Mục 1.2 — Bảng quét ngược diode Zener <code>Z8V2</code> ($R_{S,\text{tổng}} = 760\text{ }\Omega$, chốt $P_{1} = 80\text{ }\Omega$ tại $-12\text{ V}, 5{,}00\text{ mA}$)</h3>
+<p>Công thức: $I_{Z} = \frac{|V| - V_{Z0}}{R_{S,\text{tổng}} + r_{z}}$, $V_{Z} = V_{Z0} + I_{Z}r_{z}$ (với $R_{S,\text{tổng}} + r_{z} = 770\text{ }\Omega$).</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Thế nguồn $V$</th>
+<th>$-8{,}2\text{ V}$</th>
+<th>$-9\text{ V}$</th>
+<th>$-10\text{ V}$</th>
+<th>$-11\text{ V}$</th>
+<th>$-12\text{ V}$</th>
+<th>$-13\text{ V}$</th>
+<th>$-14\text{ V}$</th>
+<th>$-15\text{ V}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$|I_{D}|$ ($\text{mA}$)</td>
+<td>$0{,}065$</td>
+<td>$1{,}10$</td>
+<td>$2{,}40$</td>
+<td>$3{,}70$</td>
+<td>$5{,}00$</td>
+<td>$6{,}30$</td>
+<td>$7{,}60$</td>
+<td>$8{,}90$</td>
+</tr>
+<tr>
+<td>$|V_{D}|$ ($\text{V}$)</td>
+<td>$8{,}151$</td>
+<td>$8{,}161$</td>
+<td>$8{,}174$</td>
+<td>$8{,}187$</td>
+<td>$8{,}200$</td>
+<td>$8{,}213$</td>
+<td>$8{,}226$</td>
+<td>$8{,}239$</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hệ số ổn áp tính trên dải $-9\text{ V}$ đến $-15\text{ V}$ ($\Delta V_{\text{in}} = 6{,}0\text{ V}$, $\Delta V_{Z} = 0{,}078\text{ V}$):</p>
+<div class="math-khoi">$$
+\beta(\%) = \frac{\Delta V_{Z}}{\Delta V_{\text{in}}} \times 100\% = \frac{r_{z}}{R_{S,\text{tổng}} + r_{z}} \times 100\% = \frac{10{,}0}{770} \times 100\% \approx 1{,}30\%.
+$$</div>
+<h3>4.3 Mục 1.3 — Ngưỡng thuận và dòng cực đại của bốn LED (<code>D4</code>–<code>D7</code>)</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>LED (jumper)</th>
+<th>Sụt áp $V_{F}$ dự đoán</th>
+<th>$I_{\min}$ ($+12\text{ V}, P_{1}=100\text{ k}\Omega$)</th>
+<th>$I_{\max}$ ($+12\text{ V}, P_{1}=0$)</th>
+<th>$P_{1}$ để đạt $16{,}0\text{ mA}$ ở $+15\text{ V}$</th>
+<th>Bắt đầu sáng / Sáng trung bình / Sáng rõ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đỏ <code>D4</code> (<code>J4</code>)</td>
+<td>$1{,}80\text{ V}$</td>
+<td>$0{,}101\text{ mA}$</td>
+<td>$15{,}0\text{ mA}$</td>
+<td>$145\text{ }\Omega$</td>
+<td>$\sim 0{,}5\text{ mA}$ / $\sim 5\text{ mA}$ / $15\text{–}16\text{ mA}$</td>
+</tr>
+<tr>
+<td>Cam <code>D7</code> (<code>J7</code>)</td>
+<td>$1{,}95\text{ V}$</td>
+<td>$0{,}100\text{ mA}$</td>
+<td>$14{,}8\text{ mA}$</td>
+<td>$136\text{ }\Omega$</td>
+<td>$\sim 0{,}5\text{ mA}$ / $\sim 5\text{ mA}$ / $15\text{–}16\text{ mA}$</td>
+</tr>
+<tr>
+<td>Vàng <code>D6</code> (<code>J6</code>)</td>
+<td>$2{,}05\text{ V}$</td>
+<td>$0{,}099\text{ mA}$</td>
+<td>$14{,}6\text{ mA}$</td>
+<td>$129\text{ }\Omega$</td>
+<td>$\sim 0{,}5\text{ mA}$ / $\sim 5\text{ mA}$ / $15\text{–}16\text{ mA}$</td>
+</tr>
+<tr>
+<td>Lục <code>D5</code> (<code>J5</code>)</td>
+<td>$2{,}15\text{ V}$</td>
+<td>$0{,}098\text{ mA}$</td>
+<td>$14{,}5\text{ mA}$</td>
+<td>$123\text{ }\Omega$</td>
+<td>$\sim 0{,}5\text{ mA}$ / $\sim 5\text{ mA}$ / $15\text{–}16\text{ mA}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên đồng hồ <code>V</code>, <code>mA</code></th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cắm đồng thời hai jumper khác loại (ví dụ <code>J1</code> Si cùng <code>J4</code> LED đỏ)</td>
+<td>LED đỏ không sáng, vôn kế chỉ $\approx 0{,}7\text{ V}$ trên toàn dải chỉnh $P_{1}$</td>
+<td>Diode Si mở ở $0{,}7\text{ V} &lt; 1{,}8\text{ V}$ nên ghim cứng điện áp thanh <code>A</code> ở $0{,}7\text{ V}$ và hút toàn bộ dòng</td>
+</tr>
+<tr>
+<td>Quên cắm dây nối tắt hoặc ampe kế ở cặp chốt <code>mA</code></td>
+<td>$I_{D} = 0$, vôn kế chỉ đúng điện áp nguồn ($+12\text{ V}$ hoặc $-12\text{ V}$)</td>
+<td>Vòng mạch bị hở tại chỗ cắm ampe kế, không có dòng qua $R_{1}, P_{1}$ nên không có sụt áp trước vôn kế</td>
+</tr>
+<tr>
+<td>Cấp nhầm nguồn $-12\text{ V}$ cho bốn LED <code>D4</code>–<code>D7</code></td>
+<td>LED tắt hoàn toàn; nếu $P_{1}$ nhỏ có thể hỏng vĩnh viễn LED</td>
+<td>Áp ngược $12\text{ V}$ vượt xa điện áp đánh thủng ngược $V_{BR} \approx 5\text{ V}$ của LED</td>
+</tr>
+<tr>
+<td>Quên bước chỉnh $I_{Z} = 5\text{ mA}$ tại $-12\text{ V}$ (để $P_{1} = 100\text{ k}\Omega$) khi đo Zener</td>
+<td>Dòng ngược chỉ đạt tối đa $\frac{15 - 8{,}2}{100{,}7\text{ k}\Omega} \approx 0{,}068\text{ mA}$, vôn kế tụt khỏi vùng ổn áp phẳng</td>
+<td>Dòng quá nhỏ so với dòng gối $I_{Z,\min}$ nên Zener chưa vào đoạn đánh thủng dốc đứng</td>
+</tr>
+<tr>
+<td>Nối tắt điện trở bảo vệ $R_{1} = 680\text{ }\Omega$ khi vặn $P_{1} \to 0$</td>
+<td>Dòng vọt lên hàng trăm $\text{mA}$ đến vài $\text{A}$, đứt cầu chì ampe kế hoặc cháy diode/LED</td>
+<td>Không còn phần tử hạn dòng khi diode đang dẫn ở đoạn đặc tuyến gần như thẳng đứng</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Trang 10:</strong> <em>"Để đo hết đặc tuyến I–V của $7$ diode trong cả $2$ vùng thiên áp, cần đổi cực dây dẫn và các đồng hồ đo bao nhiêu lần?"</em><ul>
+<li><strong>Trả lời:</strong> Chỉ cần <strong>đổi cực đúng $1$ lần duy nhất</strong>: đo thuận liên tiếp cả $7$ diode bằng cách chuyển lần lượt jumper <code>J1</code>–<code>J7</code>, rồi đổi cực nguồn và hai đồng hồ $1$ lần để đo ngược cho <code>D1</code>, <code>D2</code> và Zener <code>D11</code> (không đo ngược bốn LED).</li>
+</ul>
+</li>
+<li><strong>Mục 1.1:</strong> <em>"Tại sao gọi điện trở $R_{S}$ là trở bảo vệ cho diode? Có biểu hiện gì của $R_{S}$ và $P_{1}$ trên đường đặc tuyến $I\text{–}V$ không? Đường đặc tuyến chỉ phụ thuộc vào gì?"</em><ul>
+<li><strong>Trả lời:</strong> $R_{S}$ ($R_{1} = 680\text{ }\Omega$) giới hạn dòng cực đại ở mức an toàn ($\approx 17\text{ mA}$) ngay cả khi vặn $P_{1} = 0$. $R_{S}$ và $P_{1}$ <strong>không làm thay đổi hình dạng đường đặc tuyến $I_{D}(V_{D})$</strong> mà chỉ xác định đường tải để quét điểm đo (ngoại trừ giới hạn điểm cao nhất của dải đo). Đường đặc tuyến $I\text{–}V$ chỉ phụ thuộc vào <strong>bản chất vật liệu, cấu trúc tiếp giáp của diode và nhiệt độ tiếp giáp $T$</strong>.</li>
+</ul>
+</li>
+<li><strong>Mục 1.2:</strong> <em>"Đặc điểm đặc tuyến I–V của diode Zener? So sánh với diode Si, Ge? Vai trò trong mạch ổn áp?"</em><ul>
+<li><strong>Trả lời:</strong> Ở chiều thuận, Zener dẫn như diode Si ($V_{\text{ON}} \approx 0{,}7\text{ V}$). Ở chiều ngược, khác với diode Si/Ge khóa dòng cho tới điện áp đánh thủng phá hủy, Zener có vùng đánh thủng ổn định dốc đứng tại $-V_{Z}$ ($-8{,}2\text{ V}$) với điện trở động $r_{z}$ rất nhỏ, cho phép ghim điện áp tải gần như bất biến khi dòng nguồn hoặc dòng tải thay đổi.</li>
+</ul>
+</li>
+<li><strong>Mục 1.3:</strong> <em>"So sánh dòng và thế sử dụng cho mỗi loại LED."</em><ul>
+<li><strong>Trả lời:</strong> Cả bốn LED đều hoạt động sáng rõ trong cùng dải dòng $\approx 10\text{–}16\text{ mA}$, nhưng điện áp thuận $V_{F}$ tăng dần theo năng lượng photon (bước sóng ngắn dần): đỏ ($\approx 1{,}8\text{ V}$) $&lt;$ cam ($\approx 1{,}95\text{ V}$) $&lt;$ vàng ($\approx 2{,}05\text{ V}$) $&lt;$ lục ($\approx 2{,}15\text{ V}$).</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<p>Không có câu đề cương riêng cho mảng <code>A1-1</code>; kiến thức về ngưỡng mở $V_{\text{ON}}$, điện trở động và vùng đánh thủng là nền tảng trực tiếp để giải thích mọi sơ đồ của Bài 1 (<code>Câu 1</code> đến <code>Câu 4-Bài 1</code>).</p>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Trên sơ đồ <code>A1-1</code>, vôn kế <code>V</code> mắc trước ampe kế <code>mA</code> (đo chung cả <code>mA</code> và diode) thì gây sai số gì?</strong><ul>
+<li>Số chỉ vôn kế thực chất là $V_{\text{đo}} = V_{D} + I_{D}R_{A}$, lớn hơn $V_{D}$ thực một lượng bằng sụt áp trên nội trở ampe kế $R_{A}$. Ở dải đo $\text{mA}$, $R_{A}$ thường cỡ $1\text{–}10\text{ }\Omega$, nên tại $I_{D} = 10\text{ mA}$ sai số chỉ $10\text{–}100\text{ mV}$ (ở dải đo ngược $\mu\text{A}$, $R_{A}$ cỡ vài trăm $\Omega$ nhưng dòng rất nhỏ nên sai số vẫn không đáng kể). Muốn loại bỏ sai số này ở dòng lớn, kẹp đầu dương vôn kế trực tiếp vào chốt <code>A</code> (sau ampe kế).</li>
+<li><em>Từ khóa cần nói:</em> sụt áp trên nội trở ampe kế $I_{D}R_{A}$, cách mắc đo áp trước dòng, kẹp vôn kế vào chốt <code>A</code>.</li>
+</ul>
+</li>
+<li><strong>Vì sao trong vùng thuận, dòng $I_{D}$ tăng gấp $10$ lần mà điện áp $V_{D}$ trên diode Si chỉ tăng khoảng $60\text{–}120\text{ mV}$?</strong><ul>
+<li>Theo <a href="../../Khai%20niem/Phuong_trinh_Shockley.html" class="wiki" data-id="Khai niem/Phuong_trinh_Shockley">phương trình Shockley</a> $I_{D} \approx I_{S}e^{V_{D}/(nV_{T})}$, mỗi lần dòng tăng gấp $10$ lần, điện áp chỉ tăng thêm $\Delta V_{D} = nV_{T}\ln 10 \approx 59{,}5\,n\text{ mV}$ (ở $300\text{ K}$, với $n \in [1,\,2]$). Chính tính phi tuyến hàm mũ này tạo ra đoạn dốc đứng quanh $V_{\text{ON}}$.</li>
+<li><em>Từ khóa cần nói:</em> phương trình Shockley, $\Delta V_{D} = nV_{T}\ln 10$, $60\text{ mV/decade}$.</li>
+</ul>
+</li>
+<li><strong>Nếu nung nóng diode Si <code>D1</code> và Zener <code>Z8V2</code> trên <code>A1-1</code>, điện áp $V_{D}$ (thuận) và $V_{Z}$ (ngược) thay đổi theo chiều nào?</strong><ul>
+<li>Ở chiều thuận, điện áp $V_{D}$ của diode Si <strong>giảm</strong> khoảng $-2\text{ mV}/^{\circ}\text{C}$ do dòng bão hòa ngược $I_{S}$ tăng mạnh theo nhiệt độ (<a href="../../Khai%20niem/Anh_huong_nhiet_do_diode.html" class="wiki" data-id="Khai niem/Anh_huong_nhiet_do_diode">ảnh hưởng nhiệt độ diode</a>). Ngược lại, Zener <code>8V2</code> ($V_{Z} &gt; 6\text{ V}$) hoạt động chủ yếu theo cơ chế đánh thủng thác lũ nên $V_{Z}$ <strong>tăng</strong> theo nhiệt độ (hệ số dương khoảng $+4\text{–}5\text{ mV}/^{\circ}\text{C}$).</li>
+<li><em>Từ khóa cần nói:</em> hệ số nhiệt âm $-2\text{ mV}/^{\circ}\text{C}$ ở chiều thuận, đánh thủng thác lũ, hệ số nhiệt dương ở $V_{Z} &gt; 6\text{ V}$.</li>
+</ul>
+</li>
+<li><strong>Hệ số ổn áp $\beta(\%)$ tính ở mục 1.2 càng lớn hay càng nhỏ thì ổn áp càng tốt? Quan hệ của nó với điện trở động $r_{z}$?</strong><ul>
+<li>Do $\beta(\%) = \frac{\Delta V_{Z}}{\Delta V_{\text{in}}} \times 100\% = \frac{r_{z}}{R_{S,\text{tổng}} + r_{z}} \times 100\%$, $\beta(\%)$ <strong>càng nhỏ càng tốt</strong> vì điều đó có nghĩa áp ra ít biến động nhất khi nguồn vào thay đổi. Để $\beta(\%)$ nhỏ, cần chọn diode Zener có điện trở động $r_{z}$ thật nhỏ và trở hạn dòng $R_{S,\text{tổng}}$ lớn nhất có thể trong giới hạn đảm bảo $I_{Z} \ge I_{Z,\min}$.</li>
+<li><em>Từ khóa cần nói:</em> $\beta(\%) = \Delta V_{Z}/\Delta V_{\text{in}}$, càng nhỏ càng tốt, giảm $r_{z}$.</li>
+</ul>
+</li>
+<li><strong>Tại sao cùng vật liệu bán dẫn nhưng diode Si và Ge không phát sáng còn LED phát sáng, và vì sao không được mắc hai LED khác màu song song chung một trở hạn dòng?</strong><ul>
+<li>Si và Ge là bán dẫn vùng cấm gián tiếp nên năng lượng tái hợp chuyển thành nhiệt (phonon), còn LED chế tạo từ bán dẫn hợp chất vùng cấm trực tiếp (GaAsP, GaP, InGaN) phát xạ trực tiếp photon. Nếu mắc song song hai LED khác màu chung một trở, LED có $V_{F}$ thấp hơn (ví dụ đỏ $1{,}8\text{ V}$) sẽ mở trước, ghim áp nút ở $1{,}8\text{ V}$ khiến LED kia (ví dụ lục $2{,}15\text{ V}$) không mở được và toàn bộ dòng dồn vào LED đỏ.</li>
+<li><em>Từ khóa cần nói:</em> vùng cấm trực tiếp so với gián tiếp, ghim áp ở LED có $V_{F}$ nhỏ hơn.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Ký hiệu linh kiện trên bo so với văn bản:</strong> Điện trở bảo vệ in trên mặt bo là <code>R1 = 680</code> (văn bản gọi $R_{S}$); diode Zener in trên bo là <code>D11 Z8V2</code> (văn bản mục 1.2 gọi <code>D3</code>); văn bản mục 1.3 ghi <em>"nối chốt A với A5, A6, A7"</em> nhưng trên bo thực tế việc chuyển đổi LED thực hiện bằng $4$ jumper <code>J4</code>, <code>J5</code>, <code>J6</code>, <code>J7</code>.</li>
+<li><strong>Giới hạn dòng $16\text{ mA}$ ở mục 1.3 khi đặt nguồn $+12\text{ V}$:</strong> Với trở bảo vệ cố định $R_{1} = 680\text{ }\Omega$ trên bo và sụt áp LED đỏ $V_{F} \approx 1{,}80\text{ V}$, ngay khi vặn $P_{1} = 0$ thì dòng tối đa tại $+12{,}0\text{ V}$ chỉ đạt $15{,}0\text{ mA}$ (và $14{,}5\text{ mA}$ với LED lục), không đạt tròn $16\text{ mA}$. Muốn đặt đúng $16{,}0\text{ mA}$, cần tăng nguồn <code>DC ADJUST</code> lên $+13\text{ V}$ đến $+15\text{ V}$.</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 1</h2><ul><li><strong class="hien-mach">A1-1 · Khảo sát đặc tuyến I–V của các loại diode</strong></li><li><a href="A1-2.html" class="wiki" data-id="bai/1/A1-2_ly_thuyet">A1-2 · Mạch chỉnh lưu và lọc gợn sóng</a></li><li><a href="A1-3.html" class="wiki" data-id="bai/1/A1-3_ly_thuyet">A1-3 · Quá trình chuyển trạng thái của diode</a></li><li><a href="A1-4.html" class="wiki" data-id="bai/1/A1-4_ly_thuyet">A1-4 · Hạn chế biên độ và dịch mức dùng diode</a></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

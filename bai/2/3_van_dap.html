@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 3-Bài 2 · Khảo sát mạch khuếch đại dùng transistor mắc theo kiểu Emitter chung không có hồi tiếp âm</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Câu 3-Bài 2 · Vấn đáp</div><h1>Khảo sát mạch khuếch đại dùng transistor mắc theo kiểu Emitter chung không có hồi tiếp âm</h1><ul class="de-cau"><li><b>a)</b> Phần thực hành: Khảo sát mạch khuếch đại dùng transistor mắc theo kiểu Emitter chung không có hồi tiếp âm trong sơ đồ hình A2-2.</li><li><b>b)</b> Giải thích nguyên lý hoạt động của mạch, vai trò các linh kiện trong mạch. Cách điều chỉnh điểm làm việc tĩnh (Q-Point) trong mạch và giải thích ảnh hưởng của nó lên tín hiệu ra của mạch.</li><li><b>c)</b> Câu hỏi tùy chọn của cán bộ hỏi thi.</li></ul><p class="mach-cau">Mạch trên bo: <a target="_top" href="../../index.html#b2/A2-2/ly_thuyet">A2-2 · Khuếch đại Emitter chung (CE) và hồi tiếp âm</a>. Lý thuyết của mạch xem ở chế độ Lý thuyết.</p></section><article>
+<blockquote>
+<p>Mạch <code>A2-2</code> · <a href="A2-2_ly_thuyet.html" class="wiki" data-id="bai/2/A2-2_ly_thuyet">Lý thuyết A2-2</a> · <a href="A2-2_lab.html" class="wiki" data-id="bai/2/A2-2_lab">Lab A2-2</a></p>
+</blockquote>
+<h2>1. Ý chính</h2>
+<ul>
+<li>Trên mảng <code>A2-2</code>, đóng <code>J1</code>, <code>J5</code> và <strong>đóng thêm <code>J8</code></strong> (mắc tụ thoát $C_{2} = 22\text{ }\mu\text{F}$ song song $R_{4}$, giữ <code>J2, J7</code> và ban đầu <code>J9</code> hở) tạo tầng <a href="../../Khai%20niem/Khuech_dai_CE.html" class="wiki" data-id="Khai niem/Khuech_dai_CE">khuếch đại CE</a> <strong>không có hồi tiếp âm xoay chiều</strong>.</li>
+<li>Tụ $C_{2}$ hở mạch với dòng DC nên giữ nguyên điểm tĩnh $Q$ ($V_{CEQ} = 6{,}0\text{ V}, I_{CQ} = 1{,}50\text{ mA}$) và độ ổn nhiệt của $R_{4}$, nhưng nối tắt AC cực Emitter ($X_{C2} = 7{,}23\ \Omega$ ở $1\text{ kHz}$).</li>
+<li>Khi bỏ hồi tiếp âm AC, độ lợi áp vọt từ $2{,}93$ lên $160{,}5$ ở $1\text{ kHz}$ ($8{,}02\text{ V}_{pp}$, lý tưởng $174{,}3$); đóng <code>J9</code> nối tải $R_{7} = 10\text{ k}\Omega$ làm biên độ sụt $23{,}1\%$ xuống $6{,}17\text{ V}_{pp}$.</li>
+<li>Do độ lợi lớn, điểm $Q$ phải giữ chính giữa $6{,}0\text{ V}$ và tín hiệu vào phải nhỏ ($\le 50\text{ mV}_{pp}$), nếu không sóng ra lập tức chạm ngưỡng xén $8{,}69\text{ V}_{pp}$.</li>
+<li>So với có hồi tiếp âm (<code>Kiểu 7</code>), tầng không hồi tiếp (<code>Kiểu 4</code>) có độ lợi cao gấp hơn $60$ lần nhưng <strong>băng thông hẹp hơn</strong> ($430\text{ Hz}\text{–}1{,}89\text{ MHz}$ so với $1{,}04\text{ Hz}\text{–}3{,}53\text{ MHz}$) và <strong>$R_{\text{in}}$ nhỏ hơn</strong> ($1{,}96\text{ k}\Omega$ so với $6{,}90\text{ k}\Omega$).</li>
+</ul>
+<h2>2. a) Phần thực hành</h2>
+<p>Làm và nói theo thứ tự:</p>
+<ol>
+<li>Xuất phát từ mạch <code>J1, J5</code> đã chỉnh $Q$ giữa ($V_{CE} \approx 6{,}0\text{ V}$ bằng DMM kẹp <code>C–E</code>) với sin $1\text{ kHz}, 50{,}0\text{ mV}_{pp}$ tại <code>IN/A</code> (<code>CH1</code>, <code>AC</code>).</li>
+<li>Tắt nguồn, <strong>đóng thêm <code>J8</code></strong> (nối tụ thoát $C_{2}$, <strong>không</strong> đóng <code>J7</code> và <code>J2</code>), nới <code>CH2</code> (<code>AC</code>, que <code>10X</code>) lên thang <code>2 V/div</code> rồi bật nguồn: phải thấy sóng sin ra ngược pha $180^{\circ}$ vọt lên $8{,}02\text{ V}_{pp}$ ($A = 160{,}5$) trong khi $V_{CEQ}$ vẫn giữ $\approx 6{,}0\text{ V}$.</li>
+<li>Tắt nguồn, đóng thêm <code>J9</code> (nối tải $R_{7} = 10\text{ k}\Omega$), bật nguồn: chỉ cho cán bộ biên độ ra sụt $23{,}1\%$ xuống $6{,}17\text{ V}_{pp}$ ($A = 123{,}5$); chỉnh nhẹ $P_{1}$ hoặc $P_{2}$ để chứng minh điểm $Q$ nhạy với méo xén khi độ lợi lớn.</li>
+<li>Nếu được yêu cầu so sánh hồi tiếp âm (<code>Bảng A2-B5..B7</code>): đặt sóng vuông $1\text{ kHz}, 50{,}0\text{ mV}_{pp}$ so <code>Kiểu 4</code> (<code>J1, J5, J8</code>) với <code>Kiểu 7</code> (<code>J2, J5</code>), quét tần số $100\text{ Hz}\text{–}20\text{ MHz}$ và đo $V_{m}(1)$ từ $V_{m}(0) = 200\text{ mV}_{pp}$ để tính $R_{\text{in}}$.</li>
+</ol>
+<p>Thao tác chi tiết: <a href="A2-2_lab.html" class="wiki" data-id="bai/2/A2-2_lab">Lab A2-2</a> mục 6.</p>
+<h2>3. b) Trả lời mẫu</h2>
+<h3>3.1 Nguyên lý</h3>
+<p>Đóng <code>J8</code> mắc tụ thoát $C_{2} = 22\text{ }\mu\text{F}$ song song $R_{4} = 1\text{ k}\Omega$: ở DC tụ hở mạch nên giữ nguyên điểm tĩnh $Q$ ($V_{CEQ} = 6{,}0\text{ V}$, $I_{CQ} = 1{,}50\text{ mA}$) và ổn nhiệt của $R_{4}$. Ở AC dải giữa, $C_{2}$ nối tắt cực Emitter xuống đất ($v_{e} \approx 0$), triệt tiêu <a href="../../Khai%20niem/Hoi_tiep_am.html" class="wiki" data-id="Khai niem/Hoi_tiep_am">hồi tiếp âm</a> qua $R_{4}$ nên toàn bộ $v_{\text{in}}$ rơi lên <code>B–E</code>. Theo <a href="../../Khai%20niem/Mo_hinh_tin_hieu_nho_BJT.html" class="wiki" data-id="Khai niem/Mo_hinh_tin_hieu_nho_BJT">mô hình tín hiệu nhỏ BJT</a>, độ lợi vọt lên $-g_{m}(R_{C} \parallel R_{7})$, nhưng $R_{\text{in}} = R_{B} \parallel r_{\pi}$ giảm và <a href="../../Khai%20niem/Dap_ung_tan_so.html" class="wiki" data-id="Khai niem/Dap_ung_tan_so">đáp ứng tần số</a> hẹp lại do $C_{2}$ nâng $f_{L}$ cùng Miller hạ $f_{H}$. Chỉnh $P_{1}$ đổi dòng $I_{BQ}$, chỉnh $P_{2}$ đổi $R_{C}$ để đặt $V_{CEQ} \approx 6{,}0\text{ V}$; do $|A_{v}|$ lớn, chỉ cần $Q$ lệch trái (bão hòa, xén đáy) hay lệch phải (cắt, xén đỉnh) nhẹ là sóng ra lập tức bị cắt méo.</p>
+<h3>3.2 Vai trò linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Vai trò</th>
+<th>Bỏ đi hoặc thay đổi thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$C_{2}$ ($22\ \mu\text{F}$, qua <code>J8</code>)</td>
+<td>Thoát tín hiệu AC từ Emitter xuống <code>GND</code> nhưng giữ nguyên điểm $Q$</td>
+<td>Đứt $C_{2}$ (hoặc hở <code>J8</code>): độ lợi tụt từ $160{,}5$ về $2{,}93$</td>
+</tr>
+<tr>
+<td>Chốt <code>J7</code> (cụm <code>J8</code>/<code>J7</code>)</td>
+<td>Nối tắt trực tiếp Emitter xuống <code>GND</code> (bỏ $R_{4}$ cả DC lẫn AC)</td>
+<td>Đóng <code>J7</code> không chỉnh lại $P_{1}, P_{2}$: $Q$ trôi mạnh vào bão hòa</td>
+</tr>
+<tr>
+<td>$P_{1}$ ($100\text{ k}\Omega$), $R_{3}$ ($10\text{ k}\Omega$)</td>
+<td>Cầu chia áp (qua <code>J1</code>) đặt $I_{BQ}$ và xác định $R_{B} = 8{,}13\text{ k}\Omega$</td>
+<td>Hở <code>J1</code> khi <code>J2</code> hở: mất thiên áp, <code>OUT/C</code> phẳng $0\text{ V}$</td>
+</tr>
+<tr>
+<td>$P_{2}$ ($10\text{ k}\Omega$), <code>J5</code></td>
+<td>Điện trở tải Collector $R_{C}$, đặt $Q$ và độ lợi $-g_{m}R_{C}$</td>
+<td>Chỉnh lệch $P_{2}$ ở độ lợi cao làm sóng ra xén ngay với $50\text{ mV}_{pp}$</td>
+</tr>
+<tr>
+<td>$R_{7}$ ($10\text{ k}\Omega$, qua <code>J9</code>)</td>
+<td>Tải ngoài đóng/ngắt ở <code>OUT/C</code> sau tụ ghép $C_{3}$</td>
+<td>Đóng <code>J9</code>: tải giảm còn $2{,}308\text{ k}\Omega$, biên độ sụt $23{,}1\%$</td>
+</tr>
+<tr>
+<td>$R_{2}$ ($100\text{ k}\Omega$, qua <code>J2</code>)</td>
+<td>Hồi tiếp âm áp–song song từ Collector về Base (để hở trong Câu 3)</td>
+<td>Đóng nhầm cả <code>J1</code> và <code>J2</code>: $Q$ lệch mạnh về bão hòa, $R_{\text{in}}$ tụt sâu</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tín hiệu thu được</h3>
+<p>Sóng ra ngược pha $180^{\circ}$, tăng lên $8{,}02\text{ V}_{pp}$ ở $1\text{ kHz}$ ($V_{\text{in}} = 50{,}0\text{ mV}_{pp}$), sụt $23{,}1\%$ khi đóng <code>J9</code>:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Cấu hình</th>
+<th style="text-align: right;">$V_{\text{out}}$ (giữa / $1\text{ kHz}$)</th>
+<th style="text-align: right;">$\lvert A_{v} \rvert$</th>
+<th style="text-align: right;">$R_{\text{in}}$ ($\text{k}\Omega$)</th>
+<th>Băng thông</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không HTA (<code>J8</code>)</td>
+<td style="text-align: right;">$8{,}71$ / $8{,}02\text{ V}_{pp}$</td>
+<td style="text-align: right;">$174{,}3$ / $160{,}5$</td>
+<td style="text-align: right;">$1{,}96$</td>
+<td>$430\text{ Hz}\text{–}1{,}89\text{ MHz}$</td>
+</tr>
+<tr>
+<td>Không HTA + <code>J9</code></td>
+<td style="text-align: right;">$6{,}70$ / $6{,}17\text{ V}_{pp}$</td>
+<td style="text-align: right;">$134{,}1$ / $123{,}5$</td>
+<td style="text-align: right;">$1{,}96$</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Có HTA 1 (<code>Kiểu 5</code>)</td>
+<td style="text-align: right;">$146{,}5\text{ mV}_{pp}$</td>
+<td style="text-align: right;">$2{,}93$</td>
+<td style="text-align: right;">$7{,}72$</td>
+<td>$0{,}93\text{ Hz}\text{–}3{,}42\text{ MHz}$</td>
+</tr>
+<tr>
+<td>Có HTA 1+2 (<code>Kiểu 7</code>)</td>
+<td style="text-align: right;">$142{,}2\text{ mV}_{pp}$</td>
+<td style="text-align: right;">$2{,}84$</td>
+<td style="text-align: right;">$6{,}90$</td>
+<td>$1{,}04\text{ Hz}\text{–}3{,}53\text{ MHz}$</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Dạng sóng theo điểm Q và đáp ứng tần số của mảng A2-2" src="hinh/A2-2_dac_tuyen.svg" /></p>
+<h3>3.4 Công thức viết lên giấy</h3>
+<ul>
+<li>$A_{v2} = -g_{m}(R_{C} \parallel R_{7})$ (tại $1\text{ kHz}$ có xét $X_{C2}$: $|A_{v2,1\text{k}}| = \dfrac{\alpha(R_{C} \parallel R_{7})}{\sqrt{r_{e}^{2} + X_{C2}^{2}}}$) với $g_{m} = \dfrac{I_{CQ}}{V_{T}} = 58{,}03\text{ mA/V}$.</li>
+<li>$R_{\text{in},4} = R_{B} \parallel r_{\pi} = \dfrac{V_{m}(1)\,R_{I}}{V_{m}(0) - V_{m}(1)}$ với $R_{B} = P_{1} \parallel R_{3}$, $r_{\pi} = \dfrac{\beta}{g_{m}}$ và $R_{I} = 500\ \Omega$.</li>
+<li>$C_{\text{in},4} = C_{\pi} + \bigl(1 + |A_{v2}|\bigr)C_{\mu}$, $f_{H,\text{in},4} = \dfrac{1}{2\pi(r_{x} \parallel r_{\pi})C_{\text{in},4}}$ với $C_{\text{in},4}$ là điện dung vào do hiệu ứng Miller.</li>
+</ul>
+<h2>4. c) Câu hỏi thêm của cán bộ</h2><p class="goi-y">Tự trả lời trước, rồi bấm vào câu hỏi để xem đáp án.</p>
+<details class="hoi"><summary>Khi đóng <code>J8</code> nối tụ thoát $C_{2} = 22\text{ }\mu\text{F}$ song song $R_{4}$, điểm tĩnh $Q$ có đổi không và vì sao độ lợi lại tăng vọt?</summary><div class="dap">
+<p>Điểm $Q$ <strong>không đổi</strong>, vì ở chế độ một chiều ($\omega = 0$) tụ $C_{2}$ hở mạch tuyệt đối nên toàn bộ $I_{EQ} = 1{,}51\text{ mA}$ vẫn qua $R_{4}$. Ở xoay chiều $1\text{ kHz}$, $X_{C2} = 7{,}23\ \Omega$ nối tắt $R_{4}$ khiến toàn bộ $v_{\text{in}}$ đặt thẳng lên tiếp giáp <code>B–E</code>, nâng độ lợi từ $2{,}93$ lên $160{,}5$.</p>
+<p><strong>Từ khóa:</strong> $C_{2}$ hở mạch DC, nối tắt AC, giữ nguyên ổn nhiệt DC.</p>
+</div></details><details class="hoi"><summary>Trên cụm <code>J8</code>/<code>J7</code> của bo <code>A2-2</code>, đóng <code>J7</code> khác gì với đóng <code>J8</code> khi khảo sát Kiểu 4 và Kiểu 6 ở mục <code>2.3.1</code>?</summary><div class="dap">
+<p>Hai chốt dùng chung chân trên nối Emitter: <code>J8</code> nối qua tụ $C_{2}$ (chỉ ngắn mạch AC), còn <code>J7</code> nối tắt thẳng <code>E</code> xuống <code>GND</code> (ngắn mạch cả DC lẫn AC). Nếu đóng <code>J7</code> theo chữ tài liệu ở Kiểu 4 rồi tháo ra sang Kiểu 5 mà giữ nguyên $P_{1}, P_{2}$, điểm $Q$ sẽ trôi mạnh từ bão hòa lên $V_{CE} \approx 11{,}2\text{ V}$ gần vùng cắt; dùng <code>J8</code> mới giữ đúng một điểm $Q$ để so sánh.</p>
+<p><strong>Từ khóa:</strong> <code>J8</code> ngắn mạch AC, <code>J7</code> ngắn mạch cả DC lẫn AC, trôi điểm $Q$.</p>
+</div></details><details class="hoi"><summary>Vì sao khi bỏ hồi tiếp âm (Kiểu 4), băng thông lại co hẹp cả hai phía ($f_{L4} = 430\text{ Hz}$, $f_{H4} = 1{,}89\text{ MHz}$) so với Kiểu 7?</summary><div class="dap">
+<p>Ở tần số thấp, tụ thoát $C_{2} = 22\text{ }\mu\text{F}$ nhìn vào chân Emitter có điện trở động nhỏ $r_{e} = 17{,}12\ \Omega$, đẩy cực cắt dưới lên $f_{L4} = 430\text{ Hz}$ (khiến ở $100\text{ Hz}$ biên độ tụt còn $1{,}98\text{ V}_{pp}$). Ở tần số cao, độ lợi $|A_{v2}| = 174{,}3$ nhân tụ $C_{\mu} = 3{,}5\text{ pF}$ theo hiệu ứng Miller thành $C_{\text{in},4} = 638{,}4\text{ pF}$, hạ $f_{H4}$ xuống $1{,}89\text{ MHz}$ (so với $f_{H7} = 3{,}53\text{ MHz}$).</p>
+<p><strong>Từ khóa:</strong> $r_{e} = 17{,}12\ \Omega$ đẩy $f_{L4}$, hiệu ứng Miller hạ $f_{H4}$.</p>
+</div></details><details class="hoi"><summary>Tại <code>Bảng A2-B7</code>, vì sao Kiểu 4 (không hồi tiếp) có $R_{\text{in}} = 1{,}96\text{ k}\Omega$ lại nhỏ hơn Kiểu 7 ($6{,}90\text{ k}\Omega$) gấp $3{,}52$ lần?</summary><div class="dap">
+<p>Khi đóng <code>J8</code> ở Kiểu 4, tụ $C_{2}$ xóa tác dụng nhân trở kháng của $R_{4}$ nên tổng trở vào chỉ còn $R_{B} \parallel r_{\pi} = 8{,}13 \parallel 2{,}585 = 1{,}96\text{ k}\Omega$. Ở Kiểu 7, $R_{4}$ nâng trở vào cực Base lên $153{,}6\text{ k}\Omega$ đồng thời hạ $|A_{v7}| = 2{,}84$ làm trở Miller của $R_{2}$ giữ mức cao $26{,}0\text{ k}\Omega$, kéo $R_{\text{in},7}$ lên $6{,}90\text{ k}\Omega$.</p>
+<p><strong>Từ khóa:</strong> $R_{B} \parallel r_{\pi} = 1{,}96\text{ k}\Omega$, mất nhân trở kháng $(\beta+1)R_{4}$.</p>
+</div></details><details class="hoi"><summary>Vì sao ở Kiểu 2 tại $1\text{ kHz}$, độ lợi đo dự đoán là $160{,}5$ ($8{,}02\text{ V}_{pp}$) thay vì $174{,}3$ ($8{,}71\text{ V}_{pp}$) và sóng sin có thể hơi lệch hai bán kỳ?</summary><div class="dap">
+<p>Tại $1\text{ kHz}$, dung kháng $X_{C2} = 7{,}23\ \Omega$ lệch pha $90^{\circ}$ vẫn đáng kể so với $r_{e} = 17{,}12\ \Omega$, làm trở nhánh Emitter bằng $\sqrt{r_{e}^{2} + X_{C2}^{2}}$ nên $|A_{v}|$ giảm còn $160{,}5$ (lên $100\text{ kHz}$ mới đạt $174{,}1$). Ngoài ra, đỉnh vào $25\text{ mV}$ đặt trực tiếp lên <code>B–E</code> xấp xỉ $V_{T} = 25{,}85\text{ mV}$ làm bán kỳ âm của $v_{\text{out}}$ hơi nhọn sâu hơn bán kỳ dương do đặc tuyến hàm mũ.</p>
+<p><strong>Từ khóa:</strong> dung kháng $X_{C2} = 7{,}23\ \Omega$, vượt ngưỡng tín hiệu nhỏ $V_{T}$.</p>
+</div></details><details class="hoi"><summary>Tính nhanh $R_{\text{in},4}$ từ <code>Bảng A2-B7</code> khi $V_{m}(0) = 200\text{ mV}$, $V_{m}(1) = 159{,}3\text{ mV}$, $R_{I} = 500\ \Omega$, và lưu ý lỗi in nào của tài liệu?</summary><div class="dap">
+<p>Áp dụng cầu chia áp đúng: $R_{\text{in},4} = \frac{V_{m}(1)R_{I}}{V_{m}(0) - V_{m}(1)} = \frac{159{,}3 \times 500}{200 - 159{,}3} = 1{,}96\text{ k}\Omega$. Tài liệu gốc in nhầm tử số thành $V_{m}(0)$ (cho ra $R_{\text{in}} + R_{I}$) và gõ nhầm đơn vị <code>500W</code> thay cho $500\ \Omega$.</p>
+<p><strong>Từ khóa:</strong> tử số $V_{m}(1)$, $R_{I} = 500\ \Omega$, tránh nhầm $V_{m}(0)$.</p>
+</div></details><details class="hoi"><summary>Tính nhanh độ sụt biên độ khi đóng <code>J9</code> nối tải $R_{7} = 10\text{ k}\Omega$ (Kiểu 3) từ mức $8{,}02\text{ V}_{pp}$ ở Kiểu 2?</summary><div class="dap">
+<p>Vì nội trở ra tầng CE xấp xỉ $R_{C} = 3{,}00\text{ k}\Omega$, khi mắc song song $R_{7} = 10\text{ k}\Omega$ hệ số chia áp ra là $\frac{10}{3 + 10}$, tức biên độ sụt đi $\frac{3}{13} \approx 23{,}1\%$. Kết quả còn lại là $8{,}02 \times \frac{10}{13} \approx 6{,}17\text{ V}_{pp}$ ($|A_{v3}(1\text{ kHz})| = 123{,}5$).</p>
+<p><strong>Từ khóa:</strong> $R_{\text{out}} \approx R_{C}$, tỉ số $10/13$, sụt $23{,}1\%$.</p>
+</div></details><details class="hoi"><summary>Nếu đóng đồng thời <code>J1</code> và <code>J2</code>, hoặc tăng $C_{2}$ từ $22\text{ }\mu\text{F}$ lên tụ lớn hơn nhiều thì mạch biến đổi thế nào?</summary><div class="dap">
+<p>Đóng cả <code>J1</code> và <code>J2</code> khiến cực Base nhận dòng tĩnh từ cả $P_{1}$ lẫn Collector qua $R_{2}$, đẩy điểm $Q$ lệch mạnh về bão hòa và làm độ lợi, $R_{\text{in}}$ khó kiểm soát. Tăng $C_{2}$ lên $10$ lần sẽ hạ $f_{L4}$ xuống $10$ lần (từ $430\text{ Hz}$ xuống $43\text{ Hz}$), giúp độ lợi ở $100\text{ Hz}$–$1\text{ kHz}$ phẳng sát mức $174{,}3$.</p>
+<p><strong>Từ khóa:</strong> tránh đóng chung <code>J1</code>–<code>J2</code>, hạ $f_{L4}$ theo $C_{2}$.</p>
+</div></details><details class="hoi"><summary>Vì sao khi đóng <code>J8</code> phải tăng ngay thang <code>CH2</code> lên <code>2 V/div</code>, và vì sao <code>Bảng A2-B5</code> lại dùng sóng vuông $1\text{ kHz}$?</summary><div class="dap">
+<p>Ở $50\text{ mV}_{pp}$ đầu vào, sóng ra vọt từ $146{,}5\text{ mV}_{pp}$ lên $8{,}02\text{ V}_{pp}$ (chiếm $4{,}01$ ô dọc ở thang <code>2 V/div</code>), nên giữ thang <code>50 mV/div</code> sẽ tràn màn hình. Dùng sóng vuông $1\text{ kHz}$ chứa nhiều hài bậc cao giúp quan sát đồng thời ba hiệu ứng: độ lợi quá lớn gây xén đỉnh, $f_{H}$ hẹp làm tù sườn xung và $f_{L}$ cao làm nghiêng nóc xung.</p>
+<p><strong>Từ khóa:</strong> thang <code>2 V/div</code>, phổ hài sóng vuông, tù sườn và nghiêng nóc.</p>
+</div></details><details class="hoi"><summary>Nếu đóng <code>J8</code> mà biên độ ra vẫn chỉ $\approx 147\text{ mV}_{pp}$ hoặc trái lại sóng ra bị xén nát mất sin, nguyên nhân và cách kiểm gì?</summary><div class="dap">
+<p>Biên độ vẫn $\sim 147\text{ mV}_{pp}$ nghĩa là <code>J8</code> cắm lỏng hoặc tụ $C_{2}$ đứt hở mạch khiến hồi tiếp âm $R_{4}$ còn nguyên. Nếu sóng xén nặng mất sin: kiểm xem jumper có cắm nhầm sang hai chân <code>J7</code> (làm trôi $Q$ vào bão hòa) không, hoặc $V_{\text{in}}$ có đang vượt $50\text{ mV}_{pp}$ hay quên tăng thang <code>CH2</code>.</p>
+<p><strong>Từ khóa:</strong> kiểm <code>J8</code> lỏng, cắm nhầm <code>J7</code>, kiểm mức $V_{\text{in}}$.</p>
+</div></details><details class="hoi"><summary>Khi đo <code>Bảng A2-B7</code> thấy $V_{m}(1) \approx V_{m}(0) = 200\text{ mV}$ hoặc đo <code>Bảng A2-B6</code> thấy Kiểu 4 tụt ngay từ $500\text{ kHz}$, lỗi ở đâu?</summary><div class="dap">
+<p>Nếu $V_{m}(1) \approx 200\text{ mV}$, mạch đầu vào đang hở (quên cắm chốt <code>IN/A</code> hoặc quên đóng <code>J1</code> nên tổng trở vào vô cùng lớn). Nếu Kiểu 4 tụt sớm quanh $500\text{ kHz}$, đầu dò <code>CH2</code> đang để nấc <code>1X</code> ($100\text{ pF}$), tạo cực thông thấp giả tại $513\text{ kHz}$ che lấp đáp ứng thực của <code>C1815</code>.</p>
+<p><strong>Từ khóa:</strong> hở <code>IN/A</code>/<code>J1</code>, que <code>1X</code> gây cực giả $513\text{ kHz}$.</p>
+</div></details><details class="hoi"><summary>Tổng kết ưu và nhược điểm giữa CE không hồi tiếp (<code>Kiểu 4</code>) và CE có hồi tiếp âm (<code>Kiểu 7</code> / <code>Kiểu 5</code>) trên <code>A2-2</code>?</summary><div class="dap">
+<p>Không hồi tiếp âm cho độ lợi điện áp cực lớn ($174{,}3$ so với $2{,}84$–$2{,}93$), thích hợp khi cần khuếch đại tín hiệu yếu vài milivôn. Đổi lại, mạch có $R_{\text{in}}$ thấp ($1{,}96\text{ k}\Omega$ so với $6{,}90\text{–}7{,}72\text{ k}\Omega$), băng thông hẹp ($430\text{ Hz}\text{–}1{,}89\text{ MHz}$ so với $1{,}04\text{ Hz}\text{–}3{,}53\text{ MHz}$), dễ méo phi tuyến và nhạy với sự thay đổi của $\beta$, nhiệt độ.</p>
+<p><strong>Từ khóa:</strong> đánh đổi độ lợi – băng thông, ổn định độ lợi, $R_{\text{in}}$.</p>
+</div></details><details class="hoi"><summary>Thông số nào trong datasheet <code>2SC1815</code> quyết định hiệu ứng Miller ở tầng CE không hồi tiếp, và nhận biết chân <code>C1815</code> thế nào?</summary><div class="dap">
+<p>Chính điện dung tiếp giáp thu–gốc $C_{\mu}$ ($C_{ob} \approx 2\text{–}3{,}5\text{ pF}$) khi nhân với $(1 + |A_{v2}|) = 1 + 174{,}3$ cộng thêm $C_{\pi} = 25\text{ pF}$ đã thổi điện dung vào lên $C_{\text{in},4} = 638{,}4\text{ pF}$. Khi nhìn thẳng mặt vát có chữ <code>C1815</code> với ba chân hướng xuống, thứ tự chân vỏ <code>TO-92</code> từ trái sang phải là <code>E–C–B</code>.</p>
+<p><strong>Từ khóa:</strong> điện dung $C_{ob}$ ($C_{\mu}$), nhân bội Miller, thứ tự chân <code>E–C–B</code>.</p>
+</div></details><details class="hoi"><summary>Vì sao tụ hóa $C_{2} = 22\text{ }\mu\text{F}$ đặt cực <code>+</code> về phía Emitter, và thao tác an toàn khi đổi jumper <code>J8</code>, <code>J9</code> là gì?</summary><div class="dap">
+<p>Vì trong chế độ tĩnh, chân Emitter nằm ở $V_{EQ} = +1{,}51\text{ V}$ dương hơn <code>GND</code> ($0\text{ V}$) nên cực <code>+</code> tụ hóa $C_{2}$ phải quay về chốt dưới-trái của <code>J8</code>. Khi chuyển đổi giữa <code>J8</code>, <code>J7</code>, <code>J9</code> luôn phải tắt nguồn <code>+12V</code> trước để tránh xung quá độ và tránh chạm nhầm chân Emitter xuống <code>GND</code>.</p>
+<p><strong>Từ khóa:</strong> cực <code>+</code> tụ $C_{2}$ phía <code>E</code>, tắt nguồn khi đổi jumper.</p>
+</div></details><details class="hoi"><summary>Nếu thực hiện đúng theo chữ tài liệu mục <code>2.3.1</code> (đóng <code>J7</code> ở Kiểu 4 rồi tháo <code>J7</code> sang Kiểu 5 mà giữ nguyên $P_{1}, P_{2}$) thì điểm $Q$ trôi tới đâu?</summary><div class="dap">
+<p>Khi đóng <code>J7</code> nối tắt <code>R4</code> xuống đất, ngay cả khi đặt $P_{1} = 100\text{ k}\Omega$ dòng base vẫn lớn nên phải đặt $P_{2}$ rất nhỏ mới giữ được $V_{CEQ} = 6{,}0\text{ V}$. Lúc mở <code>J7</code> sang Kiểu 5 mà không chỉnh lại $P_{1}, P_{2}$, điện trở $R_{4} = 1\text{ k}\Omega$ tái xuất hiện kéo dòng tĩnh tụt mạnh xuống $I_{C} \approx 0{,}41\text{ mA}$ và đẩy $V_{CEQ}$ vọt lên $11{,}2\text{ V}$ sát vùng cắt.</p>
+<p><strong>Từ khóa:</strong> đóng <code>J7</code> tăng mạnh $I_{B}$, tháo <code>J7</code> làm $V_{CEQ} \approx 11{,}2\text{ V}$ sát cắt.</p>
+</div></details><details class="hoi"><summary>Ở Kiểu 6 (đóng <code>J2, J5</code> và thoát tụ <code>J8</code>, không có $R_{4}$ xoay chiều), vì sao tổng trở vào $R_{\text{in},6}$ lại tụt mạnh xuống còn $457\ \Omega$?</summary><div class="dap">
+<p>Khi thiếu $R_{4}$ AC, độ lợi điện áp trên Collector rất lớn ($|A_{v6}| = 169{,}2$). Theo hiệu ứng Miller điện trở, trở hồi tiếp $R_{2} = 100\text{ k}\Omega$ nối từ Collector về Base quy đổi thành điện trở song song lối vào chỉ còn $R_{2,\text{M}} = \frac{100\text{ k}\Omega}{1 + 169{,}2} \approx 588\ \Omega$; mắc song song thêm với $R_{3} = 10\text{ k}\Omega$ và $r_{\pi} = 2{,}585\text{ k}\Omega$ kéo $R_{\text{in},6}$ xuống còn $457\ \Omega$.</p>
+<p><strong>Từ khóa:</strong> hiệu ứng Miller điện trở, $R_{2,\text{M}} = 588\ \Omega$, $R_{\text{in},6} = 457\ \Omega$.</p>
+</div></details><h2>5. Lỗi hay gặp khi trả lời</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nói sai</th>
+<th>Nói đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Đóng <code>J8</code> làm tắt cả hồi tiếp âm DC lẫn AC của $R_{4}$"</td>
+<td><code>J8</code> nối $C_{2}$ chỉ nối tắt <strong>AC</strong>; ổn nhiệt DC và điểm $Q$ giữ nguyên (chỉ <code>J7</code> mới nối tắt cả DC)</td>
+</tr>
+<tr>
+<td>"Bỏ hồi tiếp âm làm mạch mạnh hơn về mọi mặt"</td>
+<td>Chỉ tăng $\lvert A_{v}\rvert$, nhưng làm <strong>giảm $R_{\text{in}}$</strong>, <strong>hẹp băng thông</strong> và dễ méo phi tuyến</td>
+</tr>
+<tr>
+<td>"Ở <code>Bảng A2-B7</code>, $R_{\text{in}} = \frac{V_{m}(0)R_{I}}{V_{m}(0) - V_{m}(1)}$"</td>
+<td>Công thức đúng phải có <strong>$V_{m}(1)$</strong> trên tử số (bằng $1{,}96\text{ k}\Omega$ cho Kiểu 4)</td>
+</tr>
+<tr>
+<td>"Chỉnh xong ở Kiểu 1 rồi đóng <code>J8</code> vẫn giữ nguyên thang <code>CH2</code> để đo"</td>
+<td>Biên độ tăng gần $55\text{–}60$ lần lên $8{,}02\text{ V}_{pp}$, phải nới <code>CH2</code> lên <code>2 V/div</code></td>
+</tr>
+<tr>
+<td>"Cứ đóng <code>J9</code> nối tải $10\text{ k}\Omega$ là độ lợi không đổi"</td>
+<td>Vì $R_{\text{out}} \approx R_{C} = 3{,}00\text{ k}\Omega$ lớn nên biên độ sụt $23{,}1\%$</td>
+</tr>
+</tbody>
+</table></div></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

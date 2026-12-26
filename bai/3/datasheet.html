@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datasheet linh kiện — Bài 3: Các bộ khuếch đại nhiều tầng dùng BJT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>Datasheet linh kiện — Bài 3: Các bộ khuếch đại nhiều tầng dùng BJT</h1>
+<blockquote>
+<p>Tổng hợp linh kiện bán dẫn và vi mạch trên bo thực hành <code>AE-103</code>.</p>
+</blockquote>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu trên bo</th>
+<th>Mảng mạch</th>
+<th>Mã linh kiện</th>
+<th>Loại &amp; vai trò</th>
+<th>Thẻ thông số</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code>, <code>T2</code>, <code>T3</code></td>
+<td><code>A3-1</code></td>
+<td><code>C1815</code> (<code>2SC1815</code>)</td>
+<td>Transistor BJT loại NPN — tầng CE đầu vào (<code>T1</code>), tầng CE đầu ra (<code>T2</code>) và tầng đệm CC lặp emitter (<code>T3</code>) trong mạch ghép tầng RC</td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a></td>
+</tr>
+<tr>
+<td><code>T1</code>, <code>T2</code>, <code>T3</code>, <code>T5</code>, <code>T6</code></td>
+<td><code>A3-2</code></td>
+<td><code>C1815</code> (<code>2SC1815</code>)</td>
+<td>Transistor BJT loại NPN — cặp vi sai (<code>T1, T2</code>), nguồn dòng đuôi (<code>T3</code>), tải tích cực (<code>T5</code>) và nhánh đẩy nửa dương tầng ra lớp AB (<code>T6</code>)</td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a></td>
+</tr>
+<tr>
+<td><code>T4</code>, <code>T7</code></td>
+<td><code>A3-2</code></td>
+<td><code>A1015</code> (<code>2SA1015</code>)</td>
+<td>Transistor BJT loại PNP — tầng khuếch đại điện áp dịch mức (<code>T4</code>) và nhánh kéo nửa âm tầng ra đẩy–kéo (<code>T7</code>)</td>
+<td><a href="../../Linh%20kien/2SA1015.html" class="wiki" data-id="Linh kien/2SA1015">2SA1015</a></td>
+</tr>
+<tr>
+<td><code>D1</code>, <code>D2</code></td>
+<td><code>A3-2</code></td>
+<td><code>1N4148</code></td>
+<td>Diode chuyển mạch nhanh Silic — tạo sụt áp thiên áp thuận $\approx 1{,}3\text{ V}$ giữa hai cực Base của <code>T6</code> và <code>T7</code> để triệt méo xuyên tâm</td>
+<td><a href="../../Linh%20kien/1N4148.html" class="wiki" data-id="Linh kien/1N4148">1N4148</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Lưu ý nhận diện chân và giới hạn an toàn</h2>
+<ul>
+<li><strong>Phân biệt cặp NPN/PNP bù nhau trên <code>A3-2</code>:</strong> <code>C1815</code> (<code>2SC1815</code>) và <code>A1015</code> (<code>2SA1015</code>) có cùng kiểu vỏ TO-92 và cùng thứ tự chân <strong><code>E – C – B</code></strong> (nhìn mặt phẳng in chữ từ trái sang phải), nhưng trái cực tính nguồn làm việc. Trên tầng đẩy–kéo <code>T6</code> (<code>C1815</code>) nối lên $+12\text{ V}$, còn <code>T7</code> (<code>A1015</code>) nối xuống $-12\text{ V}$; tuyệt đối không lắp chéo mã khi thay thế.</li>
+<li><strong>Chiều lắp hai diode thiên áp <code>D1</code>, <code>D2</code> (<code>1N4148</code>):</strong> Hai diode vỏ thủy tinh DO-35 có vòng đen đánh dấu Cathode hướng xuống phía cực thu của <code>T5</code> (<code>C1815</code>) để dòng tĩnh tầng 2 đi thuận từ cực thu <code>T4</code> xuyên qua <code>D1, D2</code> xuống <code>T5</code>.</li>
+<li><strong>Trạng thái nguồn và nối dây khi chuyển bài đo trên <code>A3-2</code>:</strong> Tầng vi sai (<code>A3-2a</code>) và mạch KĐTT rời rạc (<code>A3-2b</code>) cùng dùng nguồn đối xứng $\pm 12\text{ V}$. Khi đo riêng tầng vi sai phải để hở chốt <code>C1–B4</code>; khi ghép đủ KĐTT 3 tầng (<code>C1</code> nối <code>B4</code>) và đóng nhánh hồi tiếp <code>J4</code> hoặc <code>J5</code>, tránh nối ngắn mạch đầu ra <code>OUT C</code> xuống đất vì cặp <code>T6–T7</code> chỉ có trở bảo vệ $R_{13} = R_{14} = 10\ \Omega$ ($I_{C,\max} = 150\text{ mA}$).</li>
+</ul></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

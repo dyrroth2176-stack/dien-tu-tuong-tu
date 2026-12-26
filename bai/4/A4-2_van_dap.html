@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A4-2 · Khóa tương tự nối tiếp dùng JFET</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A4-2</div><h1>A4-2 · Khóa tương tự nối tiếp dùng JFET</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b4/A4-2/ly_thuyet">A4-2 · Khóa tương tự nối tiếp dùng JFET</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-4-3">Câu 3-Bài 4</h4>
+<blockquote>
+<p><strong>Câu 3- Bài 4</strong><br>
+a) Phần thực hành: khảo sát mạch khóa nối tiếp (A4-2) hoặc song song (A4-3) sử dụng JFET<br>
+b) Giải thích nguyên lý hoạt động của mạch, vai trò các linh kiện trong mạch và tín hiệu lối ra.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<p><em>(Phần này trình bày nhánh </em><em>khóa nối tiếp <code>A4-2</code></em><em>; xem nhánh song song tại trang <a href="A4-3_ly_thuyet.html" class="wiki" data-id="bai/4/A4-3_ly_thuyet">A4-3 · Khóa tương tự song song dùng JFET</a>.)</em></p>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li><strong>Chế độ DC (Bảng <code>A4-B5</code>):</strong> Cấp nguồn DC $0{,}5\text{–}5\text{ V}$ vào <code>IN A</code>. Đo $V_{\text{out}}$ tại <code>OUT C</code> trong hai trường hợp: (i) mở <code>J1</code>, nối <code>V</code> với <code>-12V</code> (khóa mở); (ii) tháo <code>V</code> khỏi <code>-12V</code>, đóng <code>J1</code> (khóa đóng).</li>
+<li><strong>Chế độ AC:</strong> Cấp nguồn <code>~9V</code> (<code>~0V</code> nối <code>GND</code>) vào <code>IN A</code>, cấp xung vuông $1\text{ kHz}$ biên độ cực đại vào <code>CTRL</code>, nối <code>CH1</code> ở <code>IN A</code> và <code>CH2</code> ở <code>OUT C</code> (ghép <code>DC</code>). Quan sát sóng ra khi nối <code>V = -12V</code> (<code>J1</code> mở), sau đó khi tháo <code>V</code> và đóng <code>J1</code>.</li>
+<li><strong>Đo thế đế truyền qua:</strong> Nối đất <code>IN A</code>, giữ nguyên <code>CTRL</code> và <code>J1</code>, đo biên độ xung/bậc truyền qua tại <code>OUT C</code>.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý:</em> Dùng sự biến thiên điện trở kênh <code>D</code>–<code>S</code> của N-JFET <code>2SK30A</code> từ mức nhỏ ($r_{\text{on}} \sim 400\text{ }\Omega$ ở $V_{GS} = 0$, khóa đóng) sang trạng thái hở mạch ($r_{DS} \to \infty$ ở $V_{GS} \le V_{P}$, khóa mở) để nối hoặc ngắt đường tín hiệu từ <code>IN A</code> sang <code>OUT C</code>.</li>
+<li><em>Vai trò linh kiện:</em> <code>T1</code> (<code>2SK30A</code>) làm khóa nối tiếp; $R_{1} = 2{,}2\text{ k}\Omega$ hạn dòng giữ <code>T1</code> trong vùng ohmic; $R_{3} = 1{,}5\text{ k}\Omega$ làm tải $R_{o}$ kéo lối ra về $0$ khi ngắt; <code>D1</code> (<code>1N4148</code>) chặn xung dương <code>CTRL</code> để không phân cực thuận cổng; $C_{1} = 0{,}1\text{ }\mu\text{F}$ tăng tốc chuyển mạch; <code>D2</code> bảo vệ cổng; $R_{2} = 10\text{ k}\Omega$ và <code>J1</code> nối cổng theo nguồn <code>S</code> giữ $V_{GS} = 0$ khi khóa đóng (hoặc đưa thế âm từ <code>V</code> vào cổng khi <code>J1</code> mở).</li>
+<li><em>Tín hiệu lối ra:</em> Với DC, $V_{\text{out}} \approx 0$ khi mở và $V_{\text{out}} \approx 0{,}364\,V_{\text{in}}$ khi đóng. Với AC <code>~9V</code> băm $1\text{ kHz}$, lối ra là chùm xung vuông $1\text{ kHz}$ có đường bao theo sóng sin $50\text{ Hz}$; khi nối đất <code>IN A</code> vẫn có thế đế âm $0{,}130\,V_{G}$ (qua $R_{2}, R_{3}$) và gai điện dung ở các sườn xung.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao trên <code>A4-2</code> khi khóa đóng (<code>J1</code> nối), $V_{\text{out}}$ chỉ đạt khoảng $36\%$ của $V_{\text{in}}$ chứ không gần bằng $V_{\text{in}}$?</strong><ul>
+<li>Trên mặt bo <code>A4-2</code>, điện trở $R_{3} = 1{,}5\text{ k}\Omega$ được hàn cố định từ <code>OUT C</code> xuống <code>GND</code>, đóng vai trò trở tải $R_{o}$ trong sơ đồ khóa nối tiếp. Vì $R_{1} = 2{,}2\text{ k}\Omega$ nối tiếp với $r_{\text{on}} \approx 417\text{ }\Omega$ và $R_{3} = 1{,}5\text{ k}\Omega$, bộ chia áp chỉ đưa ra tỉ lệ $\frac{1{,}5}{2{,}2 + 0{,}42 + 1{,}5} \approx 36{,}4\%$ của $V_{\text{in}}$.</li>
+<li><em>Từ khóa cần nói:</em> điện trở tải $R_{3} = 1{,}5\text{ k}\Omega$, bộ chia áp $R_{3}/(R_{1} + r_{\text{on}} + R_{3})$, vai trò $r_{\text{on}}$.</li>
+</ul>
+</li>
+<li><strong>Vai trò chính xác của jumper <code>J1</code> trên bo <code>A4-2</code> là gì? Vì sao không nối thẳng $R_{2}$ xuống <code>GND</code>?</strong><ul>
+<li><code>J1</code> nối đầu phải của $R_{2} = 10\text{ k}\Omega$ vào cực nguồn <code>S</code> (<code>OUT C</code>) của <code>T1</code>. Nếu nối $R_{2}$ xuống <code>GND</code> ($V_{G} = 0$) thì khi $V_{\text{in}} = +5\text{ V}$ đẩy $V_{S} = +1{,}8\text{ V}$, điện áp $V_{GS} = 0 - 1{,}8 = -1{,}8\text{ V}$ sẽ bóp gần kín kênh dẫn, gây méo phi tuyến nặng; nối qua <code>J1</code> về <code>S</code> giúp $V_{G}$ chạy theo $V_{S}$ để giữ $V_{GS} = 0$ trên toàn dải tín hiệu.</li>
+<li><em>Từ khóa cần nói:</em> nối cổng theo nguồn (bootstrap), giữ $V_{GS} = 0$, tránh tự thắt kênh khi $V_{\text{in}}$ dương.</li>
+</ul>
+</li>
+<li><strong>Tài liệu lý thuyết viết khóa JFET đóng khi "$V_{GS} &gt; 0$" — phát biểu này có hoàn toàn chính xác không?</strong><ul>
+<li>Chính xác phải là <strong>$V_{GS} \approx 0\text{ V}$</strong> (không vượt quá khoảng $+0{,}5\text{ V}$). Với JFET kênh N, ngay tại $V_{GS} = 0\text{ V}$ kênh đã mở rộng nhất; nếu đặt $V_{GS} &gt; +0{,}6\text{ V}$, tiếp giáp p-n cổng–kênh sẽ dẫn thuận, làm dòng từ mạch điều khiển chảy tràn sang đường tín hiệu và phá hỏng tính cách ly của khóa.</li>
+<li><em>Từ khóa cần nói:</em> $V_{GS} \approx 0$, tiếp giáp cổng–kênh phân cực thuận, diode <code>D1</code> chặn xung dương.</li>
+</ul>
+</li>
+<li><strong>Nguyên nhân gây ra "thế đế truyền qua" trên <code>A4-2</code> và cách giảm nhỏ nó?</strong><ul>
+<li>Trên <code>A4-2</code>, thế đế gồm bậc áp âm do phân áp điện trở $R_{3}/(R_{2} + R_{3})$ qua <code>J1</code> khi <code>CTRL</code> âm, cộng thêm các gai nhọn do điện dung ký sinh $C_{gs}, C_{gd}$ truyền sườn dốc đứng từ <code>CTRL</code> sang <code>OUT C</code>. Để giảm, cần tăng $R_{2}$ lên cỡ $100\text{ k}\Omega\text{–}1\text{ M}\Omega$, chọn JFET có điện dung $C_{rss}$ nhỏ, và giảm biên độ/tốc độ sườn xung <code>CTRL</code> vừa đủ dưới ngưỡng $V_{\min} - |V_{P}|$.</li>
+<li><em>Từ khóa cần nói:</em> phân áp $R_{2}$–$R_{3}$ qua <code>J1</code>, điện dung $C_{gs}/C_{gd}$, tăng $R_{2}$, giảm $C_{rss}$.</li>
+</ul>
+</li>
+<li><strong>So sánh ưu nhược điểm của khóa nối tiếp <code>A4-2</code> với khóa song song <code>A4-3</code>?</strong><ul>
+<li>Khóa nối tiếp <code>A4-2</code> cho mức ngắt sát $0\text{ V}$ tuyệt đối khi khóa mở (cách ly tốt ở trạng thái tắt), nhưng khi đóng chịu suy hao do $r_{\text{on}}$ mắc nối tiếp tín hiệu và cần kéo thế cổng chạy theo $V_{S}$ (<code>J1</code>–$R_{2}$). Khóa song song <code>A4-3</code> cực nguồn nối thẳng đất nên dễ lái cổng hơn và truyền gần $100\%$ khi mở, nhưng khi đóng không kéo được về đúng $0\text{ V}$ mà còn áp dư $V_{\text{in}}\frac{r_{\text{on}}}{R_{1}+r_{\text{on}}}$.</li>
+<li><em>Từ khóa cần nói:</em> mức tắt tuyệt đối (<code>A4-2</code>), áp dư khi đóng (<code>A4-3</code>), cực nguồn nối đất dễ điều khiển.</li>
+</ul>
+</li>
+<li><strong>Vì sao dùng JFET làm khóa tương tự cho tín hiệu nhỏ lại ưu việt hơn BJT?</strong><ul>
+<li>BJT bão hòa vẫn tồn tại điện áp lệch cố định $V_{CE,\text{sat}} \approx 0{,}1\text{–}0{,}2\text{ V}$ (offset voltage) và không đối xứng khi đảo cực tín hiệu xoay chiều. Kênh dẫn JFET là thanh bán dẫn thuần trở đối xứng đi qua đúng gốc tọa độ $(V_{DS} = 0,\; I_{D} = 0)$, không tạo điện áp lệch và dẫn hai chiều như nhau cho tín hiệu AC.</li>
+<li><em>Từ khóa cần nói:</em> không có điện áp offset $V_{CE,\text{sat}}$, đặc tuyến qua gốc tọa độ, dẫn hai chiều.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

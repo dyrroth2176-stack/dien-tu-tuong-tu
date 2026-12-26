@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A9-2 · Lab · Khảo sát đặc tuyến I–V của Thyristor và Triac</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="9/A9-2"><h1>A9-2 · Lab · Khảo sát đặc tuyến I–V của Thyristor và Triac</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#9/A9-2">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-109 · mảng <code>A9-2</code> (nối <code>A9-5</code>) · Câu đề cương: Câu 1-Bài 9</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A9-2_ly_thuyet.html" class="wiki" data-id="bai/9/A9-2_ly_thuyet">Lý thuyết A9-2</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A9-2_bo.png" target="_blank"><img src="hinh/A9-2_bo.png" alt="Mảng mạch A9-2 trên bo thực nghiệm"></a><figcaption>Mảng mạch A9-2 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC $\pm 12\text{ V}$, nguồn DC điều chỉnh $0 \dots \pm 15\text{ V}$, $3$ đồng hồ vạn năng số (DMM: $2$ thang $\text{mA}$ DC, $1$ thang $\text{V}$ DC), máy phát xung vuông, dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nguồn điều chỉnh $0 \dots \pm 15\text{ V}$ vặn về $0\text{ V}$ trước khi nối vào chốt <code>V</code> (mép phải <code>A9-2</code>); vặn biến trở <code>P1</code> ($1\text{ k}\Omega$) về giữa thang ($\approx 0\text{ mA}$ cổng).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Kiểm tra trị số thật của <code>R4</code> trên bo: nếu bo lắp $10\ \Omega / 2\text{ W}$ (như nhãn in lụa <code>10/2W</code>), <strong>không</strong> vặn nguồn <code>V</code> vượt quá $5{,}5\text{ V}$ (hoặc đặt giới hạn dòng nguồn $\le 400\text{ mA}$) để tránh quá công suất $2\text{ W}$ và đứt cầu chì đồng hồ <code>mA</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Cấp <code>+12V</code>, <code>-12V</code> và <code>GND</code> cho <code>A9-2</code>, nối chung <code>GND</code> với đất nguồn điều chỉnh ngoài.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Mắc đủ $3$ đồng hồ: ampe kế cổng vào cặp chốt <code>mA (G)</code>, ampe kế tải vào cặp chốt <code>mA (E)</code>, vôn kế vào cặp chốt dọc <code>V</code> (giữa <code>E</code> và <code>F</code>).</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Khảo sát Thyristor (<code>THYRYSTOR</code>, mục 2 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối <code>A9-2</code> với <code>THYRYSTOR</code> trên khối <code>A9-5</code>: <strong><code>G–G</code>, <code>E–A</code>, <code>F–K</code></strong>; nối nguồn điều chỉnh $0 \dots +15\text{ V}$ (đang ở $0\text{ V}$) vào chốt <code>V</code> (mép phải).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Kiểm tra phân cực cổng âm ($I_{G} &lt; 0$):</strong> bật nguồn, vặn <code>P1</code> sang nửa âm, tăng dần nguồn <code>V</code> từ $0 \to +15\text{ V}$: phải thấy $I_{A} = 0{,}0\text{ mA}$ và vôn kế <code>V</code> tăng đúng bằng điện áp nguồn (SCR luôn khóa).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Đo <code>Bảng A9-B2</code> ($I_{(G)1} &gt; 0$):</strong> hạ nguồn <code>V</code> về $0\text{ V}$, vặn <code>P1</code> đặt dòng cổng dương nhỏ $I_{(G)1}$ (ví dụ $0{,}5\text{–}1{,}5\text{ mA}$); tăng dần nguồn <code>V</code> và ghi $(U_{A}, I_{A})$ vào Bảng 1. Chú ý ghi ngay điểm trước khi mở và ngay sau khi vôn kế <code>V</code> tụt đột ngột về $\approx 1{,}00\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Đo <code>Bảng A9-B3</code> ($I_{(G)2} &gt; I_{(G)1}$):</strong> <strong>bắt buộc hạ nguồn <code>V</code> về $0\text{ V}$</strong> để SCR tắt hẳn ($I_{A} &lt; I_{H}$), tăng <code>P1</code> lên $I_{(G)2} &gt; I_{(G)1}$, lặp lại phép quét $0 \to +15\text{ V}$ vào Bảng 2: phải thấy SCR mở ở điện áp nguồn thấp hơn Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Kích SCR bằng xung:</strong> hạ nguồn <code>V</code> về $0\text{ V}$, tắt nguồn và tháo hai dây <code>±12V</code> khỏi <code>A9-2</code>; vặn <code>P1</code> hết cỡ về <code>MAX</code> (<code>R1</code>), nối máy phát xung vuông vào chốt <code>+12V</code> và đất máy phát vào <code>GND</code> (giữ nguyên tải ở $+10\text{ V}$); thay đổi biên độ ($0 \to +5{,}0\text{ V}$) và tần số để tìm ngưỡng kích mở: phải thấy SCR chốt dẫn ổn định kể cả sau khi ngắt xung.</li>
+</ul>
+<h3>2.2 Khảo sát Triac (<code>TRIAC</code>, mục 3 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn, hạ nguồn <code>V</code> về $0\text{ V}$; chuyển dây từ <code>THYRYSTOR</code> sang <code>TRIAC</code> trên <code>A9-5</code> theo đúng <strong><code>G–G</code>, <code>E–T1</code>, <code>F–T2</code></strong> (<code>T2</code> là cực gốc nối <code>F–GND</code>). Cấp lại nguồn <code>±12V</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Nửa dương — Q-II (<code>Bảng A9-B4</code>) và Q-I (<code>Bảng A9-B5</code>):</strong> nối nguồn $0 \dots +15\text{ V}$ vào <code>V</code>; vặn <code>P1</code> đặt $I_{(G)1} &lt; 0$, quét $0 \to +15\text{ V}$ (Q-II); hạ <code>V</code> về $0\text{ V}$, vặn <code>P1</code> đặt $I_{(G)2} &gt; 0$, quét $0 \to +15\text{ V}$ (Q-I). Ghi đủ $(U_{T}, I_{T})$ vào bảng tay và đối chiếu Bảng 3: phải thấy Q-I mở sớm nhất.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Nửa âm — Q-III (<code>Bảng A9-B6</code>) và Q-IV (<code>Bảng A9-B7</code>):</strong> hạ nguồn về $0\text{ V}$, đổi chốt <code>V</code> sang nguồn âm $0 \dots -15\text{ V}$. Lần lượt đặt $I_{(G)3} &lt; 0$ (Q-III) và $I_{(G)3} &gt; 0$ (Q-IV), tăng độ lớn nguồn âm (hạ về $0\text{ V}$ giữa hai bảng), ghi $(U_{T}, I_{T})$ vào bảng tay và đối chiếu Bảng 3: phải thấy Q-IV kém nhạy nhất (có thể cần vặn kịch $I_{G} \approx +11{,}8\text{ mA}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Kích Triac bằng xung:</strong> hạ nguồn <code>V</code> về $0\text{ V}$, tháo <code>±12V</code>, cấp xung vuông từ máy phát vào nhánh <code>P1</code> (chốt <code>+12V</code>–<code>GND</code>, <code>P1 = MAX</code>); thay đổi biên độ và tần số xung để xác định chế độ kích mở Triac ở hai chiều nguồn, rồi tắt hết nguồn trước khi tháo dây.</li>
+</ul>
+<p><img alt="Đặc tuyến I-V tính toán cho Thyristor và Triac trên A9-2" src="hinh/A9-2_dac_tuyen.svg" /></p>
+<p><em>Đặc tuyến $I\text{–}V$ tính toán trên <code>A9-2</code> ($R_{4} = 100\ \Omega$): (a) Thyristor ở $I_{G1}, I_{G2}$; (b) Triac qua $4$ góc phần tư.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 ($R_{4} = 100\ \Omega / 2\text{ W}$, $U_{\text{on}} = 1{,}00\text{ V}$, $V_{BO1} = 8{,}50\text{ V}$, $V_{BO2} = 4{,}00\text{ V}$; nếu bo dùng $R_{4} = 10\ \Omega / 2\text{ W}$, xem giới hạn mục 7).</p>
+<p><strong>Bảng 1 — Thyristor <code>Bảng A9-B2</code> ($I_{(G)1} &gt; 0$, minh họa $V_{BO1} = 8{,}50\text{ V}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nguồn $V$ (V)</th>
+<th style="text-align: right;">$U_{A}$ dự đoán (V)</th>
+<th>Số đo (V)</th>
+<th style="text-align: right;">$I_{A}$ dự đoán (mA)</th>
+<th>Số đo (mA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0{,}0$</td>
+<td style="text-align: right;">0,00</td>
+<td></td>
+<td style="text-align: right;">0,0</td>
+<td></td>
+</tr>
+<tr>
+<td>$2{,}0$</td>
+<td style="text-align: right;">2,00</td>
+<td></td>
+<td style="text-align: right;">0,0</td>
+<td></td>
+</tr>
+<tr>
+<td>$4{,}0$</td>
+<td style="text-align: right;">4,00</td>
+<td></td>
+<td style="text-align: right;">0,0</td>
+<td></td>
+</tr>
+<tr>
+<td>$5{,}0$</td>
+<td style="text-align: right;">5,00</td>
+<td></td>
+<td style="text-align: right;">0,0</td>
+<td></td>
+</tr>
+<tr>
+<td>$8{,}5$ (trước mở)</td>
+<td style="text-align: right;">8,50</td>
+<td></td>
+<td style="text-align: right;">0,0</td>
+<td></td>
+</tr>
+<tr>
+<td>$8{,}5$ (sau mở)</td>
+<td style="text-align: right;">1,00</td>
+<td></td>
+<td style="text-align: right;">75,0</td>
+<td></td>
+</tr>
+<tr>
+<td>$10{,}0$</td>
+<td style="text-align: right;">1,00</td>
+<td></td>
+<td style="text-align: right;">90,0</td>
+<td></td>
+</tr>
+<tr>
+<td>$12{,}0$</td>
+<td style="text-align: right;">1,00</td>
+<td></td>
+<td style="text-align: right;">110</td>
+<td></td>
+</tr>
+<tr>
+<td>$15{,}0$</td>
+<td style="text-align: right;">1,00</td>
+<td></td>
+<td style="text-align: right;">140</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2 — Thyristor <code>Bảng A9-B3</code> ($I_{(G)2} &gt; I_{(G)1}$, minh họa $V_{BO2} = 4{,}00\text{ V}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nguồn $V$ (V)</th>
+<th style="text-align: right;">$U_{A}$ dự đoán (V)</th>
+<th>Số đo (V)</th>
+<th style="text-align: right;">$I_{A}$ dự đoán (mA)</th>
+<th>Số đo (mA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0{,}0$</td>
+<td style="text-align: right;">0,00</td>
+<td></td>
+<td style="text-align: right;">0,0</td>
+<td></td>
+</tr>
+<tr>
+<td>$2{,}0$</td>
+<td style="text-align: right;">2,00</td>
+<td></td>
+<td style="text-align: right;">0,0</td>
+<td></td>
+</tr>
+<tr>
+<td>$4{,}0$ (trước mở)</td>
+<td style="text-align: right;">4,00</td>
+<td></td>
+<td style="text-align: right;">0,0</td>
+<td></td>
+</tr>
+<tr>
+<td>$4{,}0$ (sau mở)</td>
+<td style="text-align: right;">1,00</td>
+<td></td>
+<td style="text-align: right;">30,0</td>
+<td></td>
+</tr>
+<tr>
+<td>$5{,}0$</td>
+<td style="text-align: right;">1,00</td>
+<td></td>
+<td style="text-align: right;">40,0</td>
+<td></td>
+</tr>
+<tr>
+<td>$8{,}5$</td>
+<td style="text-align: right;">1,00</td>
+<td></td>
+<td style="text-align: right;">75,0</td>
+<td></td>
+</tr>
+<tr>
+<td>$10{,}0$</td>
+<td style="text-align: right;">1,00</td>
+<td></td>
+<td style="text-align: right;">90,0</td>
+<td></td>
+</tr>
+<tr>
+<td>$12{,}0$</td>
+<td style="text-align: right;">1,00</td>
+<td></td>
+<td style="text-align: right;">110</td>
+<td></td>
+</tr>
+<tr>
+<td>$15{,}0$</td>
+<td style="text-align: right;">1,00</td>
+<td></td>
+<td style="text-align: right;">140</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 3 — Triac sau khi chốt dẫn ở $4$ góc phần tư (<code>Bảng A9-B4</code>..<code>A9-B7</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Góc phần tư (<code>Bảng</code>)</th>
+<th>Nguồn $V$ (V)</th>
+<th style="text-align: right;">$U_{T}$ dự đoán (V)</th>
+<th>Số đo (V)</th>
+<th style="text-align: right;">$I_{T}$ dự đoán (mA)</th>
+<th>Số đo (mA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q-II (<code>A9-B4</code>, $I_{G} &lt; 0$)</td>
+<td>$+5{,}0$</td>
+<td style="text-align: right;">1,00</td>
+<td></td>
+<td style="text-align: right;">40,0</td>
+<td></td>
+</tr>
+<tr>
+<td>Q-II (<code>A9-B4</code>, $I_{G} &lt; 0$)</td>
+<td>$+10{,}0$</td>
+<td style="text-align: right;">1,00</td>
+<td></td>
+<td style="text-align: right;">90,0</td>
+<td></td>
+</tr>
+<tr>
+<td>Q-II (<code>A9-B4</code>, $I_{G} &lt; 0$)</td>
+<td>$+12{,}0$</td>
+<td style="text-align: right;">1,00</td>
+<td></td>
+<td style="text-align: right;">110</td>
+<td></td>
+</tr>
+<tr>
+<td>Q-II (<code>A9-B4</code>, $I_{G} &lt; 0$)</td>
+<td>$+15{,}0$</td>
+<td style="text-align: right;">1,00</td>
+<td></td>
+<td style="text-align: right;">140</td>
+<td></td>
+</tr>
+<tr>
+<td>Q-I (<code>A9-B5</code>, $I_{G} &gt; 0$)</td>
+<td>$+5{,}0$</td>
+<td style="text-align: right;">1,00</td>
+<td></td>
+<td style="text-align: right;">40,0</td>
+<td></td>
+</tr>
+<tr>
+<td>Q-I (<code>A9-B5</code>, $I_{G} &gt; 0$)</td>
+<td>$+10{,}0$</td>
+<td style="text-align: right;">1,00</td>
+<td></td>
+<td style="text-align: right;">90,0</td>
+<td></td>
+</tr>
+<tr>
+<td>Q-I (<code>A9-B5</code>, $I_{G} &gt; 0$)</td>
+<td>$+12{,}0$</td>
+<td style="text-align: right;">1,00</td>
+<td></td>
+<td style="text-align: right;">110</td>
+<td></td>
+</tr>
+<tr>
+<td>Q-I (<code>A9-B5</code>, $I_{G} &gt; 0$)</td>
+<td>$+15{,}0$</td>
+<td style="text-align: right;">1,00</td>
+<td></td>
+<td style="text-align: right;">140</td>
+<td></td>
+</tr>
+<tr>
+<td>Q-III (<code>A9-B6</code>, $I_{G} &lt; 0$)</td>
+<td>$-5{,}0$</td>
+<td style="text-align: right;">-1,00</td>
+<td></td>
+<td style="text-align: right;">-40,0</td>
+<td></td>
+</tr>
+<tr>
+<td>Q-III (<code>A9-B6</code>, $I_{G} &lt; 0$)</td>
+<td>$-10{,}0$</td>
+<td style="text-align: right;">-1,00</td>
+<td></td>
+<td style="text-align: right;">-90,0</td>
+<td></td>
+</tr>
+<tr>
+<td>Q-III (<code>A9-B6</code>, $I_{G} &lt; 0$)</td>
+<td>$-12{,}0$</td>
+<td style="text-align: right;">-1,00</td>
+<td></td>
+<td style="text-align: right;">-110</td>
+<td></td>
+</tr>
+<tr>
+<td>Q-III (<code>A9-B6</code>, $I_{G} &lt; 0$)</td>
+<td>$-15{,}0$</td>
+<td style="text-align: right;">-1,00</td>
+<td></td>
+<td style="text-align: right;">-140</td>
+<td></td>
+</tr>
+<tr>
+<td>Q-IV (<code>A9-B7</code>, $I_{G} &gt; 0$)</td>
+<td>$-5{,}0$</td>
+<td style="text-align: right;">-1,00</td>
+<td></td>
+<td style="text-align: right;">-40,0</td>
+<td></td>
+</tr>
+<tr>
+<td>Q-IV (<code>A9-B7</code>, $I_{G} &gt; 0$)</td>
+<td>$-10{,}0$</td>
+<td style="text-align: right;">-1,00</td>
+<td></td>
+<td style="text-align: right;">-90,0</td>
+<td></td>
+</tr>
+<tr>
+<td>Q-IV (<code>A9-B7</code>, $I_{G} &gt; 0$)</td>
+<td>$-12{,}0$</td>
+<td style="text-align: right;">-1,00</td>
+<td></td>
+<td style="text-align: right;">-110</td>
+<td></td>
+</tr>
+<tr>
+<td>Q-IV (<code>A9-B7</code>, $I_{G} &gt; 0$)</td>
+<td>$-15{,}0$</td>
+<td style="text-align: right;">-1,00</td>
+<td></td>
+<td style="text-align: right;">-140</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Ghi đầy đủ cả các điểm trước chốt dẫn ($I_{T} \approx 0\text{ mA}$, $U_{T} = V$) vào phiếu tay để vẽ trọn $4$ nhánh trên đồ thị $I_{T}(U_{T})$; ở Q-IV nếu mẫu <code>BT136</code> có $I_{GT(\text{IV})} &gt; 12\text{ mA}$, Triac có thể không chốt.</em></p>
+<h2>4. Đọc đồng hồ đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Đại lượng</th>
+<th>Cặp chốt trên <code>A9-2</code></th>
+<th>Thang đề xuất</th>
+<th>Khoảng số đọc dự kiến</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dòng cổng $I_{G}$</td>
+<td><code>mA (G)</code> (<code>+</code> bên trái, <code>−</code> bên phải)</td>
+<td><code>20 mA DC</code></td>
+<td>$-11{,}9$ đến $+11{,}9\text{ mA}$ (SCR); $\pm 11{,}8\text{ mA}$ (Triac)</td>
+</tr>
+<tr>
+<td>Dòng tải $I_{A}$ / $I_{T}$</td>
+<td><code>mA (E)</code> (<code>+</code> bên phải, <code>−</code> bên trái)</td>
+<td><code>200 mA DC</code> (<code>2 A</code> nếu $R_{4} = 10\ \Omega$)</td>
+<td>$0{,}0$ đến $\pm 140\text{ mA}$ ($R_{4} = 100\ \Omega$)</td>
+</tr>
+<tr>
+<td>Sụt áp $U_{AK}$ / $U_{T}$</td>
+<td><code>V</code> giữa <code>E</code> và <code>F</code> (<code>+</code> trên, <code>−</code> dưới)</td>
+<td><code>20 V DC</code></td>
+<td>$0{,}00 \to \pm 15{,}0\text{ V}$ trước mở; $\pm 1{,}00\text{ V}$ sau mở</td>
+</tr>
+</tbody>
+</table></div>
+<p>Không nhầm cặp chốt vôn kế <code>V</code> nằm dọc giữa <code>E–F</code> với chốt nguồn quét <code>V</code> ($0 \dots \pm 15\text{ V}$) ở mép phải bo.</p>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đổi $I_{G}$ hoặc vặn $I_{G} &lt; 0$ mà SCR/Triac vẫn giữ dẫn</td>
+<td>Quên hạ nguồn <code>V</code> về $0\text{ V}$ để đưa dòng chính xuống dưới $I_{H}$ ($\approx 7\text{ mA}$ / $2{,}2\text{ mA}$)</td>
+</tr>
+<tr>
+<td>Vôn kế <code>V</code> luôn chỉ $0{,}00\text{ V}$ dù nguồn đã tăng</td>
+<td>Chốt <code>mA (E)</code> đang hở (chưa cắm đồng hồ) hoặc đứt cầu chì thang <code>mA</code></td>
+</tr>
+<tr>
+<td>SCR không mở ở mọi $I_{G} &gt; 0$</td>
+<td>Cắm ngược dây <code>E–K</code> và <code>F–A</code>, hoặc quên nối <code>mA (G)</code>, hoặc đang ở nửa âm <code>0 ... -15 V</code></td>
+</tr>
+<tr>
+<td>Triac không mở đều hoặc sai bảng $4$ góc phần tư</td>
+<td>Cắm ngược <code>E–T1</code> và <code>F–T2</code> (<code>F</code> bắt buộc nối <code>T2</code> — cực gốc tham chiếu cổng trên bo)</td>
+</tr>
+<tr>
+<td>Chỉnh <code>P1</code> chỉ tạo được $I_{G} &gt; 0$, không kéo sang âm</td>
+<td>Đứt hoặc chưa cắm dây nguồn <code>-12V</code> vào chân dưới <code>R2</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt $R_{3}$, hỏng SCR/Triac): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 1-Bài 9 — đo đặc tuyến $I\text{–}V$ Thyristor hoặc Triac.</strong> Cấp <code>±12V</code>/<code>GND</code> cho <code>A9-2</code>, mắc đủ $3$ DMM (<code>mA (G)</code>, <code>mA (E)</code>, <code>V</code>), nối nguồn $0 \dots \pm 15\text{ V}$ (đang ở $0\text{ V}$) vào chốt <code>V</code>. Nối sang <code>A9-5</code> (<code>G–G, E–A, F–K</code> cho SCR; <code>G–G, E–T1, F–T2</code> cho Triac). Chỉ cho cán bộ thấy: trước ngưỡng $V_{BO}(I_{G})$ thì $I \approx 0$ và $U = V$; vượt ngưỡng thì vôn kế tụt gắt về $\approx 1{,}0\text{ V}$ trong khi dòng nhảy lên $(V - 1)/R_{4}$; tăng $\lvert I_{G}\rvert$ làm điểm mở lùi về áp thấp hơn; sau khi chốt thì $I_{G}$ không ngắt được mạch, phải hạ nguồn $V \approx 0\text{ V}$ ($I &lt; I_{H}$).</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li><strong>Khác biệt $R_{4}$ giữa ảnh bo <code>AE-109</code> và sơ đồ rời <code>A13-2</code>:</strong> trên mặt bo <code>A9-2</code> ghi <code>R4 = 10/2W</code> ($10\ \Omega / 2\text{ W}$), còn hình <code>A13-2</code> trong tài liệu ghi <code>100 2W</code>. Nếu bo bàn đo lắp <code>10 Ω / 2 W</code>, dòng ở $V = 5{,}0\text{ V}$ đã đạt $400\text{ mA}$ ($1{,}60\text{ W}$) và vượt mức $2\text{ W}$ từ $5{,}47\text{ V}$ ($447\text{ mA}$).</li>
+<li><strong>Kích xung ở cuối mục 2 &amp; 3:</strong> mặt bo <code>A9-2</code> không có chốt cắm riêng tên <code>P1</code>; sau khi tháo <code>±12V</code>, vặn <code>P1</code> về <code>MAX</code> (<code>R1 + R3 = 570 Ω</code>) rồi cấp xung vuông $+5{,}0\text{ V}$ vào chốt <code>+12V</code> và đất vào <code>GND</code> ($I_{G,\text{xung}} \approx 7{,}46\text{ mA}$).</li>
+<li><strong>Quy ước <code>T1/T2</code> và lỗi gõ Q-IV:</strong> trên <code>A9-5</code>, <code>T2</code> nối đất <code>F</code> (tương ứng <code>MT1</code> của <code>BT136</code>) và <code>T1</code> nối tải <code>E</code> (<code>MT2</code>); ở <code>Bảng A9-B7</code> (Q-IV), cực cổng đúng là dương ($I_{G} &gt; 0$, $U_{T} &lt; 0$).</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

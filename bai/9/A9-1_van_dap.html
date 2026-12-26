@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A9-1 · Bộ liên kết quang</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A9-1</div><h1>A9-1 · Bộ liên kết quang</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b9/A9-1/ly_thuyet">A9-1 · Bộ liên kết quang</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<p>Không có câu đề cương riêng cho mảng <code>A9-1</code>; kiến thức về ngưỡng chuyển trạng thái tại $V_{\text{AC}} \approx 1{,}3\text{ V}$, vai trò bảo vệ của <code>D2</code>, khả năng cách ly và tạo xung vuông đồng bộ là nền tảng trực tiếp cho khối đầu vào của mạch <a href="A9-4_ly_thuyet.html" class="wiki" data-id="bai/9/A9-4_ly_thuyet">điều khiển đồng bộ Thyristor</a> (<code>Câu 2-Bài 9</code>).</p>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao trong chú ý của tài liệu thực hành lại nhấn mạnh việc nối đất máy hiện sóng ở hai chế độ nguồn vào khác nhau?</strong><ul>
+<li>Hai kẹp đất của <code>CH1</code> và <code>CH2</code> trên dao động ký thông mạch trực tiếp với nhau bên trong vỏ máy. Khi sơ cấp nối lưới điện xoay chiều $220\text{ V}$ không cách ly, kẹp đất <code>CH1</code> vào <code>VAC2</code> và <code>CH2</code> vào <code>GND</code> sẽ nối tắt hoàn toàn lớp cách ly $5000\text{ V}$ của <code>4N35</code> và gây ngắn mạch lưới điện. Ở bài đo <code>A9-1</code> dùng máy phát tín hiệu cách ly (hoặc biến áp cách ly $\sim 9\text{ V}$ ở <code>A9-4</code>) nên cho phép nối chung đất để quan sát đồng thời hai kênh.</li>
+<li><em>Từ khóa cần nói:</em> đất chung vỏ BNC, phá vỡ cách ly $5000\text{ V}_{\text{RMS}}$, máy phát / biến áp cách ly.</li>
+</ul>
+</li>
+<li><strong>Tại sao điện áp ngưỡng sụt áp của <code>OUT1</code> lại nằm quanh $V_{\text{AC}} \approx 1{,}3\text{ V}$ chứ không phải $0{,}7\text{ V}$ như diode silic thông thường?</strong><ul>
+<li>Phần phát của <code>4N35</code> là LED hồng ngoại bán dẫn hợp chất GaAs có năng lượng vùng cấm lớn hơn silic ($\approx 1{,}42\text{ eV}$ so với $1{,}12\text{ eV}$), nên điện áp mở thuận điển hình đạt $V_{F} \approx 1{,}2\text{–}1{,}3\text{ V}$ (cao hơn diode Si $0{,}7\text{ V}$ nhưng thấp hơn LED đỏ/lục nhìn thấy $1{,}8\text{–}2{,}2\text{ V}$).</li>
+<li><em>Từ khóa cần nói:</em> LED hồng ngoại GaAs, $V_{F} \approx 1{,}3\text{ V}$, vùng cấm lớn hơn Si.</li>
+</ul>
+</li>
+<li><strong>Trên <code>A9-1</code>, chân $6$ (<code>Base</code>) của <code>4N35</code> để hở có lợi và có hại gì so với việc nối một điện trở thoát xuống chân $4$ (<code>Emitter</code>)?</strong><ul>
+<li>Để hở chân $6$ giúp toàn bộ dòng quang điện $I_{\text{ph}}$ đi vào khuếch đại qua base, giữ hệ số truyền đạt $\text{CTR}$ lớn nhất và giúp mạch bão hòa sớm ở dòng sơ cấp thấp ($\sim 53\ \mu\text{A}$). Ngược lại, nhược điểm là độ ổn định nhiệt và tốc độ tắt kém hơn vì hạt dẫn dư trong base không có đường thoát nhanh ra ngoài; ở tần số lưới $50\text{ Hz}$ nhược điểm tốc độ này hoàn toàn không ảnh hưởng.</li>
+<li><em>Từ khóa cần nói:</em> tối đa hóa $\text{CTR}$, thoát điện tích base, đánh đổi độ lợi và tốc độ/nhiệt độ.</li>
+</ul>
+</li>
+<li><strong>Nếu nâng tần số máy phát từ $50\text{ Hz}$ lên $50\text{ kHz}$ ($V_{\text{pp}} = 10\text{ V}$), dạng xung ở <code>OUT1</code> thay đổi thế nào?</strong><ul>
+<li>Với điện trở kéo $R_{2} = 220\text{ k}\Omega$ lớn kết hợp điện dung collector–base của phototransistor (cộng điện dung đầu dò dao động ký $\sim 15\text{–}100\text{ pF}$), hằng số thời gian sườn lên khi phototransistor tắt kéo dài tới hàng chục micro-giây. Tại $50\text{ kHz}$ (chu kỳ $20\ \mu\text{s}$), sườn lên bị vát nghiêng thành dạng răng cưa và không còn chạm kịp $+12\text{ V}$ trước xung kế tiếp.</li>
+<li><em>Từ khóa cần nói:</em> hằng số thời gian $R_{2}C_{cb}$, sườn lên chậm khi $R_{2} = 220\text{ k}\Omega$, băng thông hẹp.</li>
+</ul>
+</li>
+<li><strong>Diode <code>D2</code> (<code>1N4148</code>) có đóng góp vào việc tạo xung vuông ở <code>OUT1</code> không nếu xét trên một lưới điện $220\text{ V}$ chỉnh nhỏ?</strong><ul>
+<li>Về dạng sóng thứ cấp ở bán kỳ âm, dù có hay không có <code>D2</code> thì LED vẫn tắt và <code>OUT1</code> vẫn ở $+12\text{ V}$; nhưng nếu không có <code>D2</code>, LED sẽ bị đánh thủng phá hủy vĩnh viễn ngay từ bán kỳ âm đầu tiên vượt $-6\text{ V}$. Nhờ <code>D2</code> dẫn thoát dòng ở bán kỳ âm, <code>R1</code> gánh toàn bộ điện áp âm dư để bảo vệ LED hoạt động bền vững.</li>
+<li><em>Từ khóa cần nói:</em> bảo vệ đánh thủng ngược $V_{R} = 6\text{ V}$, ghim ở $-0{,}7\text{ V}$, <code>R1</code> gánh áp dư.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

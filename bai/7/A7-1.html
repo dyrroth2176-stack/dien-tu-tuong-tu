@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A7-1 · Mạch dao động LC ghép biến áp (Armstrong)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A7-1 · Mạch dao động LC ghép biến áp (Armstrong)</h1>
+<blockquote>
+<p>Bo AE-107 · mảng <code>A7-1</code> · Câu đề cương: Câu 1-Bài 7</p>
+<p>Mảng mạch <code>A7-1</code> là bộ tạo dao động hình sin cao tần <a href="../../Khai%20niem/Dao_dong_LC.html" class="wiki" data-id="Khai niem/Dao_dong_LC">mạch dao động LC</a> kinh điển kiểu <strong>Armstrong</strong>, dùng khung cộng hưởng LC song song làm tải cực collector và một cuộn dây thứ cấp của biến áp <code>TF1</code> ghép hỗ cảm về cực base để khép vòng <a href="../../Khai%20niem/Dieu_kien_dao_dong.html" class="wiki" data-id="Khai niem/Dieu_kien_dao_dong">hồi tiếp dương</a>. Ngoài thực tế, cấu trúc dao động ghép biến áp được dùng trong mạch dao động nội của máy thu phát vô tuyến AM/SW, bộ tạo sóng cao tần công suất nhỏ và mạch tạo xung kích cách ly điện áp.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A7-1_bo.png" target="_blank"><img src="hinh/A7-1_bo.png" alt="Mảng mạch A7-1 trên bo thực nghiệm"></a><figcaption>Mảng mạch A7-1 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 7).</figcaption></figure>
+<p>Mảng <code>A7-1</code> (<code>AMSTRONG OSCILLATOR</code>) nuôi bằng nguồn đơn $+12\text{ V}$, dùng một transistor NPN <code>T1</code> (<code>C1815</code>) mắc theo kiểu <a href="../../Khai%20niem/Khuech_dai_CE.html" class="wiki" data-id="Khai niem/Khuech_dai_CE">khuếch đại Emitter chung (CE)</a>, biến áp <code>TF1</code> ($3\text{ mH}$) ghép giữa mạch collector và mạch base thông qua hai cặp chốt cắm dây ngoài <code>A–B</code> và <code>E–F</code>, cùng hai jumper <code>J1</code>, <code>J2</code> chọn tụ khung cộng hưởng.</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A7-1" src="hinh/A7-1_so_do.svg" /></p>
+<h3>1.2 Sơ đồ khối</h3>
+<p><img alt="Sơ đồ khối A7-1" src="hinh/A7-1_khoi.svg" /></p>
+<h3>1.3 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt / jumper</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chốt <code>+12V</code></td>
+<td>Nguồn dương</td>
+<td>Thanh nguồn trên nối đầu trên $R_{1}$, đầu trên phải <code>TF1</code>, cực trên $C_{3}$ và cực trên $C_{4}$</td>
+</tr>
+<tr>
+<td>Chốt <code>GND</code> (trái, phải)</td>
+<td>Đất chung (<code>0 V</code>)</td>
+<td>Thanh đất đáy mạch nối đầu dưới $R_{2}$, cực dưới $C_{1}$, đầu dưới và con chạy $P_{1}$</td>
+</tr>
+<tr>
+<td>$R_{1}$ (<code>39K</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trên nối thanh <code>+12V</code>; đầu dưới nối nút chung với chốt <code>E</code>, đầu trên $R_{2}$ và cực trên $C_{1}$</td>
+</tr>
+<tr>
+<td>$R_{2}$ (<code>10K</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trên nối nút thiên áp <code>E</code> (dưới $R_{1}$); đầu dưới nối thanh <code>GND</code></td>
+</tr>
+<tr>
+<td>$C_{1}$ (<code>15nF</code>)</td>
+<td>Hai cực (không phân cực)</td>
+<td>Cực trên nối nút thiên áp <code>E</code> (song song $R_{2}$); cực dưới nối thanh <code>GND</code></td>
+</tr>
+<tr>
+<td>Chốt <code>E</code></td>
+<td>Chốt cầu phân áp</td>
+<td>Nối trực tiếp với điểm giữa $R_{1}$–$R_{2}$ và cực trên tụ thoát $C_{1}$</td>
+</tr>
+<tr>
+<td>Chốt <code>F</code></td>
+<td>Chốt ngõ vào base</td>
+<td>Nối trực tiếp vào cực Base (<code>B</code>) của <code>T1</code> (<code>C1815</code>)</td>
+</tr>
+<tr>
+<td><code>T1</code> (<code>C1815</code>, NPN)</td>
+<td><code>B</code> / <code>C</code> / <code>E</code></td>
+<td><code>B</code> nối chốt <code>F</code>; <code>C</code> nối nút collector (cuộn phải-dưới <code>TF1</code>, chốt dưới <code>J1</code>, chốt dưới <code>J2</code>, cực trái $C_{2}$); <code>E</code> nối đầu trên $P_{1}$</td>
+</tr>
+<tr>
+<td>$P_{1}$ (<code>10K</code>)</td>
+<td>Trên / dưới / con chạy</td>
+<td>Đầu trên nối cực <code>E</code> của <code>T1</code>; con chạy nối tắt với đầu dưới xuống <code>GND</code> (đấu biến trở hai cực)</td>
+</tr>
+<tr>
+<td><code>TF1</code> (<code>3mH</code>)</td>
+<td>Cuộn trái (trên <code>A</code>, dưới <code>B</code>) / Cuộn phải (trên, dưới)</td>
+<td>Đầu trên-trái nối chốt <code>A</code>; đầu dưới-trái nối chốt <code>B</code>; đầu trên-phải nối thanh <code>+12V</code>; đầu dưới-phải nối nút collector <code>T1</code></td>
+</tr>
+<tr>
+<td>Chốt <code>A</code>, <code>B</code></td>
+<td>Hai đầu cuộn hồi tiếp <code>TF1</code></td>
+<td>Nối dây ngoài sang cặp chốt <code>E</code>, <code>F</code>: nối <code>A–E, B–F</code> hoặc đảo <code>A–F, B–E</code> để chọn pha hồi tiếp dương</td>
+</tr>
+<tr>
+<td>$C_{3}$ (<code>15nF</code>), <code>J1</code></td>
+<td>Tụ và jumper $2$ chân</td>
+<td>Cực trên $C_{3}$ nối <code>+12V</code>; cực dưới $C_{3}$ nối chốt trên <code>J1</code>; chốt dưới <code>J1</code> nối nút collector <code>T1</code>. Đóng <code>J1</code>: mắc $C_{3}$ song song cuộn collector <code>TF1</code></td>
+</tr>
+<tr>
+<td>$C_{4}$ (<code>33nF</code>), <code>J2</code></td>
+<td>Tụ và jumper $2$ chân</td>
+<td>Cực trên $C_{4}$ nối <code>+12V</code>; cực dưới $C_{4}$ nối chốt trên <code>J2</code>; chốt dưới <code>J2</code> nối nút collector <code>T1</code>. Đóng <code>J2</code>: mắc $C_{4}$ song song cuộn collector <code>TF1</code> (đóng cả <code>J1, J2</code> cho tổng $C = 48\text{ nF}$)</td>
+</tr>
+<tr>
+<td>$C_{2}$ (<code>22uF</code>), chốt <code>OUT C</code></td>
+<td>Hai cực / chốt ra</td>
+<td>Cực trái $C_{2}$ nối nút collector <code>T1</code>; cực phải $C_{2}$ nối chốt <code>OUT C</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Trên hình in lụa bo <code>AE-107</code>, tiêu đề ghi <code>AMSTRONG OSCILLATOR</code> (thiếu chữ <code>R</code> trong <code>ARMSTRONG</code>), giá trị <code>3mH</code> dưới <code>TF1</code> không chú thích rõ là độ tự cảm của cuộn sơ cấp hay thứ cấp (phân tích dưới đây giữ giả định $3\text{ mH}$ là cuộn nối song song với tụ khung $C_{3}, C_{4}$ ở mạch collector). Các dấu chấm cực tính <code>(*)</code> của biến áp <code>TF1</code> không được in trên bo nên chiều nối đúng giữa <code>A–B</code> và <code>E–F</code> được kiểm tra bằng thực nghiệm.</p>
+</blockquote>
+<h3>1.4 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code></td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a> (<code>C1815</code>, NPN)</td>
+<td>Phần tử khuếch đại tích cực mắc CE (đảo pha $180^{\circ}$ từ base sang collector)</td>
+<td>Transistor đa dụng có $f_{T} \ge 80\text{ MHz} \gg 24\text{ kHz}$, dòng cực đại $150\text{ mA} \gg 4\text{ mA}$</td>
+</tr>
+<tr>
+<td><code>TF1</code></td>
+<td>Biến áp cao tần ($3\text{ mH}$)</td>
+<td>Vừa làm cuộn cảm khung <a href="../../Khai%20niem/Cong_huong_LC.html" class="wiki" data-id="Khai niem/Cong_huong_LC">cộng hưởng LC</a> ở collector, vừa truyền điện áp hồi tiếp đảo pha sang cuộn thứ cấp <code>A–B</code></td>
+<td>Cho độ tự cảm $3\text{ mH}$ đủ gọn ở dải $13\text{–}24\text{ kHz}$ và cách ly DC giữa collector ($+12\text{ V}$) với cuộn hồi tiếp</td>
+</tr>
+<tr>
+<td>$C_{3}$ (<code>J1</code>), $C_{4}$ (<code>J2</code>)</td>
+<td>$15\text{ nF}$, $33\text{ nF}$</td>
+<td>Hai tụ điện của khung cộng hưởng LC song song, chuyển tần số dao động qua hai jumper <code>J1</code>, <code>J2</code></td>
+<td>Khi ghép với $L = 3\text{ mH}$ tạo các tần số $23{,}7\text{ kHz}$ (<code>J1</code>), $16{,}0\text{ kHz}$ (<code>J2</code>) và $13{,}3\text{ kHz}$ (<code>J1+J2</code>), dễ quan sát trên dao động ký</td>
+</tr>
+<tr>
+<td>$R_{1}$, $R_{2}$</td>
+<td>$39\text{ k}\Omega$, $10\text{ k}\Omega$</td>
+<td>Cầu <a href="../../Khai%20niem/Phan_cuc_BJT.html" class="wiki" data-id="Khai niem/Phan_cuc_BJT">phân cực BJT</a> đặt điện thế tĩnh $V_{TH} \approx 2{,}45\text{ V}$ tại chốt <code>E</code></td>
+<td>Tạo thế mở ổn định ($R_{TH} \approx 7{,}96\text{ k}\Omega$) đủ để chỉnh dòng collector $3\text{–}4\text{ mA}$ trên biến trở $P_{1}$</td>
+</tr>
+<tr>
+<td>$C_{1}$</td>
+<td>$15\text{ nF}$</td>
+<td>Tụ nối đất xoay chiều tại điểm phân áp <code>E</code>, giữ đầu <code>E</code> của cuộn thứ cấp <code>TF1</code> ở điểm đất AC</td>
+<td>Có dung kháng $X_{C1} \approx 447\text{–}798\text{ }\Omega$ ở $13\text{–}24\text{ kHz}$, nhỏ hơn nhiều $R_{TH} = 7{,}96\text{ k}\Omega$ nên chuyển phần lớn điện áp cảm ứng trên <code>A–B</code> vào base <code>T1</code></td>
+</tr>
+<tr>
+<td>$P_{1}$</td>
+<td>Biến trở $10\text{ k}\Omega$</td>
+<td>Điện trở emitter chỉnh dòng tĩnh $I_{C}$ đồng thời điều chỉnh độ lợi AC (do không có tụ thoát emitter)</td>
+<td>Đặt dòng tĩnh $3\text{–}4\text{ mA}$ quanh giá trị $P_{1} \approx 400\text{–}550\ \Omega$ và giảm dần độ lợi vòng khi xoay tăng $P_{1}$ để loại bỏ méo xén sóng</td>
+</tr>
+<tr>
+<td>$C_{2}$</td>
+<td>$22\text{ }\mu\text{F}$</td>
+<td>Tụ ghép xoay chiều chặn áp DC $+12\text{ V}$ tại collector trước khi đưa ra chốt <code>OUT C</code></td>
+<td>Dung kháng tại $13{,}3\text{ kHz}$ chỉ $0{,}54\ \Omega \ll R_{\text{scope}}$, truyền trọn vẹn biên độ ra</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<ol>
+<li><strong>Cấp nguồn nuôi:</strong> Cấp $+12\text{ V}$ vào chốt <code>+12V</code> và nối chung <code>GND</code> của nguồn với chốt <code>GND</code> của mảng <code>A7-1</code>. Để hở <code>J1</code>, <code>J2</code> và <code>A</code>, <code>B</code>. <em>Lý do:</em> Kiểm tra điểm làm việc tĩnh của transistor trước khi khép vòng dao động.</li>
+<li><strong>Kiểm tra chế độ một chiều cho <code>T1</code>:</strong> Nối tạm dây nhảy trực tiếp giữa hai chốt <strong><code>E</code> và <code>F</code></strong> để cấp dòng phân cực base. Dùng đồng hồ vạn năng thang DC đo sụt áp trên <code>P1</code> (giữa cực <code>E</code> của <code>T1</code> và <code>GND</code>), tính dòng $I_{E} \approx I_{C} = V_{P1}/P_{1}$ (hoặc đo dòng bằng ampe kế nối tiếp). Xoay <code>P1</code> để dòng tĩnh qua <code>T1</code> nằm trong khoảng <strong>$3\text{–}4\text{ mA}$</strong> ($V_{P1} \approx 1{,}59\text{–}1{,}64\text{ V}$). <em>Lý do:</em> Nối thẳng <code>E–F</code> cấp thế DC cho base nhưng không tạo hồi tiếp AC nên mạch đứng yên ở chế độ khuếch đại loại A, đo DC chính xác.</li>
+<li><strong>Tháo dây <code>E–F</code> và khép vòng hồi tiếp biến áp:</strong> <strong>Rút bỏ dây nối tắt <code>E–F</code></strong>, sau đó dùng hai dây cắm ngoài nối <strong><code>A–E</code> và <code>B–F</code></strong>. Đặt dao động ký ở chế độ ghép <code>AC</code> (que đo <code>1:10</code>), kẹp <code>CH1</code> vào <code>OUT C</code> và <code>GND</code>. <em>Lý do:</em> Cuộn thứ cấp <code>A–B</code> dẫn dòng DC gần như bằng $0\text{ }\Omega$ để truyền thế phân cực từ <code>E</code> sang <code>F</code>, đồng thời đưa điện áp cảm ứng AC lên base; nếu quên tháo dây <code>E–F</code>, cuộn hồi tiếp bị nối tắt hoàn toàn.</li>
+<li><strong>Kiểm tra cực tính hỗ cảm và chỉnh dạng sóng:</strong> Quan sát màn hình dao động ký. Nếu chưa có dao động (vạch ngang phẳng), <strong>đổi chéo cặp dây thành <code>A–F</code> và <code>B–E</code></strong>. Khi mạch đã phát sóng, xoay nhẹ biến trở <code>P1</code> sao cho dạng sóng sin trơn đều, không bị bẹt đỉnh hay cắt đáy. Đo chu kỳ $T$ và tính tần số $f = 1/T$. <em>Lý do:</em> Đảo cặp dây đổi dấu hệ số hỗ cảm $M$ giữa hồi tiếp âm và hồi tiếp dương; chỉnh <code>P1</code> đưa độ lợi vòng khởi động $|\beta A_{0}|$ nhỉnh vừa đủ trên $1$.</li>
+<li><strong>Khảo sát tụ khung <code>J1</code>, <code>J2</code>:</strong> Lần lượt đóng <code>J1</code> ($C_{3} = 15\text{ nF}$), chỉ đóng <code>J2</code> ($C_{4} = 33\text{ nF}$), rồi đóng đồng thời cả <code>J1</code> và <code>J2</code> ($48\text{ nF}$). Sau mỗi lần đổi jumper, tinh chỉnh lại <code>P1</code> cho sóng sin hết méo, đo chu kỳ $T$ và tính lại tần số $f = 1/T$. <em>Lý do:</em> Thay đổi điện dung khung cộng hưởng làm đổi tần số phát theo $f_{0} \propto 1/\sqrt{C}$ và làm thay đổi trở kháng tương đương $R_{p}$ của khung nên cần tinh chỉnh lại độ lợi.</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Cơ sở lý thuyết tổng quát về tiêu chuẩn Barkhausen ($\varphi_{A} + \varphi_{\beta} = 2k\pi$ và $|\beta A| \ge 1$) cùng phân tích đầy đủ sơ đồ Armstrong được trình bày trong các ghi chú <a href="../../Khai%20niem/Dieu_kien_dao_dong.html" class="wiki" data-id="Khai niem/Dieu_kien_dao_dong">Điều kiện dao động</a> và <a href="../../Khai%20niem/Dao_dong_LC.html" class="wiki" data-id="Khai niem/Dao_dong_LC">Mạch dao động LC</a>. Áp dụng trực tiếp trên bo <code>A7-1</code>:</p>
+<ul>
+<li><strong>Đường đi dòng điện một chiều (DC):</strong> Dòng phân cực đi từ thanh <code>+12V</code> qua $R_{1} = 39\text{ k}\Omega$ tới nút <code>E</code>, chia nhánh qua $R_{2} = 10\text{ k}\Omega$ xuống <code>GND</code> và một phần nhỏ $I_{B}$ đi qua dây nối <code>E–A</code> $\to$ cuộn thứ cấp <code>TF1</code> $\to$ dây <code>B–F</code> vào cực base <code>T1</code>. Dòng chính từ <code>+12V</code> đi qua cuộn sơ cấp <code>TF1</code> vào cực collector <code>T1</code>, ra cực emitter qua <code>P1</code> xuống <code>GND</code>.</li>
+<li><strong>Đường đi dòng điện xoay chiều (AC) và cân bằng pha:</strong> Tầng CE <code>T1</code> đảo pha tín hiệu góc $\varphi_{A} = 180^{\circ}$ ($v_{c} = -S\,Z_{C}\,v_{b}$). Tại tần số cộng hưởng $f_{0} = \frac{1}{2\pi\sqrt{L\,C}}$, khung song song <code>TF1</code>–<code>C3</code>/<code>C4</code> đạt trở kháng cực đại thuần trở $R_{p}$ và góc pha $0^{\circ}$, nơi dòng tuần hoàn $i_{L}$ chạy khép kín qua lại giữa cuộn sơ cấp <code>TF1</code> và các tụ nối từ collector lên thanh <code>+12V</code> (là điểm đất AC đối với nguồn áp). Dòng qua cuộn sơ cấp cảm ứng sang cuộn thứ cấp điện áp $v_{f} = (M/L)\,v_{c}$. Vì chốt <code>E</code> được tụ $C_{1}$ nối đất về AC, toàn bộ điện áp cảm ứng đặt giữa <code>E</code> và <code>F</code> (base <code>T1</code>). Khi chọn đúng cặp dây để hỗ cảm $M &lt; 0$, biến áp đảo pha thêm $\varphi_{\beta} = 180^{\circ}$, đưa tổng dịch pha quanh vòng đạt $360^{\circ}$ và tự duy trì dao động khi độ lợi vòng $S\,R_{p}\,(|M|/L) \ge 1$.</li>
+</ul>
+<p><img alt="Dạng sóng và cộng hưởng khung A7-1" src="hinh/A7-1_dang_song.svg" /></p>
+<p><em>Hình 1. (a) Dạng sóng sin dự đoán tại chốt <code>OUT C</code> của <code>A7-1</code> với cuộn khung $L = 3\text{ mH}$ khi đóng <code>J1</code> ($23{,}7\text{ kHz}$), <code>J2</code> ($16{,}0\text{ kHz}$) và đồng thời <code>J1+J2</code> ($13{,}3\text{ kHz}$). (b) Đáp ứng chuẩn hóa $|Z(f)|/R_{p}$ và góc pha $\varphi_{Z}(f)$ của khung LC minh họa tại <code>J1</code> ($Q = 30$): tại đỉnh cộng hưởng $f_{0} = 23{,}7\text{ kHz}$, trở kháng khung thuần trở cực đại, cho phép dao động nếu $M &lt; 0$ (nối đúng cặp dây) hoặc tắt lịm nếu đảo cặp dây ($M &gt; 0$).</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> Nguồn nuôi $V_{CC} = 12{,}0\text{ V}$; <code>T1 = 2SC1815</code> có $V_{BE} = 0{,}65\text{ V}$, $\beta = 150$; giá trị ghi trên <code>TF1</code> là độ tự cảm cuộn sơ cấp $L = 3{,}0\text{ mH}$; bỏ qua điện trở dây quấn cuộn cảm và điện dung ký sinh của mạch.</p>
+<h3>4.1 Chế độ một chiều khi nối tắt <code>E–F</code></h3>
+<p>Cầu phân áp tạo thế mở $V_{TH} = 12{,}0 \times \frac{10}{39+10} = 2{,}45\text{ V}$ và điện trở tương đương $R_{TH} = 39\text{ k}\Omega \parallel 10\text{ k}\Omega = 7{,}96\text{ k}\Omega$. Trong dải dòng tĩnh khuyến nghị $I_{E} = 3\text{–}4\text{ mA}$:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Đại lượng</th>
+<th style="text-align: right;">Mốc $I_{E} = 3{,}0\text{ mA}$</th>
+<th style="text-align: right;">Điểm giữa $I_{E} = 3{,}5\text{ mA}$</th>
+<th style="text-align: right;">Mốc $I_{E} = 4{,}0\text{ mA}$</th>
+<th>Công thức dùng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dòng base $I_{B}$ ($\mu\text{A}$)</td>
+<td style="text-align: right;">$19{,}9$</td>
+<td style="text-align: right;">$23{,}2$</td>
+<td style="text-align: right;">$26{,}5$</td>
+<td>$I_{B} = I_{E}/(\beta + 1)$</td>
+</tr>
+<tr>
+<td>Điện thế base $V_{B}$ (V)</td>
+<td style="text-align: right;">$2{,}29$</td>
+<td style="text-align: right;">$2{,}26$</td>
+<td style="text-align: right;">$2{,}24$</td>
+<td>$V_{B} = V_{TH} - I_{B}R_{TH}$</td>
+</tr>
+<tr>
+<td>Sụt áp $V_{P1} = V_{E}$ (V)</td>
+<td style="text-align: right;">$1{,}64$</td>
+<td style="text-align: right;">$1{,}61$</td>
+<td style="text-align: right;">$1{,}59$</td>
+<td>$V_{E} = V_{B} - V_{BE}$</td>
+</tr>
+<tr>
+<td>Giá trị biến trở $P_{1}$ ($\Omega$)</td>
+<td style="text-align: right;">$547$</td>
+<td style="text-align: right;">$461$</td>
+<td style="text-align: right;">$397$</td>
+<td>$P_{1} = V_{E}/I_{E}$</td>
+</tr>
+<tr>
+<td>Điện thế $V_{CE}$ (V)</td>
+<td style="text-align: right;">$10{,}4$</td>
+<td style="text-align: right;">$10{,}4$</td>
+<td style="text-align: right;">$10{,}4$</td>
+<td>$V_{CE} \approx V_{CC} - V_{E}$</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2 Tần số dao động lý tưởng theo cấu hình <code>J1</code>, <code>J2</code> ($L = 3{,}0\text{ mH}$)</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Trạng thái jumper</th>
+<th>Điện dung khung $C$</th>
+<th>Tần số lý tưởng $f_{0}$</th>
+<th>Chu kỳ lý tưởng $T_{0}$</th>
+<th>Trở kháng đặc trưng $X_{0} = \sqrt{L/C}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hở cả <code>J1</code>, <code>J2</code></td>
+<td>Chỉ có $C_{\text{ký sinh}}$</td>
+<td>Cao hơn nhiều vùng $24\text{ kHz}$ (hoặc không phát ổn định)</td>
+<td>Phụ thuộc $C_{\text{ký sinh}}$</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Đóng <code>J1</code> (hở <code>J2</code>)</td>
+<td>$C_{3} = 15\text{ nF}$</td>
+<td>$23{,}7\text{ kHz}$</td>
+<td>$42{,}1\ \mu\text{s}$</td>
+<td>$447\ \Omega$</td>
+</tr>
+<tr>
+<td>Đóng <code>J2</code> (hở <code>J1</code>)</td>
+<td>$C_{4} = 33\text{ nF}$</td>
+<td>$16{,}0\text{ kHz}$</td>
+<td>$62{,}5\ \mu\text{s}$</td>
+<td>$302\ \Omega$</td>
+</tr>
+<tr>
+<td>Đóng cả <code>J1</code> và <code>J2</code></td>
+<td>$C_{3} + C_{4} = 48\text{ nF}$</td>
+<td>$13{,}3\text{ kHz}$</td>
+<td>$75{,}4\ \mu\text{s}$</td>
+<td>$250\ \Omega$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên dao động ký / đồng hồ</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nối ngược cặp dây (<code>M &gt; 0</code>) giữa <code>A–B</code> và <code>E–F</code></td>
+<td>Đường tín hiệu ra tại <code>OUT C</code> phẳng lặng ở $0\text{ V}$ AC dù điểm tĩnh DC vẫn bình thường</td>
+<td>Hồi tiếp từ collector qua biến áp cộng cùng pha đảo $180^{\circ}$ của tầng CE tạo tổng pha $180^{\circ}$ (hồi tiếp âm), dập tắt dao động</td>
+</tr>
+<tr>
+<td>Quên tháo dây nối tắt <code>E–F</code> khi đã cắm <code>A–E, B–F</code></td>
+<td>Mạch ngừng dao động hoàn toàn</td>
+<td>Dây <code>E–F</code> nối tắt trực tiếp hai đầu cuộn thứ cấp <code>A–B</code>, triệt tiêu điện áp hồi tiếp về base và chất tải nặng lên khung collector</td>
+</tr>
+<tr>
+<td>Chỉ nối dây <code>A–F</code> (hoặc <code>B–E</code>), quên nối dây còn lại</td>
+<td><code>T1</code> bị khóa ($I_{C} \approx 0$, $V_{P1} = 0\text{ V}$), không có dao động</td>
+<td>Cuộn thứ cấp hở mạch một đầu làm đứt đường dòng DC phân cực base từ nút <code>E</code> sang nút <code>F</code></td>
+</tr>
+<tr>
+<td>Vặn biến trở <code>P1</code> quá nhỏ (sát <code>MIN</code>, $P_{1} \to 0\ \Omega$)</td>
+<td>Sóng ra bị xén phẳng đỉnh hoặc tắt hẳn</td>
+<td>$I_{C}$ tăng vọt vượt vùng khuếch đại tuyến tính (tới hàng chục miliampe nếu $\beta$ lớn), làm giảm trở kháng vào và bão hòa <code>T1</code> hoặc méo phi tuyến mạnh</td>
+</tr>
+<tr>
+<td>Vặn <code>P1</code> quá lớn (vài $\text{k}\Omega$)</td>
+<td>Biên độ sóng ra tụt về $0\text{ V}$</td>
+<td>Vừa làm giảm dòng tĩnh $I_{C}$ ($&lt; 1\text{ mA}$), vừa tăng hồi tiếp âm dòng nối tiếp trên emitter chưa thoát tụ, khiến độ lợi $G_{m} \approx 1/P_{1}$ nhỏ hơn ngưỡng $|A\beta| = 1$</td>
+</tr>
+<tr>
+<td>Hở mạch tụ thoát $C_{1} = 15\text{ nF}$</td>
+<td>Mạch suy giảm mạnh biên độ hoặc tắt dao động</td>
+<td>Nút <code>E</code> không còn là đất AC; tín hiệu hồi tiếp phải chia áp qua $R_{TH} = 7{,}96\text{ k}\Omega$ nên điện áp đặt lên tiếp giáp <code>B–E</code> giảm mạnh</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 1:</strong> <em>"Giải thích vì sao khi đảo chiều nối A-B với E-F, sơ đồ đang phát tín hiệu lại không phát và ngược lại."</em><ul>
+<li><strong>Trả lời:</strong> Tầng khuếch đại CE <code>T1</code> đã làm lệch pha tín hiệu ra collector $180^{\circ}$ so với base. Để thỏa mãn điều kiện cân bằng pha ($\varphi_{A} + \varphi_{\beta} = 2k\pi$), cuộn thứ cấp <code>A–B</code> của biến áp <code>TF1</code> bắt buộc phải tạo thêm góc dịch pha $180^{\circ}$ (ứng với hỗ cảm $M &lt; 0$, tức hồi tiếp dương). Khi đảo chiều hai đầu dây <code>A–B</code> đối với <code>E–F</code>, dấu hỗ cảm đổi thành $M &gt; 0$ ($\varphi_{\beta} = 0^{\circ}$), tổng dịch pha vòng kín trở thành $180^{\circ}$ — hồi tiếp dương biến thành <a href="../../Khai%20niem/Hoi_tiep_am.html" class="wiki" data-id="Khai niem/Hoi_tiep_am">hồi tiếp âm</a> nên mạch tắt dao động ngay lập tức; đảo ngược lại thì hồi tiếp dương được khôi phục và mạch phát sóng trở lại.</li>
+</ul>
+</li>
+<li><strong>Mục 1:</strong> <em>"Đo chu kỳ sóng, tính tần số phát (khi nối <code>J1</code>, <code>J2</code>)."</em><ul>
+<li><strong>Trả lời:</strong> Theo công thức cộng hưởng $f_{0} = \frac{1}{2\pi\sqrt{L\,C}}$ với $L = 3\text{ mH}$, giá trị lý tưởng là $23{,}7\text{ kHz}$ (<code>J1</code>, $15\text{ nF}$), $16{,}0\text{ kHz}$ (<code>J2</code>, $33\text{ nF}$) và $13{,}3\text{ kHz}$ (<code>J1+J2</code>, $48\text{ nF}$). Thực tế tần số đo bằng $1/T$ có thể chênh vài phần trăm do dung sai cuộn dây, điện dung ký sinh và ảnh hưởng điện trở tải.</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3><p class="sang-van-dap">Mạch này dùng cho <a target="_top" href="../../index.html#b7/c1/van_dap">Câu 1-Bài 7</a>. Đề và phần trả lời xem ở chế độ Vấn đáp.</p><h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao trên mảng <code>A7-1</code> lại tách rời cặp chốt <code>A–B</code> và <code>E–F</code> thay vì hàn chết cuộn thứ cấp biến áp vào mạch phân áp và base <code>T1</code>?</strong><ul>
+<li>Việc tách rời cho phép thực hiện hai thao tác thí nghiệm trực tiếp: đầu tiên nối tắt <code>E–F</code> để đo và chỉnh chế độ tĩnh DC mà không có dao động tự kích xen vào, sau đó mắc qua <code>A–B</code> và chủ động đảo cực dây nối để quan sát tận mắt ranh giới giữa hồi tiếp dương ($M &lt; 0$, mạch phát) và hồi tiếp âm ($M &gt; 0$, mạch tắt).</li>
+<li><em>Từ khóa cần nói:</em> kiểm tra DC độc lập, đảo dấu hỗ cảm $M$, minh họa điều kiện cân bằng pha.</li>
+</ul>
+</li>
+<li><strong>Vì sao nhánh emitter <code>P1</code> trên bo <code>A7-1</code> không có tụ thoát emitter $C_{E}$ song song, và điều này ảnh hưởng gì tới cách chỉnh <code>P1</code>?</strong><ul>
+<li>Vì không có tụ thoát $C_{E}$, <code>P1</code> vừa điều chỉnh dòng tĩnh $I_{C}$ vừa tạo hồi tiếp âm dòng nối tiếp về AC, làm độ hỗ dẫn hiệu dụng giảm còn $G_{m} \approx \frac{1}{r_{e} + P_{1}}$. Nhờ vậy chỉ cần xoay nhẹ <code>P1</code> là độ lợi vòng thay đổi êm và dễ tìm được ngưỡng $|\beta A_{0}|$ vừa nhỉnh hơn $1$ để sóng sin không bị méo xén.</li>
+<li><em>Từ khóa cần nói:</em> hồi tiếp âm emitter, độ hỗ dẫn hiệu dụng $1/(r_{e}+P_{1})$, điều chỉnh mượt biên độ.</li>
+</ul>
+</li>
+<li><strong>Nếu nối đồng thời cả <code>J1</code> và <code>J2</code>, tần số dao động giảm như thế nào so với chỉ đóng <code>J1</code>?</strong><ul>
+<li>Khi đóng đồng thời <code>J1</code> và <code>J2</code>, hai tụ $C_{3} = 15\text{ nF}$ và $C_{4} = 33\text{ nF}$ mắc song song nên điện dung tổng tăng từ $15\text{ nF}$ lên $48\text{ nF}$ (gấp $3{,}20$ lần). Vì $f_{0} \propto 1/\sqrt{C}$, tần số giảm $\sqrt{3{,}20} \approx 1{,}79$ lần, từ $23{,}7\text{ kHz}$ xuống $13{,}3\text{ kHz}$.</li>
+<li><em>Từ khóa cần nói:</em> ghép tụ song song, $C_{\text{tổng}} = C_{3}+C_{4}$, quy luật $1/\sqrt{C}$.</li>
+</ul>
+</li>
+<li><strong>Tụ <code>C1</code> ($15\text{ nF}$) ở chân <code>E</code> có vai trò gì? Nếu giá trị này lớn hơn nữa (ví dụ $0{,}1\ \mu\text{F}$) thì có lợi hay hại?</strong><ul>
+<li><code>C1</code> nối tắt điểm <code>E</code> xuống đất về xoay chiều để toàn bộ sức điện động cảm ứng trên cuộn thứ cấp đặt vào cực base <code>F</code>. Nếu tăng <code>C1</code> lên $0{,}1\ \mu\text{F}$, dung kháng tại $13\text{–}24\text{ kHz}$ giảm từ $447\text{–}798\ \Omega$ xuống còn $67\text{–}120\ \Omega$, giúp giữ điểm <code>E</code> làm đất AC tốt hơn và giảm suy hao tín hiệu hồi tiếp.</li>
+<li><em>Từ khóa cần nói:</em> đất xoay chiều tại <code>E</code>, dung kháng $X_{C1}$, giảm suy hao hồi tiếp.</li>
+</ul>
+</li>
+<li><strong>So với mạch ba điểm điện dung <a href="A7-2_ly_thuyet.html" class="wiki" data-id="bai/7/A7-2_ly_thuyet">Colpitts <code>A7-2</code></a>, mạch Armstrong <code>A7-1</code> có nhược điểm gì ở dải tần siêu cao (hàng chục MHz trở lên)?</strong><ul>
+<li>Mạch Armstrong đòi hỏi biến áp hai cuộn có hỗ cảm ổn định, ở tần số cao tổn hao lõi từ và điện dung ký sinh giữa hai cuộn dây làm sai lệch pha và giảm phẩm chất $Q$. Trong thực tế VHF/UHF, các mạch ba điểm điện dung như <a href="A7-2_ly_thuyet.html" class="wiki" data-id="bai/7/A7-2_ly_thuyet">Colpitts <code>A7-2</code></a> chỉ cần một cuộn cảm đơn giản nên gọn nhẹ và ổn định hơn.</li>
+<li><em>Từ khóa cần nói:</em> tổn hao lõi biến áp, điện dung ký sinh liên cuộn, ưu thế một cuộn cảm của Colpitts.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Ký hiệu giá trị <code>3mH</code> dưới <code>TF1</code>:</strong> Tài liệu thực hành không nêu rõ <code>3 mH</code> là độ tự cảm riêng của cuộn sơ cấp collector hay cuộn thứ cấp, cũng không ghi tỉ số vòng biến áp $n$. Các giá trị $23{,}7\text{ kHz}$, $16{,}0\text{ kHz}$, $13{,}3\text{ kHz}$ trong mục 4 giả định $L_{\text{sơ cấp}} = 3{,}0\text{ mH}$; nếu biến áp trên bo có độ tự cảm thực tế ở mức khác (hoặc có lõi điều chỉnh được), số đo tần số sẽ tỉ lệ theo $1/\sqrt{L}$.</li>
+<li><strong>Trình tự thao tác bắt buộc với dây <code>E–F</code>:</strong> Dây nối tắt <code>E–F</code> chỉ dùng ở bước kiểm tra dòng tĩnh một chiều; khi chuyển sang đo dao động qua <code>A–B</code>, bắt buộc phải rút dây <code>E–F</code> ra trước.</li>
+<li><strong>Hiện tượng khi chưa nối <code>J1</code>, <code>J2</code>:</strong> Ở bước đầu trước khi cắm <code>J1</code>/<code>J2</code>, mạch không có tụ khung rời mà chỉ cộng hưởng bằng điện dung ký sinh của cuộn dây và transistor (thường cho tần số cao hơn nhiều hoặc dao động yếu/méo); tần số ổn định nằm trong dải âm tần cao $13\text{–}24\text{ kHz}$ chỉ xuất hiện rõ sau khi đóng <code>J1</code> hoặc <code>J2</code>.</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 7</h2><ul><li><strong class="hien-mach">A7-1 · Mạch dao động LC ghép biến áp (Armstrong)</strong></li><li><a href="A7-2.html" class="wiki" data-id="bai/7/A7-2_ly_thuyet">A7-2 · Mạch dao động LC ba điểm điện dung (Colpitts)</a></li><li><a href="A7-3.html" class="wiki" data-id="bai/7/A7-3_ly_thuyet">A7-3 · Mạch dao động thạch anh 4 MHz</a></li><li><a href="A7-4.html" class="wiki" data-id="bai/7/A7-4_ly_thuyet">A7-4 · Mạch dao động RC dịch pha zero (Cầu Wien)</a></li><li><a href="A7-5.html" class="wiki" data-id="bai/7/A7-5_ly_thuyet">A7-5 · Mạch dao động RC dịch pha ba mắt C–R</a></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

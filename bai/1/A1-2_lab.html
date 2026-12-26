@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A1-2 · Lab · Mạch chỉnh lưu và lọc gợn sóng</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="1/A1-2"><h1>A1-2 · Lab · Mạch chỉnh lưu và lọc gợn sóng</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#1/A1-2">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-101 · mảng <code>A1-2</code> · Câu đề cương: Câu 3-Bài 1, Câu 4-Bài 1</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A1-2_ly_thuyet.html" class="wiki" data-id="bai/1/A1-2_ly_thuyet">Lý thuyết A1-2</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A1-2_bo.png" target="_blank"><img src="hinh/A1-2_bo.png" alt="Mảng mạch A1-2 trên bo thực nghiệm"></a><figcaption>Mảng mạch A1-2 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> máy phát tín hiệu, dao động ký hai kênh, nguồn xoay chiều <code>~9V – ~0V – ~9V</code> ($50\text{ Hz}$), dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn xoay chiều và máy phát trước khi cắm hoặc đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Các jumper khối trên (<code>J1</code>–<code>J4</code>) và khối dưới (<code>K1</code>, <code>K2</code>) đều mở.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Kẹp đất dao động ký đúng thanh <code>GND</code> của khối đang đo (khối trên và khối dưới có thanh <code>GND</code> riêng).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> ghép <code>DC</code>; khi chưa có tín hiệu, đặt vệt hai kênh trùng vạch giữa màn ($0\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hệ số que đo cài trên máy khớp với que đang dùng ($1{:}1$ hoặc $1{:}10$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Không kẹp đất <code>CH2</code> vào <code>D</code> hoặc <code>E</code> khi <code>CH1</code> đang kẹp đất ở <code>GND</code> khối cầu (sẽ nối tắt <code>D3</code>/<code>D4</code>, đoản mạch biến áp).</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Chỉnh lưu nửa sóng và lọc gợn sóng (mục 2.1 tài liệu — khối trên)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đặt máy phát sóng sin, $f = 1\text{ kHz}$; nối vào chốt <code>A</code> và <code>CH1</code>; nối <code>OUT</code> khối trên vào <code>CH2</code> (cả hai kênh <code>DC</code>). Chỉnh biên độ để <code>CH1</code> đạt đỉnh $V_{m} = 4{,}00\text{ V}$ ($V_{pp} = 8{,}00\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Thuần trở:</strong> đóng <code>J1</code>, mở <code>J2, J3, J4</code>. Phải thấy bán kỳ âm cắt phẳng về $0\text{ V}$, đỉnh dương $+3{,}30\text{ V}$, $V_{\text{DC}} \approx 0{,}943\text{ V}$; ghi Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Lọc tải nhẹ:</strong> giữ <code>J1</code>, đóng <code>J3</code> ($C_{1} = 22\ \mu\text{F}$). Phải thấy sóng ra phẳng gần như DC tại $V_{\text{DC}} \approx 3{,}28\text{ V}$, gợn rất nhỏ $V_{r,pp} \approx 0{,}0455\text{ V}$ ($\gamma \approx 1{,}39\%$); ghi Bảng 1, 2.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Lọc tải nặng:</strong> mở <code>J1</code>, đóng <code>J2 + J3</code> ($R_{2} = 100\ \Omega$). Phải thấy răng cưa rõ với $V_{r,pp} \approx 1{,}09\text{ V}$, $V_{\text{DC}} \approx 2{,}75\text{ V}$ ($\gamma \approx 39{,}7\%$); ghi Bảng 1, 2.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Tăng tụ lọc:</strong> giữ <code>J2 + J3</code>, đóng thêm <code>J4</code> ($C_{2} = 100\ \mu\text{F}$). Phải thấy gợn giảm mạnh còn $V_{r,pp} \approx 0{,}270\text{ V}$ ($\gamma \approx 8{,}55\%$); so sánh hai kênh đọc góc cắt $\theta \approx 66{,}6^{\circ}$.</li>
+</ul>
+<h3>2.2 Chỉnh lưu toàn sóng 2 diode điểm giữa (mục 2.2 tài liệu — khối trên)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn, tháo máy phát khỏi <code>A</code>, mở <code>J2, J4</code>. Nối <code>~9V</code>, <code>~0V</code>, <code>~9V</code> ($50\text{ Hz}$) lần lượt vào <code>A</code>, <code>C</code>, <code>B</code>; nối <code>A</code> vào <code>CH1</code>, <code>OUT</code> vào <code>CH2</code> (<code>DC</code>, $5\text{ V/div}$), bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Tải điện trở:</strong> đóng duy nhất <code>J1</code>. Phải thấy hai vòm dương $100\text{ Hz}$ ($T_{\text{gợn}} = 10{,}0\text{ ms}$), đỉnh $+12{,}03\text{ V}$, $V_{\text{DC}} \approx 7{,}41\text{ V}$; ghi Bảng 3.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Tải điện dung:</strong> mở <code>J1</code>, đóng duy nhất <code>J3</code>. Phải thấy đường thẳng DC nằm ngang tại $+12{,}03\text{ V}$; ghi Bảng 3.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Tải $R \parallel C$:</strong> đóng đồng thời <code>J1 + J3</code>. Phải thấy răng cưa $100\text{ Hz}$ quanh $V_{\text{DC}} \approx 11{,}20\text{ V}$, $V_{r,pp} \approx 1{,}66\text{ V}$ ($\gamma \approx 14{,}8\%$); ghi Bảng 3, 4.</li>
+</ul>
+<h3>2.3 Chỉnh lưu toàn sóng cầu 4 diode (mục 2.3 tài liệu — khối dưới)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn, tháo dây khối trên. Nối nguồn <code>~9V</code> ($50\text{ Hz}$) vào <code>D</code>, <code>E</code> khối dưới; chỉ dùng <code>CH1</code> (<code>DC</code>, $5\text{ V/div}$) nối <code>OUT</code> và <code>GND</code> khối dưới (không nối <code>CH2</code>). Bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Tải điện trở:</strong> đóng duy nhất <code>K1</code>. Phải thấy hai vòm dương $100\text{ Hz}$ ($T_{\text{gợn}} = 10{,}0\text{ ms}$), đỉnh $+11{,}33\text{ V}$, $V_{\text{DC}} \approx 6{,}74\text{ V}$; ghi Bảng 3.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Tải điện dung:</strong> mở <code>K1</code>, đóng duy nhất <code>K2</code>. Phải thấy đường thẳng DC phẳng tại $+11{,}33\text{ V}$; ghi Bảng 3.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Tải $R \parallel C$:</strong> đóng đồng thời <code>K1 + K2</code>. Phải thấy răng cưa quanh $V_{\text{DC}} \approx 10{,}55\text{ V}$, $V_{r,pp} \approx 1{,}56\text{ V}$ ($\gamma \approx 14{,}8\%$); ghi Bảng 3, 4.</li>
+</ul>
+<p><img alt="Dạng sóng mong đợi trên OUT của A1-2" src="hinh/A1-2_dang_song.svg" /></p>
+<p><em>Dạng sóng mong đợi trên <code>OUT</code>: (a) nửa sóng $1\text{ kHz}, V_{m} = 4{,}0\text{ V}$ qua các tổ hợp <code>J1</code>–<code>J4</code>; (b) toàn sóng $50\text{ Hz}$, <code>9VAC</code> ($V_{m} = 12{,}73\text{ V}$) so sánh 2 diode và cầu 4 diode.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị lý tưởng lấy từ Lý thuyết mục 4 ($V_{D,\text{on}} = 0{,}70\text{ V}$, cấu hình <code>J2 + J3</code> theo giải hàm mũ chính xác).</p>
+<p><strong>Bảng 1 — Điện áp đỉnh và một chiều nửa sóng ($1\text{ kHz}$, $V_{m} = 4{,}00\text{ V}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Cấu hình</th>
+<th>$V_{\text{đỉnh}}$ lý tưởng (V)</th>
+<th>Số đo (V)</th>
+<th>$V_{\text{DC}}$ lý tưởng (V)</th>
+<th>Số đo (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>J1</code> (thuần trở $3{,}3\text{ k}\Omega$)</td>
+<td>3,30</td>
+<td></td>
+<td>0,943</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J1 + J3</code> ($3{,}3\text{ k}\Omega \parallel 22\ \mu\text{F}$)</td>
+<td>3,30</td>
+<td></td>
+<td>3,28</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J2 + J3</code> ($100\ \Omega \parallel 22\ \mu\text{F}$)</td>
+<td>3,30</td>
+<td></td>
+<td>2,75</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J2 + J3 + J4</code> ($100\ \Omega \parallel 122\ \mu\text{F}$)</td>
+<td>3,30</td>
+<td></td>
+<td>3,16</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2 — Độ gợn sóng và góc cắt khi lọc tụ (nửa sóng $1\text{ kHz}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Cấu hình</th>
+<th>$V_{r,pp}$ lý tưởng (V)</th>
+<th>Số đo (V)</th>
+<th>$\gamma$ lý tưởng (%)</th>
+<th>Số đo (%)</th>
+<th>$\theta$ lý tưởng ($^{\circ}$)</th>
+<th>Số đo ($^{\circ}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>J1 + J3</code></td>
+<td>0,0455</td>
+<td></td>
+<td>1,39</td>
+<td></td>
+<td>80,5</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J2 + J3</code></td>
+<td>1,09</td>
+<td></td>
+<td>39,7</td>
+<td></td>
+<td>46,8</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J2 + J3 + J4</code></td>
+<td>0,270</td>
+<td></td>
+<td>8,55</td>
+<td></td>
+<td>66,6</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 3 — Điện áp đỉnh và một chiều toàn sóng <code>9VAC</code> ($50\text{ Hz}$, $V_{m} = 12{,}73\text{ V}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Cấu hình</th>
+<th>$V_{\text{đỉnh}}$ lý tưởng (V)</th>
+<th>Số đo (V)</th>
+<th>$V_{\text{DC}}$ lý tưởng (V)</th>
+<th>Số đo (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 diode — <code>J1</code> (tải $3{,}3\text{ k}\Omega$)</td>
+<td>12,03</td>
+<td></td>
+<td>7,41</td>
+<td></td>
+</tr>
+<tr>
+<td>2 diode — <code>J3</code> (tải $22\ \mu\text{F}$)</td>
+<td>12,03</td>
+<td></td>
+<td>12,03</td>
+<td></td>
+</tr>
+<tr>
+<td>2 diode — <code>J1 + J3</code> ($R \parallel C$)</td>
+<td>12,03</td>
+<td></td>
+<td>11,20</td>
+<td></td>
+</tr>
+<tr>
+<td>Cầu — <code>K1</code> (tải $3{,}3\text{ k}\Omega$)</td>
+<td>11,33</td>
+<td></td>
+<td>6,74</td>
+<td></td>
+</tr>
+<tr>
+<td>Cầu — <code>K2</code> (tải $22\ \mu\text{F}$)</td>
+<td>11,33</td>
+<td></td>
+<td>11,33</td>
+<td></td>
+</tr>
+<tr>
+<td>Cầu — <code>K1 + K2</code> ($R \parallel C$)</td>
+<td>11,33</td>
+<td></td>
+<td>10,55</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 4 — Chu kỳ gợn và độ gợn toàn sóng <code>9VAC</code> khi có tải $R \parallel C$</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Cấu hình</th>
+<th>$T_{\text{gợn}}$ lý tưởng (ms)</th>
+<th>Số đo (ms)</th>
+<th>$V_{r,pp}$ lý tưởng (V)</th>
+<th>Số đo (V)</th>
+<th>$\gamma$ lý tưởng (%)</th>
+<th>Số đo (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 diode — <code>J1 + J3</code></td>
+<td>10,0</td>
+<td></td>
+<td>1,66</td>
+<td></td>
+<td>14,8</td>
+<td></td>
+</tr>
+<tr>
+<td>Cầu — <code>K1 + K2</code></td>
+<td>10,0</td>
+<td></td>
+<td>1,56</td>
+<td></td>
+<td>14,8</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ở tải thuần trở (<code>J1</code>, <code>K1</code>), $T_{\text{gợn}} = 10{,}0\text{ ms}$; ở tải thuần dung (<code>J3</code>, <code>K2</code>), sóng ra phẳng ($V_{r,pp} \approx 0\text{ V}$).</p>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nửa sóng vào <code>A</code></td>
+<td><code>CH1</code>, <code>DC</code></td>
+<td>$2\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>$V_{pp} = 8{,}00\text{ V}$ chiếm $4{,}00$ ô dọc ($\pm 2{,}00$ ô); chu kỳ $1{,}00\text{ ms}$ chiếm $5{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Nửa sóng ra <code>OUT</code></td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$1\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Đỉnh $+3{,}30\text{ V}$ cao $3{,}30$ ô trên vạch giữa; gợn <code>J2+J3</code> ($1{,}09\text{ V}$) cao $1{,}09$ ô</td>
+</tr>
+<tr>
+<td>Đo gợn nhỏ <code>J1+J3</code></td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>$20\text{ mV/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Gợn $45{,}5\text{ mV}$ chiếm $2{,}28$ ô dọc (đo $V_{\text{DC}}$ trước ở <code>DC</code>, rồi mới chuyển <code>AC</code>)</td>
+</tr>
+<tr>
+<td>Toàn sóng vào <code>A</code></td>
+<td><code>CH1</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$, $5\text{ ms/div}$</td>
+<td>$V_{pp} = 25{,}46\text{ V}$ chiếm $5{,}09$ ô dọc ($\pm 2{,}55$ ô); chu kỳ $20{,}0\text{ ms}$ chiếm $4{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Toàn sóng ra <code>OUT</code></td>
+<td><code>CH2</code>/<code>CH1</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$, $5\text{ ms/div}$</td>
+<td>Đỉnh $+12{,}03\text{ V}$ cao $2{,}41$ ô (<code>2 diode</code>), $+11{,}33\text{ V}$ cao $2{,}27$ ô (<code>cầu</code>); $T_{\text{gợn}} = 2{,}00$ ô</td>
+</tr>
+<tr>
+<td>Phóng to gợn <code>9VAC</code></td>
+<td><code>CH2</code>/<code>CH1</code>, <code>AC</code></td>
+<td>$0{,}5\text{ V/div}$, $2\text{ ms/div}$</td>
+<td>Gợn <code>J1+J3</code> ($1{,}66\text{ V}$) chiếm $3{,}32$ ô, <code>K1+K2</code> ($1{,}56\text{ V}$) chiếm $3{,}12$ ô; $T_{\text{gợn}} = 5{,}00$ ô</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng biến dạng hoặc biến áp nóng ở mạch cầu (2.3)</td>
+<td>Có đang kẹp đất <code>CH2</code> vào <code>D</code> hoặc <code>E</code> khi <code>CH1</code> kẹp <code>GND</code> → tháo ngay <code>CH2</code></td>
+</tr>
+<tr>
+<td>Không có áp ra ở toàn sóng 2 diode (2.2)</td>
+<td>Quên nối điểm giữa <code>C</code> (<code>0VAC</code>) hoặc lỏng kẹp <code>GND</code> khối trên</td>
+</tr>
+<tr>
+<td>Đường ra có tụ lọc chỉ dao động nhỏ quanh $0\text{ V}$</td>
+<td>Kênh đo đang ghép <code>AC</code> → chuyển sang <code>DC</code> để đọc $V_{\text{DC}}$</td>
+</tr>
+<tr>
+<td>Đóng <code>J3</code> (hoặc <code>K2</code>) mà sóng phẳng lì dù muốn đo có tải</td>
+<td>Quên đóng jumper điện trở tải (<code>J1</code>/<code>J2</code> hoặc <code>K1</code>)</td>
+</tr>
+<tr>
+<td>Toàn sóng mất một nửa số vòm ($T_{\text{gợn}}$ thành $20\text{ ms}$)</td>
+<td>Lỏng dây một đầu <code>A</code>/<code>B</code> ở sơ đồ 2 diode hoặc hỏng một diode</td>
+</tr>
+<tr>
+<td>Đỉnh thực tế cao hơn $12{,}03\text{ V}$ / $11{,}33\text{ V}$ khoảng $5\text{–}10\%$</td>
+<td>Áp biến áp <code>9VAC</code> thực tế cao hơn danh định → đo $V_{m}$ trực tiếp trên <code>CH1</code> ở mục 2.2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt diode, ngược cực tụ hóa): xem <a href="A1-2_ly_thuyet.html" class="wiki" data-id="bai/1/A1-2_ly_thuyet">Lý thuyết A1-2</a> mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 3-Bài 1 — chỉnh lưu toàn sóng 2 diode.</strong> Nối <code>~9V, ~0V, ~9V</code> vào <code>A, C, B</code> khối trên; <code>CH1</code> vào <code>A</code>, <code>CH2</code> vào <code>OUT</code>, ghép <code>DC</code> ($5\text{ V/div}$, $5\text{ ms/div}$). Lần lượt đóng <code>J1</code> (tải trở: hai vòm dương $100\text{ Hz}$, đỉnh $\approx 12{,}0\text{ V}$, $V_{\text{DC}} \approx 7{,}4\text{ V}$), mở <code>J1</code> đóng <code>J3</code> (tải tụ: đường thẳng DC $\approx 12{,}0\text{ V}$), và đóng <code>J1 + J3</code> (tải $R \parallel C$: răng cưa $V_{\text{DC}} \approx 11{,}2\text{ V}$, $V_{r,pp} \approx 1{,}66\text{ V}$).</p>
+<p><strong>Câu 4-Bài 1 — chỉnh lưu toàn sóng cầu 4 diode.</strong> Nối <code>~9V</code> vào <code>D, E</code> khối dưới; chỉ dùng <code>CH1</code> ghép <code>DC</code> ở <code>OUT</code>–<code>GND</code> (không kẹp <code>CH2</code> vào nguồn AC). Lần lượt đóng <code>K1</code> (tải trở: vòm $100\text{ Hz}$, đỉnh $\approx 11{,}3\text{ V}$, $V_{\text{DC}} \approx 6{,}7\text{ V}$), mở <code>K1</code> đóng <code>K2</code> (tải tụ: đường thẳng DC $\approx 11{,}3\text{ V}$), và đóng <code>K1 + K2</code> (tải $R \parallel C$: răng cưa $V_{\text{DC}} \approx 10{,}6\text{ V}$, $V_{r,pp} \approx 1{,}56\text{ V}$). Chỉ rõ mức sụt thêm $0{,}7\text{ V}$ so với sơ đồ 2 diode và lý do cấm kẹp đất <code>CH2</code>.</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Tài liệu không ghi riêng tải thuần điện dung trong mục 2.2 và 2.3, nhưng <code>Câu 3-Bài 1</code> và <code>Câu 4-Bài 1</code> yêu cầu khảo sát cả ba loại tải → thực hiện bằng cách chỉ đóng <code>J3</code> (mở <code>J1, J2</code>) hoặc chỉ đóng <code>K2</code> (mở <code>K1</code>).</li>
+<li>Với <code>J2 + J3</code> ($\tau = 2{,}20\text{ ms}$), Bảng 1, 2 dùng giá trị giải hàm mũ chính xác; công thức tuyến tính gần đúng cho $V_{r,pp} = 1{,}50\text{ V}$, $V_{\text{DC}} = 2{,}55\text{ V}$, $\gamma = 58{,}8\%$ (Lý thuyết mục 4.1).</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<script>if (window.top !== window) document.documentElement.className = "nhung";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tốc độ biến thiên cực đại (Slew Rate) — Thư viện Điện tử tương tự</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<header><button id="nut-ben" aria-label="Mở danh mục">☰</button><a class="logo" href="../thu_vien.html">Điện tử tương tự</a>
+<input id="tim" type="search" placeholder="Tìm khái niệm…" autocomplete="off"><div id="ket-qua"></div></header>
+<div class="khung"><aside id="ben"><nav><a class="muc-lon" href="../thu_vien.html">Thư viện</a><details open><summary>Khái niệm <span class='dem'>75</span></summary><ul><li><a href="../Khai%20niem/Anh_huong_nhiet_do_diode.html">Ảnh hưởng của nhiệt độ lên diode</a></li><li><a href="../Khai%20niem/BJT_lam_khoa.html">BJT làm khóa chuyển mạch điện tử</a></li><li><a href="../Khai%20niem/Bo_chia_ap.html">Bộ chia áp</a></li><li><a href="../Khai%20niem/Bo_cong.html">Bộ cộng điện áp (Mạch lấy tổng đại số)</a></li><li><a href="../Khai%20niem/Ghep_quang.html">Bộ ghép quang</a></li><li><a href="../Khai%20niem/Bo_logarit_ham_mu.html">Bộ lôgarit và hàm mũ</a></li><li><a href="../Khai%20niem/Bo_so_sanh.html">Bộ so sánh</a></li><li><a href="../Khai%20niem/Bo_tich_phan.html">Bộ tích phân</a></li><li><a href="../Khai%20niem/Bo_tru.html">Bộ trừ điện áp (Mạch khuếch đại hiệu)</a></li><li><a href="../Khai%20niem/Bo_vi_phan.html">Bộ vi phân</a></li><li><a href="../Khai%20niem/Chinh_luu.html">Chỉnh lưu</a></li><li><a href="../Khai%20niem/Cong_huong_LC.html">Cộng hưởng LC</a></li><li><a href="../Khai%20niem/Dac_tuyen_BJT.html">Đặc tuyến BJT</a></li><li><a href="../Khai%20niem/Dap_ung_tan_so.html">Đáp ứng tần số của bộ khuếch đại</a></li><li><a href="../Khai%20niem/Dat_ao.html">Đất ảo</a></li><li><a href="../Khai%20niem/Decibel.html">Decibel</a></li><li><a href="../Khai%20niem/Diem_lam_viec_duong_tai.html">Điểm làm việc và đường tải</a></li><li><a href="../Khai%20niem/Dien_tro_dong.html">Điện trở động của diode</a></li><li><a href="../Khai%20niem/Dieu_bien_AM.html">Điều biên AM</a></li><li><a href="../Khai%20niem/Dieu_khien_pha.html">Điều khiển pha</a></li><li><a href="../Khai%20niem/Dieu_kien_dao_dong.html">Điều kiện dao động</a></li><li><a href="../Khai%20niem/Dieu_tan_FM.html">Điều tần FM</a></li><li><a href="../Khai%20niem/Dinh_luat_Kirchhoff.html">Định luật Kirchhoff</a></li><li><a href="../Khai%20niem/Dinh_luat_Ohm.html">Định luật Ohm</a></li><li><a href="../Khai%20niem/LED.html">Diode phát quang (LED)</a></li><li><a href="../Khai%20niem/FET_lam_khoa.html">FET làm khóa tương tự</a></li><li><a href="../Khai%20niem/Ghep_tang.html">Ghép tầng trong bộ khuếch đại nhiều tầng</a></li><li><a href="../Khai%20niem/CMRR.html">Hệ số nén tín hiệu đồng pha (CMRR)</a></li><li><a href="../Khai%20niem/Hoi_tiep_am.html">Hồi tiếp âm trong mạch khuếch đại</a></li><li><a href="../Khai%20niem/Khuech_dai_CB.html">Khuếch đại Base chung (CB)</a></li><li><a href="../Khai%20niem/Khuech_dai_CC.html">Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</a></li><li><a href="../Khai%20niem/Khuech_dai_dao.html">Khuếch đại đảo dùng KĐTT</a></li><li><a href="../Khai%20niem/Khuech_dai_FET.html">Khuếch đại dùng FET (CS, CD, CG)</a></li><li><a href="../Khai%20niem/Khuech_dai_CE.html">Khuếch đại Emitter chung (CE)</a></li><li><a href="../Khai%20niem/KD_khong_dao_va_lap_lai.html">Khuếch đại không đảo và bộ lặp lại điện thế</a></li><li><a href="../Khai%20niem/KDTT_ly_tuong.html">Khuếch đại thuật toán lý tưởng</a></li><li><a href="../Khai%20niem/Khuech_dai_vi_sai.html">Khuếch đại vi sai dùng BJT</a></li><li><a href="../Khai%20niem/Loc_RC_bac_mot.html">Lọc RC bậc một</a></li><li><a href="../Khai%20niem/Loc_tu_gon_song.html">Lọc tụ gợn sóng</a></li><li><a href="../Khai%20niem/Da_hai_doi.html">Mạch đa hài đợi</a></li><li><a href="../Khai%20niem/Da_hai_BJT.html">Mạch đa hài tự dao động dùng BJT</a></li><li><a href="../Khai%20niem/Da_hai_KDTT.html">Mạch đa hài tự dao động dùng KĐTT</a></li><li><a href="../Khai%20niem/Dao_dong_LC.html">Mạch dao động LC</a></li><li><a href="../Khai%20niem/Dao_dong_RC.html">Mạch dao động RC</a></li><li><a href="../Khai%20niem/Mach_dich_muc.html">Mạch dịch mức</a></li><li><a href="../Khai%20niem/Mach_dieu_bien.html">Mạch điều biên</a></li><li><a href="../Khai%20niem/Mach_han_che_bien_do.html">Mạch hạn chế biên độ</a></li><li><a href="../Khai%20niem/Xung_rang_cua.html">Mạch tạo xung răng cưa</a></li><li><a href="../Khai%20niem/Mach_tuong_duong_Thevenin.html">Mạch tương đương Thevenin</a></li><li><a href="../Khai%20niem/May_phat_ham.html">Máy phát hàm dùng KĐTT</a></li><li><a href="../Khai%20niem/Mo_hinh_gan_dung_diode.html">Mô hình gần đúng diode</a></li><li><a href="../Khai%20niem/Mo_hinh_tin_hieu_nho_BJT.html">Mô hình tín hiệu nhỏ BJT</a></li><li><a href="../Khai%20niem/Nguon_dong_guong_dong.html">Nguồn dòng và gương dòng BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_BJT.html">Nguyên lý BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_xep_chong.html">Nguyên lý xếp chồng</a></li><li><a href="../Khai%20niem/On_ap_Zener.html">Ổn áp dùng diode Zener</a></li><li><a href="../Khai%20niem/Phan_cuc_BJT.html">Phân cực BJT</a></li><li><a href="../Khai%20niem/Phuong_trinh_Shockley.html">Phương trình Shockley</a></li><li><a href="../Khai%20niem/Qua_do_RC.html">Quá độ RC</a></li><li><a href="../Khai%20niem/Sai_so_DC_KDTT.html">Sai số một chiều (DC) của KĐTT: Điện áp lệch và dòng phân cực</a></li><li><a href="../Khai%20niem/Tach_song_duong_bao.html">Tách sóng đường bao</a></li><li><a href="../Khai%20niem/Thach_anh.html">Thạch anh và mạch dao động thạch anh</a></li><li><a href="../Khai%20niem/Thoi_gian_phuc_hoi_nguoc.html">Thời gian phục hồi ngược</a></li><li><a href="../Khai%20niem/Thyristor.html">Thyristor (SCR)</a></li><li><a href="../Khai%20niem/Tich_he_so_dai_thong.html">Tích hệ số khuếch đại – dải thông (GBW)</a></li><li><a href="../Khai%20niem/Tiep_giap_pn.html">Tiếp giáp p-n</a></li><li><a href="../Khai%20niem/Toc_do_bien_thien.html" class=hien>Tốc độ biến thiên cực đại (Slew Rate)</a></li><li><a href="../Khai%20niem/MOSFET.html">Transistor trường cực cổng cách ly (MOSFET)</a></li><li><a href="../Khai%20niem/JFET.html">Transistor trường tiếp giáp (JFET)</a></li><li><a href="../Khai%20niem/Tri_hieu_dung_va_trung_binh.html">Trị hiệu dụng và giá trị trung bình</a></li><li><a href="../Khai%20niem/Triac.html">Triac</a></li><li><a href="../Khai%20niem/Trigger_Schmitt.html">Trigger Schmitt</a></li><li><a href="../Khai%20niem/Tro_khang_xoay_chieu.html">Trở kháng xoay chiều</a></li><li><a href="../Khai%20niem/Tu_dien_va_cuon_cam.html">Tụ điện và cuộn cảm</a></li><li><a href="../Khai%20niem/IC_555.html">Vi mạch định thời IC 555</a></li></ul></details><details><summary>Linh kiện <span class='dem'>17</span></summary><ul><li><a href="../Linh%20kien/1N4001.html">1N4001 — Diode chỉnh lưu tiếp mặt Silic công dụng chung</a></li><li><a href="../Linh%20kien/1N4007.html">1N4007 — Diode chỉnh lưu tiếp mặt Silic điện áp ngược cao</a></li><li><a href="../Linh%20kien/1N4148.html">1N4148 — Diode chuyển mạch nhanh tín hiệu nhỏ Silic</a></li><li><a href="../Linh%20kien/2SA1015.html">2SA1015 — Transistor lưỡng cực BJT loại PNP tần số âm tần</a></li><li><a href="../Linh%20kien/2SC1815.html">2SC1815 — Transistor lưỡng cực BJT loại NPN tần số âm tần</a></li><li><a href="../Linh%20kien/2SC535.html">2SC535 — Transistor lưỡng cực BJT loại NPN cao tần VHF</a></li><li><a href="../Linh%20kien/2SC828.html">2SC828 — Transistor lưỡng cực BJT loại NPN tín hiệu nhỏ và chuyển mạch</a></li><li><a href="../Linh%20kien/2SD468.html">2SD468 — Transistor lưỡng cực BJT loại NPN khuếch đại công suất tần số thấp</a></li><li><a href="../Linh%20kien/2SK30A.html">2SK30A — Transistor trường tiếp giáp N-JFET tín hiệu nhỏ tạp âm thấp</a></li><li><a href="../Linh%20kien/4N35.html">4N35 — Vi mạch ghép quang LED hồng ngoại – Phototransistor NPN</a></li><li><a href="../Linh%20kien/BS170.html">BS170 — Transistor trường N-MOSFET kênh cảm ứng tín hiệu nhỏ</a></li><li><a href="../Linh%20kien/BT136.html">BT136 — Triac cổng nhạy 4 góc phần tư 4 A</a></li><li><a href="../Linh%20kien/BT151.html">BT151 — Thyristor (SCR) công suất trung bình 12 A</a></li><li><a href="../Linh%20kien/BZX55C8V2.html">BZX55C8V2 — Diode Zener ổn áp 8,2 V – 500 mW</a></li><li><a href="../Linh%20kien/LM311.html">LM311 — Vi mạch so sánh điện áp vi sai chuyên dụng</a></li><li><a href="../Linh%20kien/LM555.html">LM555 — Vi mạch định thời đa năng (Timer 555)</a></li><li><a href="../Linh%20kien/LM741.html">LM741 — Bộ khuếch đại thuật toán đa dụng</a></li></ul></details><a class="muc-lon" href="../index.html#/bai">Bài học</a><ul class="bai"><li><a href="../index.html#/bai/1">Bài 1</a></li><li><a href="../index.html#/bai/2">Bài 2</a></li><li><a href="../index.html#/bai/3">Bài 3</a></li><li><a href="../index.html#/bai/4">Bài 4</a></li><li><a href="../index.html#/bai/5">Bài 5</a></li><li><a href="../index.html#/bai/6">Bài 6</a></li><li><a href="../index.html#/bai/7">Bài 7</a></li><li><a href="../index.html#/bai/8">Bài 8</a></li><li><a href="../index.html#/bai/9">Bài 9</a></li><li><a href="../index.html#/bai/10">Bài 10</a></li></ul></nav></aside><main><article><h1>Tốc độ biến thiên cực đại (Slew Rate)</h1>
+<blockquote>
+<p><strong>Tốc độ biến thiên cực đại</strong> ($SR$, Slew Rate) là tốc độ thay đổi điện áp đầu ra lớn nhất theo thời gian mà một bộ khuếch đại thuật toán có thể đạt được khi chịu kích thích tín hiệu lớn, bị khống chế bởi dòng điện tối đa của nguồn dòng tầng đầu nạp vào tụ bù tần số nội. Với IC kinh điển <code>uA741</code> / <code>LM741</code> dùng trên bo <code>AE-105</code> (Bài 5) và <code>AE-106</code> (Bài 6), $SR \approx 0{,}5\text{ V}/\mu\text{s}$ là nguyên nhân trực tiếp biến các sườn thẳng đứng của xung vuông tần số cao thành hình thang hoặc tam giác và giới hạn biên độ sóng sin không méo theo công thức $f_{\max} = \frac{SR}{2\pi V_{m}}$.</p>
+</blockquote>
+<div class="math-khoi">$$
+\boxed{\;SR = \left|\frac{dv_{\text{out}}}{dt}\right|_{\max} = \frac{I_{\text{tail}}}{C_{c}} \qquad\Longrightarrow\qquad f_{\max} = \frac{SR}{2\pi\,V_{m}}\;}
+$$</div>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu</th>
+<th>Ý nghĩa</th>
+<th>Đơn vị</th>
+<th>Giá trị thực tế <code>uA741</code> / <code>LM741</code> ($25^{\circ}\text{C}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$SR$</td>
+<td>Tốc độ biến thiên cực đại của điện áp ra</td>
+<td>$\text{V}/\mu\text{s}$</td>
+<td>Điển hình $0{,}5\text{ V}/\mu\text{s}$ ($= 5 \times 10^{5}\text{ V/s}$)</td>
+</tr>
+<tr>
+<td>$I_{\text{tail}}$</td>
+<td>Dòng cực đại của nguồn dòng đuôi tầng vi sai đầu vào nạp tụ bù</td>
+<td>$\mu\text{A}$</td>
+<td>Nội bộ <code>uA741</code> / <code>LM741</code>: $\approx 15\text{ }\mu\text{A}$</td>
+</tr>
+<tr>
+<td>$C_{c}$</td>
+<td>Điện dung tụ bù tần số Miller đúc sẵn bên trong vi mạch</td>
+<td>$\text{pF}$</td>
+<td>Nội bộ <code>uA741</code> / <code>LM741</code>: $C_{c} \approx 30\text{ pF}$</td>
+</tr>
+<tr>
+<td>$V_{m}$</td>
+<td>Biên độ đỉnh của sóng sin đầu ra ($= V_{\text{pp}}/2$)</td>
+<td>$\text{V}$</td>
+<td>$0{,}1\text{ V}$ – $10{,}8\text{ V}$ (với nguồn $\pm 12\text{ V}$)</td>
+</tr>
+<tr>
+<td>$f_{\max}$</td>
+<td>Tần số cực đại không méo công suất lớn (Full-Power Bandwidth)</td>
+<td>$\text{kHz}$</td>
+<td>$\approx 7{,}96\text{ kHz}$ tại $V_{m} = 10\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Nguồn thông số chuẩn: hãng </em><em>Texas Instruments</em><em>, datasheet </em><em>µA741</em><em> mã <code>SLOS094</code>, Section 5.4 / 6.4 — Operating Characteristics: $SR = 0{,}5\text{ V}/\mu\text{s}$ ở $A_{VD} = 1$, trang 5, link chính thức <code>https://www.ti.com/product/UA741</code>; và datasheet </em><em>LM741</em><em> mã <code>SNOSC25D</code>, Section 6.5 &amp; 7.2 — sơ đồ tương đương có tụ bù $30\text{ pF}$, link chính thức <code>https://www.ti.com/product/LM741</code>).</em></p>
+<hr />
+<h2>1. Hình dung vật lý</h2>
+<p>Nhiều sinh viên dễ đánh đồng <a href="Tich_he_so_dai_thong.html" class="wiki" data-id="Khai niem/Tich_he_so_dai_thong">tích hệ số khuếch đại – dải thông</a> ($GBW$) với Slew Rate ($SR$) vì cả hai đều "làm kém mạch ở tần số cao". Thực ra bản chất vật lý của chúng khác nhau như <strong>độ nhạy tay lái</strong> khác với <strong>vận tốc tối đa của động cơ</strong>:</p>
+<ul>
+<li>Hãy hình dung bên trong con IC <code>uA741</code> có một chiếc bể chứa nhỏ chính là tụ bù tần số nội $C_{c} = 30\text{ pF}$ (tụ quyết định mức áp đầu ra $v_{\text{out}}$), còn tầng <a href="Khuech_dai_vi_sai.html" class="wiki" data-id="Khai niem/Khuech_dai_vi_sai">khuếch đại vi sai</a> đầu vào đóng vai trò chiếc van chia nước nhận dòng tổng từ một chiếc máy bơm lưu lượng cố định (<a href="Nguon_dong_guong_dong.html" class="wiki" data-id="Khai niem/Nguon_dong_guong_dong">nguồn dòng gương dòng</a> $I_{\text{tail}} \approx 15\text{ }\mu\text{A}$).</li>
+<li>Khi tín hiệu lệch rất nhỏ (vài milivôn), van mở từ tốn tỉ lệ tuyến tính với tín hiệu. Nhưng khi bạn quất một sườn nhảy xung vuông lớn (ví dụ nhảy đột ngột từ $-5\text{ V}$ lên $+5\text{ V}$), hiệu áp giữa hai chân $+$ và $-$ vượt quá $\sim 100\text{ mV}$ làm một nhánh của cặp vi sai khóa tắt hoàn toàn, còn nhánh kia <strong>mở toang $100\%$ van</strong>! Lúc này toàn bộ $100\%$ lưu lượng của máy bơm $I_{\text{tail}} = 15\text{ }\mu\text{A}$ đã dốc cạn lực đổ vào nạp tụ $C_{c} = 30\text{ pF}$ — bạn có hét to hơn (tăng biên độ bước nhảy hay tăng hệ số khuếch đại) thì máy bơm cũng <strong>không thể vắt ra thêm một microampe nào nữa</strong>!</li>
+<li>Vì dòng nạp tụ bị đóng trần cứng ở $I_{\max} = I_{\text{tail}}$, mực nước trong tụ $C_{c}$ (tức điện áp đầu ra $v_{\text{out}}$) chỉ có thể bò lên đều đặn theo một đường thẳng nghiêng có độ dốc không đổi $0{,}5\text{ V}$ trong mỗi microgiây.</li>
+</ul>
+<p><img alt="Hiện tượng giới hạn Slew Rate làm méo xung vuông và sóng sin trên uA741" src="../Hinh/kdtt_slew_rate.svg" /></p>
+<p><em>Hình 1. Hai biểu hiện thực nghiệm đặc trưng của giới hạn Slew Rate trên IC <code>uA741</code> ($SR = 0{,}5\text{ V}/\mu\text{s}$): (a) Đưa sóng vuông $10\text{ kHz}$ yêu cầu đầu ra nhảy giữa $-5\text{ V}$ và $+5\text{ V}$ (đúng chế độ đo trên bo <code>A5-2</code> nối <code>K4</code> với biên độ đỉnh vào $0{,}5\text{ V}$) — mỗi sườn lên/xuống mất cứng $\Delta t = 20\text{ }\mu\text{s}$ biến xung vuông thành </em><em>hình thang</em><em>; (b) Đưa sóng sin biên độ lớn $V_{m} = 10\text{ V}$ ở $f = 20\text{ kHz} &gt; f_{\max} \approx 7{,}96\text{ kHz}$ — KĐTT đuổi không kịp sườn dốc sóng sin nên đầu ra biến dạng thành </em><em>sóng tam giác</em><em> đồng thời sụt đỉnh xuống chỉ còn $\approx 6{,}3\text{ V}$.</em></p>
+<h2>2. Thiết lập</h2>
+<p><strong>Bước 1 — Nguồn gốc nội tại $SR = I_{\text{tail}} / C_{c}$ bên trong vi mạch.</strong>
+Xét tầng khuếch đại thứ hai của <code>uA741</code> (tầng khuếch đại áp độ lợi lớn có tụ bù Miller $C_{c}$ nối hồi tiếp từ đầu ra tầng hai về đầu vào tầng hai). Do đầu vào tầng hai đóng vai trò nút đất ảo AC đối với tụ Miller, điện áp trên hai bản tụ $C_{c}$ xấp xỉ bằng chính biến thiên điện áp đầu ra $v_{\text{out}}(t)$. Theo quan hệ dòng – áp cơ bản của <a href="Tu_dien_va_cuon_cam.html" class="wiki" data-id="Khai niem/Tu_dien_va_cuon_cam">tụ điện và cuộn cảm</a> $i_{C}(t) = C_{c}\frac{dv_{C}}{dt} \approx C_{c}\frac{dv_{\text{out}}}{dt}$. Khi tầng vi sai đầu vào bị bão hòa dòng ($|i_{C}|_{\max} = I_{\text{tail}}$), tốc độ biến thiên lớn nhất của đầu ra bị ghim tại:</p>
+<div class="math-khoi">$$
+SR \equiv \left|\frac{dv_{\text{out}}}{dt}\right|_{\max} = \frac{I_{\text{tail}}}{C_{c}} \tag{1}
+$$</div>
+<p>Thay các thông số thiết kế nội bộ của <code>uA741</code> / <code>LM741</code> ($I_{\text{tail}} \approx 15\text{ }\mu\text{A} = 15 \times 10^{-6}\text{ A}$ và $C_{c} = 30\text{ pF} = 30 \times 10^{-12}\text{ F}$):</p>
+<div class="math-khoi">$$
+SR = \frac{15 \times 10^{-6}\text{ A}}{30 \times 10^{-12}\text{ F}} = 0{,}50 \times 10^{6}\text{ V/s} = 0{,}50\text{ V}/\mu\text{s} \tag{2}
+$$</div>
+<p><em>(Kiểm tra thứ nguyên: $\frac{\text{A}}{\text{F}} = \frac{\text{C/s}}{\text{C/V}} = \frac{\text{V}}{\text{s}}$, đổi $1\text{ s} = 10^{6}\text{ }\mu\text{s}$ cho đơn vị thực hành chuẩn $\text{V}/\mu\text{s}$).</em></p>
+<p><strong>Bước 2 — Thời gian chuyển sườn của xung vuông và ngưỡng hóa tam giác.</strong>
+Khi đầu ra phải thực hiện một bước nhảy biên độ đỉnh-đỉnh $\Delta V = V_{\text{cao}} - V_{\text{thấp}}$, thời gian tối thiểu để hoàn tất sườn nhảy là:</p>
+<div class="math-khoi">$$
+\Delta t_{\text{sườn}} = \frac{\Delta V}{SR} \tag{3}
+$$</div>
+<p>Với xung vuông đối xứng tần số $f$ (mỗi nửa chu kỳ dài $\frac{T}{2} = \frac{1}{2f}$):</p>
+<ul>
+<li>Nếu $\Delta t_{\text{sườn}} \ll \frac{1}{2f}$: sườn đứng gần như thẳng, xung vuông sắc nét.</li>
+<li>Nếu $\Delta t_{\text{sườn}} &lt; \frac{1}{2f}$ (đáng kể): sườn nghiêng rõ rệt + đỉnh bằng $\implies$ <strong>xung hình thang</strong> (Hình 1a).</li>
+<li>Nếu tăng tần số vượt quá mốc $f \ge \frac{1}{2\,\Delta t_{\text{sườn}}} = \frac{SR}{2\,\Delta V}$: chưa kịp leo tới đỉnh $\pm \frac{\Delta V}{2}$ thì nửa chu kỳ đã hết và xung vào đảo chiều $\implies$ đầu ra biến hoàn toàn thành <strong>xung tam giác</strong> có biên độ đỉnh-đỉnh bị bóp nghẹt còn $V_{\text{pp,tam giác}} = SR \cdot \frac{T}{2} = \frac{SR}{2f}$!</li>
+</ul>
+<p><strong>Bước 3 — Suy dẫn băng thông công suất lớn $f_{\max}$ cho tín hiệu hình sin.</strong>
+Giả sử ta mong muốn đầu ra là một sóng sin chuẩn không méo có biên độ đỉnh $V_{m}$ và tần số $f$:</p>
+<div class="math-khoi">$$
+v_{\text{out}}(t) = V_{m}\sin(2\pi f t) \tag{4}
+$$</div>
+<p>Lấy đạo hàm theo thời gian để tìm tốc độ biến thiên tức thời mà sóng sin này đòi hỏi ở bộ KĐTT:</p>
+<div class="math-khoi">$$
+\frac{dv_{\text{out}}}{dt} = 2\pi f\,V_{m}\cos(2\pi f t) \tag{5}
+$$</div>
+<p>Tốc độ biến thiên đòi hỏi lớn nhất xảy ra tại đúng các điểm sóng sin <strong>cắt qua trục không</strong> ($\cos(2\pi f t) = \pm 1$, tức $t = 0, \frac{T}{2}, \dots$), có độ lớn bằng $2\pi f V_{m}$. Để KĐTT kịp bám theo sườn dốc nhất của sóng sin mà không gây méo phi tuyến tại mọi thời điểm, tốc độ đòi hỏi cực đại không được vượt quá khả năng $SR$ của IC:</p>
+<div class="math-khoi">$$
+2\pi f\,V_{m} \le SR \quad\Longleftrightarrow\quad f \le f_{\max} = \frac{SR}{2\pi\,V_{m}} \tag{6}
+$$</div>
+<p>Đại lượng $f_{\max}$ gọi là <strong>băng thông công suất lớn</strong> (Full-Power Bandwidth — khi lấy $V_{m} \approx V_{\text{sat}}$).</p>
+<h2>3. Đọc hiểu</h2>
+<ul>
+<li><strong>Phân biệt dứt khoát giới hạn băng thông tuyến tính ($BW_{f}$) và giới hạn Slew Rate ($f_{\max}$):</strong>
+  Đây là câu hỏi phân loại điểm giỏi rất hay gặp khi thi vấn đáp Bài 5:<ol>
+<li><em>Sự phụ thuộc biên độ:</em> $BW_{f} = \frac{GBW}{1 + R_{2}/R_{1}}$ <strong>hoàn toàn không phụ thuộc biên độ</strong> nhưng <strong>phụ thuộc hệ số khuếch đại vòng kín</strong>; ngược lại $f_{\max} = \frac{SR}{2\pi V_{m}}$ <strong>tỉ lệ nghịch với biên độ ra $V_{m}$</strong> và hầu như <strong>không phụ thuộc hệ số khuếch đại vòng kín</strong>!</li>
+<li><em>Hình dạng sóng khi vượt ngưỡng:</em> Một sóng sin thuần túy vượt quá $BW_{f}$ (nhưng biên độ nhỏ nên vẫn thỏa mãn $f &lt; f_{\max}$) đi qua hệ tuyến tính nên đầu ra <strong>vẫn là hình sin trơn đẹp</strong>, chỉ giảm biên độ và trễ pha. Trái lại, một sóng sin vượt quá $f_{\max}$ bị rơi vào chế độ phi tuyến bão hòa dòng nên <strong>biến dạng hẳn thành sóng tam giác</strong> chứa đầy hài bậc lẻ (méo hài)!</li>
+<li><em>Tần số làm việc không méo thực sự của một mạch khuếch đại:</em> Luôn bị quyết định bởi <strong>giá trị nhỏ hơn</strong> trong hai ngưỡng: $f_{\text{không méo}} = \min(BW_{f},\; f_{\max})$.</li>
+</ol>
+</li>
+<li><strong>Nhận diện ngay hiệu ứng Slew Rate trên bo <code>A5-2</code> mục 3.1 &amp; 3.2:</strong>
+  Trong tài liệu Bài 5 trang 10, hướng dẫn yêu cầu đặt máy phát ở chế độ <strong>sóng vuông, tần số $10\text{ kHz}$</strong> (chu kỳ $100\text{ }\mu\text{s}$), biên độ quét lên tới $500\text{ mV}$. Khi nối <code>K4</code> ($A_{v,\text{KĐ}} = 11$, nếu sóng vào đối xứng $\pm 0{,}5\text{ V}$ cho đầu ra $\pm 5{,}5\text{ V}$, $\Delta V = 11\text{ V}$), thời gian leo dốc mất $\frac{11}{0{,}5} = 22\text{ }\mu\text{s}$ trên tổng số $50\text{ }\mu\text{s}$ của một nửa chu kỳ! Trên màn hình dao động ký kênh 2, sinh viên sẽ thấy rõ ràng xung vuông đầu ra của <code>LM741</code> <strong>bị vát chéo hai cạnh bên thành hình thang</strong> — đó không phải lỗi hỏng mạch mà chính là chân dung sống động của $SR = 0{,}5\text{ V}/\mu\text{s}$! (Trong suốt $22\text{ }\mu\text{s}$ đang leo dốc đó, hiệu áp ở chân đảo <code>I-</code> cũng tạm thời nhô lên thành gai xung nhỏ rời khỏi $0\text{ V}$ vì KĐTT chưa đuổi kịp để duy trì <a href="Dat_ao.html" class="wiki" data-id="Khai niem/Dat_ao">đất ảo</a>!).</li>
+<li><strong>Vì sao các KĐTT đầu vào FET (như <code>TL081</code>, <code>LF351</code>) lại có Slew Rate nhanh gấp $\sim 25$ lần <code>uA741</code>?</strong>
+  Kết hợp $GBW = \frac{g_{m1}}{2\pi C_{c}}$ với $SR = \frac{I_{\text{tail}}}{C_{c}}$, ta rút được tỷ số vàng $\frac{SR}{GBW} = 2\pi\,\frac{I_{\text{tail}}}{g_{m1}}$. Với transistor lưỡng cực BJT của <code>uA741</code> ($I_{C1} = I_{\text{tail}}/2$), hỗ dẫn bị khóa cứng bởi điện áp nhiệt $g_{m1} = \frac{I_{\text{tail}}}{2 V_{T}} \implies \frac{I_{\text{tail}}}{g_{m1}} = 2 V_{T} \approx 52\text{ mV}$ quá nhỏ! Ngược lại nếu thay tầng đầu bằng <a href="JFET.html" class="wiki" data-id="Khai niem/JFET">JFET</a> (như IC <code>TL081</code>), tỉ số $\frac{I_{\text{tail}}}{g_{m1}} = |V_{GS} - V_{P}| \approx 1\text{–}2\text{ V}$ lớn hơn BJT hàng chục lần: nhờ đó cùng có $GBW \approx 3\text{ MHz}$ nhưng <code>TL081</code> đạt $SR \approx 13\text{ V}/\mu\text{s}$ thay vì $0{,}5\text{ V}/\mu\text{s}$!</li>
+</ul>
+<h2>4. Phạm vi / giới hạn</h2>
+<ol>
+<li><strong>Slew Rate sườn lên ($SR^{+}$) và sườn xuống ($SR^{-}$) không đối xứng hoàn toàn:</strong> Tùy cấu trúc gương dòng nạp và xả tụ $C_{c}$ bên trong từng họ IC, tốc độ dốc lên và dốc xuống có thể chênh nhau $10\%\text{–}20\%$; giá trị công bố trên datasheet là mức nhỏ hơn (hoặc trung bình ở cấu hình lặp lại thế).</li>
+<li><strong>Không nhầm với thời gian lên tín hiệu nhỏ ($t_{r} \approx \frac{0{,}35}{BW_{f}}$):</strong> Nếu bước nhảy xung vuông rất bé (ví dụ $\Delta V = 50\text{ mV}$ trên bộ lặp lại thế <code>uA741</code> có $BW_{f} = 1\text{ MHz}$), sườn đáp ứng hàm mũ tuyến tính có độ dốc cực đại $\frac{\Delta V}{\tau} = 2\pi BW_{f} \Delta V \approx 0{,}31\text{ V}/\mu\text{s} &lt; 0{,}5\text{ V}/\mu\text{s}$ nên chưa chạm trần Slew Rate; lúc đó sườn xung uốn cong hàm mũ RC với thời gian lên $10\%\text{–}90\%$ bằng $t_{r} = \frac{\ln 9}{2\pi BW_{f}} \approx \frac{0{,}35}{1\text{ MHz}} = 0{,}35\text{ }\mu\text{s}$ (xem <a href="Qua_do_RC.html" class="wiki" data-id="Khai niem/Qua_do_RC">quá độ RC</a>). Chỉ khi $2\pi BW_{f}\Delta V &gt; SR$ thì sườn cong hàm mũ mới chuyển thành đoạn thẳng nghiêng của Slew Rate.</li>
+</ol>
+<h2>5. Ví dụ số</h2>
+<p><strong>Ví dụ 1 — Tính độ nghiêng sườn xung vuông $10\text{ kHz}$ trên bo <code>A5-2</code> và tần số hóa tam giác.</strong>
+Trên bo <code>A5-2</code> dùng <code>LM741</code> ($SR = 0{,}50\text{ V}/\mu\text{s}$), lắp mạch khuếch đại đảo nối <code>K4</code> ($A_{v} = -10$) với sóng vuông đối xứng $\pm 0{,}50\text{ V}$ ở tần số $f = 10\text{ kHz}$ ($T = 100\text{ }\mu\text{s}$, mỗi nửa chu kỳ $50\text{ }\mu\text{s}$):</p>
+<ul>
+<li>Đầu ra lý tưởng lật giữa $-5{,}0\text{ V}$ và $+5{,}0\text{ V}$, tức tổng bước nhảy mỗi sườn là $\Delta V = 10{,}0\text{ V}$.</li>
+<li>Theo (3), thời gian chuyển sườn thực tế bị ghim ở:
+  <div class="math-khoi">$$\Delta t_{\text{sườn}} = \frac{10{,}0\text{ V}}{0{,}50\text{ V}/\mu\text{s}} = 20{,}0\text{ }\mu\text{s}.$$</div>
+  Như vậy trong mỗi nửa chu kỳ $50\text{ }\mu\text{s}$, mất $20{,}0\text{ }\mu\text{s}$ đầu để bò chéo và chỉ còn $50{,}0 - 20{,}0 = 30{,}0\text{ }\mu\text{s}$ giữ đỉnh phẳng (xung hình thang Hình 1a).</li>
+<li>Nếu giữ nguyên biên độ mà tăng tần số máy phát lên mốc:
+  <div class="math-khoi">$$f_{\text{tam giác}} = \frac{1}{2\,\Delta t_{\text{sườn}}} = \frac{1}{2 \times 20{,}0\text{ }\mu\text{s}} = 25{,}0\text{ kHz},$$</div>
+  thì đoạn đỉnh phẳng biến mất hoàn toàn ($0\text{ }\mu\text{s}$) — xung vuông đầu ra biến hẳn thành sóng tam giác $\pm 5{,}0\text{ V}$!</li>
+</ul>
+<p><strong>Ví dụ 2 — So sánh giới hạn tần số sóng sin biên độ nhỏ và biên độ lớn trên <code>uA741</code>.</strong>
+Vẫn trên bộ lặp lại điện thế <code>A5-1</code> (<code>LM741</code> có $BW_{f} = 1{,}00\text{ MHz}$ và $SR = 0{,}50\text{ V}/\mu\text{s}$):</p>
+<ul>
+<li><strong>Tín hiệu nhỏ</strong> $V_{m1} = 50\text{ mV} = 0{,}050\text{ V}$: theo (6), ngưỡng Slew Rate nằm tận $f_{\max,1} = \frac{0{,}50 \times 10^{6}}{2\pi \times 0{,}050} \approx 1{,}59\text{ MHz} &gt; BW_{f} = 1{,}00\text{ MHz}$, nên mạch không bao giờ bị méo Slew Rate và đạt trọn băng thông $1{,}00\text{ MHz}$.</li>
+<li><strong>Tín hiệu công suất lớn</strong> $V_{m2} = 10{,}0\text{ V}$ ($20{,}0\text{ V}_{pp}$): tần số sin tối đa không méo sụt xuống hơn một trăm lần, chỉ còn:
+  <div class="math-khoi">$$f_{\max,2} = \frac{0{,}50 \times 10^{6}}{2\pi \times 10{,}0} \approx 7{,}96\text{ kHz}!$$</div></li>
+<li>Nếu cố ép phát sóng sin $V_{m2} = 10{,}0\text{ V}$ ở $f = 20{,}0\text{ kHz}$ ($T = 50{,}0\text{ }\mu\text{s}$, độ dốc đầu đòi hỏi $2\pi f V_{m2} \approx 1{,}26\text{ V}/\mu\text{s} &gt; 0{,}50\text{ V}/\mu\text{s}$): đầu ra trượt theo đường tam giác trong suốt mỗi nửa chu kỳ $25{,}0\text{ }\mu\text{s}$, làm biên độ đỉnh thực tế tụt xuống chỉ còn $V_{p} = \frac{SR}{4\,f} = \frac{0{,}50}{4 \times 0{,}020} = 6{,}25\text{ V}$ (khớp Hình 1b).</li>
+</ul>
+<h2>6. Sai lầm thường gặp</h2>
+<ul>
+<li><strong>Nhầm lẫn $V_{m}$ với $V_{\text{pp}}$ hoặc $V_{\text{rms}}$ trong công thức $f_{\max} = \frac{SR}{2\pi V_{m}}$:</strong> Trong công thức đạo hàm sóng sin (5), $V_{m}$ bắt buộc là <strong>biên độ đỉnh</strong> ($V_{\text{peak}}$)! Nếu trên dao động ký đọc được $10\text{ V}_{pp}$ đỉnh-đỉnh thì phải chia đôi lấy $V_{m} = 5\text{ V}$ rồi mới thay vào (6) (hoặc viết trực tiếp $f_{\max} = \frac{SR}{\pi V_{\text{pp}}}$).</li>
+<li><strong>Quên đổi đơn vị $\text{V}/\mu\text{s}$ sang $\text{V/s}$ (nhân $10^{6}$):</strong> Thay trực tiếp số $0{,}5$ vào $\frac{0{,}5}{2\pi \times 10}$ sẽ ra $0{,}00796\text{ Hz}$ thay vì $7{,}96\text{ kHz}$ (sai lệch đúng một triệu lần)! Mẹo nhẩm nhanh không bao giờ nhầm: giữ $SR$ theo $\text{V}/\mu\text{s}$ thì kết quả $f_{\max}$ từ $\frac{SR}{2\pi V_{m}}$ tự động có đơn vị là <strong>$\text{MHz}$</strong> ($\frac{0{,}5}{2\pi \times 10} = 0{,}00796\text{ MHz} = 7{,}96\text{ kHz}$).</li>
+<li><strong>Cố giảm hệ số khuếch đại vòng kín với hy vọng "mở rộng $f_{\max}$ giống như mở rộng $BW_{f}$":</strong> Nếu đầu ra vẫn cần đạt biên độ đỉnh $V_{m} = 10\text{ V}$ ở $50\text{ kHz}$, thì dù bạn hạ độ lợi mạch từ $100$ xuống $1$ (bộ lặp lại thế), con <code>uA741</code> vẫn bất lực biến sóng sin thành tam giác như cũ! Cách duy nhất để nâng $f_{\max}$ ở cùng biên độ $V_{m}$ là giảm biên độ yêu cầu hoặc đổi sang IC KĐTT tốc độ cao hơn (như <code>TL081</code>, <code>LF356</code>, <code>NE5532</code>).</li>
+</ul><section class="nguoc"><h2>Liên quan (23)</h2><ul><li><a href="../bai/5/A5-1_ly_thuyet.html" class="wiki" data-id="bai/5/A5-1_ly_thuyet">A5-1 · Đặc trưng cơ bản và bộ lặp lại điện thế dùng KĐTT</a></li><li><a href="../bai/6/A6-1_ly_thuyet.html" class="wiki" data-id="bai/6/A6-1_ly_thuyet">A6-1 · Mạch tích phân và vi phân dùng KĐTT</a></li><li><a href="../bai/6/A6-3_ly_thuyet.html" class="wiki" data-id="bai/6/A6-3_ly_thuyet">A6-3 · Bộ so sánh điện áp dùng KĐTT và vi mạch LM311</a></li><li><a href="../bai/8/A8-2_ly_thuyet.html" class="wiki" data-id="bai/8/A8-2_ly_thuyet">A8-2 · Mạch đa hài tự dao động dùng KĐTT (nguồn đơn)</a></li><li><a href="../bai/8/A8-4_ly_thuyet.html" class="wiki" data-id="bai/8/A8-4_ly_thuyet">A8-4 · Mạch đa hài đợi dùng KĐTT</a></li><li><a href="Bo_so_sanh.html" class="wiki" data-id="Khai niem/Bo_so_sanh">Bộ so sánh</a></li><li><a href="Bo_tich_phan.html" class="wiki" data-id="Khai niem/Bo_tich_phan">Bộ tích phân</a></li><li><a href="Bo_vi_phan.html" class="wiki" data-id="Khai niem/Bo_vi_phan">Bộ vi phân</a></li><li><a href="../bai/5/2_van_dap.html" class="wiki" data-id="bai/5/2_van_dap">Câu 2-Bài 5 · Vấn đáp · Đo đáp ứng tần số, trở vào và trở ra của KĐTT</a></li><li><a href="../bai/6/2_van_dap.html" class="wiki" data-id="bai/6/2_van_dap">Câu 2-Bài 6 · Vấn đáp · Mạch tích phân dùng KĐTT</a></li><li><a href="../bai/5/3_van_dap.html" class="wiki" data-id="bai/5/3_van_dap">Câu 3-Bài 5 · Vấn đáp · Khuếch đại không đảo và khuếch đại đảo</a></li><li><a href="../bai/6/3_van_dap.html" class="wiki" data-id="bai/6/3_van_dap">Câu 3-Bài 6 · Vấn đáp · Mạch vi phân dùng KĐTT</a></li><li><a href="Dap_ung_tan_so.html" class="wiki" data-id="Khai niem/Dap_ung_tan_so">Đáp ứng tần số của bộ khuếch đại</a></li><li><a href="Dat_ao.html" class="wiki" data-id="Khai niem/Dat_ao">Đất ảo</a></li><li><a href="Khuech_dai_dao.html" class="wiki" data-id="Khai niem/Khuech_dai_dao">Khuếch đại đảo dùng KĐTT</a></li><li><a href="KD_khong_dao_va_lap_lai.html" class="wiki" data-id="Khai niem/KD_khong_dao_va_lap_lai">Khuếch đại không đảo và bộ lặp lại điện thế</a></li><li><a href="KDTT_ly_tuong.html" class="wiki" data-id="Khai niem/KDTT_ly_tuong">Khuếch đại thuật toán lý tưởng</a></li><li><a href="../Linh%20kien/LM311.html" class="wiki" data-id="Linh kien/LM311">LM311 — Vi mạch so sánh điện áp vi sai chuyên dụng</a></li><li><a href="../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741 — Bộ khuếch đại thuật toán đa dụng</a></li><li><a href="Da_hai_KDTT.html" class="wiki" data-id="Khai niem/Da_hai_KDTT">Mạch đa hài tự dao động dùng KĐTT</a></li><li><a href="May_phat_ham.html" class="wiki" data-id="Khai niem/May_phat_ham">Máy phát hàm dùng KĐTT</a></li><li><a href="Tich_he_so_dai_thong.html" class="wiki" data-id="Khai niem/Tich_he_so_dai_thong">Tích hệ số khuếch đại – dải thông (GBW)</a></li><li><a href="Trigger_Schmitt.html" class="wiki" data-id="Khai niem/Trigger_Schmitt">Trigger Schmitt</a></li></ul></section></article></main></div>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../";</script>
+<script src="../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

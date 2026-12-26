@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<script>if (window.top !== window) document.documentElement.className = "nhung";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hệ số nén tín hiệu đồng pha (CMRR) — Thư viện Điện tử tương tự</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<header><button id="nut-ben" aria-label="Mở danh mục">☰</button><a class="logo" href="../thu_vien.html">Điện tử tương tự</a>
+<input id="tim" type="search" placeholder="Tìm khái niệm…" autocomplete="off"><div id="ket-qua"></div></header>
+<div class="khung"><aside id="ben"><nav><a class="muc-lon" href="../thu_vien.html">Thư viện</a><details open><summary>Khái niệm <span class='dem'>75</span></summary><ul><li><a href="../Khai%20niem/Anh_huong_nhiet_do_diode.html">Ảnh hưởng của nhiệt độ lên diode</a></li><li><a href="../Khai%20niem/BJT_lam_khoa.html">BJT làm khóa chuyển mạch điện tử</a></li><li><a href="../Khai%20niem/Bo_chia_ap.html">Bộ chia áp</a></li><li><a href="../Khai%20niem/Bo_cong.html">Bộ cộng điện áp (Mạch lấy tổng đại số)</a></li><li><a href="../Khai%20niem/Ghep_quang.html">Bộ ghép quang</a></li><li><a href="../Khai%20niem/Bo_logarit_ham_mu.html">Bộ lôgarit và hàm mũ</a></li><li><a href="../Khai%20niem/Bo_so_sanh.html">Bộ so sánh</a></li><li><a href="../Khai%20niem/Bo_tich_phan.html">Bộ tích phân</a></li><li><a href="../Khai%20niem/Bo_tru.html">Bộ trừ điện áp (Mạch khuếch đại hiệu)</a></li><li><a href="../Khai%20niem/Bo_vi_phan.html">Bộ vi phân</a></li><li><a href="../Khai%20niem/Chinh_luu.html">Chỉnh lưu</a></li><li><a href="../Khai%20niem/Cong_huong_LC.html">Cộng hưởng LC</a></li><li><a href="../Khai%20niem/Dac_tuyen_BJT.html">Đặc tuyến BJT</a></li><li><a href="../Khai%20niem/Dap_ung_tan_so.html">Đáp ứng tần số của bộ khuếch đại</a></li><li><a href="../Khai%20niem/Dat_ao.html">Đất ảo</a></li><li><a href="../Khai%20niem/Decibel.html">Decibel</a></li><li><a href="../Khai%20niem/Diem_lam_viec_duong_tai.html">Điểm làm việc và đường tải</a></li><li><a href="../Khai%20niem/Dien_tro_dong.html">Điện trở động của diode</a></li><li><a href="../Khai%20niem/Dieu_bien_AM.html">Điều biên AM</a></li><li><a href="../Khai%20niem/Dieu_khien_pha.html">Điều khiển pha</a></li><li><a href="../Khai%20niem/Dieu_kien_dao_dong.html">Điều kiện dao động</a></li><li><a href="../Khai%20niem/Dieu_tan_FM.html">Điều tần FM</a></li><li><a href="../Khai%20niem/Dinh_luat_Kirchhoff.html">Định luật Kirchhoff</a></li><li><a href="../Khai%20niem/Dinh_luat_Ohm.html">Định luật Ohm</a></li><li><a href="../Khai%20niem/LED.html">Diode phát quang (LED)</a></li><li><a href="../Khai%20niem/FET_lam_khoa.html">FET làm khóa tương tự</a></li><li><a href="../Khai%20niem/Ghep_tang.html">Ghép tầng trong bộ khuếch đại nhiều tầng</a></li><li><a href="../Khai%20niem/CMRR.html" class=hien>Hệ số nén tín hiệu đồng pha (CMRR)</a></li><li><a href="../Khai%20niem/Hoi_tiep_am.html">Hồi tiếp âm trong mạch khuếch đại</a></li><li><a href="../Khai%20niem/Khuech_dai_CB.html">Khuếch đại Base chung (CB)</a></li><li><a href="../Khai%20niem/Khuech_dai_CC.html">Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</a></li><li><a href="../Khai%20niem/Khuech_dai_dao.html">Khuếch đại đảo dùng KĐTT</a></li><li><a href="../Khai%20niem/Khuech_dai_FET.html">Khuếch đại dùng FET (CS, CD, CG)</a></li><li><a href="../Khai%20niem/Khuech_dai_CE.html">Khuếch đại Emitter chung (CE)</a></li><li><a href="../Khai%20niem/KD_khong_dao_va_lap_lai.html">Khuếch đại không đảo và bộ lặp lại điện thế</a></li><li><a href="../Khai%20niem/KDTT_ly_tuong.html">Khuếch đại thuật toán lý tưởng</a></li><li><a href="../Khai%20niem/Khuech_dai_vi_sai.html">Khuếch đại vi sai dùng BJT</a></li><li><a href="../Khai%20niem/Loc_RC_bac_mot.html">Lọc RC bậc một</a></li><li><a href="../Khai%20niem/Loc_tu_gon_song.html">Lọc tụ gợn sóng</a></li><li><a href="../Khai%20niem/Da_hai_doi.html">Mạch đa hài đợi</a></li><li><a href="../Khai%20niem/Da_hai_BJT.html">Mạch đa hài tự dao động dùng BJT</a></li><li><a href="../Khai%20niem/Da_hai_KDTT.html">Mạch đa hài tự dao động dùng KĐTT</a></li><li><a href="../Khai%20niem/Dao_dong_LC.html">Mạch dao động LC</a></li><li><a href="../Khai%20niem/Dao_dong_RC.html">Mạch dao động RC</a></li><li><a href="../Khai%20niem/Mach_dich_muc.html">Mạch dịch mức</a></li><li><a href="../Khai%20niem/Mach_dieu_bien.html">Mạch điều biên</a></li><li><a href="../Khai%20niem/Mach_han_che_bien_do.html">Mạch hạn chế biên độ</a></li><li><a href="../Khai%20niem/Xung_rang_cua.html">Mạch tạo xung răng cưa</a></li><li><a href="../Khai%20niem/Mach_tuong_duong_Thevenin.html">Mạch tương đương Thevenin</a></li><li><a href="../Khai%20niem/May_phat_ham.html">Máy phát hàm dùng KĐTT</a></li><li><a href="../Khai%20niem/Mo_hinh_gan_dung_diode.html">Mô hình gần đúng diode</a></li><li><a href="../Khai%20niem/Mo_hinh_tin_hieu_nho_BJT.html">Mô hình tín hiệu nhỏ BJT</a></li><li><a href="../Khai%20niem/Nguon_dong_guong_dong.html">Nguồn dòng và gương dòng BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_BJT.html">Nguyên lý BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_xep_chong.html">Nguyên lý xếp chồng</a></li><li><a href="../Khai%20niem/On_ap_Zener.html">Ổn áp dùng diode Zener</a></li><li><a href="../Khai%20niem/Phan_cuc_BJT.html">Phân cực BJT</a></li><li><a href="../Khai%20niem/Phuong_trinh_Shockley.html">Phương trình Shockley</a></li><li><a href="../Khai%20niem/Qua_do_RC.html">Quá độ RC</a></li><li><a href="../Khai%20niem/Sai_so_DC_KDTT.html">Sai số một chiều (DC) của KĐTT: Điện áp lệch và dòng phân cực</a></li><li><a href="../Khai%20niem/Tach_song_duong_bao.html">Tách sóng đường bao</a></li><li><a href="../Khai%20niem/Thach_anh.html">Thạch anh và mạch dao động thạch anh</a></li><li><a href="../Khai%20niem/Thoi_gian_phuc_hoi_nguoc.html">Thời gian phục hồi ngược</a></li><li><a href="../Khai%20niem/Thyristor.html">Thyristor (SCR)</a></li><li><a href="../Khai%20niem/Tich_he_so_dai_thong.html">Tích hệ số khuếch đại – dải thông (GBW)</a></li><li><a href="../Khai%20niem/Tiep_giap_pn.html">Tiếp giáp p-n</a></li><li><a href="../Khai%20niem/Toc_do_bien_thien.html">Tốc độ biến thiên cực đại (Slew Rate)</a></li><li><a href="../Khai%20niem/MOSFET.html">Transistor trường cực cổng cách ly (MOSFET)</a></li><li><a href="../Khai%20niem/JFET.html">Transistor trường tiếp giáp (JFET)</a></li><li><a href="../Khai%20niem/Tri_hieu_dung_va_trung_binh.html">Trị hiệu dụng và giá trị trung bình</a></li><li><a href="../Khai%20niem/Triac.html">Triac</a></li><li><a href="../Khai%20niem/Trigger_Schmitt.html">Trigger Schmitt</a></li><li><a href="../Khai%20niem/Tro_khang_xoay_chieu.html">Trở kháng xoay chiều</a></li><li><a href="../Khai%20niem/Tu_dien_va_cuon_cam.html">Tụ điện và cuộn cảm</a></li><li><a href="../Khai%20niem/IC_555.html">Vi mạch định thời IC 555</a></li></ul></details><details><summary>Linh kiện <span class='dem'>17</span></summary><ul><li><a href="../Linh%20kien/1N4001.html">1N4001 — Diode chỉnh lưu tiếp mặt Silic công dụng chung</a></li><li><a href="../Linh%20kien/1N4007.html">1N4007 — Diode chỉnh lưu tiếp mặt Silic điện áp ngược cao</a></li><li><a href="../Linh%20kien/1N4148.html">1N4148 — Diode chuyển mạch nhanh tín hiệu nhỏ Silic</a></li><li><a href="../Linh%20kien/2SA1015.html">2SA1015 — Transistor lưỡng cực BJT loại PNP tần số âm tần</a></li><li><a href="../Linh%20kien/2SC1815.html">2SC1815 — Transistor lưỡng cực BJT loại NPN tần số âm tần</a></li><li><a href="../Linh%20kien/2SC535.html">2SC535 — Transistor lưỡng cực BJT loại NPN cao tần VHF</a></li><li><a href="../Linh%20kien/2SC828.html">2SC828 — Transistor lưỡng cực BJT loại NPN tín hiệu nhỏ và chuyển mạch</a></li><li><a href="../Linh%20kien/2SD468.html">2SD468 — Transistor lưỡng cực BJT loại NPN khuếch đại công suất tần số thấp</a></li><li><a href="../Linh%20kien/2SK30A.html">2SK30A — Transistor trường tiếp giáp N-JFET tín hiệu nhỏ tạp âm thấp</a></li><li><a href="../Linh%20kien/4N35.html">4N35 — Vi mạch ghép quang LED hồng ngoại – Phototransistor NPN</a></li><li><a href="../Linh%20kien/BS170.html">BS170 — Transistor trường N-MOSFET kênh cảm ứng tín hiệu nhỏ</a></li><li><a href="../Linh%20kien/BT136.html">BT136 — Triac cổng nhạy 4 góc phần tư 4 A</a></li><li><a href="../Linh%20kien/BT151.html">BT151 — Thyristor (SCR) công suất trung bình 12 A</a></li><li><a href="../Linh%20kien/BZX55C8V2.html">BZX55C8V2 — Diode Zener ổn áp 8,2 V – 500 mW</a></li><li><a href="../Linh%20kien/LM311.html">LM311 — Vi mạch so sánh điện áp vi sai chuyên dụng</a></li><li><a href="../Linh%20kien/LM555.html">LM555 — Vi mạch định thời đa năng (Timer 555)</a></li><li><a href="../Linh%20kien/LM741.html">LM741 — Bộ khuếch đại thuật toán đa dụng</a></li></ul></details><a class="muc-lon" href="../index.html#/bai">Bài học</a><ul class="bai"><li><a href="../index.html#/bai/1">Bài 1</a></li><li><a href="../index.html#/bai/2">Bài 2</a></li><li><a href="../index.html#/bai/3">Bài 3</a></li><li><a href="../index.html#/bai/4">Bài 4</a></li><li><a href="../index.html#/bai/5">Bài 5</a></li><li><a href="../index.html#/bai/6">Bài 6</a></li><li><a href="../index.html#/bai/7">Bài 7</a></li><li><a href="../index.html#/bai/8">Bài 8</a></li><li><a href="../index.html#/bai/9">Bài 9</a></li><li><a href="../index.html#/bai/10">Bài 10</a></li></ul></nav></aside><main><article><h1>Hệ số nén tín hiệu đồng pha (CMRR)</h1>
+<blockquote>
+<p><strong>Hệ số nén tín hiệu đồng pha</strong> ($CMRR$, Common-Mode Rejection Ratio — trong slide Bài 5 còn gọi là <em>hệ số suy giảm tín hiệu đồng pha</em>) là tỉ số giữa độ lớn hệ số khuếch đại tín hiệu vi sai $|A_{d}|$ và độ lớn hệ số khuếch đại tín hiệu đồng pha $|A_{cm}|$ của một bộ khuếch đại vi sai hoặc khuếch đại thuật toán. Thông số này đo lường trực tiếp khả năng "gạn đục khơi trong" của mạch: khuếch đại mạnh hiệu điện áp nhỏ có ích giữa hai dây cảm biến trong khi đè bẹp nhiễu lưới điện $50\text{ Hz}$ bám chung trên cả hai dây. Khái niệm này được đo thực nghiệm trực tiếp trên mảng <code>A3-2</code> mục 2.1.3 &amp; 2.2 (<code>Câu 2-Bài 3</code> Đề cương) và quyết định độ chính xác thực tế của <a href="Bo_tru.html" class="wiki" data-id="Khai niem/Bo_tru">bộ trừ</a> ở Bài 5.</p>
+</blockquote>
+<div class="math-khoi">$$
+\boxed{\;v_{\text{out}} = A_{d}\,v_{d} + A_{cm}\,v_{cm}, \qquad CMRR = \left|\frac{A_{d}}{A_{cm}}\right|, \qquad CMRR_{\text{dB}} = 20\log_{10}\left|\frac{A_{d}}{A_{cm}}\right|\;}
+$$</div>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu</th>
+<th>Ý nghĩa</th>
+<th>Đơn vị</th>
+<th>Giá trị gặp trong bài</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$v_{d} = v_{+} - v_{-}$</td>
+<td>Thành phần điện áp vào vi sai (hiệu hai lối vào; slide Bài 3 ký hiệu $v_{id}$, Bài 5 ký hiệu $v_{D}$)</td>
+<td>$\text{mV}, \text{V}$</td>
+<td><code>A3-2</code>: $\pm 10\text{ mV}_{pp}$</td>
+</tr>
+<tr>
+<td>$v_{cm} = \frac{v_{+} + v_{-}}{2}$</td>
+<td>Thành phần điện áp vào đồng pha (trung bình cộng hai lối vào; slide ký hiệu $v_{ic}$ hoặc $v_{G}$)</td>
+<td>$\text{V}$</td>
+<td><code>A3-2</code> mục 2.1.3: vài vôn; nhiễu lưới $50\text{ Hz}$</td>
+</tr>
+<tr>
+<td>$A_{d}, A_{cm}$</td>
+<td>Hệ số khuếch đại vi sai và hệ số khuếch đại đồng pha (slide Bài 5 ký hiệu $A_{D}, A_{G}$)</td>
+<td>lần (V/V)</td>
+<td>Lý tưởng: $A_{d}$ rất lớn, $A_{cm} = 0$</td>
+</tr>
+<tr>
+<td>$CMRR, CMRR_{\text{dB}}$</td>
+<td>Tỉ số nén đồng pha tuyến tính và tính theo <a href="Decibel.html" class="wiki" data-id="Khai niem/Decibel">decibel</a></td>
+<td>lần, $\text{dB}$</td>
+<td><code>uA741</code> / <code>LM741</code> điển hình: $90\text{ dB}$ ($\approx 31\,623$ lần)</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Nguồn thông số chuẩn: hãng </em><em>Texas Instruments</em><em>, datasheet </em><em>µA741</em><em> mã <code>SLOS094</code>, Section 5.4 / 6.4 — Electrical Characteristics: $CMRR = 90\text{ dB}$ điển hình, tối thiểu $70\text{ dB}$, trang 5, link chính thức <code>https://www.ti.com/product/UA741</code>; và datasheet </em><em>LM741</em><em> mã <code>SNOSC25D</code>, Section 6.5 &amp; 6.7, trang 5–6, link chính thức <code>https://www.ti.com/product/LM741</code>).</em></p>
+<hr />
+<h2>1. Hình dung vật lý</h2>
+<p>Hãy hình dung một bác sĩ đo điện tâm đồ (ECG) cho bệnh nhân nằm trong phòng bệnh đầy dây điện xoay chiều $220\text{ V} / 50\text{ Hz}$:</p>
+<ul>
+<li>Trái tim bệnh nhân phát ra hiệu điện thế sinh học giữa hai điện cực dán trên ngực chỉ vỏn vẹn <strong>$v_{d} = 2\text{ mV}$</strong>.</li>
+<li>Trong khi đó, trường điện từ $50\text{ Hz}$ từ đèn huỳnh quang và dây điện âm tường cảm ứng lên toàn bộ cơ thể bệnh nhân một sóng nhiễu hình sin $50\text{ Hz}$ khổng lồ tới <strong>$1\text{ V}$</strong> (lớn gấp <strong>$500$ lần</strong> tín hiệu nhịp tim!). Nếu đưa một điện cực vào bộ khuếch đại đơn thông thường, màn hình chỉ toàn sọc nhiễu $50\text{ Hz}$ kịch khung, nhấn chìm hoàn toàn nhịp tim.</li>
+<li>May mắn thay, sóng nhiễu $1\text{ V}$ ấy nổi lên và hạ xuống <strong>cùng chiều, cùng pha, cùng biên độ</strong> trên cả hai dây điện cực ($v_{cm} = 1\text{ V}$), còn tín hiệu nhịp tim lại đẩy một dây dương hơn dây kia ($v_{d} = 2\text{ mV}$). Bộ khuếch đại có $CMRR = 90\text{ dB}$ ($\approx 31\,623$ lần) hoạt động giống như một chiếc phao đo chênh lệch mực nước giữa hai ống thông nhau trên mặt biển đang có sóng cồn cao $1\text{ m}$: cả chiếc phao cưỡi lên xuống theo ngọn sóng chung $1\text{ m}$ nên nó nén lọt phần sóng chung xuống $31\,623$ lần (chỉ còn tương đương gợn lăn tăn $31{,}6\text{ }\mu\text{V}$), phơi bày sắc nét từng nhịp đập $2\text{ mV}$ của trái tim!</li>
+</ul>
+<h2>2. Thiết lập</h2>
+<p><strong>Bước 1 — Tách mọi cặp điện áp bất kỳ thành tổ hợp trực giao (Vi sai + Đồng pha).</strong>
+Với hai điện áp đầu vào bất kỳ $v_{1}$ (tại cửa $+$) và $v_{2}$ (tại cửa $-$), ta luôn phân tích được duy nhất thành hiệu số $v_{d} = v_{1} - v_{2}$ và trung bình cộng $v_{cm} = \frac{v_{1} + v_{2}}{2}$:</p>
+<div class="math-khoi">$$
+v_{1} = v_{cm} + \frac{v_{d}}{2}, \qquad v_{2} = v_{cm} - \frac{v_{d}}{2} \tag{1}
+$$</div>
+<p>Trong vùng tuyến tính, điện áp đầu ra tổng quát là tổ hợp của hai chế độ:</p>
+<div class="math-khoi">$$
+v_{\text{out}} = A_{d}\,v_{d} + A_{cm}\,v_{cm} = A_{d}\left(v_{d} + \frac{A_{cm}}{A_{d}}\,v_{cm}\right) = A_{d}\left(v_{d} \pm \frac{v_{cm}}{CMRR}\right) \tag{2}
+$$</div>
+<p>Phương trình (2) cho cách hiểu vật lý cực kỳ thực dụng: một bộ KĐTT có $CMRR$ hữu hạn chịu điện áp đồng pha $v_{cm}$ tác động giống hệt như một bộ KĐTT lý tưởng bị <strong>chèn thêm một nguồn nhiễu lỗi $\Delta v_{\text{in,lỗi}} = \frac{v_{cm}}{CMRR}$ ngay tại đầu vào vi sai</strong>! Vì $A_{d}$ và $A_{cm}$ đều là tỉ số điện áp (không phải công suất), khi quy đổi sang thang <a href="Decibel.html" class="wiki" data-id="Khai niem/Decibel">decibel</a> ta dùng thừa số <strong>$20\log_{10}$</strong>:</p>
+<div class="math-khoi">$$
+CMRR_{\text{dB}} = 20\log_{10}\left|\frac{A_{d}}{A_{cm}}\right| \quad \Longleftrightarrow \quad CMRR = 10^{\frac{CMRR_{\text{dB}}}{20}} \tag{3}
+$$</div>
+<p><strong>Bước 2 — CMRR nội tại của cặp vi sai BJT và vai trò nguồn dòng trên bo <code>A3-2</code> (<code>Câu 2-Bài 3</code>).</strong>
+Trong tầng <a href="Khuech_dai_vi_sai.html" class="wiki" data-id="Khai niem/Khuech_dai_vi_sai">khuếch đại vi sai</a> dùng hai BJT đối xứng có điện trở tải $R_{C}$ và điện trở chung ở cực emitter là $R_{EE}$ (xem slide Bài 3 trang 6, Hình 3.4):</p>
+<ul>
+<li>Ở chế độ vi sai thuần túy ($v_{cm} = 0$), nút emitter chung đứng yên làm đất ảo xoay chiều nên mỗi nửa mạch là tầng CE không trở emitter: độ lợi vi sai lấy trên hai collector bằng $|A_{dm}| = g_{m}R_{C}$ (nếu lấy ra đơn cực trên một collector thì $|A_{d,\text{SE}}| = \frac{1}{2}g_{m}R_{C}$).</li>
+<li>Ở chế độ đồng pha thuần túy ($v_{d} = 0, v_{1} = v_{2} = v_{cm}$), hai dòng emitter cùng tăng/giảm đổ chung qua $R_{EE}$ nên mỗi nửa mạch nhìn thấy điện trở hồi tiếp âm gấp đôi là $2R_{EE}$, ép độ lợi đồng pha trên mỗi collector xuống rất nhỏ: $|A_{cm,\text{SE}}| = \frac{R_{C}}{2R_{EE} + 1/g_{m}} \approx \frac{R_{C}}{2R_{EE}}$.</li>
+<li>Lấy tỉ số cho lối ra một phía (hoặc gấp đôi khi lấy lối ra vi sai rồi chia $v_{oc}$ theo mục 2.1.2–2.1.3 slide Bài 3):</li>
+</ul>
+<div class="math-khoi">$$
+CMRR_{\text{SE}} = \frac{\frac{1}{2}g_{m}R_{C}}{R_{C}/(2R_{EE} + 1/g_{m})} = \frac{1}{2} + g_{m}R_{EE} \approx g_{m}R_{EE} \tag{4}
+$$</div>
+<p>Công thức (4) giải thích trọn vẹn câu hỏi thí nghiệm mục 2.2 trang 13 của Bài 3: nếu dùng điện trở vật lý $R_{4} = 4{,}7\text{ k}\Omega$ (nối <code>J1</code>), muốn nâng $R_{EE}$ lên hàng trăm $\text{k}\Omega$ sẽ cần nguồn nuôi âm hàng trăm vôn! Thay vào đó, khi ngắt <code>J1</code> và nối <code>J2</code> để thay $R_{4}$ bằng <a href="Nguon_dong_guong_dong.html" class="wiki" data-id="Khai niem/Nguon_dong_guong_dong">nguồn dòng gương dòng</a> transistor <code>T3</code>, sụt áp DC chỉ tốn vài vôn nhưng điện trở động xoay chiều $r_{o3}$ của <code>T3</code> vọt lên hàng trăm $\text{k}\Omega$, kéo $A_{cm} \to 0$ và đẩy $CMRR$ tăng vọt hàng chục lần ($\sim 30\text{–}40\text{ dB}$)!</p>
+<p><strong>Bước 3 — Dung sai điện trở bên ngoài phá hủy CMRR của mạch <a href="Bo_tru.html" class="wiki" data-id="Khai niem/Bo_tru">bộ trừ</a> ở Bài 5.</strong>
+Giả sử ta lấy một IC KĐTT hoàn hảo tuyệt đối ($CMRR_{\text{IC}} \to \infty$) để lắp mạch bộ trừ 4 điện trở có độ lợi vi sai danh định $A_{d} = K$ ($R_{1,\text{danh}} = R_{a}, R_{2,\text{danh}} = K R_{a}, R_{3,\text{danh}} = R_{b}, R_{4,\text{danh}} = K R_{b}$). Trên thực tế mỗi điện trở rời trên bo có sai số dung sai tương đối $|\delta_{i}| \le \delta$ (ví dụ $\delta = 1\% = 0{,}01$ hoặc $\delta = 5\% = 0{,}05$): $R_{i} = R_{i,\text{danh}}(1 + \delta_{i})$.</p>
+<p>Khi đưa điện áp đồng pha $v_{1} = v_{2} = v_{cm}$ vào phương trình tổng quát của bộ trừ, hệ số khuếch đại đồng pha do lệch cầu điện trở bằng:</p>
+<div class="math-khoi">$$
+A_{cm,\text{trở}} = \left(1 + \frac{R_{2}}{R_{1}}\right)\frac{R_{4}}{R_{3} + R_{4}} - \frac{R_{2}}{R_{1}} = \frac{R_{1}R_{4} - R_{2}R_{3}}{R_{1}(R_{3} + R_{4})} \tag{5}
+$$</div>
+<p>Thay $R_{i} = R_{i,\text{danh}}(1 + \delta_{i})$ vào (5) và khai triển bậc nhất cho $|\delta_{i}| \ll 1$: tử số bằng $K R_{a}R_{b}\bigl[(1+\delta_{1})(1+\delta_{4}) - (1+\delta_{2})(1+\delta_{3})\bigr] \approx K R_{a}R_{b}(\delta_{1} + \delta_{4} - \delta_{2} - \delta_{3})$, còn mẫu số xấp xỉ $R_{a}(R_{b} + K R_{b}) = (1 + K)R_{a}R_{b}$. Trong tổ hợp dung sai xấu nhất ($\delta_{1} = \delta_{4} = +\delta$ và $\delta_{2} = \delta_{3} = -\delta$), độ lớn $|A_{cm,\text{trở}}|$ chạm cực đại $\frac{4\delta\,K}{1 + K}$, kéo CMRR hiệu dụng của toàn mạch tụt xuống ngưỡng trần:</p>
+<div class="math-khoi">$$
+CMRR_{\text{trở,xấu nhất}} = \frac{A_{d}}{|A_{cm,\text{trở}}|_{\max}} \approx \frac{K}{\dfrac{4\delta\,K}{1 + K}} = \frac{1 + A_{d}}{4\,\delta} \tag{6}
+$$</div>
+<p><em>(Đặc biệt với bộ trừ đơn vị $A_{d} = K = 1$, phép biến đổi đại số chính xác cho $CMRR_{\text{trở,xấu nhất}} = \frac{1}{2\delta} = \frac{1+1}{4\delta}$ đúng tuyệt đối ở mọi bậc của $\delta$ không cần xấp xỉ!).</em></p>
+<h2>3. Đọc hiểu</h2>
+<ul>
+<li><strong>Bài học chấn động cho thiết kế mạch đo lường:</strong> Nhìn vào công thức (6): dù bạn bỏ tiền mua IC KĐTT chính xác cao có $CMRR_{\text{IC}} = 90\text{ dB}\text{–}120\text{ dB}$, nhưng nếu lắp mạch bộ trừ $A_{d} = 1$ bằng 4 chiếc điện trở vạch màu sai số $\pm 1\%$ ($\delta = 0{,}01$), thì CMRR thực sự của mạch bị sập xuống chỉ còn $\frac{1 + 1}{4 \times 0{,}01} = 50$ lần $\approx \mathbf{34\text{ dB}}$ (đánh mất $56\text{ dB}$ của con chip!). Muốn giữ được $CMRR &gt; 80\text{ dB}$, bắt buộc phải dùng mạng điện trở khắc laser trên cùng đế chip bên trong IC khuếch đại đo lường chuyên dụng (như <code>INA128</code>, <code>AD620</code> có độ khớp tỉ số trở $&lt; 0{,}002\%$).</li>
+<li><strong>Quy trình thực hành đo CMRR trên mảng <code>A3-2</code> mục 2.1.3 (<code>Câu 2-Bài 3</code> Đề cương):</strong>
+  Làm sao tách riêng được $A_{cm}$ cực bé ra khỏi $A_{dm}$ cực lớn trong phòng thí nghiệm? Slide Bài 3 trang 12 hướng dẫn hai thao tác rất khéo:<ol>
+<li><strong>Chập trực tiếp hai chốt đầu vào <code>IN1</code> và <code>IN2</code> lại với nhau</strong> rồi nối chung vào một máy phát sóng sin $1\text{ kHz}$: cách nối này cưỡng bức hiệu điện áp vi sai bằng không tuyệt đối ($v_{id} = v_{1} - v_{2} \equiv 0$), biến toàn bộ tín hiệu máy phát thành $100\%$ tín hiệu đồng pha $v_{ic} = v_{1} = v_{2}$!</li>
+<li><strong>Vặn tăng mạnh biên độ máy phát lên tới vài vôn</strong> (thay vì $\pm 10\text{ mV}$ như lúc đo $A_{dm}$!): bởi vì $A_{cm} &lt; 1$ rất nhỏ (đặc biệt khi chuyển sang nguồn dòng <code>T3</code> ở mục 2.2 thì $A_{cm}$ chỉ cỡ phần trăm hoặc phần nghìn), nếu vẫn để sóng vào $10\text{ mV}$ thì sóng ra $v_{C1}, v_{C2}$ chỉ còn vài microvôn chìm nghỉm dưới nhiễu nền của dao động ký! Phải nâng $v_{ic}$ lên $2\text{–}4\text{ V}_{pp}$ mới đọc nổi biên độ ra $v_{oc} = \frac{v_{C1} + v_{C2}}{2}$ trên thang nhạy nhất của máy hiện sóng.</li>
+</ol>
+</li>
+<li><strong>Khác biệt ngầm về ảnh hưởng của $CMRR_{\text{IC}}$ giữa mạch Đảo và mạch Không đảo:</strong><ul>
+<li>Ở <a href="Khuech_dai_dao.html" class="wiki" data-id="Khai niem/Khuech_dai_dao">khuếch đại đảo</a>, chân $+$ nối đất ($0\text{ V}$) và chân $-$ là <a href="Dat_ao.html" class="wiki" data-id="Khai niem/Dat_ao">đất ảo</a> ($\approx 0\text{ V}$), nên điện áp đồng pha trên hai chân IC luôn đứng yên tại $v_{cm} \approx 0\text{ V}$! Nhờ đó mạch đảo <strong>miễn nhiễm tự nhiên</strong> với sai số $CMRR_{\text{IC}}$ hữu hạn của bản thân chip KĐTT.</li>
+<li>Ở <a href="KD_khong_dao_va_lap_lai.html" class="wiki" data-id="Khai niem/KD_khong_dao_va_lap_lai">khuếch đại không đảo</a> (và đặc biệt là bộ lặp lại điện thế <code>A5-1</code>), cả hai chân cùng nhấp nhô theo tín hiệu vào $v_{cm} \approx v_{\text{in}}$, nên $CMRR_{\text{IC}}$ hữu hạn ($90\text{ dB} \approx 31\,623$) gây ra một sai số độ lợi nhỏ cỡ $\frac{1}{CMRR_{\text{IC}}} \approx 0{,}0032\%$ ($A_{v,\text{lặp}} \approx 1 \pm 3{,}2 \times 10^{-5}$).</li>
+</ul>
+</li>
+</ul>
+<h2>4. Phạm vi / giới hạn</h2>
+<ol>
+<li><strong>CMRR suy giảm mạnh khi tần số tăng!</strong> Con số hào nhoáng $CMRR = 90\text{ dB}$ trong bảng thông số của <code>uA741</code> / <code>LM741</code> là giá trị đo ở <strong>DC và tần số rất thấp</strong> (bao gồm tần số điện lưới $50\text{ Hz} / 60\text{ Hz}$). Khi tần số vượt qua vài trăm $\text{Hz}$ lên vùng $\text{kHz}$, điện dung ký sinh song song với nguồn dòng đuôi làm giảm tổng trở đuôi $Z_{EE}(f)$, khiến $CMRR(f)$ của <code>uA741</code> rơi dốc $-20\text{ dB/decade}$ (tại $10\text{ kHz}$ chỉ còn khoảng $50\text{–}60\text{ dB}$, và tại $100\text{ kHz}$ tụt xuống còn $30\text{–}40\text{ dB}$!).</li>
+<li><strong>Chỉ có hiệu lực trong dải điện áp vào đồng pha cho phép ($V_{ICR}$):</strong> Với <code>LM741</code> nuôi nguồn $\pm 12\text{ V}$, điện áp đồng pha $v_{cm}$ phải nằm trong khoảng khoảng $-9{,}5\text{ V}$ đến $+9{,}5\text{ V}$ (cách hai thanh nguồn ít nhất $2\text{–}3\text{ V}$). Nếu nhiễu chung đẩy $v_{cm}$ chạm $-11\text{ V}$, transistor nguồn dòng đuôi <code>T3</code> bị ép vào bão hòa mất hẳn trở kháng cao, làm $CMRR$ sụp đổ ngay lập tức (hoặc gây hiện tượng đảo pha đột ngột trên một số họ KĐTT JFET).</li>
+</ol>
+<h2>5. Ví dụ số</h2>
+<p><strong>Ví dụ 1 — Đánh giá hiệu quả lọc nhiễu điện lưới $50\text{ Hz}$ của <code>uA741</code> và so sánh hai cấu hình đuôi trên bo <code>A3-2</code>.</strong></p>
+<ul>
+<li><strong>Khử nhiễu $50\text{ Hz}$ trên <code>uA741</code> ($CMRR_{\text{dB}} = 90\text{ dB}$):</strong> Theo (3), hệ số nén tuyến tính là:
+  <div class="math-khoi">$$CMRR = 10^{90/20} = 10^{4{,}5} \approx 31\,623\text{ lần}.$$</div>
+  Nếu tín hiệu vi sai cảm biến là $v_{d} = 2{,}00\text{ mV}$ đi kèm nhiễu lưới $50\text{ Hz}$ đồng pha $v_{cm} = 1{,}00\text{ V}$ ($1\,000\text{ mV}$), nhiễu quy đổi về đầu vào theo (2) chỉ còn $\frac{1{,}00\text{ V}}{31\,623} \approx 31{,}6\text{ }\mu\text{V}$ — nhỏ hơn tín hiệu có ích tới $\frac{2\,000\text{ }\mu\text{V}}{31{,}62\text{ }\mu\text{V}} \approx 63{,}2$ lần (tỉ số tín hiệu/nhiễu ở đầu ra đạt $+36{,}0\text{ dB}$ dù ở đầu vào tín hiệu nhỏ hơn nhiễu $-54{,}0\text{ dB}$!).</li>
+<li><strong>Đối chiếu mảng <code>A3-2</code> (mục 2.1.3 vs 2.2):</strong> Xét cặp vi sai <code>T1, T2</code> có $R_{C} = 2{,}0\text{ k}\Omega$, dòng tĩnh mỗi nhánh $I_{C} = 1{,}20\text{ mA}$ ở $V_{T} = 25{,}85\text{ mV} \implies g_{m} = \frac{1{,}20}{25{,}85} \approx 46{,}42\text{ mA/V}$, độ lợi vi sai hai cực $|A_{dm}| = g_{m}R_{C} \approx 92{,}8$ lần:<ul>
+<li><em>Khi nối <code>J1</code> dùng điện trở đuôi $R_{4} = 4{,}7\text{ k}\Omega$:</em> độ lợi đồng pha là $|A_{cm}| = \frac{2\,000}{2 \times 4\,700 + 21{,}54} \approx 0{,}2123$, cho $CMRR_{J1} = \frac{|A_{d,\text{đơn}}|}{|A_{cm}|} = \frac{46{,}42}{0{,}2123} \approx 219$ lần ($\approx 46{,}8\text{ dB}$). Tử số phải là độ lợi vi sai <strong>đơn cực</strong> $\tfrac12 g_{m}R_{C}$, vì $A_{cm}$ ở đây cũng đo đơn cực tại <code>C1</code>; chia $|A_{dm}|$ hai cực cho $A_{cm}$ đơn cực sẽ ra 437 lần — sai gấp đôi (xem <a href="Khuech_dai_vi_sai.html" class="wiki" data-id="Khai niem/Khuech_dai_vi_sai">khuếch đại vi sai</a>, mục 2 bước 3).</li>
+<li><em>Khi ngắt <code>J1</code>, nối <code>J2</code> thay bằng nguồn dòng <code>T3</code></em> có điện trở động $r_{o3} = 200\text{ k}\Omega$: $|A_{cm}|$ giảm tụt xuống $\frac{2\,000}{400\,022} \approx 0{,}00500 = 5{,}00 \times 10^{-3}$, đẩy $CMRR_{J2} = \frac{46{,}42}{0{,}00500} \approx 9\,285$ lần ($\approx 79{,}4\text{ dB}$ — cải thiện thêm $+32{,}6\text{ dB}$!).</li>
+</ul>
+</li>
+</ul>
+<p><strong>Ví dụ 2 — Sụt giảm CMRR do dung sai điện trở $\pm 5\%$ và $\pm 1\%$ trong mạch bộ trừ.</strong>
+Lắp mạch bộ trừ trên IC lý tưởng ($CMRR_{\text{IC}} = \infty$) với hai cấu hình điện trở thực tế:</p>
+<ul>
+<li><strong>Bộ trừ độ lợi đơn vị $A_{d} = 1{,}00$</strong> ($R_{1}=R_{2}=R_{3}=R_{4}=10\text{ k}\Omega$ danh định):<ul>
+<li>Nếu dùng trở màng than sai số $\delta = 5\% = 0{,}05$ (tổ hợp xấu nhất $R_{1}=R_{4}=10{,}5\text{ k}\Omega$, $R_{2}=R_{3}=9{,}5\text{ k}\Omega$): theo (6), $CMRR_{\text{trở}} = \frac{1 + 1}{4 \times 0{,}05} = 10{,}0$ lần $= \mathbf{20{,}0\text{ dB}}$!</li>
+<li>Nếu đổi sang trở màng kim loại sai số $\delta = 1\% = 0{,}01$: $CMRR_{\text{trở}} = \frac{2}{0{,}04} = 50{,}0$ lần $\approx \mathbf{34{,}0\text{ dB}}$.</li>
+</ul>
+</li>
+<li><strong>Bộ trừ có khuếch đại $A_{d} = 10{,}0$</strong> ($R_{1}=R_{3}=1{,}0\text{ k}\Omega$, $R_{2}=R_{4}=10\text{ k}\Omega$) dùng trở $\delta = 1\% = 0{,}01$: theo (6), nhờ hệ số $(1 + A_{d}) = 11$ trên tử số, $CMRR_{\text{trở}} \approx \frac{1 + 10}{4 \times 0{,}01} = 275$ lần $\approx \mathbf{48{,}8\text{ dB}}$ (tốt hơn $14{,}8\text{ dB}$ so với bộ trừ độ lợi $1$!).</li>
+</ul>
+<h2>6. Sai lầm thường gặp</h2>
+<ul>
+<li><strong>Tính $CMRR_{\text{dB}}$ bằng công thức công suất $10\log_{10}|A_{d}/A_{cm}|$ thay vì $20\log_{10}|A_{d}/A_{cm}|$:</strong> Đây là lỗi mất điểm đáng tiếc nhất! $A_{d}$ và $A_{cm}$ là hệ số khuếch đại <strong>điện áp</strong>, nên bắt buộc phải nhân <strong>$20$</strong> trước $\log_{10}$ ($|A_{d}/A_{cm}| = 1\,000$ tương ứng $60\text{ dB}$, không phải $30\text{ dB}$!).</li>
+<li><strong>Quên tháo jumper nối đất xoay chiều <code>J3</code> khi đo $A_{cm}$ trên mảng <code>A3-2</code> (mục 2.1.3):</strong> Ở bước trước đó (mục 2.1.2 đo $A_{dm}$), sinh viên vừa đóng <code>J3</code> để nối đất lối vào <code>IN2</code>. Sang mục 2.1.3, nếu chập dây từ <code>IN1</code> sang <code>IN2</code> mà <strong>quên rút <code>J3</code></strong>, bạn đã chập thẳng đầu ra máy phát sóng xuống đất <code>GND</code>! Màn hình dao động ký mất sạch cả sóng vào lẫn sóng ra.</li>
+<li><strong>Định nghĩa nhầm điện áp đồng pha là $v_{cm} = v_{1} + v_{2}$ (thiếu chia $2$):</strong> Nếu thiếu chia $2$, khi đặt cùng $1{,}0\text{ V}$ vào cả hai dây ($v_{1} = v_{2} = 1{,}0\text{ V}$), bạn sẽ tính ra $v_{cm} = 2{,}0\text{ V}$ làm $A_{cm}$ sai đi một nửa và $CMRR_{\text{dB}}$ bị thổi phồng giả tạo thêm $+6\text{ dB}$!</li>
+<li><strong>Nhầm tưởng nối đất vỏ kim loại hay dùng IC <code>OP07</code> là đủ chống nhiễu cho mạch bộ trừ dùng 4 trở rời $5\%$:</strong> Như Ví dụ 2 đã chứng minh, nút cổ chai nằm ở <strong>sự lệch tỉ số 4 điện trở bên ngoài</strong> ($20\text{ dB}$) chứ không phải ở bản thân con IC ($90\text{–}120\text{ dB}$).</li>
+</ul><section class="nguoc"><h2>Liên quan (8)</h2><ul><li><a href="../bai/3/A3-2a_ly_thuyet.html" class="wiki" data-id="bai/3/A3-2a_ly_thuyet">A3-2a · Khuếch đại vi sai dùng BJT</a></li><li><a href="../bai/5/A5-3_ly_thuyet.html" class="wiki" data-id="bai/5/A5-3_ly_thuyet">A5-3 · Bộ lấy tổng đại số và bộ khuếch đại hiệu</a></li><li><a href="Bo_tru.html" class="wiki" data-id="Khai niem/Bo_tru">Bộ trừ điện áp (Mạch khuếch đại hiệu)</a></li><li><a href="../bai/3/2_van_dap.html" class="wiki" data-id="bai/3/2_van_dap">Câu 2-Bài 3 · Vấn đáp · Khuếch đại vi sai dùng BJT</a></li><li><a href="Decibel.html" class="wiki" data-id="Khai niem/Decibel">Decibel</a></li><li><a href="KD_khong_dao_va_lap_lai.html" class="wiki" data-id="Khai niem/KD_khong_dao_va_lap_lai">Khuếch đại không đảo và bộ lặp lại điện thế</a></li><li><a href="Khuech_dai_vi_sai.html" class="wiki" data-id="Khai niem/Khuech_dai_vi_sai">Khuếch đại vi sai dùng BJT</a></li><li><a href="Nguon_dong_guong_dong.html" class="wiki" data-id="Khai niem/Nguon_dong_guong_dong">Nguồn dòng và gương dòng BJT</a></li></ul></section></article></main></div>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../";</script>
+<script src="../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

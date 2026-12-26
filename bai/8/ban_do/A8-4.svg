@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 932" font-family="Arial, sans-serif">
+  <!-- Bo A8-4 · OPAMP BASED ONE-SHOT (vẽ lại theo ảnh Bai 8/Ly thuyet/hinh/A8-4_bo.png). -->
+  <defs>
+    <filter id="A8-4-bong" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="2" dy="3" stdDeviation="2.2" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+    <radialGradient id="A8-4-kim" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#f4f6f7"/><stop offset=".55" stop-color="#b9c0c5"/><stop offset="1" stop-color="#6d767c"/>
+    </radialGradient>
+    <linearGradient id="A8-4-than-rv" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f3e2bd"/><stop offset=".5" stop-color="#dcc18e"/><stop offset="1" stop-color="#b99c66"/>
+    </linearGradient>
+    <linearGradient id="A8-4-than-rh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e2bd"/><stop offset=".5" stop-color="#dcc18e"/><stop offset="1" stop-color="#b99c66"/>
+    </linearGradient>
+    <linearGradient id="A8-4-pot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#538fe0"/><stop offset=".55" stop-color="#2862b4"/><stop offset="1" stop-color="#173b75"/>
+    </linearGradient>
+    <linearGradient id="A8-4-ic" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3c4043"/><stop offset="1" stop-color="#141618"/>
+    </linearGradient>
+    <linearGradient id="A8-4-gom" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe082"/><stop offset=".55" stop-color="#f5a623"/><stop offset="1" stop-color="#b56700"/>
+    </linearGradient>
+    <linearGradient id="A8-4-film" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9d47"/><stop offset=".5" stop-color="#e35614"/><stop offset="1" stop-color="#9e3206"/>
+    </linearGradient>
+    <linearGradient id="A8-4-nap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b3b3b"/><stop offset=".5" stop-color="#111"/><stop offset="1" stop-color="#000"/>
+    </linearGradient>
+  </defs>
+
+  <!-- mặt bo -->
+  <rect x="8" y="8" width="984" height="916" rx="14" fill="#f7f5ec" stroke="#1d1d1d" stroke-width="5"/>
+  <line x1="8" y1="60" x2="992" y2="60" stroke="#1d1d1d" stroke-width="4"/>
+  <text x="28" y="45" font-size="28" font-weight="700" fill="#111">OPAMP BASED ONE-SHOT</text>
+  <text x="972" y="45" font-size="28" font-weight="700" fill="#111" text-anchor="end">A8-4</text>
+
+  <!-- nét mạch in -->
+  <g fill="none" stroke="#111" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- +12V trên và nhánh R2, IC1(7) -->
+    <path d="M350 111 H935"/>
+    <path d="M728 111 V530"/>
+    <!-- cột R2 - E - R3 - GND -->
+    <path d="M350 111 V134 M350 234 V680 M350 780 V857"/>
+    <!-- IN -> C1 -> chốt B -> R1 -> GND và đường vào chân 2 (-) IC1 (nhảy qua cột E) -->
+    <path d="M97 507 H148 M204 507 H255"/>
+    <path d="M255 507 V680 M255 780 V857"/>
+    <path d="M255 507 H338 A12 12 0 0 1 362 507 H595"/>
+    <!-- thanh GND và ký hiệu đất -->
+    <path d="M105 857 H350"/>
+    <path d="M350 857 V882 M324 882 H376 M333 892 H367 M342 902 H358" stroke-width="4"/>
+    <!-- E -> R4 -> P1 -> nút N3 -> chân 3 (+) IC1 -->
+    <path d="M350 428 H378 M468 428 H492 M554 428 H602"/>
+    <path d="M482 428 V456 H523 V428" stroke-width="3.5"/>
+    <path d="M580 428 V680 H595"/>
+    <!-- nhánh tụ C3 và J1 - C2 (nhảy qua dây +12V -> pin 7) -->
+    <path d="M602 428 H620 M674 428 H835 V581"/>
+    <path d="M580 428 V364 M580 304 V235 H620 M674 235 H716 A12 12 0 0 1 740 235 H835 V428"/>
+    <!-- IC1 chân 6 -> OUT và chân 4 -> -12V -->
+    <path d="M806 581 H935"/>
+    <path d="M728 632 V861 H938"/>
+  </g>
+  <g fill="#111">
+    <circle cx="728" cy="111" r="6.5"/><circle cx="350" cy="428" r="6.5"/><circle cx="482" cy="428" r="5.5"/>
+    <circle cx="580" cy="428" r="6.5"/><circle cx="835" cy="428" r="6.5"/><circle cx="835" cy="581" r="6.5"/>
+    <circle cx="255" cy="857" r="6.5"/><circle cx="350" cy="857" r="6.5"/>
+  </g>
+
+  <!-- R2 270K (đứng): đỏ - tím - vàng, vàng -->
+  <g filter="url(#A8-4-bong)">
+    <circle cx="350" cy="136" r="7.5" fill="#111"/><circle cx="350" cy="232" r="7.5" fill="#111"/>
+    <line x1="350" y1="136" x2="350" y2="232" stroke="#9ea4a8" stroke-width="3.2"/>
+    <rect x="338" y="148" width="24" height="70" rx="10" fill="url(#A8-4-than-rv)" stroke="#8a7146" stroke-width="1"/>
+    <rect x="338" y="157" width="24" height="6" fill="#c62828"/><rect x="338" y="169" width="24" height="6" fill="#7b1fa2"/>
+    <rect x="338" y="181" width="24" height="6" fill="#e3c21b"/><rect x="338" y="200" width="24" height="5" fill="#c9a227"/>
+  </g>
+  <text x="374" y="177" font-size="20" font-weight="700" fill="#111">R2</text>
+  <text x="374" y="203" font-size="19" font-weight="700" fill="#111">270K</text>
+
+  <!-- R1 10K (đứng): nâu - đen - cam, vàng -->
+  <g filter="url(#A8-4-bong)">
+    <circle cx="255" cy="682" r="7.5" fill="#111"/><circle cx="255" cy="778" r="7.5" fill="#111"/>
+    <line x1="255" y1="682" x2="255" y2="778" stroke="#9ea4a8" stroke-width="3.2"/>
+    <rect x="243" y="694" width="24" height="70" rx="10" fill="url(#A8-4-than-rv)" stroke="#8a7146" stroke-width="1"/>
+    <rect x="243" y="703" width="24" height="6" fill="#6d3b1f"/><rect x="243" y="715" width="24" height="6" fill="#111"/>
+    <rect x="243" y="727" width="24" height="6" fill="#ef6c00"/><rect x="243" y="746" width="24" height="5" fill="#c9a227"/>
+  </g>
+  <text x="233" y="723" font-size="20" font-weight="700" text-anchor="end" fill="#111">R1</text>
+  <text x="233" y="749" font-size="19" font-weight="700" text-anchor="end" fill="#111">10K</text>
+
+  <!-- R3 18K (đứng): nâu - xám - cam, vàng -->
+  <g filter="url(#A8-4-bong)">
+    <circle cx="350" cy="682" r="7.5" fill="#111"/><circle cx="350" cy="778" r="7.5" fill="#111"/>
+    <line x1="350" y1="682" x2="350" y2="778" stroke="#9ea4a8" stroke-width="3.2"/>
+    <rect x="338" y="694" width="24" height="70" rx="10" fill="url(#A8-4-than-rv)" stroke="#8a7146" stroke-width="1"/>
+    <rect x="338" y="703" width="24" height="6" fill="#6d3b1f"/><rect x="338" y="715" width="24" height="6" fill="#757575"/>
+    <rect x="338" y="727" width="24" height="6" fill="#ef6c00"/><rect x="338" y="746" width="24" height="5" fill="#c9a227"/>
+  </g>
+  <text x="374" y="723" font-size="20" font-weight="700" fill="#111">R3</text>
+  <text x="374" y="749" font-size="19" font-weight="700" fill="#111">18K</text>
+
+  <!-- C1 3N3 (ngang sau IN) -->
+  <g filter="url(#A8-4-bong)">
+    <circle cx="148" cy="507" r="6" fill="#111"/><circle cx="204" cy="507" r="6" fill="#111"/>
+    <line x1="148" y1="507" x2="204" y2="507" stroke="#9ea4a8" stroke-width="3"/>
+    <rect x="160" y="494" width="32" height="26" rx="8" fill="url(#A8-4-gom)" stroke="#9e5800" stroke-width="1.2"/>
+  </g>
+  <text x="176" y="483" font-size="20" font-weight="700" text-anchor="middle" fill="#111">C1</text>
+  <text x="176" y="544" font-size="19" font-weight="700" text-anchor="middle" fill="#111">3N3</text>
+
+  <!-- R4 4K7 (ngang): vàng - tím - đỏ, vàng -->
+  <g filter="url(#A8-4-bong)">
+    <circle cx="380" cy="428" r="7.5" fill="#111"/><circle cx="466" cy="428" r="7.5" fill="#111"/>
+    <line x1="380" y1="428" x2="466" y2="428" stroke="#9ea4a8" stroke-width="3.2"/>
+    <rect x="392" y="416" width="62" height="24" rx="10" fill="url(#A8-4-than-rh)" stroke="#8a7146" stroke-width="1"/>
+    <rect x="401" y="416" width="5.5" height="24" fill="#e3c21b"/><rect x="412" y="416" width="5.5" height="24" fill="#7b1fa2"/>
+    <rect x="423" y="416" width="5.5" height="24" fill="#c62828"/><rect x="439" y="416" width="4.5" height="24" fill="#c9a227"/>
+  </g>
+  <text x="423" y="405" font-size="20" font-weight="700" text-anchor="middle" fill="#111">R4</text>
+  <text x="423" y="468" font-size="19" font-weight="700" text-anchor="middle" fill="#111">4K7</text>
+
+  <!-- P1 100K (ngang) -->
+  <g filter="url(#A8-4-bong)">
+    <circle cx="492" cy="428" r="6" fill="#111"/><circle cx="554" cy="428" r="6" fill="#111"/>
+    <rect x="496" y="416" width="54" height="24" rx="3" fill="url(#A8-4-pot)" stroke="#133368" stroke-width="1.5"/>
+    <circle cx="523" cy="428" r="5" fill="#d9dfe4" stroke="#222" stroke-width="1"/>
+  </g>
+  <polygon points="523,441 516,451 530,451" fill="#111"/>
+  <text x="523" y="381" font-size="20" font-weight="700" text-anchor="middle" fill="#111">P1</text>
+  <text x="523" y="406" font-size="19" font-weight="700" text-anchor="middle" fill="#111">100K</text>
+
+  <!-- Jumper J1 (đứng) -->
+  <g data-jumper="J1">
+    <rect x="565" y="306" width="30" height="54" rx="3" fill="#f7f5ec" stroke="#111" stroke-width="2"/>
+    <rect x="575" y="316" width="10" height="10" fill="url(#A8-4-kim)" stroke="#555"/>
+    <rect x="575" y="340" width="10" height="10" fill="url(#A8-4-kim)" stroke="#555"/>
+    <g class="nap" filter="url(#A8-4-bong)">
+      <rect x="567" y="309" width="26" height="48" rx="4" fill="url(#A8-4-nap)"/>
+      <rect x="571" y="314" width="18" height="3" rx="1" fill="#555"/>
+    </g>
+  </g>
+  <text x="556" y="340" font-size="20" font-weight="700" text-anchor="end" fill="#111">J1</text>
+
+  <!-- C2 10n (ngang phía trên) -->
+  <g filter="url(#A8-4-bong)">
+    <circle cx="620" cy="235" r="6" fill="#111"/><circle cx="674" cy="235" r="6" fill="#111"/>
+    <line x1="620" y1="235" x2="674" y2="235" stroke="#9ea4a8" stroke-width="3"/>
+    <rect x="631" y="222" width="32" height="26" rx="8" fill="url(#A8-4-gom)" stroke="#9e5800" stroke-width="1.2"/>
+  </g>
+  <text x="647" y="211" font-size="20" font-weight="700" text-anchor="middle" fill="#111">C2</text>
+  <text x="647" y="271" font-size="19" font-weight="700" text-anchor="middle" fill="#111">10n</text>
+
+  <!-- C3 3n3 (ngang phía dưới) -->
+  <g filter="url(#A8-4-bong)">
+    <circle cx="620" cy="428" r="6" fill="#111"/><circle cx="674" cy="428" r="6" fill="#111"/>
+    <line x1="620" y1="428" x2="674" y2="428" stroke="#9ea4a8" stroke-width="3"/>
+    <rect x="629" y="415" width="36" height="26" rx="6" fill="url(#A8-4-film)" stroke="#7a2500" stroke-width="1.2"/>
+  </g>
+  <text x="647" y="404" font-size="20" font-weight="700" text-anchor="middle" fill="#111">C3</text>
+  <text x="647" y="464" font-size="19" font-weight="700" text-anchor="middle" fill="#111">3n3</text>
+
+  <!-- IC1 LM741: tam giác KĐTT + vỏ DIP-8 -->
+  <g filter="url(#A8-4-bong)">
+    <polygon points="595,456 595,708 806,581" fill="#faf8f0" stroke="#1d1d1d" stroke-width="3.5" stroke-linejoin="miter"/>
+  </g>
+  <text x="606" y="519" font-size="25" font-weight="700" fill="#111">−</text>
+  <text x="605" y="690" font-size="24" font-weight="700" fill="#111">+</text>
+  <g font-size="18" font-weight="700" fill="#222">
+    <text x="573" y="496">2</text><text x="573" y="667">3</text>
+    <text x="740" y="525">7</text><text x="740" y="655">4</text>
+    <text x="812" y="608">6</text>
+  </g>
+  <g filter="url(#A8-4-bong)">
+    <g fill="url(#A8-4-kim)" stroke="#444" stroke-width="1">
+      <rect x="661" y="542" width="10" height="11" rx="1"/><rect x="679" y="542" width="10" height="11" rx="1"/>
+      <rect x="697" y="542" width="10" height="11" rx="1"/><rect x="715" y="542" width="10" height="11" rx="1"/>
+      <rect x="661" y="611" width="10" height="11" rx="1"/><rect x="679" y="611" width="10" height="11" rx="1"/>
+      <rect x="697" y="611" width="10" height="11" rx="1"/><rect x="715" y="611" width="10" height="11" rx="1"/>
+    </g>
+    <rect x="650" y="552" width="86" height="60" rx="5" fill="url(#A8-4-ic)" stroke="#000" stroke-width="1.4"/>
+    <path d="M650 570 A11 11 0 0 1 650 594 Z" fill="#faf8f0"/>
+    <circle cx="666" cy="598" r="4.5" fill="#c9d0d6"/>
+  </g>
+  <text x="693" y="535" font-size="18" font-weight="700" text-anchor="middle" fill="#111">IC1</text>
+  <text x="693" y="639" font-size="17" font-weight="700" text-anchor="middle" fill="#111">LM741</text>
+
+  <!-- vòng chia độ núm xoay P1 quanh (174, 228) khớp x=17.4%, y=24.5% -->
+  <g stroke="#222" stroke-linecap="round">
+    <path d="M122.4 279.6 L104.0 298.0 M101.0 228.0 L75.0 228.0 M122.4 176.4 L104.0 158.0 M174.0 155.0 L174.0 129.0 M225.6 176.4 L244.0 158.0 M247.0 228.0 L273.0 228.0 M225.6 279.6 L244.0 298.0" stroke-width="2.5"/>
+    <path d="M108.6 265.8 L94.4 274.0 M100.5 247.7 L84.8 251.9 M100.5 208.3 L84.8 204.1 M108.6 190.2 L94.4 182.0 M136.2 162.6 L128.0 148.4 M154.3 154.5 L150.1 138.8 M193.7 154.5 L197.9 138.8 M211.8 162.6 L220.0 148.4 M239.4 190.2 L253.6 182.0 M247.5 208.3 L263.2 204.1 M247.5 247.7 L263.2 251.9 M239.4 265.8 L253.6 274.0" stroke-width="1.5"/>
+  </g>
+  <g filter="url(#A8-4-bong)">
+    <circle cx="174" cy="228" r="44" fill="#2c3136" stroke="#111" stroke-width="2.5"/>
+    <circle cx="174" cy="228" r="30" fill="url(#A8-4-kim)" stroke="#444" stroke-width="1.8"/>
+  </g>
+  <g fill="#111">
+    <rect x="120" y="370" width="15" height="19" rx="6.5"/><rect x="166" y="370" width="15" height="19" rx="6.5"/><rect x="213" y="370" width="15" height="19" rx="6.5"/>
+  </g>
+  <text x="76" y="348" font-size="18" font-weight="700" text-anchor="end" fill="#111">MIN</text>
+  <text x="272" y="348" font-size="18" font-weight="700" text-anchor="start" fill="#111">MAX</text>
+
+  <!-- 2 điểm đo E và chân 3 IC1 -->
+  <g data-diem="E" filter="url(#A8-4-bong)">
+    <circle cx="350" cy="428" r="10" fill="url(#A8-4-kim)" stroke="#111" stroke-width="2"/>
+    <circle cx="350" cy="428" r="3.5" fill="#b45309"/>
+  </g>
+  <text x="330" y="422" font-size="20" font-weight="700" text-anchor="end" fill="#111">E</text>
+
+  <g data-diem="PIN3" filter="url(#A8-4-bong)">
+    <circle cx="580" cy="680" r="10" fill="url(#A8-4-kim)" stroke="#111" stroke-width="2"/>
+    <circle cx="580" cy="680" r="3.5" fill="#b45309"/>
+  </g>
+
+  <!-- nhãn chốt cắm (chốt phụ B sau C1 không in nhãn như bo thật) -->
+  <g font-size="25" font-weight="700" fill="#111" text-anchor="middle">
+    <text x="928" y="168">+12V</text>
+    <text x="76" y="468">IN</text>
+    <text x="76" y="562">A</text>
+    <text x="935" y="538">OUT</text>
+    <text x="105" y="820">GND</text>
+    <text x="932" y="822">−12V</text>
+  </g>
+
+  <!-- 6 chốt cắm -->
+  <g data-chot="VCC" filter="url(#A8-4-bong)"><circle cx="935" cy="111" r="18" fill="url(#A8-4-kim)" stroke="#2b2b2b" stroke-width="2"/><circle cx="935" cy="111" r="7" fill="#151515"/></g>
+  <g data-chot="IN" filter="url(#A8-4-bong)"><circle cx="97" cy="507" r="18" fill="url(#A8-4-kim)" stroke="#2b2b2b" stroke-width="2"/><circle cx="97" cy="507" r="7" fill="#151515"/></g>
+  <g data-chot="B" filter="url(#A8-4-bong)"><circle cx="255" cy="507" r="18" fill="url(#A8-4-kim)" stroke="#2b2b2b" stroke-width="2"/><circle cx="255" cy="507" r="7" fill="#151515"/></g>
+  <g data-chot="OUT" filter="url(#A8-4-bong)"><circle cx="935" cy="581" r="18" fill="url(#A8-4-kim)" stroke="#2b2b2b" stroke-width="2"/><circle cx="935" cy="581" r="7" fill="#151515"/></g>
+  <g data-chot="GND" filter="url(#A8-4-bong)"><circle cx="105" cy="857" r="18" fill="url(#A8-4-kim)" stroke="#2b2b2b" stroke-width="2"/><circle cx="105" cy="857" r="7" fill="#151515"/></g>
+  <g data-chot="VEE" filter="url(#A8-4-bong)"><circle cx="938" cy="861" r="18" fill="url(#A8-4-kim)" stroke="#2b2b2b" stroke-width="2"/><circle cx="938" cy="861" r="7" fill="#151515"/></g>
+</svg>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<script>if (window.top !== window) document.documentElement.className = "nhung";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bộ trừ điện áp (Mạch khuếch đại hiệu) — Thư viện Điện tử tương tự</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<header><button id="nut-ben" aria-label="Mở danh mục">☰</button><a class="logo" href="../thu_vien.html">Điện tử tương tự</a>
+<input id="tim" type="search" placeholder="Tìm khái niệm…" autocomplete="off"><div id="ket-qua"></div></header>
+<div class="khung"><aside id="ben"><nav><a class="muc-lon" href="../thu_vien.html">Thư viện</a><details open><summary>Khái niệm <span class='dem'>75</span></summary><ul><li><a href="../Khai%20niem/Anh_huong_nhiet_do_diode.html">Ảnh hưởng của nhiệt độ lên diode</a></li><li><a href="../Khai%20niem/BJT_lam_khoa.html">BJT làm khóa chuyển mạch điện tử</a></li><li><a href="../Khai%20niem/Bo_chia_ap.html">Bộ chia áp</a></li><li><a href="../Khai%20niem/Bo_cong.html">Bộ cộng điện áp (Mạch lấy tổng đại số)</a></li><li><a href="../Khai%20niem/Ghep_quang.html">Bộ ghép quang</a></li><li><a href="../Khai%20niem/Bo_logarit_ham_mu.html">Bộ lôgarit và hàm mũ</a></li><li><a href="../Khai%20niem/Bo_so_sanh.html">Bộ so sánh</a></li><li><a href="../Khai%20niem/Bo_tich_phan.html">Bộ tích phân</a></li><li><a href="../Khai%20niem/Bo_tru.html" class=hien>Bộ trừ điện áp (Mạch khuếch đại hiệu)</a></li><li><a href="../Khai%20niem/Bo_vi_phan.html">Bộ vi phân</a></li><li><a href="../Khai%20niem/Chinh_luu.html">Chỉnh lưu</a></li><li><a href="../Khai%20niem/Cong_huong_LC.html">Cộng hưởng LC</a></li><li><a href="../Khai%20niem/Dac_tuyen_BJT.html">Đặc tuyến BJT</a></li><li><a href="../Khai%20niem/Dap_ung_tan_so.html">Đáp ứng tần số của bộ khuếch đại</a></li><li><a href="../Khai%20niem/Dat_ao.html">Đất ảo</a></li><li><a href="../Khai%20niem/Decibel.html">Decibel</a></li><li><a href="../Khai%20niem/Diem_lam_viec_duong_tai.html">Điểm làm việc và đường tải</a></li><li><a href="../Khai%20niem/Dien_tro_dong.html">Điện trở động của diode</a></li><li><a href="../Khai%20niem/Dieu_bien_AM.html">Điều biên AM</a></li><li><a href="../Khai%20niem/Dieu_khien_pha.html">Điều khiển pha</a></li><li><a href="../Khai%20niem/Dieu_kien_dao_dong.html">Điều kiện dao động</a></li><li><a href="../Khai%20niem/Dieu_tan_FM.html">Điều tần FM</a></li><li><a href="../Khai%20niem/Dinh_luat_Kirchhoff.html">Định luật Kirchhoff</a></li><li><a href="../Khai%20niem/Dinh_luat_Ohm.html">Định luật Ohm</a></li><li><a href="../Khai%20niem/LED.html">Diode phát quang (LED)</a></li><li><a href="../Khai%20niem/FET_lam_khoa.html">FET làm khóa tương tự</a></li><li><a href="../Khai%20niem/Ghep_tang.html">Ghép tầng trong bộ khuếch đại nhiều tầng</a></li><li><a href="../Khai%20niem/CMRR.html">Hệ số nén tín hiệu đồng pha (CMRR)</a></li><li><a href="../Khai%20niem/Hoi_tiep_am.html">Hồi tiếp âm trong mạch khuếch đại</a></li><li><a href="../Khai%20niem/Khuech_dai_CB.html">Khuếch đại Base chung (CB)</a></li><li><a href="../Khai%20niem/Khuech_dai_CC.html">Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</a></li><li><a href="../Khai%20niem/Khuech_dai_dao.html">Khuếch đại đảo dùng KĐTT</a></li><li><a href="../Khai%20niem/Khuech_dai_FET.html">Khuếch đại dùng FET (CS, CD, CG)</a></li><li><a href="../Khai%20niem/Khuech_dai_CE.html">Khuếch đại Emitter chung (CE)</a></li><li><a href="../Khai%20niem/KD_khong_dao_va_lap_lai.html">Khuếch đại không đảo và bộ lặp lại điện thế</a></li><li><a href="../Khai%20niem/KDTT_ly_tuong.html">Khuếch đại thuật toán lý tưởng</a></li><li><a href="../Khai%20niem/Khuech_dai_vi_sai.html">Khuếch đại vi sai dùng BJT</a></li><li><a href="../Khai%20niem/Loc_RC_bac_mot.html">Lọc RC bậc một</a></li><li><a href="../Khai%20niem/Loc_tu_gon_song.html">Lọc tụ gợn sóng</a></li><li><a href="../Khai%20niem/Da_hai_doi.html">Mạch đa hài đợi</a></li><li><a href="../Khai%20niem/Da_hai_BJT.html">Mạch đa hài tự dao động dùng BJT</a></li><li><a href="../Khai%20niem/Da_hai_KDTT.html">Mạch đa hài tự dao động dùng KĐTT</a></li><li><a href="../Khai%20niem/Dao_dong_LC.html">Mạch dao động LC</a></li><li><a href="../Khai%20niem/Dao_dong_RC.html">Mạch dao động RC</a></li><li><a href="../Khai%20niem/Mach_dich_muc.html">Mạch dịch mức</a></li><li><a href="../Khai%20niem/Mach_dieu_bien.html">Mạch điều biên</a></li><li><a href="../Khai%20niem/Mach_han_che_bien_do.html">Mạch hạn chế biên độ</a></li><li><a href="../Khai%20niem/Xung_rang_cua.html">Mạch tạo xung răng cưa</a></li><li><a href="../Khai%20niem/Mach_tuong_duong_Thevenin.html">Mạch tương đương Thevenin</a></li><li><a href="../Khai%20niem/May_phat_ham.html">Máy phát hàm dùng KĐTT</a></li><li><a href="../Khai%20niem/Mo_hinh_gan_dung_diode.html">Mô hình gần đúng diode</a></li><li><a href="../Khai%20niem/Mo_hinh_tin_hieu_nho_BJT.html">Mô hình tín hiệu nhỏ BJT</a></li><li><a href="../Khai%20niem/Nguon_dong_guong_dong.html">Nguồn dòng và gương dòng BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_BJT.html">Nguyên lý BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_xep_chong.html">Nguyên lý xếp chồng</a></li><li><a href="../Khai%20niem/On_ap_Zener.html">Ổn áp dùng diode Zener</a></li><li><a href="../Khai%20niem/Phan_cuc_BJT.html">Phân cực BJT</a></li><li><a href="../Khai%20niem/Phuong_trinh_Shockley.html">Phương trình Shockley</a></li><li><a href="../Khai%20niem/Qua_do_RC.html">Quá độ RC</a></li><li><a href="../Khai%20niem/Sai_so_DC_KDTT.html">Sai số một chiều (DC) của KĐTT: Điện áp lệch và dòng phân cực</a></li><li><a href="../Khai%20niem/Tach_song_duong_bao.html">Tách sóng đường bao</a></li><li><a href="../Khai%20niem/Thach_anh.html">Thạch anh và mạch dao động thạch anh</a></li><li><a href="../Khai%20niem/Thoi_gian_phuc_hoi_nguoc.html">Thời gian phục hồi ngược</a></li><li><a href="../Khai%20niem/Thyristor.html">Thyristor (SCR)</a></li><li><a href="../Khai%20niem/Tich_he_so_dai_thong.html">Tích hệ số khuếch đại – dải thông (GBW)</a></li><li><a href="../Khai%20niem/Tiep_giap_pn.html">Tiếp giáp p-n</a></li><li><a href="../Khai%20niem/Toc_do_bien_thien.html">Tốc độ biến thiên cực đại (Slew Rate)</a></li><li><a href="../Khai%20niem/MOSFET.html">Transistor trường cực cổng cách ly (MOSFET)</a></li><li><a href="../Khai%20niem/JFET.html">Transistor trường tiếp giáp (JFET)</a></li><li><a href="../Khai%20niem/Tri_hieu_dung_va_trung_binh.html">Trị hiệu dụng và giá trị trung bình</a></li><li><a href="../Khai%20niem/Triac.html">Triac</a></li><li><a href="../Khai%20niem/Trigger_Schmitt.html">Trigger Schmitt</a></li><li><a href="../Khai%20niem/Tro_khang_xoay_chieu.html">Trở kháng xoay chiều</a></li><li><a href="../Khai%20niem/Tu_dien_va_cuon_cam.html">Tụ điện và cuộn cảm</a></li><li><a href="../Khai%20niem/IC_555.html">Vi mạch định thời IC 555</a></li></ul></details><details><summary>Linh kiện <span class='dem'>17</span></summary><ul><li><a href="../Linh%20kien/1N4001.html">1N4001 — Diode chỉnh lưu tiếp mặt Silic công dụng chung</a></li><li><a href="../Linh%20kien/1N4007.html">1N4007 — Diode chỉnh lưu tiếp mặt Silic điện áp ngược cao</a></li><li><a href="../Linh%20kien/1N4148.html">1N4148 — Diode chuyển mạch nhanh tín hiệu nhỏ Silic</a></li><li><a href="../Linh%20kien/2SA1015.html">2SA1015 — Transistor lưỡng cực BJT loại PNP tần số âm tần</a></li><li><a href="../Linh%20kien/2SC1815.html">2SC1815 — Transistor lưỡng cực BJT loại NPN tần số âm tần</a></li><li><a href="../Linh%20kien/2SC535.html">2SC535 — Transistor lưỡng cực BJT loại NPN cao tần VHF</a></li><li><a href="../Linh%20kien/2SC828.html">2SC828 — Transistor lưỡng cực BJT loại NPN tín hiệu nhỏ và chuyển mạch</a></li><li><a href="../Linh%20kien/2SD468.html">2SD468 — Transistor lưỡng cực BJT loại NPN khuếch đại công suất tần số thấp</a></li><li><a href="../Linh%20kien/2SK30A.html">2SK30A — Transistor trường tiếp giáp N-JFET tín hiệu nhỏ tạp âm thấp</a></li><li><a href="../Linh%20kien/4N35.html">4N35 — Vi mạch ghép quang LED hồng ngoại – Phototransistor NPN</a></li><li><a href="../Linh%20kien/BS170.html">BS170 — Transistor trường N-MOSFET kênh cảm ứng tín hiệu nhỏ</a></li><li><a href="../Linh%20kien/BT136.html">BT136 — Triac cổng nhạy 4 góc phần tư 4 A</a></li><li><a href="../Linh%20kien/BT151.html">BT151 — Thyristor (SCR) công suất trung bình 12 A</a></li><li><a href="../Linh%20kien/BZX55C8V2.html">BZX55C8V2 — Diode Zener ổn áp 8,2 V – 500 mW</a></li><li><a href="../Linh%20kien/LM311.html">LM311 — Vi mạch so sánh điện áp vi sai chuyên dụng</a></li><li><a href="../Linh%20kien/LM555.html">LM555 — Vi mạch định thời đa năng (Timer 555)</a></li><li><a href="../Linh%20kien/LM741.html">LM741 — Bộ khuếch đại thuật toán đa dụng</a></li></ul></details><a class="muc-lon" href="../index.html#/bai">Bài học</a><ul class="bai"><li><a href="../index.html#/bai/1">Bài 1</a></li><li><a href="../index.html#/bai/2">Bài 2</a></li><li><a href="../index.html#/bai/3">Bài 3</a></li><li><a href="../index.html#/bai/4">Bài 4</a></li><li><a href="../index.html#/bai/5">Bài 5</a></li><li><a href="../index.html#/bai/6">Bài 6</a></li><li><a href="../index.html#/bai/7">Bài 7</a></li><li><a href="../index.html#/bai/8">Bài 8</a></li><li><a href="../index.html#/bai/9">Bài 9</a></li><li><a href="../index.html#/bai/10">Bài 10</a></li></ul></nav></aside><main><article><h1>Bộ trừ điện áp (Mạch khuếch đại hiệu)</h1>
+<blockquote>
+<p><strong>Bộ trừ điện áp</strong> (hay <strong>mạch khuếch đại hiệu</strong> dùng một KĐTT) là sơ đồ đưa đồng thời hai tín hiệu vào cả hai nhánh đảo ($-$) và không đảo ($+$) của khuếch đại thuật toán để tạo ra điện áp đầu ra tỉ lệ với hiệu số $v_{2} - v_{1}$, đồng thời triệt bỏ thành phần điện áp chung xuất hiện giống nhau trên cả hai dây. Mạch được khảo sát trực tiếp trên bo <code>AE-105</code> ở Bài 5 (<code>A5-3</code> mục 5), nằm trong câu hỏi thi <code>Câu 4-Bài 5</code> Đề cương, và là viên gạch cơ sở để phát triển thành <strong>bộ khuếch đại đo lường</strong> (instrumentation amplifier).</p>
+</blockquote>
+<div class="math-khoi">$$
+\boxed{\;v_{\text{out}} = \left(1 + \frac{R_{2}}{R_{1}}\right)\frac{R_{4}}{R_{3} + R_{4}}\,v_{2} - \frac{R_{2}}{R_{1}}\,v_{1} \;\xrightarrow{\;\frac{R_{2}}{R_{1}}\,=\,\frac{R_{4}}{R_{3}}\;}\; v_{\text{out}} = \frac{R_{2}}{R_{1}}\,(v_{2} - v_{1})\;}
+$$</div>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu</th>
+<th>Ý nghĩa</th>
+<th>Đơn vị</th>
+<th>Giá trị gặp trong bài</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$v_{1}$ (hay $v_{\text{in}-}$)</td>
+<td>Điện áp tín hiệu đưa vào nhánh đảo (qua $R_{1}$)</td>
+<td>$\text{V}$</td>
+<td><code>A5-3</code> mục 5: $V_{\text{in}2}(P_{2}) = -1\text{ V}$ hoặc $-1{,}5\text{ V}$</td>
+</tr>
+<tr>
+<td>$v_{2}$ (hay $v_{\text{in}+}$)</td>
+<td>Điện áp tín hiệu đưa vào nhánh không đảo (qua $R_{3}$)</td>
+<td>$\text{V}$</td>
+<td><code>A5-3</code> mục 5: $V_{\text{in}3}(P_{3})$ quét từ $-1\text{ V}$ đến $-4\text{ V}$</td>
+</tr>
+<tr>
+<td>$R_{1}, R_{2}$</td>
+<td>Điện trở vào nhánh đảo và điện trở hồi tiếp âm (từ đầu ra về chân $-$)</td>
+<td>$\text{k}\Omega$</td>
+<td><code>A5-3</code>: <code>R4</code> $= 1\text{ k}\Omega$, <code>R9</code> $= 5{,}1\text{ k}\Omega$</td>
+</tr>
+<tr>
+<td>$R_{3}, R_{4}$</td>
+<td>Cặp điện trở chia áp ở nhánh không đảo ($R_{3}$ nối nguồn $v_{2}$, $R_{4}$ nối đất)</td>
+<td>$\text{k}\Omega$</td>
+<td>Cầu cân bằng khi $R_{4}/R_{3} = R_{2}/R_{1}$</td>
+</tr>
+<tr>
+<td>$A_{d}$</td>
+<td>Hệ số khuếch đại hiệu (vi sai) khi cầu cân bằng ($= R_{2}/R_{1}$)</td>
+<td>lần (V/V)</td>
+<td>$1{,}0$ – $10$ lần</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>1. Hình dung vật lý</h2>
+<p>Hãy hình dung bạn cần cân khối lượng của một giọt hóa chất nhẹ đặt trong chiếc cốc thủy tinh nặng bằng <strong>cân đĩa hai tay đòn</strong>:</p>
+<ul>
+<li>Nếu đặt cả chiếc cốc lẫn hóa chất lên một bàn cân đơn (như mạch khuếch đại một đầu vào), chiếc cốc nặng quá làm kim cân kịch khung ngay lập tức trước khi bạn kịp nhìn thấy vạch chia của giọt hóa chất! Trong đo lường điện tử, "sức nặng của chiếc cốc" chính là thế nền một chiều lớn hoặc nhiễu lưới điện $50\text{ Hz}$ bám giống hệt nhau trên cả hai dây dẫn cảm biến.</li>
+<li><strong>Bộ trừ dùng KĐTT</strong> đặt hai điện áp $v_{1}$ và $v_{2}$ lên hai phía đối nghịch của lõi KĐTT. Tuy nhiên có một sự bất đối xứng tự nhiên cần khéo léo hóa giải: nhánh đảo ($-$) khuếch đại theo hệ số $-\frac{R_{2}}{R_{1}}$, trong khi bản thân cấu trúc <a href="KD_khong_dao_va_lap_lai.html" class="wiki" data-id="Khai niem/KD_khong_dao_va_lap_lai">khuếch đại không đảo</a> ở chân $+$ lại luôn khuếch đại mạnh hơn một đơn vị là $+\left(1 + \frac{R_{2}}{R_{1}}\right)$!</li>
+<li>Làm sao để hai cánh tay đòn cân bằng khít nhau? Ta đặt trước chân $+$ một <a href="Bo_chia_ap.html" class="wiki" data-id="Khai niem/Bo_chia_ap">bộ chia áp</a> gồm $R_{3}$ và $R_{4}$ để <strong>hạ bớt</strong> tín hiệu $v_{2}$ xuống đúng tỉ lệ $\frac{R_{4}}{R_{3} + R_{4}}$ trước khi nhân lên $\left(1 + \frac{R_{2}}{R_{1}}\right)$ lần. Khi hai tỉ số điện trở khớp nhau như một cây cầu cân bằng ($\frac{R_{4}}{R_{3}} = \frac{R_{2}}{R_{1}}$), hệ số bên cộng và hệ số bên trừ bằng nhau tuyệt đối: phần "vỏ cốc chung" tự động triệt tiêu sạch sẽ, chỉ còn lại đúng hiệu số $(v_{2} - v_{1})$ được nhân lên $\frac{R_{2}}{R_{1}}$ lần!</li>
+</ul>
+<h2>2. Thiết lập</h2>
+<p>Xét sơ đồ khuếch đại hiệu tổng quát 4 điện trở với <a href="KDTT_ly_tuong.html" class="wiki" data-id="Khai niem/KDTT_ly_tuong">KĐTT lý tưởng</a> đang làm việc tuyến tính ($i_{+} = i_{-} = 0, v_{-} = v_{+}$): nguồn $v_{1}$ nối qua $R_{1}$ vào chân đảo ($-$), hồi tiếp từ đầu ra qua $R_{2}$ về chân đảo; nguồn $v_{2}$ nối qua $R_{3}$ vào chân không đảo ($+$), và từ chân $+$ có điện trở $R_{4}$ nối xuống đất. Vì toàn mạch là hệ tuyến tính với hai nguồn độc lập $v_{1}, v_{2}$, cách giải minh bạch và ít nhầm dấu nhất là áp dụng <a href="Nguyen_ly_xep_chong.html" class="wiki" data-id="Khai niem/Nguyen_ly_xep_chong">nguyên lý xếp chồng</a>.</p>
+<p><strong>Bước 1 — Cho nguồn $v_{1}$ tác động riêng, tắt $v_{2} = 0$ (nối đầu trái $R_{3}$ xuống đất).</strong>
+Khi đầu trái của $R_{3}$ nối đất, chân $+$ nối xuống đất qua $R_{3} \parallel R_{4}$. Vì dòng vào chân $+$ bằng $i_{+} = 0$, không có dòng chạy qua $R_{3} \parallel R_{4}$ nên điện thế chân $+$ bằng $v_{+}^{(1)} = 0\text{ V}$! Toàn bộ mạch rút gọn về đúng sơ đồ <a href="Khuech_dai_dao.html" class="wiki" data-id="Khai niem/Khuech_dai_dao">khuếch đại đảo</a> chuẩn có <a href="Dat_ao.html" class="wiki" data-id="Khai niem/Dat_ao">đất ảo</a> tại chân $-$:</p>
+<div class="math-khoi">$$
+v_{\text{out}}^{(1)} = -\frac{R_{2}}{R_{1}}\,v_{1} \tag{1}
+$$</div>
+<p><strong>Bước 2 — Cho nguồn $v_{2}$ tác động riêng, tắt $v_{1} = 0$ (nối đầu trái $R_{1}$ xuống đất).</strong>
+Khi đầu trái của $R_{1}$ nối đất:</p>
+<ul>
+<li>Nhìn ở cửa $+$: vì $i_{+} = 0$, hai điện trở $R_{3}$ và $R_{4}$ tạo thành một bộ chia áp không tải đặt lên chân $+$ mức thế:
+  <div class="math-khoi">$$v_{+}^{(2)} = v_{2}\,\frac{R_{4}}{R_{3} + R_{4}} \tag{2}$$</div></li>
+<li>Nhìn ở cửa $-$ và đầu ra: đây chính là mạch khuếch đại không đảo nhận $v_{+}^{(2)}$ làm điện áp vào, nên điện áp ra thành phần thứ hai bằng:</li>
+</ul>
+<div class="math-khoi">$$
+v_{\text{out}}^{(2)} = \left(1 + \frac{R_{2}}{R_{1}}\right)v_{+}^{(2)} = \left(1 + \frac{R_{2}}{R_{1}}\right)\frac{R_{4}}{R_{3} + R_{4}}\,v_{2} \tag{3}
+$$</div>
+<p><strong>Bước 3 — Xếp chồng hai thành phần và thiết lập điều kiện cân bằng cầu điện trở.</strong>
+Cộng đại số (1) và (3), ta được biểu thức tổng quát của mạch với 4 điện trở bất kỳ:</p>
+<div class="math-khoi">$$
+v_{\text{out}} = v_{\text{out}}^{(2)} + v_{\text{out}}^{(1)} = \left(\frac{R_{1} + R_{2}}{R_{1}}\right)\left(\frac{R_{4}}{R_{3} + R_{4}}\right)v_{2} - \frac{R_{2}}{R_{1}}\,v_{1} \tag{4}
+$$</div>
+<p>Để mạch thực sự là <strong>bộ trừ thuần túy</strong> (tức khi hai đầu vào bằng nhau $v_{1} = v_{2} = v_{cm}$ thì $v_{\text{out}} = 0$ với mọi $v_{cm}$), hệ số nhân của $v_{2}$ phải bằng đúng hệ số nhân của $v_{1}$:</p>
+<div class="math-khoi">$$
+\frac{R_{1} + R_{2}}{R_{1}} \cdot \frac{R_{4}}{R_{3} + R_{4}} = \frac{R_{2}}{R_{1}} \Longleftrightarrow \frac{R_{1} + R_{2}}{R_{2}} = \frac{R_{3} + R_{4}}{R_{4}} \Longleftrightarrow 1 + \frac{R_{1}}{R_{2}} = 1 + \frac{R_{3}}{R_{4}} \Longleftrightarrow \frac{R_{2}}{R_{1}} = \frac{R_{4}}{R_{3}} \tag{5}
+$$</div>
+<p>Thay điều kiện cân bằng cầu (5) vào (4), ta thu được công thức bộ khuếch đại hiệu kinh điển:</p>
+<div class="math-khoi">$$
+v_{\text{out}} = \frac{R_{2}}{R_{1}}\,(v_{2} - v_{1}) \tag{6}
+$$</div>
+<p><em>(Chú thích ký hiệu slide Bài 5: tại mục 4.2 trang 4 của slide, hình 4.2 chọn cặp trở trùng tên sẵn $R_{3} = R_{1}, R_{4} = R_{2}$ nên điều kiện (5) tự động thỏa mãn, và viết $v_{o} = \left(-\frac{R_{2}}{R_{1}}\right)(v_{1} - v_{2})$, hoàn toàn đồng nhất với $\frac{R_{2}}{R_{1}}(v_{2} - v_{1})$ khi nhân dấu trừ vào trong ngoặc!)</em></p>
+<h2>Đường đi của dòng điện</h2>
+<p>Khi mạch làm việc tuyến tính ở chế độ cầu cân bằng ($R_{3} = R_{1}, R_{4} = R_{2}$):</p>
+<ul>
+<li><strong>Nhánh dưới (không đảo):</strong> Dòng điện $i_{+} = \frac{v_{2}}{R_{1} + R_{2}}$ chảy thẳng một mạch từ nguồn $v_{2}$ qua $R_{3}$ rồi đi luôn qua $R_{4}$ xuống đất chung (<code>GND</code>), hoàn toàn không rẽ vào chân $+$ của KĐTT. Nhánh này đóng vai trò thiết lập mốc điện thế $v_{+} = v_{2}\frac{R_{2}}{R_{1}+R_{2}}$.</li>
+<li><strong>Nhánh trên (đảo):</strong> Ngắn mạch ảo ghim nút chân $-$ tại cùng điện thế $v_{-} = v_{+}$. Do đó dòng chạy qua $R_{1}$ bằng $i_{1} = \frac{v_{1} - v_{-}}{R_{1}}$. Lưu ý rằng vì $v_{-} \neq 0$ (chân $-$ <strong>không phải</strong> là đất ảo $0\text{ V}$ khi $v_{2} \neq 0$!), dòng $i_{1}$ phụ thuộc vào <strong>cả $v_{1}$ lẫn $v_{2}$</strong>! Bị chặn trước chân $-$ ($i_{-} = 0$), dòng $i_{1}$ đi tiếp toàn bộ qua nhánh hồi tiếp $R_{2}$ tới chân đầu ra 6 của KĐTT, từ đó khép mạch qua tầng công suất của IC về thanh nguồn $+12\text{ V}$ hoặc $-12\text{ V}$.</li>
+</ul>
+<h2>3. Đọc hiểu</h2>
+<ul>
+<li><strong>Giải thích tường tận công thức thực hành trên bo <code>A5-3</code> mục 5 (<code>Câu 4-Bài 5</code> Đề cương):</strong>
+  Khi mở trang 14 của slide Bài 5 (Bảng <code>A5-B9</code> và <code>A5-B10</code>), nhiều sinh viên giật mình thấy công thức tính không phải dạng đối xứng $(V_{\text{in}3} - V_{\text{in}2})\frac{R_{9}}{R_{4}}$, mà lại là:
+  <div class="math-khoi">$$V_{o} = V_{\text{in}3}\,\frac{R_{4} + R_{9}}{R_{4}} - V_{\text{in}2}\,\frac{R_{9}}{R_{4}} = 6{,}1\,V_{\text{in}3} - 5{,}1\,V_{\text{in}2} \tag{7}$$</div>
+  Vì sao hệ số của $V_{\text{in}3}$ là $6{,}1$ còn của $V_{\text{in}2}$ chỉ là $5{,}1$? Hãy nhìn trực tiếp vào mạch in <code>A5-3</code> (trang 12 slide): khi bạn <strong>nối jumper <code>J1</code></strong>, điện áp $V_{\text{in}3}$ từ con chạy biến trở <code>P3</code> đi <strong>thẳng trực tiếp vào chân 3 (<code>+</code>)</strong> mà không đi qua điện trở nối tiếp chia áp $1\text{ k}\Omega$ nào trước <code>R8</code> ($5{,}1\text{ k}\Omega$)! Nói theo ngôn ngữ của phương trình tổng quát (4), sơ đồ nối <code>J1</code> trên bo <code>A5-3</code> tương ứng với $R_{3} = 0$ (nối tắt) và $R_{4} = R_{8} = 5{,}1\text{ k}\Omega$, làm phân số chia áp $\frac{R_{4}}{R_{3}+R_{4}} = 1$! Thay $\frac{R_{4}}{R_{3}+R_{4}} = 1$, $R_{1} \to R_{4,\text{bo}} = 1\text{ k}\Omega$ và $R_{2} \to R_{9,\text{bo}} = 5{,}1\text{ k}\Omega$ vào (4), ta thu được <strong>chính xác từng chữ</strong> công thức (7) của slide!
+  <em>(Mẹo vàng khi thi vấn đáp <code>Câu 4a-Bài 5</code> "Thiết kế mạch hiệu": nếu giảng viên yêu cầu khảo sát đúng quy trình mục 5 thì nối <code>J1</code> và dùng (7); nếu giảng viên hỏi nâng cao "làm sao trên bo A5-3 thu được bộ trừ cân bằng triệt sạch tín hiệu đồng pha $5{,}1(V_{\text{in}3}-V_{\text{in}2})$?", bạn chỉ ngay: cần chèn một điện trở $1\text{ k}\Omega$ nối tiếp giữa nguồn <code>U3</code> và đầu trên của <code>R8</code> $= 5{,}1\text{ k}\Omega$ khi mở <code>J1</code> để tạo bộ chia áp $\frac{5{,}1}{1 + 5{,}1}$ cân bằng với nhánh <code>R4</code>–<code>R9</code>!)</em></li>
+<li><strong>Hai nhược điểm chí tử của bộ trừ 1 KĐTT và hướng mở rộng sang KĐTT đo lường (mục 4.3 slide Bài 5):</strong><ol>
+<li><em>Tổng trở vào thấp và không đối xứng giữa hai kênh:</em> Kênh $v_{2}$ có tổng trở vào bằng $R_{3} + R_{4}$, còn kênh $v_{1}$ có trở vào còn nhỏ hơn (khi $v_{2}=0$ chỉ bằng $R_{1}$, ví dụ $1\text{ k}\Omega$). Nếu nối vào điện cực sinh học hay cầu cảm biến trở cao, bộ trừ sẽ kéo sụt áp nguồn ngay lập tức!</li>
+<li><em>Khó thay đổi hệ số khuếch đại và cực nhạy với dung sai điện trở:</em> Muốn đổi độ lợi $A_{d} = R_{2}/R_{1}$ mà vẫn giữ cân bằng cầu (5), ta phải chỉnh đồng thời hai điện trở $R_{2}$ và $R_{4}$ khớp nhau tới từng phần nghìn (chỉ lệch $1\%$ đã làm hỏng nặng <a href="CMRR.html" class="wiki" data-id="Khai niem/CMRR">CMRR</a>).
+- <strong>Giải pháp — Bộ khuếch đại công cụ / đo lường 3 KĐTT (Hình 4.3 trang 4 slide Bài 5):</strong> Đặt thêm <strong>hai tầng đệm không đảo</strong> (<code>OP1</code>, <code>OP2</code>) đón trực tiếp $v_{1}, v_{2}$ ở phía trước (cho $R_{\text{in}} \to \infty$ đối xứng trên cả hai dây!), nối hai chân $-$ của chúng qua một điện trở chung duy nhất $R_{\text{gain}} = 2R_{1}$ và hai trở hồi tiếp $R_{2}$. Nhờ ngắn mạch ảo, hiệu áp $(v_{1} - v_{2})$ đặt trọn lên $2R_{1}$ tạo dòng $i = \frac{v_{1}-v_{2}}{2R_{1}}$ chảy xuyên qua cả hai trở $R_{2}$, khuếch đại hiệu áp lên $\left(1 + \frac{2R_{2}}{2R_{1}}\right) = \left(1 + \frac{R_{2}}{R_{1}}\right)$ lần trong khi tín hiệu đồng pha đi qua tầng đầu với độ lợi bằng đúng $1$ (không cần so khớp điện trở!), trước khi đưa sang bộ trừ tầng sau $-\frac{R_{4}}{R_{3}}$:
+<div class="math-khoi">$$v_{\text{out,đo lường}} = -\frac{R_{4}}{R_{3}}\left(1 + \frac{R_{2}}{R_{1}}\right)(v_{1} - v_{2}).$$</div></li>
+</ol>
+</li>
+</ul>
+<h2>4. Phạm vi / giới hạn</h2>
+<ol>
+<li><strong>Dải biên độ đầu ra bị khóa bởi nguồn $\pm 12\text{ V}$ (nguyên nhân sai khác lớn ở cuối Bảng <code>A5-B9</code>, <code>A5-B10</code>!):</strong> Trên bo <code>A5-3</code> mục 5, ở hai cột cuối khi vặn $V_{\text{in}3} = -3\text{ V}$ và $-4\text{ V}$ (với $V_{\text{in}2} = -1\text{ V}$), công thức (7) tính trên giấy ra $-13{,}2\text{ V}$ và $-19{,}3\text{ V}$. Trên thực tế <code>LM741</code> nuôi bằng $\pm 12\text{ V}$ bị bão hòa cứng quanh $V_{\text{sat}}^{-} \approx -10{,}8\text{ V}$ — đó chính là câu trả lời trực tiếp cho câu hỏi cuối trang 14 slide (<em>"Tìm những nguyên nhân gây nên sự sai khác đó"</em>)!</li>
+<li><strong>Dải điện áp đồng pha đầu vào:</strong> Dù hiệu $(v_{2} - v_{1})$ rất nhỏ (ví dụ $10\text{ mV}$), nếu điện áp chung trên cả hai dây quá cao (ví dụ $v_{1} = 20{,}00\text{ V}, v_{2} = 20{,}01\text{ V}$), bộ chia áp $\frac{R_{4}}{R_{3}+R_{4}}$ phải hạ được $v_{+}$ xuống nằm trong ngưỡng đồng pha cho phép của IC ($\approx \pm 10\text{ V}$ với nguồn $\pm 12\text{ V}$), nếu không tầng vi sai đầu vào của <code>LM741</code> sẽ bị khóa.</li>
+</ol>
+<h2>5. Ví dụ số</h2>
+<p><strong>Ví dụ 1 — Giải từng bước bộ trừ cầu cân bằng chuẩn 4 điện trở.</strong>
+Cho mạch khuếch đại hiệu cân bằng có $R_{1} = R_{3} = 1{,}0\text{ k}\Omega$ và $R_{2} = R_{4} = 5{,}1\text{ k}\Omega$ (tỉ số cầu $\frac{R_{2}}{R_{1}} = \frac{R_{4}}{R_{3}} = 5{,}10$). Đưa vào hai tín hiệu đều mang thế nền âm chung $-1{,}50\text{ V}$: $v_{1} = -1{,}50\text{ V}$ (cửa đảo) và $v_{2} = -1{,}30\text{ V}$ (cửa không đảo, hiệu số thực $v_{2} - v_{1} = +0{,}20\text{ V}$):</p>
+<ul>
+<li>Điện thế tại chân $+$ theo (2): $v_{+} = (-1{,}30) \times \frac{5{,}1}{1{,}0 + 5{,}1} = -1{,}30 \times \frac{5{,}1}{6{,}1} \approx -1{,}087\text{ V}$.</li>
+<li>Thành phần do $v_{2}$ theo (3): $v_{\text{out}}^{(2)} = \left(1 + \frac{5{,}1}{1{,}0}\right)v_{+} = 6{,}1 \times \left(-\frac{6{,}63}{6{,}1}\right) = -6{,}63\text{ V}$.</li>
+<li>Thành phần do $v_{1}$ theo (1): $v_{\text{out}}^{(1)} = -\frac{5{,}1}{1{,}0}\times (-1{,}50) = +7{,}65\text{ V}$.</li>
+<li>Tổng hợp: $v_{\text{out}} = +7{,}65 - 6{,}63 = +1{,}02\text{ V}$, khớp tuyệt đối với công thức rút gọn (6): $5{,}10 \times (-1{,}30 - (-1{,}50)) = +1{,}02\text{ V}$! Khi $v_{1} = v_{2} = -1{,}50\text{ V}$, đầu ra bằng $0{,}00\text{ V}$.</li>
+</ul>
+<p><strong>Ví dụ 2 — Tính bảng số liệu <code>A5-B9</code> trên bo <code>A5-3</code> (mục 5.1) và chỉ rõ điểm bão hòa.</strong>
+Trên <code>A5-3</code> khi đóng <code>J1</code> ($R_{4} = 1{,}0\text{ k}\Omega, R_{9} = 5{,}1\text{ k}\Omega$), giữ $V_{\text{in}2}(P_{2}) = -1{,}00\text{ V}$ và quét $V_{\text{in}3}(P_{3})$ theo Bảng <code>A5-B9</code> bằng công thức (7) $V_{o} = 6{,}1\,V_{\text{in}3} - 5{,}1\,V_{\text{in}2} = 6{,}1\,V_{\text{in}3} + 5{,}10\text{ V}$:</p>
+<ul>
+<li>$V_{\text{in}3} = -1{,}00\text{ V}$: $V_{o,\text{tính}} = -6{,}10 + 5{,}10 = -1{,}00\text{ V}$ (còn sót $-1{,}00\text{ V}$ đồng pha do <code>J1</code> nối tắt không qua chia áp).</li>
+<li>$V_{\text{in}3} = -1{,}50\text{ V}$: $V_{o,\text{tính}} = -9{,}15 + 5{,}10 = -4{,}05\text{ V}$ (tuyến tính, đo khớp tính toán).</li>
+<li>$V_{\text{in}3} = -2{,}00\text{ V}$: $V_{o,\text{tính}} = -12{,}20 + 5{,}10 = -7{,}10\text{ V}$ (tuyến tính).</li>
+<li>$V_{\text{in}3} = -2{,}50\text{ V}$: $V_{o,\text{tính}} = -15{,}25 + 5{,}10 = -10{,}15\text{ V}$ (sát ranh giới bão hòa âm).</li>
+<li>$V_{\text{in}3} = -3{,}00\text{ V}$ và $-4{,}00\text{ V}$: giá trị tính toán lần lượt là $-13{,}20\text{ V}$ và $-19{,}30\text{ V}$, nhưng giá trị thực đo $U_{o}$ trên bo đứng im ở mức bão hòa $V_{\text{sat}}^{-} \approx -10{,}8\text{ V}$ (sai khác giữa đo và tính tại $-4\text{ V}$ lên tới $|-19{,}30 - (-10{,}8)| = 8{,}50\text{ V}$ hoàn toàn do bão hòa nguồn $\pm 12\text{ V}$!).</li>
+</ul>
+<h2>6. Sai lầm thường gặp</h2>
+<ul>
+<li><strong>Ngộ nhận chân $-$ của bộ trừ là "đất ảo $0\text{ V}$":</strong> Rất nhiều sinh viên quen tay từ mạch đảo liền viết $v_{-} = 0\text{ V}$ khi giải bộ trừ! Sai hoàn toàn: vì chân $+$ đang có điện thế $v_{+} = v_{2}\frac{R_{4}}{R_{3}+R_{4}} \neq 0$, ngắn mạch ảo kéo chân $-$ lên bằng <strong>$v_{-} = v_{+} \neq 0\text{ V}$</strong>.</li>
+<li><strong>Viết nhầm hệ số khuếch đại cửa không đảo thành $+\frac{R_{2}}{R_{1}}v_{+}$ thay vì $+\left(1 + \frac{R_{2}}{R_{1}}\right)v_{+}$:</strong> Nếu viết nhầm thành $\frac{R_{2}}{R_{1}}v_{+}$, bạn sẽ nhân thêm phân số chia áp $\frac{R_{4}}{R_{3}+R_{4}}$ và kết luận sai rằng cầu không bao giờ cân bằng được!</li>
+<li><strong>Quên đóng jumper <code>J1</code> trên bo <code>A5-3</code> khi chuyển từ mục 4 (bộ cộng) sang mục 5 (bộ trừ):</strong> Nếu quên đóng <code>J1</code>, chân 3 (<code>+</code>) vẫn bị nối đất qua <code>R8</code> $= 5{,}1\text{ k}\Omega$ nên biến trở <code>P3</code> bị cách ly hoàn toàn khỏi mạch; bạn vặn <code>P3</code> từ $-1\text{ V}$ tới $-4\text{ V}$ mà đầu ra cứ đứng chết ở $+5{,}10\text{ V}$ (chỉ khuếch đại đảo một mình <code>P2</code>)!</li>
+<li><strong>Tưởng rằng chỉ cần <code>R2/R1 = R4/R3</code> trên danh nghĩa màu vạch điện trở là triệt sạch $100\%$ nhiễu chung:</strong> Thực tế điện trở rời trên bo thí nghiệm có dung sai $\pm 1\%\text{–}5\%$, cộng với nội trở biến trở <code>P2</code>, <code>P3</code> khác nhau làm cầu bị lệch nhẹ — nguyên nhân gây sai số vài phần trăm ở vùng tuyến tính của Bảng <code>A5-B9</code>, <code>A5-B10</code>.</li>
+</ul><section class="nguoc"><h2>Liên quan (6)</h2><ul><li><a href="../bai/5/A5-3_ly_thuyet.html" class="wiki" data-id="bai/5/A5-3_ly_thuyet">A5-3 · Bộ lấy tổng đại số và bộ khuếch đại hiệu</a></li><li><a href="../bai/5/4_van_dap.html" class="wiki" data-id="bai/5/4_van_dap">Câu 4-Bài 5 · Vấn đáp · Bộ lấy tổng đại số và bộ khuếch đại hiệu</a></li><li><a href="CMRR.html" class="wiki" data-id="Khai niem/CMRR">Hệ số nén tín hiệu đồng pha (CMRR)</a></li><li><a href="Khuech_dai_dao.html" class="wiki" data-id="Khai niem/Khuech_dai_dao">Khuếch đại đảo dùng KĐTT</a></li><li><a href="KDTT_ly_tuong.html" class="wiki" data-id="Khai niem/KDTT_ly_tuong">Khuếch đại thuật toán lý tưởng</a></li><li><a href="Nguyen_ly_xep_chong.html" class="wiki" data-id="Khai niem/Nguyen_ly_xep_chong">Nguyên lý xếp chồng</a></li></ul></section></article></main></div>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../";</script>
+<script src="../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

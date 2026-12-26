@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A7-2 · Mạch dao động LC ba điểm điện dung (Colpitts)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A7-2</div><h1>A7-2 · Mạch dao động LC ba điểm điện dung (Colpitts)</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b7/A7-2/ly_thuyet">A7-2 · Mạch dao động LC ba điểm điện dung (Colpitts)</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-7-3">Câu 3-Bài 7</h4>
+<blockquote>
+<p><strong>Câu 3-Bài 7:</strong><br>
+a) Phần thực hành: khảo sát mạch dao động cao tần LC trong sơ đồ A7-2 và đo tần số dao động của mạch.<br>
+b) Trình bày các điều kiện dao động của mạch tạo dao động. Cách thực hiện các điều kiện dao động trong sơ đồ trên.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp $+12\text{ V}$ và <code>GND</code> cho mảng <code>A7-2</code>, để hở <code>J1</code>. Kiểm tra áp tĩnh $V(R_{2})$ trên base <code>T1</code> và chỉnh <code>P1</code> đưa transistor vào vùng khuếch đại (hướng dẫn ghi $V(R_{2}) = 7{,}3\text{ V}$, dòng $6\text{–}7\text{ mA}$; trên bo thực chỉnh tới mức sin không méo).</li>
+<li>Đặt dao động ký chế độ <code>AC</code>, gạt que đo <code>1:10</code>, nối <code>CH1</code> vào <code>OUT</code>. Tinh chỉnh <code>P1</code> để thu sóng sin không méo, đo chu kỳ $T_{1}$, tính $F_{1} = 1/T_{1}$ và đối chiếu với dải lý thuyết $417{,}7\text{–}461{,}8\text{ kHz}$.</li>
+<li>Đóng jumper <code>J1</code>, chỉnh lại <code>P1</code> nếu cần, đo chu kỳ $T_{2}$, tính $F_{2} = 1/T_{2}$ và đối chiếu với dải $373{,}6\text{–}413{,}0\text{ kHz}$.</li>
+</ol>
+</li>
+<li><strong>b) Điều kiện dao động và cách thực hiện trên <code>A7-2</code>:</strong><ul>
+<li><em>Hai điều kiện dao động (Barkhausen):</em> (1) <strong>Cân bằng pha:</strong> tổng dịch pha quanh vòng kín bằng bội số nguyên của $2\pi$ ($\varphi_{A} + \varphi_{\beta} = 2k\pi$, tức hồi tiếp dương); (2) <strong>Cân bằng biên độ:</strong> độ lợi vòng thỏa mãn $|\beta A| = 1$ ở trạng thái xác lập (khi khởi động cần $|\beta A_{0}| &gt; 1$).</li>
+<li><em>Cách thực hiện trên <code>A7-2</code>:</em></li>
+<li><strong>Điều kiện pha:</strong> Tụ $C_{1} = 0{,}1\ \mu\text{F}$ nối tắt cực base xuống đất về AC biến <code>T1</code> thành tầng CB đồng pha ($\varphi_{A} = 0^{\circ}$). Cuộn cảm $L_{1}$ đặt giữa <code>C–B</code> và hai tụ $C_{2}$ (hoặc $C_{2}+C_{4}$) giữa <code>C–E</code>, $C_{3}$ giữa <code>E–B</code> tạo mạng ba điểm điện dung trích một phần áp collector $v_{e} = \frac{C_{a}}{C_{a}+C_{3}}\,v_{c}$ cùng pha quay về emitter ($\varphi_{\beta} = 0^{\circ}$), đảm bảo hồi tiếp dương tại đúng tần số cộng hưởng $f_{0} = \frac{1}{2\pi\sqrt{L_{1}C_{\text{tđ}}}}$.</li>
+<li><strong>Điều kiện biên độ:</strong> Nhánh phân áp <code>P1, R1, R2</code> cùng <code>R3</code> đặt dòng tĩnh $I_{C}$ để độ hỗ dẫn $g_{m} = I_{C}/V_{T}$ tạo độ lợi vượt ngưỡng tự kích ($\approx 1{,}5\text{–}3\text{ mS}$); độ lợi dư sau đó tự nén nhờ đặc tuyến phi tuyến của <code>T1</code> (<code>2SC535</code>), còn <code>P1</code> dùng để tinh chỉnh biên độ sóng sin sạch méo.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao sơ đồ <code>A7-2</code> dùng transistor <code>2SC535</code> mà không dùng <code>2SC1815</code> như bốn mạch còn lại của Bài 7?</strong><ul>
+<li><code>2SC535</code> là transistor chuyên dụng cao tần VHF có tần số cắt $f_{T} \approx 940\text{ MHz}$ và điện dung ra cực thu cực nhỏ $C_{ob} \approx 0{,}9\text{ pF}$, chỉ chiếm chưa đầy $1\%$ điện dung khung $132\text{ pF}$. Nếu thay bằng <code>2SC1815</code> ($C_{ob} \approx 2\text{–}3\text{ pF}$, trễ pha lớn hơn), điện dung ký sinh và sự dịch pha nội của BJT sẽ kéo lệch tần số và làm suy giảm biên độ dao động ở vùng trung/cao tần.</li>
+<li><em>Từ khóa cần nói:</em> $f_{T} \approx 940\text{ MHz}$, điện dung $C_{ob} \approx 0{,}9\text{ pF}$, tránh trễ pha và trôi tần số.</li>
+</ul>
+</li>
+<li><strong>Tại sao trên hình lý thuyết mạch Colpitts mắc <code>T1</code> theo kiểu CE, còn trên bo <code>A7-2</code> lại nối tụ $C_{1} = 0{,}1\ \mu\text{F}$ từ base xuống đất?</strong><ul>
+<li>Nối đất AC cực base qua $C_{1}$ giúp cách ly đường cao tần khỏi cầu trở phân áp $R_{1}, R_{2}$ và <code>P1</code>, đưa <code>T1</code> sang cấu hình CB có băng thông rộng hơn CE (không chịu hiệu ứng nhân điện dung Miller của $C_{ob}$) trong khi vẫn giữ nguyên ba phần tử $L_{1}$, $C_{2}$, $C_{3}$ mắc giữa ba cực <code>C, B, E</code> để phát đúng cùng tần số cộng hưởng.</li>
+<li><em>Từ khóa cần nói:</em> tầng CB băng thông rộng, loại bỏ hiệu ứng Miller, bảo toàn vòng LC ba điểm.</li>
+</ul>
+</li>
+<li><strong>Ở trạng thái không nối <code>J1</code>, nếu đổi hai giá trị tụ $C_{2}$ ($330\text{ pF}$) và $C_{3}$ ($220\text{ pF}$) cho nhau thì tần số phát có đổi không?</strong><ul>
+<li>Tần số cộng hưởng gần như không đổi vì $C_{\text{tđ}} = \frac{C_{2}C_{3}}{C_{2}+C_{3}} = 132\text{ pF}$ đối xứng theo cả hai tụ. Tuy nhiên hệ số hồi tiếp $\frac{C_{a}}{C_{a}+C_{b}}$ sẽ đổi từ $0{,}60$ xuống $0{,}40$ (giảm điện áp hồi tiếp về emitter nhưng giảm bớt ảnh hưởng tải của $R_{3}$ và trở vào $r_{e}$ lên khung LC).</li>
+<li><em>Từ khóa cần nói:</em> $C_{\text{tđ}}$ đối xứng giữ nguyên $f_{0}$, thay đổi hệ số trích $\beta$ và tải lên khung.</li>
+</ul>
+</li>
+<li><strong>Vì sao <code>2SC535</code> có dòng giới hạn tối đa $I_{C,\max} = 20\text{ mA}$, nhỏ hơn nhiều so với <code>2SC1815</code> ($150\text{ mA}$)?</strong><ul>
+<li>Để giữ điện dung tiếp giáp $C_{ob} = 0{,}9\text{ pF}$ nhỏ nhằm đạt $f_{T}$ gần $1\text{ GHz}$, vùng bán dẫn cực góp–cực gốc của <code>2SC535</code> được chế tạo kích thước cực mảnh, dẫn tới giới hạn dòng $20\text{ mA}$ và công suất tiêu tán tối đa $100\text{ mW}$. Do đó cần trở $R_{1} = 10\text{ k}\Omega$ và $R_{3} = 1\text{ k}\Omega$ để giới hạn dòng tĩnh an toàn.</li>
+<li><em>Từ khóa cần nói:</em> diện tích tiếp giáp nhỏ để giảm $C_{ob}$, giới hạn $20\text{ mA} / 100\text{ mW}$, điện trở hạn dòng $R_{1}, R_{3}$.</li>
+</ul>
+</li>
+<li><strong>Nếu tăng gấp đôi điện dung cả $C_{2}$ lẫn $C_{3}$ trên <code>A7-2</code>, tần số dao động và dải điều chỉnh so với mạch <a href="A7-4_ly_thuyet.html" class="wiki" data-id="bai/7/A7-4_ly_thuyet">dao động RC <code>A7-4</code></a> khác nhau thế nào?</strong><ul>
+<li>Tăng cả $C_{2}$ và $C_{3}$ lên $2$ lần làm $C_{\text{tđ}}$ tăng $2$ lần nên tần số mạch LC giảm $\sqrt{2} \approx 1{,}41$ lần ($f \propto 1/\sqrt{C}$). Trái lại, ở mạch RC <code>A7-4</code> hoặc <code>A7-5</code>, $f \propto 1/C$ nên tăng $C$ gấp đôi làm tần số giảm đúng $2$ lần — cùng một dải tụ biến đổi, mạch RC quét được dải tần rộng hơn nhiều so với mạch LC.</li>
+<li><em>Từ khóa cần nói:</em> $f_{\text{LC}} \propto 1/\sqrt{C}$ vs $f_{\text{RC}} \propto 1/C$, hệ số $\sqrt{2}$ vs $2$, độ rộng dải quét tần.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A8-1 · Lab · Mạch đa hài tự dao động dùng BJT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="8/A8-1"><h1>A8-1 · Lab · Mạch đa hài tự dao động dùng BJT</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#8/A8-1">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-108 · mảng <code>A8-1</code> · Câu đề cương: Câu 1-Bài 8</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A8-1_ly_thuyet.html" class="wiki" data-id="bai/8/A8-1_ly_thuyet">Lý thuyết A8-1</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A8-1_bo.png" target="_blank"><img src="hinh/A8-1_bo.png" alt="Mảng mạch A8-1 trên bo thực nghiệm"></a><figcaption>Mảng mạch A8-1 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC $+12\text{ V}$, đồng hồ vạn năng số, dao động ký hai kênh, dây đo và các jumper.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Kiểm tra đúng cực $+12\text{ V}$ và <code>GND</code> của mảng <code>A8-1</code>. Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tháo toàn bộ sáu jumper <code>J1</code>–<code>J6</code> để ngắt hai nhánh tụ phản hồi.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất nguồn và mass hai que đo dao động ký nối chung chốt <code>GND</code> của mảng <code>A8-1</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> đặt chế độ ghép <code>DC</code>; khi chưa nối tín hiệu, đặt vệt hai kênh trùng vạch giữa màn ($0\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hệ số que đo cài trên máy khớp với que đang dùng ($1{:}1$ hoặc $1{:}10$).</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Kiểm tra chế độ một chiều (mục 1 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Để hở toàn bộ <code>J1</code>–<code>J6</code>, cấp nguồn $+12\text{ V}$ và <code>GND</code> cho <code>A8-1</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Dùng đồng hồ số đo sụt áp trên $R_{1}, R_{2}$ và điện thế collector tại <code>OUT1</code>, <code>OUT2</code> so với <code>GND</code>, ghi vào Bảng 1. Phải thấy $V_{R1} \approx V_{R2} \approx 11{,}8\text{ V}$ ($I_{C} \approx 11{,}8\text{ mA}$) và $V_{\text{OUT1}} \approx V_{\text{OUT2}} \approx 0{,}20\text{ V}$ (<code>T1</code>, <code>T2</code> dẫn bão hòa).</li>
+</ul>
+<h3>2.2 Đo xung đối xứng, bất đối xứng và cực base (mục 1 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; nối <code>CH1</code> vào <code>OUT1</code>, <code>CH2</code> vào <code>OUT2</code> (cả hai kênh ghép <code>DC</code>, thang $5\text{ V/div}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đóng cặp đối xứng đầu tiên <code>J1 &amp; J4</code> ($10\text{ nF}$ / $10\text{ nF}$), bật nguồn; phải thấy hai xung vuông ngược pha $180^{\circ}$ biên độ $0{,}20\text{–}12{,}0\text{ V}$, sườn xuống dốc đứng và sườn lên cong tròn. Đo $T$, tính $f = 1/T$ và $k = T/(RC)$ ghi vào Bảng 2.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Lần lượt tắt nguồn, đổi sang hai cặp đối xứng <code>J2 &amp; J5</code> ($0{,}1\ \mu\text{F}$) và <code>J3 &amp; J6</code> ($1\ \mu\text{F}$), bật nguồn và ghi Bảng 2; phải thấy chu kỳ tăng gấp $10$ lần mỗi nấc ($0{,}305 \to 3{,}05 \to 30{,}5\text{ ms}$ theo $\ln 2$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn, đổi sang hai cặp bất đối xứng <code>J1 &amp; J5</code> và <code>J2 &amp; J4</code>, bật nguồn và ghi Bảng 2; phải thấy xung hẹp ($D = 9{,}09\%$) có đỉnh chỉ kịp vươn lên khoảng $9{,}55\text{ V}$ trước khi sập xuống.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Ở cặp <code>J2 &amp; J5</code>, giữ <code>CH1</code> tại <code>OUT1</code>, tắt nguồn rồi chuyển <code>CH2</code> lần lượt sang chốt <code>B1</code> và <code>B2</code> (ghép <code>DC</code>, vạch $0\text{ V}$ giữa màn, $5\text{ V/div}$), bật nguồn; phải thấy điện thế base nhảy xuống mức âm (lý tưởng $-11{,}1\text{ V}$, thực tế thường bị ghim quanh $-6\text{ V}$ do $V_{EBO}$) rồi nạp hàm mũ lên $+0{,}70\text{ V}$.</li>
+</ul>
+<p><img alt="Dạng sóng tính toán cho mạch A8-1" src="hinh/A8-1_dang_song.svg" /></p>
+<p><em>Dạng sóng tính toán cho mảng <code>A8-1</code>: (a) hai ngõ ra đối xứng <code>J2 &amp; J5</code>; (b) điện áp tại <code>B1</code>, <code>B2</code>; (c) ngõ ra bất đối xứng <code>J1 &amp; J5</code>; (d) tần số <code>Bảng A8-B1</code> theo $\ln 2$ và công thức chính xác.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị lý tưởng lấy từ Lý thuyết mục 4 ($V_{CC} = 12{,}0\text{ V}$, $V_{BE} = 0{,}70\text{ V}$, $V_{CE,\text{sat}} = 0{,}20\text{ V}$). Bảng 2 dùng công thức $\ln 2$ của tài liệu và đổi $T$ sang $\text{ms}$; hai hàng bất đối xứng ghi $k_{\Sigma} = T/(R_{3}C_{\text{trái}} + R_{4}C_{\text{phải}})$. Nếu xét $V_{BE}, V_{CE,\text{sat}}$ thì $T$ lần lượt là $0{,}315;\; 3{,}15;\; 31{,}5;\; 1{,}73;\; 1{,}73\text{ ms}$ ($f = 3179;\; 318;\; 31{,}8;\; 578;\; 578\text{ Hz}$).</p>
+<p><strong>Bảng 1 — Chế độ một chiều khi ngắt <code>J1</code>–<code>J6</code></strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Điểm đo</th>
+<th>Giá trị lý tưởng (V)</th>
+<th>Số đo (V)</th>
+<th>Suy ra dòng (mA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sụt áp trên $R_{1}$, $R_{2}$</td>
+<td>11,8</td>
+<td></td>
+<td>$11{,}8$</td>
+</tr>
+<tr>
+<td>Collector <code>OUT1</code>, <code>OUT2</code></td>
+<td>0,20</td>
+<td></td>
+<td>$T_{1}, T_{2}$ bão hòa</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2 — Kết quả <code>Bảng A8-B1</code> (đổi $CR$ và $T$ sang $\text{ms}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Cặp nối</th>
+<th>$CR$ trái / phải (ms)</th>
+<th>$T$ lý tưởng (ms)</th>
+<th>Số đo $T$ (ms)</th>
+<th>$f$ lý tưởng (Hz)</th>
+<th>Số đo $f$ (Hz)</th>
+<th>$k$ lý tưởng</th>
+<th>Số đo $k$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>J1 &amp; J4</code></td>
+<td>$0{,}220$ / $0{,}220$</td>
+<td>0,305</td>
+<td></td>
+<td>3280</td>
+<td></td>
+<td>1,386</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J2 &amp; J5</code></td>
+<td>$2{,}20$ / $2{,}20$</td>
+<td>3,05</td>
+<td></td>
+<td>328</td>
+<td></td>
+<td>1,386</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J3 &amp; J6</code></td>
+<td>$22{,}0$ / $22{,}0$</td>
+<td>30,5</td>
+<td></td>
+<td>32,8</td>
+<td></td>
+<td>1,386</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J1 &amp; J5</code></td>
+<td>$0{,}220$ / $2{,}20$</td>
+<td>1,68</td>
+<td></td>
+<td>596</td>
+<td></td>
+<td>0,693</td>
+<td></td>
+</tr>
+<tr>
+<td><code>J2 &amp; J4</code></td>
+<td>$2{,}20$ / $0{,}220$</td>
+<td>1,68</td>
+<td></td>
+<td>596</td>
+<td></td>
+<td>0,693</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ngõ ra <code>OUT1</code>, <code>OUT2</code></td>
+<td><code>CH1</code>, <code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$</td>
+<td>Đáy $0{,}20\text{ V}$ ở $+0{,}04$ ô; đỉnh $12{,}0\text{ V}$ ở $+2{,}40$ ô; đỉnh hẹp <code>J1 &amp; J5</code> ($9{,}55\text{ V}$) ở $+1{,}91$ ô</td>
+</tr>
+<tr>
+<td>Cực base <code>B1</code>, <code>B2</code></td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$</td>
+<td>Đỉnh dương $+0{,}70\text{ V}$ ở $+0{,}14$ ô; nhảy âm lý tưởng $-11{,}1\text{ V}$ ở $-2{,}22$ ô</td>
+</tr>
+<tr>
+<td>Quét ngang <code>J1 &amp; J4</code></td>
+<td><code>CH1</code>, <code>CH2</code></td>
+<td>$50\ \mu\text{s/div}$</td>
+<td>$T = 0{,}305\text{–}0{,}315\text{ ms}$ chiếm $6{,}10\text{–}6{,}30$ ô; sườn lên $22{,}0\ \mu\text{s}$ chiếm $0{,}44$ ô</td>
+</tr>
+<tr>
+<td>Quét ngang <code>J2 &amp; J5</code></td>
+<td><code>CH1</code>, <code>CH2</code></td>
+<td>$0{,}5\text{ ms/div}$</td>
+<td>$T = 3{,}05\text{–}3{,}15\text{ ms}$ chiếm $6{,}10\text{–}6{,}30$ ô; sườn lên $0{,}220\text{ ms}$ chiếm $0{,}44$ ô</td>
+</tr>
+<tr>
+<td>Quét ngang <code>J3 &amp; J6</code></td>
+<td><code>CH1</code>, <code>CH2</code></td>
+<td>$5\text{ ms/div}$</td>
+<td>$T = 30{,}5\text{–}31{,}5\text{ ms}$ chiếm $6{,}10\text{–}6{,}30$ ô; sườn lên $2{,}20\text{ ms}$ chiếm $0{,}44$ ô</td>
+</tr>
+<tr>
+<td>Quét ngang <code>J1 &amp; J5</code>, <code>J2 &amp; J4</code></td>
+<td><code>CH1</code>, <code>CH2</code></td>
+<td>$0{,}2\text{ ms/div}$</td>
+<td>$T = 1{,}68\text{–}1{,}73\text{ ms}$ chiếm $8{,}40\text{–}8{,}65$ ô; xung hẹp $0{,}157\text{ ms}$ chiếm $0{,}79$ ô</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OUT1</code> và <code>OUT2</code> đứng im ở $0{,}2\text{ V}$ (hoặc một bên $0{,}2\text{ V}$, bên kia $12\text{ V}$)</td>
+<td>Có đang thiếu jumper bên trái hoặc bên phải không → cắm đủ một cặp <code>J1</code>–<code>J3</code> và <code>J4</code>–<code>J6</code></td>
+</tr>
+<tr>
+<td>Chu kỳ lệch nhiều, mất đối xứng dù cắm cặp đối xứng</td>
+<td>Có cắm nhầm hai jumper cùng một phía không → mỗi bên chỉ giữ đúng một jumper</td>
+</tr>
+<tr>
+<td>Sóng trên <code>B1</code>, <code>B2</code> dời lên giữa màn, mất ngưỡng $+0{,}7\text{ V}$</td>
+<td><code>CH2</code> đang ghép <code>AC</code> → chuyển về <code>DC</code></td>
+</tr>
+<tr>
+<td>Sóng <code>J3 &amp; J6</code> trôi nhanh khó đứng hình</td>
+<td>Tần số thấp $\approx 32\text{ Hz}$ → chuyển quét ngang lên $5\text{ ms/div}$ và trigger sườn xuống</td>
+</tr>
+<tr>
+<td>Đỉnh âm <code>B1</code>, <code>B2</code> bị cắt phẳng quanh $-6\text{ V}$ và $k &lt; 1{,}386$</td>
+<td>Bình thường do giới hạn đánh thủng ngược $V_{EBO} = 5\text{ V}$ của <code>2SC1815</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (cắm ngược tụ hóa <code>C3</code>, <code>C6</code>, đứt $R_{3}, R_{4}$): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 1-Bài 8 — khảo sát đa hài BJT và quan sát hai ngõ ra, hai cực base.</strong> Tháo hết <code>J1</code>–<code>J6</code>, cấp <code>+12V</code>, chỉ nhanh điện thế collector <code>OUT1</code>, <code>OUT2</code> ($\approx 0{,}2\text{ V}$) chứng tỏ <code>T1</code>, <code>T2</code> bão hòa. Tắt nguồn, đóng <code>J2 &amp; J5</code>, nối <code>CH1</code> vào <code>OUT1</code>, <code>CH2</code> vào <code>OUT2</code> (ghép <code>DC</code>): chỉ cho cán bộ hai xung ngược pha $180^{\circ}$ ($T \approx 3{,}05\text{–}3{,}15\text{ ms}$, $f \approx 318\text{–}328\text{ Hz}$) và giải thích sườn lên cong tròn do nạp qua $R_{1}, R_{2} = 1\text{ k}\Omega$. Chuyển <code>CH2</code> sang <code>B1</code>, <code>B2</code> để chỉ rõ đỉnh âm nạp hàm mũ lên $+0{,}7\text{ V}$, rồi đổi sang <code>J1 &amp; J5</code> để chỉ rõ xung bất đối xứng hẹp $9{,}09\%$ có đỉnh bị vát thấp.</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Cực dương của tụ hóa $C_{3}, C_{6}$ ($1\ \mu\text{F}$) quay về phía collector (<code>J3</code>, <code>J6</code>); khi thử nghiệm ngoài không đảo chiều tụ này.</li>
+<li>Tiếp giáp <code>B–E</code> của <code>2SC1815</code> có $V_{EBO} = 5\text{ V}$, nên giá trị quan sát ở <code>B1</code>, <code>B2</code> thường bị ghim quanh $-6\text{ V}$ và kéo hệ số $k$ xuống nhỏ hơn $1{,}386$.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

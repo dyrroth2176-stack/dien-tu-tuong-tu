@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A5-1 · Đặc trưng cơ bản và bộ lặp lại điện thế dùng KĐTT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A5-1</div><h1>A5-1 · Đặc trưng cơ bản và bộ lặp lại điện thế dùng KĐTT</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b5/A5-1/ly_thuyet">A5-1 · Đặc trưng cơ bản và bộ lặp lại điện thế dùng KĐTT</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-5-1">Câu 1-Bài 5</h4>
+<blockquote>
+<p><strong>Câu 1-Bài 5:</strong><br>
+a) Phần thực hành: Khảo sát đo đáp ứng biên độ của bộ khuếch đại thuật toán.<br>
+b) Giải thích nguyên lý hoạt động của mạch đo. Dựa trên đặc tuyến đo được, hãy giải thích các vùng hoạt động của khuếch đại thuật toán; giá trị offset vào, ra và cách xác định.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp nguồn $\pm 12\text{ V}$ cho mảng <code>A5-1</code>, mở <code>J1</code>.</li>
+<li><strong>Kiểm tra offset vòng hở (1.1):</strong> Nối <code>I+</code> với <code>L</code> và <code>I-</code> với <code>K</code> (nối đất cả hai lối vào), đo $V_{\text{offset(ra)}}$ tại <code>OUT/C</code>.</li>
+<li><strong>Đo đáp ứng biên độ (1.2):</strong> Chuyển <code>I+</code> sang chốt <code>H</code> (biến trở tinh chỉnh <code>P1</code>), giữ <code>I-</code> nối <code>K</code>. Xoay chậm <code>P1</code> qua vùng $0\text{ V}$, đo các cặp $U_{\text{vào}}(H)$ và $U_{\text{ra}}(C)$ ghi vào <code>Bảng A5-B1</code> và vẽ đồ thị $U_{\text{ra}} = f(U_{\text{vào}})$.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý mạch đo:</em> Nhánh <code>R1</code>–<code>P1</code>–<code>R2</code> ($22\text{ k}\Omega$–$500\text{ }\Omega$–$22\text{ k}\Omega$) thu hẹp dải điện áp tại <code>H</code> xuống $\pm 134{,}8\text{ mV}$, đặt trực tiếp lên lối vào không đảo trong khi lối vào đảo nối đất ($v_{D} = U_{H}$), giúp quét mịn qua vùng chuyển tiếp vòng hở.</li>
+<li><em>Ba vùng hoạt động trên đặc tuyến:</em> (1) <strong>Vùng bão hòa âm</strong> ($U_{H} &lt; V_{OS} - 54\text{ }\mu\text{V}$): đầu ra ghim phẳng ở $V_{\text{sat}}^{-} \approx -10{,}8\text{ V}$; (2) <strong>Vùng khuếch đại tuyến tính</strong> (rộng $\approx 108\text{ }\mu\text{V}$ quanh $V_{OS}$): $U_{\text{ra}}$ tăng dốc tuyến tính với độ dốc bằng $A_{0} \approx 2 \times 10^{5}$; (3) <strong>Vùng bão hòa dương</strong> ($U_{H} &gt; V_{OS} + 54\text{ }\mu\text{V}$): đầu ra ghim phẳng ở $V_{\text{sat}}^{+} \approx +10{,}8\text{ V}$.</li>
+<li><em>Giá trị offset vào, ra và cách xác định:</em> $V_{\text{offset(ra)}}$ là điện áp ra khi hai ngõ vào nối đất; $V_{\text{offset(vào)}}$ ($V_{OS}$) là điện áp cần đặt vào ngõ vào để đưa $U_{\text{ra}} = 0\text{ V}$. Vì $A_{0}$ quá lớn làm vòng hở thường bão hòa tại $\pm 10{,}8\text{ V}$, cách xác định đúng $V_{OS}$ là đọc hoành độ $U_{\text{vào}}(H)$ ngay tại điểm đồ thị mục 1.2 cắt trục $U_{\text{ra}} = 0\text{ V}$ (điển hình $1\text{–}2\text{ mV}$ với <code>LM741</code>).</li>
+</ul>
+</li>
+</ul>
+<h4 id="cau-5-2">Câu 2-Bài 5</h4>
+<blockquote>
+<p><strong>Câu 2-Bài 5:</strong><br>
+a) Phần thực hành: Khảo sát đo đáp ứng tần số, trở vào, trở ra của mạch khuếch đại thuật toán.<br>
+b) Giải thích nguyên lý hoạt động của các mạch đo và đưa ra nhận xét về các kết quả.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Cấp nguồn $\pm 12\text{ V}$ cho <code>A5-1</code>, nối <code>I-</code> với <code>O</code> (cấu hình lặp lại thế).</li>
+<li><strong>Đáp ứng tần số (1.3):</strong> Nối <code>I+</code>–<code>F</code> và <code>G</code>–<code>L</code>, mở <code>J1</code>. Cấp sóng sin biên độ nhỏ ($\approx 100\text{ mV}_{pp}$) vào <code>IN A</code>, quét 7 mốc tần số từ $100\text{ Hz}$ đến $2\text{ MHz}$, đo <code>CH1</code> (<code>IN A</code>) và <code>CH2</code> (<code>OUT/C</code>), điền <code>Bảng A5-B2</code> và tính $K = U_{\text{ra}}/U_{\text{vào}}$.</li>
+<li><strong>Đo $R_{\text{in}}$ (1.4):</strong> Tháo <code>I+</code>–<code>F</code> và <code>G</code>–<code>L</code>, nối <code>F</code>–<code>G</code> (qua $R_{3} = 100\text{ k}\Omega$); cấp sóng vuông $1\text{ kHz}$; bật que đo <code>1:10</code>, đo $V_{iF}$ (<code>CH1</code> tại <code>IN A</code>) và $V_{i}$ (<code>CH2</code> tại <code>I+</code>).</li>
+<li><strong>Đo $R_{o}$ (1.5):</strong> Nối lại <code>I+</code>–<code>F</code> và <code>G</code>–<code>L</code>; đo $V_{0}$ tại <code>OUT/C</code> khi mở <code>J1</code> và $V_{0f}$ khi đóng <code>J1</code> (tải $R_{4} = 560\text{ }\Omega$).</li>
+</ol>
+</li>
+<li><strong>b) Giải thích và nhận xét:</strong><ul>
+<li><em>Đáp ứng tần số:</em> Bộ lặp lại thế có $\beta = 1$ nên dải thông $-3\text{ dB}$ đo trực tiếp được tích độ lợi – dải thông $GBW = f_{T} \approx 1{,}00\text{ MHz}$ của <code>LM741</code> (phẳng từ DC tới $100\text{ kHz}$, tụt còn $0{,}707$ tại $1\text{ MHz}$ và $0{,}447$ tại $2\text{ MHz}$). Nếu biên độ vào quá lớn sẽ xuất hiện méo do $SR = 0{,}50\text{ V}/\mu\text{s}$.</li>
+<li><em>Đo $R_{\text{in}}$:</em> $R_{3} = 100\text{ k}\Omega$ mắc nối tiếp với $R_{\text{in}}$ tạo cầu chia áp $V_{i} = V_{iF}\frac{R_{\text{in}}}{R_{3} + R_{\text{in}}}$, rút ra $R_{\text{in}} = \frac{R_{3}V_{i}}{V_{iF} - V_{i}}$. Do hồi tiếp âm đẩy $R_{\text{in,lặp}} \approx 4 \times 10^{11}\text{ }\Omega$, nút <code>I+</code> thực chất chịu tải bởi chính que đo <code>1:10</code> ($10\text{ M}\Omega$) nên $V_{i}/V_{iF} \approx 0{,}990$ — nhận xét đúng là $R_{\text{in}}$ rất lớn so với $100\text{ k}\Omega$ và vượt ngưỡng đo trực tiếp của dao động ký.</li>
+<li><em>Đo $R_{o}$:</em> Tải $R_{4} = 560\text{ }\Omega$ chia áp với $R_{o}$ theo $V_{0f} = V_{0}\frac{R_{4}}{R_{o} + R_{4}}$, cho $R_{o} = R_{4}\left(\frac{V_{0}}{V_{0f}} - 1\right)$. Vì hồi tiếp âm hạ $R_{o,\text{kín}}$ xuống $\approx 0{,}375\text{ m}\Omega$, số đo cho thấy $V_{0f} \approx V_{0}$ (không sụt áp đáng kể dưới tải $560\text{ }\Omega$), khẳng định đặc tính nguồn áp lý tưởng của bộ đệm KĐTT.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao trên bo <code>A5-1</code> cần mắc hai điện trở $R_{1} = R_{2} = 22\text{ k}\Omega$ hai bên biến trở $P_{1} = 500\text{ }\Omega$ thay vì nối thẳng $P_{1}$ vào $\pm 12\text{ V}$?</strong><ul>
+<li>Nếu nối thẳng $P_{1}$ vào $\pm 12\text{ V}$, công suất tiêu tán trên biến trở lên tới $\frac{24^{2}}{500} = 1{,}15\text{ W}$ (dễ cháy biến trở) và một góc xoay $1^{\circ}$ đã làm điện áp nhảy gần $90\text{ mV}$, không thể bắt nổi điểm lật rộng $108\text{ }\mu\text{V}$. Cặp $22\text{ k}\Omega$ vừa hạn dòng xuống $0{,}539\text{ mA}$, vừa thu hẹp toàn thang xoay về $\pm 134{,}8\text{ mV}$ để dò chính xác $V_{OS}$.</li>
+<li><em>Từ khóa cần nói:</em> thu hẹp thang chỉnh $\pm 134{,}8\text{ mV}$, vùng tuyến tính $108\text{ }\mu\text{V}$, hạn dòng bảo vệ biến trở.</li>
+</ul>
+</li>
+<li><strong>Tại sao ở mục 1.3 và 1.5 tài liệu lại yêu cầu nối thêm chốt <code>G</code> với chốt đất <code>L</code> khi tín hiệu vào đã nối thẳng <code>F</code> với <code>I+</code>?</strong><ul>
+<li>Trên bo <code>A5-1</code>, $R_{3} = 100\text{ k}\Omega$ hàn cố định giữa <code>G</code> và <code>I+</code>. Khi nối <code>G</code>–<code>L</code>, $R_{3}$ nối từ chân <code>+</code> xuống đất, đóng vai trò đường thoát dòng phân cực tĩnh $I_{B+} \approx 80\text{ nA}$ (tránh trôi DC nếu nguồn phát ghép tụ) và không để đầu <code>G</code> lơ lửng thu nhiễu; đồng thời $100\text{ k}\Omega \gg R_{s} = 50\text{ }\Omega$ nên không làm sụt tín hiệu máy phát.</li>
+<li><em>Từ khóa cần nói:</em> đường thoát dòng phân cực $I_{B+}$, tránh hở chốt <code>G</code>, $R_{3} \gg R_{s}$.</li>
+</ul>
+</li>
+<li><strong>Trong phép đo $R_{\text{in}}$ ở mục 1.4, nếu tăng $R_{3}$ lên $10\text{ M}\Omega$ thì có đo chính xác được $R_{\text{in}} \approx 4 \times 10^{11}\text{ }\Omega$ của bộ lặp lại không?</strong><ul>
+<li>Không. Kể cả khi tăng $R_{3}$ lên $10\text{ M}\Omega$, que đo dao động ký <code>1:10</code> ($10\text{ M}\Omega$) vẫn mắc song song tại <code>I+</code>, khiến $V_{i}$ sụt một nửa ($0{,}5\,V_{iF}$) hoàn toàn do trở vào của chính que đo; chưa kể điện dung que đo ($\approx 10\text{–}15\text{ pF}$) kết hợp $R_{3} = 10\text{ M}\Omega$ tạo lọc thông thấp cắt ngay quanh $1\text{ kHz}$. Muốn đo $R_{\text{in}}$ cỡ $\text{G}\Omega$, phải chuyển que đo sang <code>OUT/C</code> (sau tầng đệm, vì $v_{\text{out}} \approx v_{i}$) thay vì chạm trực tiếp vào <code>I+</code>.</li>
+<li><em>Từ khóa cần nói:</em> tải song song của que đo $10\text{ M}\Omega$, điện dung que đo, đo gián tiếp tại <code>OUT/C</code>.</li>
+</ul>
+</li>
+<li><strong>Phân biệt nguyên nhân sụt biên độ ở tần số cao do $GBW$ và do $SR$ trong mục 1.3.</strong><ul>
+<li>Giới hạn $GBW$ ($BW_{f} = 1\text{ MHz}$) là hiệu ứng tuyến tính của tụ bù nội: không phụ thuộc biên độ, sóng sin đi qua vẫn giữ dạng sin trơn chỉ giảm biên độ và trễ pha. Ngược lại, giới hạn $SR = 0{,}50\text{ V}/\mu\text{s}$ là hiệu ứng phi tuyến do bão hòa dòng tầng đầu: tỉ lệ nghịch biên độ đỉnh ($f_{\max} = \frac{SR}{2\pi V_{m}}$) và biến sóng sin thành sóng tam giác.</li>
+<li><em>Từ khóa cần nói:</em> tuyến tính vs phi tuyến, phụ thuộc biên độ $V_{m}$, sóng sin giữ dạng vs méo tam giác.</li>
+</ul>
+</li>
+<li><strong>Làm thế nào để triệt điện áp offset $V_{OS}$ trên chính con IC <code>LM741</code> mà không cần cộng áp ngoài vào chân <code>+</code>?</strong><ul>
+<li><code>LM741</code> có hai chân chuyên dụng là chân 1 (<code>OFFSET N1</code>) và chân 5 (<code>OFFSET N2</code>) nối vào cực emitter cặp gương dòng tầng đầu. Mắc hai đầu cố định của biến trở $10\text{ k}\Omega$ vào chân 1 và chân 5, nối con chạy về nguồn âm <code>-12V</code> (chân 4), nối đất đầu vào rồi chỉnh cho đầu ra về đúng $0{,}000\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> chân 1 và chân 5, biến trở $10\text{ k}\Omega$, con chạy nối về <code>-12V</code> (chân 4).</li>
+</ul>
+</li>
+<li><strong>Vì sao ở mục 2 (bộ lặp lại thế) với nguồn $\pm 12\text{ V}$, đặc tuyến $U_{\text{ra}}(C)$ bị bẻ ngang ở khoảng $+10{,}8\text{ V}$ chứ không đạt tới $+12\text{ V}$?</strong><ul>
+<li>Có hai giới hạn đồng thời ở <code>LM741</code>: thứ nhất là sụt áp $V_{BE} + V_{CE,\text{sat}} \approx 1{,}2\text{ V}$ trên tầng đẩy kéo đầu ra khóa mức trần tại $V_{\text{sat}}^{+} \approx +10{,}8\text{ V}$; thứ hai là dải điện áp đồng pha đầu vào $V_{ICR}$ của tầng vi sai cũng phải cách thanh nguồn $+12\text{ V}$ khoảng $2\text{ V}$ (điển hình) mới giữ được chế độ tuyến tính.</li>
+<li><em>Từ khóa cần nói:</em> sụt áp tầng đẩy kéo, mức bão hòa $V_{\text{sat}}^{+}$, dải đồng pha đầu vào $V_{ICR}$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

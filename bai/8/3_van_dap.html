@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 3-Bài 8 · Khảo sát mạch tạo xung răng cưa</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Câu 3-Bài 8 · Vấn đáp</div><h1>Khảo sát mạch tạo xung răng cưa</h1><ul class="de-cau"><li><b>a)</b> Phần thực hành: Khảo sát mạch tạo xung răng cưa trong sơ đồ A8-5.</li><li><b>b)</b> Giải thích nguyên lý hoạt động và nêu tác dụng của các linh kiện trong sơ đồ.</li><li><b>c)</b> Câu hỏi tùy chọn của cán bộ hỏi thi.</li></ul><p class="mach-cau">Mạch trên bo: <a target="_top" href="../../index.html#b8/A8-5/ly_thuyet">A8-5 · Mạch tạo xung răng cưa</a>. Lý thuyết của mạch xem ở chế độ Lý thuyết.</p></section><article>
+<blockquote>
+<p>Mạch <code>A8-5</code> · <a href="A8-5_ly_thuyet.html" class="wiki" data-id="bai/8/A8-5_ly_thuyet">Lý thuyết A8-5</a> · <a href="A8-5_lab.html" class="wiki" data-id="bai/8/A8-5_lab">Lab A8-5</a></p>
+</blockquote>
+<h2>1. Ý chính</h2>
+<ul>
+<li><code>A8-5</code> là mạch tạo xung răng cưa điều khiển đồng bộ bởi xung vuông <code>IN</code>: nguồn dòng hằng PNP <code>T2</code> (<code>2SA1015</code>) nạp tuyến tính tụ $C_{1} = 10\text{ nF}$ khi khóa xả NPN <code>T1</code> (<code>2SC1815</code>) ngắt, rồi <code>T1</code> bão hòa xả nhanh tụ về $0{,}20\text{ V}$.</li>
+<li>Nguồn dòng <code>T2</code> dùng cầu phân áp $R_{3}, P_{1}, R_{4}$ chỉnh $V_{B2} \in [5{,}71;\, 11{,}43]\text{ V}$ và trở emitter $R_{5} = 1{,}5\text{ k}\Omega$ (khác Hình 8.6 dùng diode Zener); dòng cực đại trên bo là $3{,}64\text{–}3{,}72\text{ mA}$ (không đạt $5\text{–}6\text{ mA}$ như ghi chú hướng dẫn).</li>
+<li>Với dòng $I_{0}$ không đổi, điện áp tăng thẳng $v_{\text{OUT}}(t) = 0{,}20 + (I_{0}/C_{1})t$ cho tới khi hết nửa chu kỳ khóa hoặc chạm trần bão hòa <code>T2</code> là $V_{C,\max} = V_{CC} - I_{E2}R_{5} - V_{EC,\text{sat}}$.</li>
+<li>Để có dốc thẳng hết $500\ \mu\text{s}$ lên $8{,}20\text{ V}$ ở $1\text{ kHz}$, phải chỉnh dòng nhỏ $I_{0} = 160\ \mu\text{A}$ ($V_{B2} = 11{,}06\text{ V}$); nếu vặn về dòng cực đại $3{,}64\text{ mA}$, tụ chạm trần $6{,}31\text{ V}$ sau $16{,}8\ \mu\text{s}$ rồi phẳng ngang suốt $483{,}2\ \mu\text{s}$, phải phóng to sang <code>10 µs/div</code> mới thấy sườn dốc.</li>
+</ul>
+<h2>2. a) Phần thực hành</h2>
+<p>Làm và nói theo thứ tự:</p>
+<ol>
+<li>Cấp nguồn <code>+12V</code>, <code>GND</code>, để hở <code>IN</code>: đo đồng hồ DC thấy $V_{B2}$ đổi trong dải $5{,}71\text{–}11{,}43\text{ V}$ theo <code>P1</code>, dòng $I_{E2}$ tối đa khoảng $3{,}64\text{ mA}$ ($V_{R5} \approx 5{,}49\text{ V}$, không tới $5\text{–}6\text{ mA}$) và $V_{\text{OUT}} \approx 0{,}20\text{ V}$ khi <code>P1</code> ở dòng nhỏ.</li>
+<li>Vặn sẵn <code>P1</code> gần đầu thế $V_{B2}$ cao, đặt máy phát xung vuông $1\text{ kHz}$, $0\text{–}5{,}0\text{ V}$ nối vào <code>IN</code> (<code>CH1</code>) và nối <code>OUT</code> vào <code>CH2</code> (ghép <code>DC</code>, $5\text{ V/div}$, thang ngang $0{,}2\text{ ms/div}$).</li>
+<li>Tinh chỉnh <code>P1</code> quanh $V_{B2} = 11{,}06\text{ V}$ ($V_{R5} = 0{,}240\text{ V}$, $I_{0} = 160\ \mu\text{A}$): chỉ cho cán bộ thấy sóng răng cưa tăng thẳng tuyến tính từ $0{,}20\text{ V}$ lên $8{,}20\text{ V}$ suốt $500\ \mu\text{s}$ rồi xả đứng về đáy.</li>
+<li>Xoay <code>P1</code> sang dòng cực đại $3{,}64\text{ mA}$ ($V_{B2} = 5{,}71\text{ V}$): ở $0{,}2\text{ ms/div}$ sóng có dạng phẳng đỉnh cắt ở $+6{,}31\text{ V}$; chuyển <code>CH2</code> sang $2\text{ V/div}$ và phóng to thang ngang xuống <code>10 µs/div</code> để chỉ đoạn dốc tuyến tính $0{,}364\text{ V}/\mu\text{s}$ kéo dài $16{,}8\ \mu\text{s}$ trước đoạn phẳng ngang.</li>
+</ol>
+<p>Thao tác chi tiết: <a href="A8-5_lab.html" class="wiki" data-id="bai/8/A8-5_lab">Lab A8-5</a> mục 6.</p>
+<h2>3. b) Trả lời mẫu</h2>
+<h3>3.1 Nguyên lý</h3>
+<p>Mạch dựa trên nguyên lý <a href="../../Khai%20niem/Xung_rang_cua.html" class="wiki" data-id="Khai niem/Xung_rang_cua">xung răng cưa</a>: nạp tụ bằng <a href="../../Khai%20niem/Nguon_dong_guong_dong.html" class="wiki" data-id="Khai niem/Nguon_dong_guong_dong">nguồn dòng</a> không đổi để điện áp dâng tuyến tính thay vì cong hàm mũ. Khi hở <code>IN</code> hoặc <code>IN</code> ở mức $+5{,}0\text{ V}$, $R_{2} = 560\text{ k}\Omega$ và nhánh $R_{1} \parallel C_{2}$ giữ khóa <a href="../../Khai%20niem/BJT_lam_khoa.html" class="wiki" data-id="Khai niem/BJT_lam_khoa">BJT</a> <code>T1</code> (<code>2SC1815</code>) bão hòa, ghim <code>OUT</code> ở $0{,}20\text{ V}$. Khi <code>IN</code> xuống $0\text{ V}$, thế base <code>T1</code> tụt xuống $0{,}211\text{ V}$ khóa chặt <code>T1</code>; dòng hằng $I_{0}$ từ nguồn dòng PNP <code>T2</code> (<code>2SA1015</code>) qua $R_{5} = 1{,}5\text{ k}\Omega$ nạp vào $C_{1} = 10\text{ nF}$ theo độ dốc $I_{0}/C_{1}$. Nếu <code>T1</code> khóa lâu hơn thời gian chạm trần <code>T2</code> ($V_{C,\max} = V_{CC} - I_{E2}R_{5} - 0{,}20\text{ V}$), ngõ ra phẳng ngang trước khi <code>T1</code> dẫn xả tụ.</p>
+<h3>3.2 Vai trò linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Vai trò</th>
+<th>Bỏ đi hoặc thay đổi thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T2</code> (<code>2SA1015</code>, PNP)</td>
+<td>Nguồn dòng hằng bơm dòng $I_{0}$ từ <code>+12V</code> nạp tụ <code>C1</code></td>
+<td>Hở <code>T2</code> mất dòng nạp, <code>OUT</code> nằm bẹp ở $0{,}20\text{ V}$</td>
+</tr>
+<tr>
+<td><code>T1</code> (<code>2SC1815</code>, NPN)</td>
+<td>Khóa xả tụ <code>C1</code> khi <code>IN</code> cao hoặc hở mạch</td>
+<td>Hở <code>T1</code> làm <code>C1</code> nạp kẹt luôn lên trần $V_{C,\max}$, không tạo răng cưa</td>
+</tr>
+<tr>
+<td>$R_{3}, P_{1}, R_{4}$ ($1\text{ k}\Omega$, $10\text{ k}\Omega$, $10\text{ k}\Omega$)</td>
+<td>Cầu phân áp đặt $V_{B2}$ ($5{,}71\text{–}11{,}43\text{ V}$) chỉnh dòng nạp</td>
+<td>Đứt $R_{4}$ kéo base <code>T2</code> lên $+12{,}0\text{ V}$, <code>T2</code> tắt hẳn</td>
+</tr>
+<tr>
+<td>$R_{5}$ ($1{,}5\text{ k}\Omega$)</td>
+<td>Điện trở emitter ổn dòng cho <code>T2</code> ($I_{E2} = V_{R5}/R_{5}$)</td>
+<td>Giảm $R_{5}$ tăng dòng $I_{0}$ nhưng kéo sụt áp lớn; đứt $R_{5}$ làm ngắt nguồn dòng</td>
+</tr>
+<tr>
+<td>$R_{2}$ ($560\text{ k}\Omega$)</td>
+<td>Cấp dòng mồi $20{,}2\ \mu\text{A}$ giữ <code>T1</code> sẵn sàng dẫn khi hở <code>IN</code></td>
+<td>Đứt $R_{2}$ không ảnh hưởng khi đang cấp <code>IN</code>, nhưng rút <code>IN</code> tụ kẹt trần</td>
+</tr>
+<tr>
+<td>$R_{1}, C_{2}$ ($10\text{ k}\Omega$, $100\text{ pF}$)</td>
+<td>Hạn dòng kích <code>T1</code> và tụ tăng tốc chuyển mạch ở sườn xung</td>
+<td>Bỏ $C_{2}$ làm sườn xả chậm hơn ở mép chuyển mạch</td>
+</tr>
+<tr>
+<td>$C_{1}$ ($10\text{ nF}$)</td>
+<td>Tụ tích phân biến dòng $I_{0}$ thành điện áp dốc tuyến tính</td>
+<td>Tụ $C_{1}$ chập hoặc rò lớn làm <code>OUT</code> nằm sát $0\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tín hiệu thu được</h3>
+<p>Với xung điều khiển <code>IN</code> vuông $1\text{ kHz}$ mức $0\text{–}5{,}0\text{ V}$ ($t_{\text{nạp}} = 500\ \mu\text{s}$), đáy xung <code>OUT</code> ghim ở $0{,}20\text{ V}$, còn dạng dốc phụ thuộc vị trí <code>P1</code>:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Chế độ chỉnh <code>P1</code></th>
+<th>$V_{B2}$ ($\text{V}$)</th>
+<th>$V_{R5}$ ($\text{V}$)</th>
+<th>$I_{0}$ ($\text{mA}$)</th>
+<th>Độ dốc ($\text{V}/\mu\text{s}$)</th>
+<th>$t_{\text{dốc}}$ ($\mu\text{s}$)</th>
+<th>Đỉnh <code>OUT</code> ($\text{V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tuyến tính trọn $500\ \mu\text{s}$</td>
+<td>$11{,}06$</td>
+<td>$0{,}240$</td>
+<td>$0{,}160$</td>
+<td>$0{,}0160$</td>
+<td>$500$</td>
+<td>$8{,}20$</td>
+</tr>
+<tr>
+<td>Dòng cực đại (bão hòa)</td>
+<td>$5{,}71$</td>
+<td>$5{,}49$</td>
+<td>$3{,}64$</td>
+<td>$0{,}364$</td>
+<td>$16{,}8$ (phẳng $483{,}2$)</td>
+<td>$6{,}31$</td>
+</tr>
+<tr>
+<td>Ngắt nguồn dòng (<code>T2</code> tắt)</td>
+<td>$11{,}43$</td>
+<td>$0{,}00$</td>
+<td>$0{,}00$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0{,}20$</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Dạng sóng tính toán cho mạch A8-5" src="hinh/A8-5_dang_song.svg" /></p>
+<h3>3.4 Công thức viết lên giấy</h3>
+<ul>
+<li>$v_{\text{OUT}}(t) = V_{CE,\text{sat}} + \dfrac{I_{0}}{C_{1}}\,t$ — điện áp tăng tuyến tính trên tụ ($V_{CE,\text{sat}} \approx 0{,}20\text{ V}$, độ dốc $S = I_{0}/C_{1}$).</li>
+<li>$I_{0} \approx I_{E2} = \dfrac{V_{CC} - V_{B2} - V_{EB,\text{on}}}{R_{5}}$ — dòng nạp hằng từ nguồn dòng PNP <code>T2</code>.</li>
+<li>$V_{C,\max} = V_{CC} - I_{E2}R_{5} - V_{EC,\text{sat}}$ — trần điện áp trước khi <code>T2</code> đi vào bão hòa phẳng đỉnh.</li>
+</ul>
+<h2>4. c) Câu hỏi thêm của cán bộ</h2><p class="goi-y">Tự trả lời trước, rồi bấm vào câu hỏi để xem đáp án.</p>
+<details class="hoi"><summary>Vì sao vặn hết <code>P1</code> trên <code>A8-5</code> vẫn không chỉnh được dòng nạp $5\text{–}6\text{ mA}$ như ghi chú trong tài liệu?</summary><div class="dap">
+<p>Trên bo thực tế, cầu phân áp $R_{3} = 1\text{ k}\Omega$, $P_{1} = 10\text{ k}\Omega$ và $R_{4} = 10\text{ k}\Omega$ chặn điện thế base cực tiểu của <code>T2</code> ở $V_{B2,\min} = 12 \times 10/21 = 5{,}714\text{ V}$. Trừ thêm $V_{EB} = 0{,}70\text{ V}$, sụt áp tối đa trên $R_{5} = 1{,}5\text{ k}\Omega$ chỉ đạt $5{,}59\text{ V}$ lý tưởng ($5{,}49\text{ V}$ với $\beta = 200$), giới hạn dòng collector tối đa ở $3{,}64\text{–}3{,}72\text{ mA}$.</p>
+<p><strong>Từ khóa:</strong> $V_{B2,\min} = 5{,}71\text{ V}$, sụt áp $R_{5}$ tối đa $5{,}49\text{ V}$, $I_{0,\max} = 3{,}64\text{–}3{,}72\text{ mA}$.</p>
+</div></details><details class="hoi"><summary>Tại sao ở dòng cực đại $3{,}64\text{ mA}$ với xung $1\text{ kHz}$, sóng ra lại phẳng ngang ở đỉnh giống xung thang?</summary><div class="dap">
+<p>Với $I_{0} = 3{,}64\text{ mA}$ nạp vào $C_{1} = 10\text{ nF}$, độ dốc lên tới $0{,}364\text{ V}/\mu\text{s}$ nên chỉ sau $16{,}8\ \mu\text{s}$ tụ đã chạm trần bão hòa <code>T2</code> là $6{,}31\text{ V}$. Trong suốt $483{,}2\ \mu\text{s}$ còn lại của nửa chu kỳ khóa <code>T1</code>, <code>T2</code> bão hòa ngừng bơm dòng khiến ngõ ra đi ngang phẳng đỉnh.</p>
+<p><strong>Từ khóa:</strong> độ dốc $0{,}364\text{ V}/\mu\text{s}$, chạm trần $6{,}31\text{ V}$ sau $16{,}8\ \mu\text{s}$, <code>T2</code> bão hòa.</p>
+</div></details><details class="hoi"><summary>Vì sao xoay <code>P1</code> tăng dòng nạp $I_{0}$ lại làm đỉnh tối đa $V_{C,\max}$ hạ thấp từ $11{,}56\text{ V}$ xuống $6{,}31\text{ V}$?</summary><div class="dap">
+<p>Theo công thức $V_{C,\max} = V_{CC} - I_{E2}R_{5} - V_{EC,\text{sat}}$, dòng nạp tăng làm sụt áp $V_{R5}$ trên điện trở emitter $1{,}5\text{ k}\Omega$ tăng theo (từ $0{,}240\text{ V}$ lên tới $5{,}49\text{ V}$). Vì thế điện thế emitter <code>T2</code> bị kéo tụt xuống, thu hẹp khoảng hoạt động tuyến tính của collector <code>T2</code> còn $6{,}31\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> sụt áp $I_{E2}R_{5}$ tăng tới $5{,}49\text{ V}$, thu hẹp trần bão hòa $V_{C,\max}$.</p>
+</div></details><details class="hoi"><summary>Tại sao không nối tụ $C_{1}$ lên $+12\text{ V}$ qua một điện trở cho đơn giản mà phải dùng transistor PNP <code>T2</code>?</summary><div class="dap">
+<p>Nạp tụ qua điện trở cho đường cong hàm mũ $1 - e^{-t/(RC)}$ với tốc độ giảm dần khi áp tụ tăng, chỉ gần thẳng ở biên độ nhỏ. Nguồn dòng <code>T2</code> giữ sụt áp trên $R_{5}$ không đổi bất kể điện áp trên $C_{1}$ (miễn <code>T2</code> chưa bão hòa), bảo đảm $dv_{C1}/dt = I_{0}/C_{1}$ là hằng số nên sườn dốc thẳng tuyệt đối.</p>
+<p><strong>Từ khóa:</strong> nạp qua trở là hàm mũ, nguồn dòng giữ dòng hằng, dốc thẳng tuyến tính.</p>
+</div></details><details class="hoi"><summary>Muốn xung răng cưa dâng $\Delta V = 8{,}0\text{ V}$ trọn vẹn trong $500\ \mu\text{s}$ của xung $1\text{ kHz}$ với $C_{1} = 10\text{ nF}$ thì cần chỉnh $I_{0}$ và $V_{R5}$ bao nhiêu?</summary><div class="dap">
+<p>Áp dụng $I_{0} = C_{1}\,\Delta V / t = 10\text{ nF} \times 8{,}0\text{ V} / 500\ \mu\text{s} = 0{,}160\text{ mA}$ ($160\ \mu\text{A}$). Nhân với $R_{5} = 1{,}5\text{ k}\Omega$ cho sụt áp $V_{R5} = 0{,}240\text{ V}$ (tương ứng $V_{B2} = 11{,}06\text{ V}$), đỉnh <code>OUT</code> đạt $8{,}20\text{ V}$ còn cách xa trần $11{,}56\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> $I_{0} = 160\ \mu\text{A}$, $V_{R5} = 0{,}240\text{ V}$, $V_{B2} = 11{,}06\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Tính nhẩm nhanh độ dốc và thời gian đạt đỉnh bão hòa ở dòng $3{,}64\text{ mA}$?</summary><div class="dap">
+<p>Độ dốc nạp là $S = 3{,}64\text{ mA} / 10\text{ nF} = 0{,}364\text{ V}/\mu\text{s}$. Từ đáy $0{,}20\text{ V}$ lên trần $6{,}31\text{ V}$, thời gian quét là $t_{\text{dốc}} = (6{,}31 - 0{,}20) / 0{,}364 = 16{,}8\ \mu\text{s}$.</p>
+<p><strong>Từ khóa:</strong> $S = 0{,}364\text{ V}/\mu\text{s}$, $t_{\text{dốc}} = 16{,}8\ \mu\text{s}$.</p>
+</div></details><details class="hoi"><summary>Tác dụng của tụ $C_{2} = 100\text{ pF}$ và điện trở $R_{2} = 560\text{ k}\Omega$ ở base <code>T1</code> là gì; bỏ chúng đi thì sao?</summary><div class="dap">
+<p>$C_{2}$ là tụ tăng tốc truyền tức thời bước nhảy sườn xung qua $R_{1} = 10\text{ k}\Omega$ ($\tau = 1{,}00\ \mu\text{s}$) để đóng/cắt <code>T1</code> nhanh, rút ngắn thời gian xả tụ; bỏ $C_{2}$ làm sườn xả bớt dốc ở cạnh chuyển mạch. $R_{2}$ cấp dòng tĩnh $20{,}2\ \mu\text{A}$ mở sẵn <code>T1</code> khi hở <code>IN</code>; bỏ $R_{2}$ thì mạch vẫn chạy khi có xung <code>IN</code>, nhưng rút <code>IN</code> tụ sẽ nạp kẹt lên trần.</p>
+<p><strong>Từ khóa:</strong> tụ tăng tốc $C_{2}$, dòng mồi $20{,}2\ \mu\text{A}$ qua $R_{2}$, xả khi hở <code>IN</code>.</p>
+</div></details><details class="hoi"><summary>Nếu đứt $R_{4} = 10\text{ k}\Omega$ hoặc chập $C_{1} = 10\text{ nF}$ thì dạng sóng trên <code>OUT</code> thế nào?</summary><div class="dap">
+<p>Đứt $R_{4}$ khiến cầu phân áp mất đường xuống đất, base <code>T2</code> bị $R_{3}$ kéo lên $+12{,}0\text{ V}$ nên $V_{EB2} = 0\text{ V}$, <code>T2</code> khóa cứng và <code>OUT</code> nằm bẹp ở $0{,}20\text{ V}$. Tương tự nếu $C_{1}$ bị nối tắt hoặc rò lớn, toàn bộ dòng $I_{0}$ thoát xuống <code>GND</code> nên <code>OUT</code> luôn sát $0\text{ V}$, mất sườn dốc.</p>
+<p><strong>Từ khóa:</strong> đứt $R_{4}$ khóa cứng <code>T2</code>, chập $C_{1}$ thoát dòng, <code>OUT</code> bẹp ở $0{,}20\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Nếu tăng $C_{1}$ lên gấp $10$ lần hoặc tăng tần số <code>IN</code> ở chế độ dòng $3{,}64\text{ mA}$ thì sóng đổi thế nào?</summary><div class="dap">
+<p>Tăng $C_{1}$ gấp $10$ lần làm độ dốc $I_{0}/C_{1}$ giảm $10$ lần nên thời gian chạm trần $6{,}31\text{ V}$ giãn từ $16{,}8\ \mu\text{s}$ lên $168\ \mu\text{s}$, phần phẳng ngang rút ngắn lại rõ rệt. Muốn mất hẳn đoạn phẳng ngang ở dòng $3{,}64\text{ mA}$ với $C_{1} = 10\text{ nF}$, cần tăng tần số <code>IN</code> sao cho nửa chu kỳ khóa ngắn hơn $16{,}8\ \mu\text{s}$ (hoặc hạ dòng xuống $160\ \mu\text{A}$).</p>
+<p><strong>Từ khóa:</strong> độ dốc tỉ lệ nghịch $C_{1}$, kéo dài $t_{\text{dốc}}$, rút ngắn thời gian khóa.</p>
+</div></details><details class="hoi"><summary>Vì sao ở dòng $3{,}64\text{ mA}$ trên thang <code>0,2 ms/div</code> lại thấy giống xung vuông và phải chỉnh dao động ký thế nào?</summary><div class="dap">
+<p>Trên thang <code>0,2 ms/div</code>, đoạn dốc $16{,}8\ \mu\text{s}$ chỉ chiếm $0{,}084$ ô ngang nên mắt nhìn thấy gần như thẳng đứng, trong khi đoạn phẳng dài tới $2{,}42$ ô. Phải phóng to thang thời gian xuống <code>10 µs/div</code> (và đặt dọc $2\text{ V/div}$, ghép <code>DC</code>) để đoạn dốc trải rộng ra $1{,}68$ ô ngang mới thấy rõ góc chuyển sang bão hòa phẳng.</p>
+<p><strong>Từ khóa:</strong> <code>0,2 ms/div</code> chiếm $0{,}084$ ô, zoom <code>10 µs/div</code>, $1{,}68$ ô dốc.</p>
+</div></details><details class="hoi"><summary>Khi cấp xung <code>IN</code> $1\text{ kHz}$ mà <code>OUT</code> nằm bẹp ở $0{,}20\text{ V}$ hoặc bị cắt sớm không lên cao, kiểm tra theo thứ tự nào?</summary><div class="dap">
+<p>Nếu <code>OUT</code> bẹp ở $0{,}20\text{ V}$, kiểm tra xem <code>P1</code> có đang vặn sát phía $V_{B2} = 11{,}43\text{ V}$ làm <code>T2</code> tắt không và xoay giảm $V_{B2}$ xuống; kiểm tra nguồn $+12\text{ V}$ và sụt áp $R_{5}$. Nếu sóng không dốc trọn $500\ \mu\text{s}$ hoặc cắt đáy sớm, kiểm tra mức thấp của xung vuông <code>IN</code> có nhỏ hơn $0{,}75\text{ V}$ để khóa hẳn <code>T1</code> trong pha nạp không.</p>
+<p><strong>Từ khóa:</strong> <code>P1</code> sát $11{,}43\text{ V}$ tắt <code>T2</code>, mức thấp <code>IN</code> $&lt; 0{,}75\text{ V}$, đo $V_{R5}$.</p>
+</div></details><details class="hoi"><summary>So sánh mạch răng cưa <code>A8-5</code> với Hình 8.6 trong tài liệu và với máy phát hàm <code>A8-6</code>?</summary><div class="dap">
+<p>Hình 8.6 dùng diode Zener ghim thế base và BJT đệm base chung, kích ngắt <code>T1</code> bằng xung nhọn âm; còn <code>A8-5</code> dùng PNP <code>2SA1015</code> với phân áp biến trở $R_{3}\text{–}P_{1}\text{–}R_{4}$ chỉnh tay được $I_{0}$ và đưa thẳng xung vuông <code>IN</code> qua $R_{1} \parallel C_{2}$ tới <code>T1</code>. Khác <code>A8-6</code> tự dao động ra tam giác đối xứng, <code>A8-5</code> không tự phát xung nếu tháo <code>IN</code> và sườn lên dài hơn nhiều so với sườn xả.</p>
+<p><strong>Từ khóa:</strong> <code>A8-5</code> không dùng Zener, đồng bộ theo <code>IN</code>, <code>A8-6</code> tự dao động đối xứng.</p>
+</div></details><details class="hoi"><summary>Cách nhận chân <code>2SA1015</code> và <code>2SC1815</code> trên bo <code>A8-5</code>, cùng lưu ý về dây giao nhau?</summary><div class="dap">
+<p>Cả <code>2SA1015</code> (PNP <code>T2</code>) và <code>2SC1815</code> (NPN <code>T1</code>) đều vỏ <code>TO-92</code>, nhìn mặt phẳng có chữ thứ tự từ trái sang phải là <code>E – C – B</code>, nhưng cực emitter <code>T2</code> nối qua $R_{5}$ lên $+12\text{ V}$ còn emitter <code>T1</code> nối <code>GND</code>. Lưu ý dây từ $R_{2}$ sang base <code>T1</code> vắt nhảy qua dây từ con chạy <code>P1</code> sang base <code>T2</code>, hai điểm này tách rời nhau.</p>
+<p><strong>Từ khóa:</strong> <code>TO-92</code> chân <code>E – C – B</code>, PNP lên $+12\text{ V}$, dây <code>R2</code> tách rời <code>P1</code>.</p>
+</div></details><details class="hoi"><summary>Nếu vặn <code>P1</code> về dòng cực đại $3{,}64\text{ mA}$ mà rút dây máy phát <code>IN</code> ra, <code>T1</code> có giữ được <code>OUT</code> ở mức thấp $0{,}20\text{ V}$ không?</summary><div class="dap">
+<p>Chưa chắc. Khi hở <code>IN</code>, <code>T1</code> chỉ nhận dòng base tĩnh qua $R_{2} = 560\text{ k}\Omega$ (tức $20{,}2\ \mu\text{A}$). Để nuốt hết dòng $I_{0} = 3{,}64\text{ mA}$ từ <code>T2</code> mà vẫn bão hòa, <code>T1</code> phải thỏa mãn $\beta_{1} &gt; 181$; nếu gặp con <code>2SC1815</code> hạng <code>Y</code> thấp ($\beta &lt; 181$), <code>T1</code> sẽ thoát bão hòa và điện áp <code>OUT</code> dâng lên.</p>
+<p><strong>Từ khóa:</strong> dòng tĩnh $20{,}2\ \mu\text{A}$ qua $R_{2}$, điều kiện $\beta_{1} &gt; 181$.</p>
+</div></details><details class="hoi"><summary>Nếu đặt máy phát <code>IN</code> dạng xung vuông đối xứng (có pha âm xuống $-5\text{ V}$) thay cho $0\text{–}5{,}0\text{ V}$ thì mạch chạy thế nào?</summary><div class="dap">
+<p>Trong nửa chu kỳ mức âm, <code>T1</code> càng bị khóa chắc hơn để tụ $C_{1}$ nạp tuyến tính. Với mức $-5\text{ V}$ qua cầu $R_{1} = 10\text{ k}\Omega$ và $R_{2} = 560\text{ k}\Omega$, điện áp ngược trên tiếp giáp <code>B–E</code> của <code>T1</code> vẫn nhỏ hơn giới hạn $V_{EBO} = 5\text{ V}$ của <code>2SC1815</code> nên hoàn toàn an toàn (và nếu đưa âm sâu hơn, $R_{1}$ vẫn hạn dòng an toàn).</p>
+<p><strong>Từ khóa:</strong> khóa chắc <code>T1</code> ở pha âm, kiểm tra giới hạn $V_{EBO} = 5\text{ V}$, hạn dòng qua $R_{1}$.</p>
+</div></details><details class="hoi"><summary>Tại sao dùng xung vuông $1\text{ kHz}$ ($50\%$) trên <code>A8-5</code> lại cho sóng hình thang (nửa chu kỳ đáy bằng, nửa chu kỳ dốc); làm sao chỉnh để ra răng cưa chuẩn $t_{q} \gg t_{\text{ng}}$?</summary><div class="dap">
+<p>Do <code>T1</code> xả tụ suốt $500\ \mu\text{s}$ mức cao của xung vuông $50\%$, khiến thời gian nằm đáy bằng đúng thời gian nạp dốc ($t_{\text{ng}} = t_{q}$). Để thu được xung răng cưa đúng nghĩa $t_{q} \gg t_{\text{ng}}$ mà không sửa mạch, chỉ cần chỉnh độ rộng xung dương trên máy phát xuống thật hẹp (ví dụ $5\text{–}10\%$ chu kỳ) để vừa đủ xả hết tụ rồi chuyển ngay sang nạp dốc dài.</p>
+<p><strong>Từ khóa:</strong> giảm duty cycle xung cao <code>IN</code>, thời gian xả $t_{\text{ng}} \ll t_{q}$.</p>
+</div></details><details class="hoi"><summary>Muốn biến <code>A8-5</code> thành mạch tạo xung răng cưa tự dao động (không cần máy phát <code>IN</code> ngoài) thì cần bổ sung khối nào?</summary><div class="dap">
+<p>Cần nối chốt <code>OUT</code> tới một phần tử chuyển mạch có ngưỡng (như Trigger Schmitt, bộ so sánh hoặc transistor đơn nối UJT) đưa ngược tín hiệu dương về điều khiển <code>T1</code>. Mỗi khi điện áp trên $C_{1}$ tăng chạm ngưỡng đặt trước, khối ngưỡng tự phát một xung kích ngắn mở bão hòa <code>T1</code> xả nhanh tụ về $0{,}20\text{ V}$ rồi tự khóa lại.</p>
+<p><strong>Từ khóa:</strong> hồi tiếp từ <code>OUT</code> về <code>T1</code>, khối so sánh ngưỡng tự xả tụ.</p>
+</div></details><h2>5. Lỗi hay gặp khi trả lời</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nói sai</th>
+<th>Nói đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Chỉnh <code>P1</code> trên <code>A8-5</code> để <code>T2</code> dẫn dòng $5\text{–}6\text{ mA}$"</td>
+<td>Cầu $R_{3}\text{–}P_{1}\text{–}R_{4}$ chặn $V_{B2,\min} = 5{,}71\text{ V}$ nên dòng tối đa chỉ $3{,}64\text{–}3{,}72\text{ mA}$</td>
+</tr>
+<tr>
+<td>"Tăng dòng $I_{0}$ thì biên độ đỉnh răng cưa càng cao"</td>
+<td>Dòng tăng làm sụt áp $V_{R5}$ tăng, kéo trần bão hòa $V_{C,\max}$ hạ từ $11{,}56\text{ V}$ xuống $6{,}31\text{ V}$</td>
+</tr>
+<tr>
+<td>"Nửa chu kỳ dương của <code>IN</code> làm <code>T1</code> khóa để nạp tụ"</td>
+<td><code>T1</code> mở sẵn bởi $R_{2}$; mức thấp $0\text{ V}$ ở <code>IN</code> khóa <code>T1</code> nạp tụ, còn $+5{,}0\text{ V}$ mở <code>T1</code> xả tụ</td>
+</tr>
+<tr>
+<td>"Vặn <code>P1</code> thay đổi được tần số phát của mạch <code>A8-5</code>"</td>
+<td><code>P1</code> chỉ chỉnh độ dốc và trần đỉnh; tần số xung ra hoàn toàn bám theo xung vào <code>IN</code></td>
+</tr>
+<tr>
+<td>"Trên <code>0,2 ms/div</code> thấy xung vuông là mạch hỏng"</td>
+<td>Ở $3{,}64\text{ mA}$, sườn dốc chỉ dài $16{,}8\ \mu\text{s}$; phải zoom <code>10 µs/div</code> mới thấy răng cưa bão hòa</td>
+</tr>
+</tbody>
+</table></div></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 1-Bài 3 · Đo hệ số khuếch đại của các tầng khuếch đại và cả bộ khuếch đại</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Câu 1-Bài 3 · Vấn đáp</div><h1>Đo hệ số khuếch đại của các tầng khuếch đại và cả bộ khuếch đại</h1><ul class="de-cau"><li><b>a)</b> Phần thực hành: Đo hệ số khuếch đại của các tầng khuếch đại và cả bộ khuếch đại trong sơ đồ hình A3-1. Nhận xét kết quả đo trong trường hợp bộ khuếch đại có sử dụng tầng đệm dùng transistor T3 và không sử dụng tầng đệm dùng transistor T3.</li><li><b>b)</b> Trình bày các cách nối tầng trong tầng khuếch đại. Nêu ưu, nhược điểm của từng cách.</li><li><b>c)</b> Câu hỏi tùy chọn của cán bộ hỏi thi.</li></ul><p class="mach-cau">Mạch trên bo: <a target="_top" href="../../index.html#b3/A3-1/ly_thuyet">A3-1 · Khuếch đại nhiều tầng ghép RC</a>. Lý thuyết của mạch xem ở chế độ Lý thuyết.</p></section><article>
+<blockquote>
+<p>Mạch <code>A3-1</code> · <a href="A3-1_ly_thuyet.html" class="wiki" data-id="bai/3/A3-1_ly_thuyet">Lý thuyết A3-1</a> · <a href="A3-1_lab.html" class="wiki" data-id="bai/3/A3-1_lab">Lab A3-1</a></p>
+</blockquote>
+<h2>1. Ý chính</h2>
+<ul>
+<li>Mạch <code>A3-1</code> ghép nối tiếp hai tầng khuếch đại CE (<code>T1</code>, <code>T2</code>) và cho phép chèn tầng đệm CC lặp emitter (<code>T3</code>) ở giữa để khảo sát hiệu ứng tải và cách ly trở kháng giữa các tầng.</li>
+<li>Khi nối trực tiếp <code>A–B</code>, tổng trở vào $Z_{\text{in},2}$ của tầng sau làm tải chia áp cho $R_{3} = 1\text{ k}\Omega$ của tầng trước, nên độ lợi thực luôn nhỏ hơn tích hở tải $A_{1} \times A_{2}$.</li>
+<li>Tại $1\text{ kHz}$: $A_{1} \approx 113$, $A_{2} \approx 8{,}00$, tích lý thuyết $907$; ghép <code>A–B</code> còn $A_{\text{đo 1}} \approx 824$ ($\Delta A_{1} = 9{,}11\%$), ghép qua đệm <code>T3</code> (<code>A–E</code>, <code>F–B</code>) tăng lên $A_{\text{đo 2}} \approx 833$ ($\Delta A_{2} = 8{,}16\%$).</li>
+<li>Ở tần số cao (trên $13{,}3\text{ kHz}$ khi $C_{7} = 0{,}1\ \mu\text{F}$ nối tắt $R_{11} = 120\ \Omega$), $R_{\text{in},2}$ tụt xuống $654\ \Omega$: mất mát <code>A–B</code> vọt lên $60{,}4\%$, còn đệm <code>T3</code> giữ mức mất mát ở $9{,}73\%$.</li>
+<li>Chọn phương pháp nối tầng (trực tiếp, RC, biến áp, transistor bù cùng chia áp trở, diode Zener, điện quang) phụ thuộc yêu cầu truyền DC, cách ly điện, phối hợp trở kháng và khả năng tích hợp vi mạch.</li>
+</ul>
+<h2>2. a) Phần thực hành</h2>
+<p>Làm và nói theo thứ tự:</p>
+<ol>
+<li>Cấp nguồn $+12\text{ V}$ và <code>GND</code> cho mảng <code>A3-1</code>, để hở toàn bộ chốt <code>A, E, F, B, G, H</code>; đặt cả <code>CH1</code> và <code>CH2</code> dao động ký ở chế độ ghép <code>AC</code>.</li>
+<li>Đặt máy phát sóng sin $1\text{ kHz}$, $20{,}0\text{ mV}_{pp}$ nối vào <code>IN</code> và <code>CH1</code>; nối <code>CH2</code> vào <code>A</code>: phải thấy sóng sin ngược pha $180^{\circ}$, biên độ khoảng $2{,}27\text{ V}_{pp}$ ($A_{1} \approx 113$).</li>
+<li>Tắt nguồn, tháo dây ở <code>IN</code> và <code>A</code>, nối máy phát và <code>CH1</code> vào <code>B</code>, <code>CH2</code> vào <code>OUT C</code>: phải thấy sóng sin ngược pha $180^{\circ}$, biên độ khoảng $160\text{ mV}_{pp}$ ($A_{2} \approx 8{,}00$), tính tích $A_{\text{tính toán}} = A_{1} \times A_{2} \approx 907$.</li>
+<li>Tắt nguồn, hạ máy phát xuống $5{,}0\text{ mV}_{pp}$ tránh bão hòa, nối dây <code>A–B</code>, cấp tín hiệu vào <code>IN</code>, đo <code>OUT C</code>: phải thấy sóng sin cùng pha ($0^{\circ}$) với <code>IN</code>, khoảng $4{,}12\text{ V}_{pp}$ ($A_{\text{đo 1}} \approx 824 &lt; 907$, mất mát $\Delta A_{1} \approx 9{,}11\%$).</li>
+<li>Tắt nguồn, tháo <code>A–B</code>, nối <code>A–E</code> và <code>F–B</code> (giữ $5{,}0\text{ mV}_{pp}$, hở <code>G–H</code>), đo <code>OUT C</code>: phải thấy biên độ tăng lên khoảng $4{,}16\text{ V}_{pp}$ ($A_{\text{đo 2}} \approx 833$, $\Delta A_{2} \approx 8{,}16\% &lt; \Delta A_{1}$); tăng tần số lên $100\text{–}300\text{ kHz}$ để chỉ cho cán bộ sự chênh lệch rõ giữa hai kiểu ghép.</li>
+</ol>
+<p>Thao tác chi tiết: <a href="A3-1_lab.html" class="wiki" data-id="bai/3/A3-1_lab">Lab A3-1</a> mục 6.</p>
+<h2>3. b) Trả lời mẫu</h2>
+<h3>3.1 Nguyên lý</h3>
+<p>Khi <a href="../../Khai%20niem/Ghep_tang.html" class="wiki" data-id="Khai niem/Ghep_tang">ghép tầng</a> trực tiếp <code>A–B</code>, trở vào $Z_{\text{in},2}$ của tầng <a href="../../Khai%20niem/Khuech_dai_CE.html" class="wiki" data-id="Khai niem/Khuech_dai_CE">khuếch đại CE</a> <code>T2</code> mắc song song với $R_{3} = 1\text{ k}\Omega$, chia áp kéo sụt tín hiệu xuống $|Z_{\text{in},2}| / |R_{3} + Z_{\text{in},2}|$ nên $A_{\text{đo 1}} &lt; A_{1}A_{2}$. Chèn tầng đệm <a href="../../Khai%20niem/Khuech_dai_CC.html" class="wiki" data-id="Khai niem/Khuech_dai_CC">khuếch đại CC</a> <code>T3</code> (<code>A–E</code>, <code>F–B</code>) không tăng áp ($A_{v3} \approx 0{,}993$), nhưng cách ly bằng trở vào lớn ($|Z_{\text{in},3}| \approx 12{,}3\text{ k}\Omega \gg R_{3}$) và trở ra nhỏ ($r_{e3} \approx 6{,}27\ \Omega$) để bảo toàn độ lợi. Hai tầng CE đảo pha kép $180^{\circ} + 180^{\circ}$ nên <code>OUT C</code> cùng pha $0^{\circ}$ với <code>IN</code>; các tụ $22\ \mu\text{F}$ chặn dòng DC giúp điểm tĩnh $Q$ ba tầng độc lập.</p>
+<h3>3.2 Vai trò linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Vai trò</th>
+<th>Bỏ đi hoặc thay đổi thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code>, <code>T2</code> (<a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a>)</td>
+<td>Hai tầng khuếch đại điện áp CE đảo pha nối tiếp</td>
+<td>Hỏng một tầng thì mạch mất khuếch đại hoặc đứt đường tín hiệu ra <code>OUT C</code></td>
+</tr>
+<tr>
+<td><code>T3</code> (<code>2SC1815</code>)</td>
+<td>Tầng đệm CC phối hợp trở kháng giữa <code>T1</code> và <code>T2</code></td>
+<td>Không dùng <code>T3</code> thì tải $Z_{\text{in},2}$ kéo sụt độ lợi tầng 1 mạnh ở tần số cao</td>
+</tr>
+<tr>
+<td>$C_{1}, C_{3}, C_{4}, C_{6}$ ($22\ \mu\text{F}$)</td>
+<td>Tụ ghép xoay chiều và chặn dòng một chiều giữa các tầng</td>
+<td>Đứt tụ làm mất tín hiệu AC; chập $C_{4}$ đẩy thế tĩnh $V_{B2}$ lên gần $4\text{ V}$ gây bão hòa <code>T2</code></td>
+</tr>
+<tr>
+<td>$R_{3}, R_{10}, R_{7}$ ($1\text{ k}\Omega$)</td>
+<td>$R_{3}, R_{10}$ là tải collector <code>T1, T2</code>; $R_{7}$ là tải emitter <code>T3</code></td>
+<td>Đứt $R_{3}$ hoặc $R_{10}$ làm mất dòng tĩnh collector và mất tín hiệu ra</td>
+</tr>
+<tr>
+<td>$R_{1}, R_{2}, R_{5}, R_{6}, R_{8}, R_{9}$</td>
+<td>Cầu phân áp đặt điểm tĩnh DC độc lập cho từng tầng</td>
+<td>Đứt một trở làm lệch $Q$ tầng đó; $R_{8} \parallel R_{9} = 21{,}3\text{ k}\Omega$ tham gia tải vào $Z_{\text{in},2}$</td>
+</tr>
+<tr>
+<td>$R_{4}, C_{2}$ (<code>T1</code>) &amp; $R_{11}, C_{7}$ (<code>T2</code>)</td>
+<td>Ổn nhiệt DC qua $R_{E}$ và nối tắt hồi tiếp âm AC qua tụ thoát</td>
+<td>Đứt $C_{2}$ kéo độ lợi $A_{1}$ tụt từ $113$ xuống $2{,}09$; $C_{7}$ chỉ nối tắt $R_{11}$ từ trên $13{,}3\text{ kHz}$</td>
+</tr>
+<tr>
+<td>$R_{12}$ ($100\ \Omega$), $C_{8}$ ($100\ \mu\text{F}$)</td>
+<td>Mắt lọc khử ghép nguồn chung $+12\text{ V}$ ($f_{c} = 15{,}9\text{ Hz}$)</td>
+<td>Thiếu lọc nguồn dễ gây hồi tiếp ký sinh qua nội trở nguồn dẫn đến tự kích</td>
+</tr>
+<tr>
+<td>$C_{5}$ ($330\text{ pF}$, <code>G–H</code>)</td>
+<td>Tụ hồi tiếp âm Miller từ collector <code>T2</code> về base <code>T3</code></td>
+<td>Cắm <code>G–H</code> làm suy giảm mạnh biên độ trên vùng vài chục kHz để chống tự kích</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Các cách nối tầng và ưu, nhược điểm (tài liệu mục <code>1.1–1.7</code>):</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Cách nối tầng</th>
+<th>Nguyên lý &amp; dịch mức DC</th>
+<th>Ưu điểm</th>
+<th>Nhược điểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Ghép trực tiếp</strong> (<code>1.1</code>)</td>
+<td>Nối thẳng collector trước sang base sau</td>
+<td>Truyền cả DC đến cao tần; dễ tích hợp lên vi mạch</td>
+<td>Điểm $Q$ tầng sau phụ thuộc tầng trước; trôi nhiệt cộng dồn</td>
+</tr>
+<tr>
+<td><strong>2. Ghép điện trở chia áp</strong> (<code>1.2</code>)</td>
+<td>Cầu chia $R_{1}$–$R_{2}$ hạ mức DC giữa hai tầng</td>
+<td>Truyền được DC đồng thời dịch mức điện thế</td>
+<td>Suy hao biên độ AC trên $R_{1}$; tốn diện tích IC; hẹp dải cao tần</td>
+</tr>
+<tr>
+<td><strong>3. Ghép diode Zener</strong> (<code>1.3</code>)</td>
+<td>Thay trở trên bằng diode Zener (hoặc chuỗi diode)</td>
+<td>Dịch mức DC cố định ít suy hao AC nhờ $r_{z}$ nhỏ</td>
+<td>Đắt hơn trở; có nhiễu Zener; cần duy trì dòng tĩnh $\ge 1\text{ mA}$</td>
+</tr>
+<tr>
+<td><strong>4. Ghép RC (<code>A3-1</code>)</strong> (<code>1.4</code>)</td>
+<td>Tụ ghép chặn DC, điện trở định thiên áp riêng</td>
+<td>Điểm $Q$ các tầng độc lập; đơn giản, rẻ ở mạch rời rạc</td>
+<td>Không truyền DC và tần thấp ($&lt; f_{L}$); dịch pha; khó tích hợp tụ lớn</td>
+</tr>
+<tr>
+<td><strong>5. Ghép biến áp</strong> (<code>1.5</code>)</td>
+<td>Ghép từ trường qua cuộn sơ cấp và thứ cấp</td>
+<td>Cách ly điện hoàn toàn; dễ phối hợp trở kháng tải</td>
+<td>Cồng kềnh, nặng, đắt; dải tần hẹp; không truyền DC và không tích hợp IC</td>
+</tr>
+<tr>
+<td><strong>6. Ghép transistor bù</strong> (<code>1.6</code>)</td>
+<td>Xen kẽ NPN–PNP (dùng nhiều với tầng vi sai)</td>
+<td>Dịch mức áp dải rộng theo cả hai chiều, giữ độ lợi cao</td>
+<td>Đòi hỏi cặp transistor bù khớp thông số</td>
+</tr>
+<tr>
+<td><strong>7. Ghép điện quang</strong> (<code>1.7</code>)</td>
+<td>LED phát sáng kích phototransistor</td>
+<td>Cách ly tới vài kV; truyền từ DC đến cao tần tốt hơn biến áp</td>
+<td>Truyền đạt phi tuyến, chủ yếu dùng cho tín hiệu số</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tín hiệu thu được</h3>
+<p>Đo riêng <code>T1</code> hoặc <code>T2</code> thu sóng sin ngược pha $180^{\circ}$, còn khi ghép hai tầng sóng ra <code>OUT C</code> cùng pha $0^{\circ}$. Do $C_{7} = 0{,}1\ \mu\text{F}$ chưa nối tắt $R_{11}$ ở $1\text{ kHz}$, chênh lệch giữa <code>A–B</code> và đệm <code>T3</code> bộc lộ rõ ở giới hạn thoát tụ cao tần:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Thông số</th>
+<th>$1\text{ kHz}$</th>
+<th>Thoát tụ hoàn toàn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$A_{1}$ / $A_{2}$ / tích $A_{1}A_{2}$</td>
+<td>$113$ / $8{,}00$ / $907$</td>
+<td>$205$ / $222$ / $45\,547$</td>
+</tr>
+<tr>
+<td>Ghép <code>A–B</code>: $A_{\text{đo 1}}$ / $\Delta A_{1}$</td>
+<td>$824$ / $9{,}11\%$</td>
+<td>$18\,016$ / $60{,}4\%$</td>
+</tr>
+<tr>
+<td>Đệm <code>T3</code>: $A_{\text{đo 2}}$ / $\Delta A_{2}$</td>
+<td>$833$ / $8{,}16\%$</td>
+<td>$41\,114$ / $9{,}73\%$</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Đáp ứng tần số và tổn hao nối tầng của mảng A3-1" src="hinh/A3-1_dap_ung.svg" /></p>
+<h3>3.4 Công thức viết lên giấy</h3>
+<ul>
+<li>Độ lợi tầng CE và tích lý thuyết: $|A_{v}| = \dfrac{\beta}{\beta + 1}\dfrac{R_{C}}{|r_{e} + Z_{E}|}$, $A_{\text{tính toán}} = A_{1}A_{2}$ ($r_{e} = V_{T}/I_{E}$, $Z_{E}$ là tổng trở nhánh emitter).</li>
+<li>Ghép trực tiếp <code>A–B</code>: $A_{\text{đo 1}} = A_{\text{tính toán}}\dfrac{|Z_{\text{in},2}|}{|R_{3} + Z_{\text{in},2}|}$, $\Delta A_{1} = \dfrac{A_{\text{tính toán}} - A_{\text{đo 1}}}{A_{\text{tính toán}}} \times 100\%$ ($Z_{\text{in},2}$ là tổng trở vào tầng 2).</li>
+<li>Ghép qua đệm <code>T3</code>: $|Z_{\text{in},3}| = |R_{B3} \parallel [r_{\pi 3} + (\beta + 1)Z_{E3}]|$, $A_{v3} = \dfrac{|Z_{E3}|}{|r_{e3} + Z_{E3}|}$ ($R_{B3} = R_{5} \parallel R_{6}$, $Z_{E3} = R_{7} \parallel Z_{\text{in},2}$).</li>
+</ul>
+<h2>4. c) Câu hỏi thêm của cán bộ</h2><p class="goi-y">Tự trả lời trước, rồi bấm vào câu hỏi để xem đáp án.</p>
+<details class="hoi"><summary>Tầng lặp emitter T3 có hệ số khuếch đại điện áp nhỏ hơn $1$ ($A_{v3} \approx 0{,}993$), tại sao chèn thêm T3 lại làm độ lợi toàn mạch tăng lên?</summary><div class="dap">
+<p>Vì nhiệm vụ của <code>T3</code> là phối hợp trở kháng chứ không phải khuếch đại điện áp. Khi nối thẳng <code>A–B</code>, tải $Z_{\text{in},2}$ kéo sụt áp trực tiếp trên trở $R_{3} = 1\text{ k}\Omega$ của <code>T1</code>; chèn <code>T3</code> đổi tải mà <code>T1</code> nhìn thấy thành $|Z_{\text{in},3}| \approx 12{,}3\text{ k}\Omega$ (lớn hơn $10\,R_{3}$) để bảo toàn biên độ tầng 1, đồng thời dùng nội trở ra nhỏ ($r_{e3} \approx 6{,}27\ \Omega$) cấp đủ dòng cho tầng 2.</p>
+<p><strong>Từ khóa:</strong> phối hợp trở kháng, trở vào lớn, trở ra nhỏ, giảm sụt áp trên $R_{3}$.</p>
+</div></details><details class="hoi"><summary>Vì sao trên bo A3-1, tụ thoát emitter của T1 là $C_{2} = 22\ \mu\text{F}$ nhưng của T2 chỉ là $C_{7} = 0{,}1\ \mu\text{F}$?</summary><div class="dap">
+<p>Ở tần số chuẩn $1\text{ kHz}$, dung kháng $X_{C7} = 1{,}59\text{ k}\Omega \gg R_{11} = 120\ \Omega$, nên <code>C7</code> chưa nối tắt $R_{11}$ và tầng <code>T2</code> giữ hồi tiếp âm để hãm $A_{2} \approx 8{,}00$ lần, tránh đẩy tầng cuối vào bão hòa sớm với tín hiệu vào vài milivôn. Khi tăng tần số lên trên điểm không $f_{z,C7} = 13{,}3\text{ kHz}$, <code>C7</code> mới nối tắt $R_{11}$, làm $|Z_{\text{in},2}|$ sụt xuống $654\ \Omega$ và làm nổi bật tác dụng cứu độ lợi của đệm <code>T3</code>.</p>
+<p><strong>Từ khóa:</strong> dung kháng $X_{C7} = 1{,}59\text{ k}\Omega$, hồi tiếp âm $R_{11}$, tránh bão hòa ở $1\text{ kHz}$, điểm gãy $13{,}3\text{ kHz}$.</p>
+</div></details><details class="hoi"><summary>Tín hiệu ra tại OUT C cùng pha hay ngược pha với IN, và khi chèn thêm T3 thì pha có đổi không?</summary><div class="dap">
+<p>Ở dải tần giữa, sóng tại <code>OUT C</code> luôn cùng pha ($0^{\circ}$) với <code>IN</code> vì tín hiệu đi qua hai tầng CE đảo pha liên tiếp ($180^{\circ} + 180^{\circ} = 360^{\circ}$). Chèn thêm tầng đệm CC <code>T3</code> không làm đổi pha vì điện áp trên cực emitter luôn bám cùng pha ($0^{\circ}$) với cực base.</p>
+<p><strong>Từ khóa:</strong> đảo pha kép $360^{\circ}$, tầng CC đồng pha $0^{\circ}$.</p>
+</div></details><details class="hoi"><summary>Mắt lọc nguồn $R_{12} = 100\ \Omega$ và $C_{8} = 100\ \mu\text{F}$ ở góc trên mảng A3-1 có tác dụng gì dù nguồn $+12\text{ V}$ đã ổn áp?</summary><div class="dap">
+<p>Khi ghép nhiều tầng có độ lợi tổng lớn ($\approx 824\text{–}907$ lần ở $1\text{ kHz}$ và hàng chục nghìn lần ở tần số cao), nội trở của dây dẫn nguồn chung có thể truyền ngược biến thiên dòng lớn từ <code>T2</code> về tầng đầu <code>T1</code> thành hồi tiếp dương gây tự kích. Mạch <a href="../../Khai%20niem/Loc_RC_bac_mot.html" class="wiki" data-id="Khai niem/Loc_RC_bac_mot">lọc RC bậc một</a> $R_{12}$–$C_{8}$ có tần số cắt $f_{c} = 15{,}9\text{ Hz}$ nối tắt mọi gợn xoay chiều trên thanh nguồn nội $V_{CC}&#x27; = 10{,}39\text{ V}$ xuống <code>GND</code>.</p>
+<p><strong>Từ khóa:</strong> lọc khử ghép nguồn, $f_{c} = 15{,}9\text{ Hz}$, chống hồi tiếp qua đường nguồn.</p>
+</div></details><details class="hoi"><summary>Chốt G–H và tụ $C_{5} = 330\text{ pF}$ nối vào đâu, và cắm dây G–H làm đáp ứng tần số đổi thế nào?</summary><div class="dap">
+<p>Chốt <code>G</code> nối với base <code>T3</code> còn chốt <code>H</code> nối qua $C_{5} = 330\text{ pF}$ tới collector <code>T2</code>. Khi cắm <code>G–H</code> cùng cấu hình đệm <code>A–E</code>, <code>F–B</code>, tụ $C_{5}$ đưa <a href="../../Khai%20niem/Hoi_tiep_am.html" class="wiki" data-id="Khai niem/Hoi_tiep_am">hồi tiếp âm</a> dung kháng ngược pha từ collector <code>T2</code> về base <code>T3</code>, lợi dụng hiệu ứng Miller để hạ mạnh độ lợi ở dải cao (tại $100\text{ kHz}$ giảm $&gt; 20\text{ dB}$, tức hơn $10$ lần) nhằm ổn định cao tần.</p>
+<p><strong>Từ khóa:</strong> hồi tiếp âm dung kháng, hiệu ứng Miller, cắt dải cao tần, giảm $&gt; 20\text{ dB}$.</p>
+</div></details><details class="hoi"><summary>Vì sao $20\log_{10}(A_{1}) + 20\log_{10}(A_{2})$ từ hai phép đo riêng lại lớn hơn $20\log_{10}(A_{\text{đo 1}})$?</summary><div class="dap">
+<p>Công thức cộng <a href="../../Khai%20niem/Decibel.html" class="wiki" data-id="Khai niem/Decibel">decibel</a> chỉ đúng khi mỗi tầng được tính kèm đầy đủ tải của tầng đứng sau nó. Giá trị $A_{1} \approx 113$ đo khi để hở chốt <code>A</code> (không tải), nên tổng dB của $A_{1} \times A_{2} = 907$ luôn lớn hơn $A_{\text{đo 1}} = 824$ đúng phần suy hao tải $-20\log_{10}\!\left(\frac{|Z_{\text{in},2}|}{|R_{3} + Z_{\text{in},2}|}\right)$.</p>
+<p><strong>Từ khóa:</strong> độ lợi có tải vs hở tải, suy hao tải khi nối tầng.</p>
+</div></details><details class="hoi"><summary>Ở giới hạn thoát tụ hoàn toàn, nếu biết $R_{3} = 1\text{ k}\Omega$ và $R_{\text{in},2} = 654\ \Omega$ thì nhẩm nhanh $\Delta A_{1}$ và hiệu quả chèn T3 thế nào?</summary><div class="dap">
+<p>Nhẩm theo tỷ lệ chia áp, $\Delta A_{1} = \frac{R_{3}}{R_{3} + R_{\text{in},2}} \times 100\% = \frac{1\,000}{1\,000 + 654} \times 100\% \approx 60{,}4\%$. Khi chèn đệm <code>T3</code> có $R_{\text{in},3} = 11{,}0\text{ k}\Omega$ và $A_{v3} = 0{,}984$, mất mát nối tầng giảm $6{,}2$ lần xuống còn $\Delta A_{2} = 9{,}73\%$, kéo độ lợi tăng gấp $2{,}28$ lần (từ $18\,016$ lên $41\,114$).</p>
+<p><strong>Từ khóa:</strong> $\frac{R_{3}}{R_{3} + R_{\text{in},2}}$, $\Delta A_{1} = 60{,}4\%$, $\Delta A_{2} = 9{,}73\%$, giảm $6{,}2$ lần.</p>
+</div></details><details class="hoi"><summary>Nếu tụ thoát emitter $C_{2} = 22\ \mu\text{F}$ của T1 bị đứt hở chân thì độ lợi $A_{1}$ thay đổi ra sao?</summary><div class="dap">
+<p>Khi hở $C_{2}$, toàn bộ điện trở $R_{4} = 470\ \Omega$ không còn được nối tắt xoay chiều nên tạo hồi tiếp âm dòng – nối tiếp sâu cho tầng <code>T1</code>. Độ lợi $A_{1}$ sụt mạnh từ $113$ xuống chỉ còn khoảng $R_{3}/(r_{e1} + R_{4}) \approx 2{,}09$ lần.</p>
+<p><strong>Từ khóa:</strong> mất nối tắt AC, hồi tiếp âm qua $R_{4}$, $A_{1}$ tụt xuống $2{,}09$.</p>
+</div></details><details class="hoi"><summary>Nếu tụ ghép $C_{4} = 22\ \mu\text{F}$ bị chập ngắn mạch khi nối A–B thì điều gì xảy ra với tầng T2?</summary><div class="dap">
+<p>Mất cách ly một chiều giữa collector <code>T1</code> ($V_{C1} = 5{,}09\text{ V}$) và base <code>T2</code> ($V_{B2} = 1{,}39\text{ V}$). Điện thế $V_{B2}$ bị kéo vọt lên gần $4\text{ V}$ qua trở $R_{3} = 1\text{ k}\Omega$, đẩy <code>T2</code> vào bão hòa hoàn toàn khiến sóng tại <code>OUT C</code> méo nặng hoặc mất hẳn.</p>
+<p><strong>Từ khóa:</strong> mất cách ly DC, $V_{B2}$ tăng vọt gần $4\text{ V}$, <code>T2</code> bão hòa.</p>
+</div></details><details class="hoi"><summary>Vì sao phải đặt hai kênh dao động ký ở chế độ ghép AC khi đo tại A, F, OUT C và dùng thang đo nào?</summary><div class="dap">
+<p>Vì tại chốt <code>A</code> và <code>F</code> không có tụ chặn đầu ra nên tồn tại thế tĩnh một chiều cao ($V_{C1} = 5{,}09\text{ V}$ và $V_{E3} = 4{,}12\text{ V}$); nếu để ghép <code>DC</code> ở thang nhạy, vệt sóng sẽ vọt ra khỏi màn hình. Khi đo ghép hai tầng với đầu vào $5{,}0\text{ mV}_{pp}$, đặt <code>CH1</code> ở $2\text{ mV/div}$ ($2{,}50$ ô) và <code>CH2</code> ở $1\text{ V/div}$ ($4{,}12$ đến $4{,}16$ ô), đồng thời kiểm tra hệ số que đo ($1{:}1$ hoặc $1{:}10$) khớp trên máy.</p>
+<p><strong>Từ khóa:</strong> ghép <code>AC</code> chặn thế tĩnh, thang $2\text{ mV/div}$ và $1\text{ V/div}$, hệ số que đo.</p>
+</div></details><details class="hoi"><summary>Nếu đo riêng $A_{1}$ ở bước 1.1 mà thấy $\Delta A_{1} \approx 0\%$, hoặc ghép hai tầng bị xén phẳng đỉnh–đáy ở $20{,}0\text{ mV}_{pp}$ thì nguyên nhân và cách xử lý là gì?</summary><div class="dap">
+<p>Thấy $\Delta A_{1} \approx 0\%$ là do quên tháo dây <code>A–B</code> trước khi đo $A_{1}$ khiến <code>T2</code> đã làm tải ngay từ bước đầu; phải tháo hở hoàn toàn chốt <code>A</code>. Sóng <code>OUT C</code> xén hình thang ở $20{,}0\text{ mV}_{pp}$ là vì $824 \times 20{,}0\text{ mV}_{pp} \approx 16{,}5\text{ V}_{pp}$ vượt quá thanh nguồn $V_{CC}&#x27; = 10{,}39\text{ V}$; cần hạ máy phát xuống $2\text{–}5\text{ mV}_{pp}$ cho tới khi hình sin sạch méo.</p>
+<p><strong>Từ khóa:</strong> hở chốt <code>A</code> khi đo $A_{1}$, quá biên độ $16{,}5\text{ V}_{pp} &gt; 10{,}39\text{ V}$, hạ xuống $2\text{–}5\text{ mV}_{pp}$.</p>
+</div></details><details class="hoi"><summary>Khi nối đệm T3 nhưng cắm nhầm thành A–F và E–B thì tín hiệu tại OUT C thế nào và kiểm tra ra sao?</summary><div class="dap">
+<p>Tín hiệu tại <code>OUT C</code> sẽ mất hẳn hoặc chỉ còn nhiễu rò cực nhỏ vì BJT không dẫn tín hiệu xoay chiều từ cực emitter <code>F</code> truyền ngược về cực base <code>E</code>. Cần tắt nguồn ngay, tháo hai dây, kiểm lại nhãn chân trên bo và cắm đúng <code>A–E</code> (vào base <code>T3</code>) cùng <code>F–B</code> (từ emitter <code>T3</code> sang tầng 2).</p>
+<p><strong>Từ khóa:</strong> đảo chiều tầng đệm, không truyền ngược <code>E–B</code>, tắt nguồn đổi lại <code>A–E</code>, <code>F–B</code>.</p>
+</div></details><details class="hoi"><summary>Khi cần khuếch đại tín hiệu cảm biến biến thiên chậm (dưới $1\text{ Hz}$ hoặc mức DC), mạch ghép RC như A3-1 có dùng được không?</summary><div class="dap">
+<p>Không dùng được, vì các tụ ghép $C_{1}, C_{3}, C_{4}, C_{6}$ chặn đứt dòng DC và tụ thoát $C_{2}$ gây suy giảm dưới tần số cắt $f_{L,C2} = 1{,}51\text{ kHz}$. Với tín hiệu DC hoặc tần số cực thấp, phải chuyển sang mạch ghép trực tiếp dùng tầng <a href="../../Khai%20niem/Khuech_dai_vi_sai.html" class="wiki" data-id="Khai niem/Khuech_dai_vi_sai">khuếch đại vi sai</a> kết hợp transistor bù NPN–PNP như trên mảng <code>A3-2</code>.</p>
+<p><strong>Từ khóa:</strong> ghép RC chặn DC, cắt thấp $1{,}51\text{ kHz}$, chuyển sang ghép trực tiếp và vi sai.</p>
+</div></details><details class="hoi"><summary>Ba transistor T1, T2, T3 trên A3-1 dùng mã nào, nhận biết thứ tự chân và giới hạn an toàn ra sao?</summary><div class="dap">
+<p>Cả ba dùng BJT NPN âm tần <code>2SC1815</code> vỏ nhựa TO-92; khi nhìn thẳng vào mặt phẳng in chữ <code>C1815</code> và ba chân hướng xuống dưới, thứ tự từ trái sang phải là <strong><code>E – C – B</code></strong> (khác chuẩn Mỹ <code>E–B–C</code> và châu Âu <code>C–B–E</code>). Giới hạn an toàn của <code>2SC1815</code> là $V_{CEO} = 50\text{ V}$, $V_{EBO} = 5\text{ V}$, $I_{C,\max} = 150\text{ mA}$ (dư xa dòng tĩnh $4{,}10\text{–}5{,}74\text{ mA}$ trên mạch) và $P_{C} = 400\text{ mW}$, với $h_{FE}$ hạng <code>Y</code> là $120\text{–}240$.</p>
+<p><strong>Từ khóa:</strong> <code>2SC1815</code>, thứ tự chân <code>E – C – B</code>, $I_{C,\max} = 150\text{ mA}$, $V_{CEO} = 50\text{ V}$.</p>
+</div></details><details class="hoi"><summary>Tại sao cùng là tầng CE dùng <code>2SC1815</code>, cặp trở phân áp tầng 2 ($R_{8} = 100\text{ k}\Omega$, $R_{9} = 27\text{ k}\Omega$) lại lớn hơn nhiều so với tầng 1 ($R_{1} = 10\text{ k}\Omega$, $R_{2} = 4{,}7\text{ k}\Omega$)?</summary><div class="dap">
+<p>Tầng 1 nhận tín hiệu từ máy phát có nội trở nhỏ nên chọn $R_{B1} = 3{,}20\text{ k}\Omega$ nhỏ để giữ cứng điểm tĩnh $Q_{1}$ ít trôi theo $\beta$. Ngược lại, tầng 2 làm tải trực tiếp cho tầng 1 khi ghép <code>A–B</code>, nên cần nâng $R_{B2} = 21{,}3\text{ k}\Omega$ lớn lên nhằm tăng tổng trở vào $|Z_{\text{in},2}|$ và giảm tổn hao chia áp nối tầng trên $R_{3} = 1\text{ k}\Omega$.</p>
+<p><strong>Từ khóa:</strong> $R_{B1} = 3{,}20\text{ k}\Omega$ ổn định $Q_{1}$, $R_{B2} = 21{,}3\text{ k}\Omega$ tăng $|Z_{\text{in},2}|$, giảm sụt áp nối tầng.</p>
+</div></details><details class="hoi"><summary>Nếu giữ dây ghép trực tiếp <code>A–B</code> (không dùng tầng đệm <code>T3</code>) rồi cắm thêm dây nối cặp chốt <code>G–H</code>, tụ $C_{5} = 330\text{ pF}$ có cắt dải cao tần được không?</summary><div class="dap">
+<p>Không có tác dụng đáng kể lên đường tín hiệu chính <code>T1–T2</code>. Khi ghép <code>A–B</code>, chốt <code>G</code> chỉ nối vào cực base của <code>T3</code> đang để hở chốt <code>E</code> và <code>F</code>, nên <code>C5</code> không khép được vòng hồi tiếp âm quanh hai tầng chính; chỉ khi nối qua đệm <code>T3</code> (<code>A–E</code>, <code>F–B</code>) thì <code>G–H</code> mới nối collector <code>T2</code> về base <code>T3</code> để cắt dải cao tần.</p>
+<p><strong>Từ khóa:</strong> <code>G</code> nối base <code>T3</code> đang hở khỏi vòng chính, chỉ tác dụng khi ghép <code>A–E</code>, <code>F–B</code>.</p>
+</div></details><h2>5. Lỗi hay gặp khi trả lời</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nói sai</th>
+<th>Nói đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Tầng <code>T3</code> làm độ lợi tăng vì <code>T3</code> khuếch đại thêm điện áp"</td>
+<td><code>T3</code> mắc CC có $A_{v3} \approx 0{,}993 &lt; 1$; độ lợi tăng nhờ phối hợp trở kháng ($\lvert Z_{\text{in},3}\rvert \approx 12{,}3\text{ k}\Omega \gg R_{3}$)</td>
+</tr>
+<tr>
+<td>"Hai tầng CE nối tiếp cho sóng <code>OUT C</code> ngược pha $180^{\circ}$ với <code>IN</code>"</td>
+<td>Hai lần đảo pha $180^{\circ} + 180^{\circ}$ và tầng CC không đảo pha nên <code>OUT C</code> cùng pha $0^{\circ}$</td>
+</tr>
+<tr>
+<td>"Ghép RC và ghép trực tiếp đều truyền được tín hiệu một chiều DC"</td>
+<td>Tụ ghép RC chặn hoàn toàn DC; chỉ ghép trực tiếp, điện trở, Zener hoặc ghép quang truyền được DC</td>
+</tr>
+<tr>
+<td>"Cộng thẳng $\text{dB}$ của $A_{1}$ đo hở <code>A</code> với $A_{2}$ sẽ ra đúng độ lợi ghép <code>A–B</code>"</td>
+<td>Chỉ cộng được $\text{dB}$ khi $A_{1}$ đã tính kèm tải $Z_{\text{in},2}$ của tầng kế tiếp</td>
+</tr>
+<tr>
+<td>"Ở $1\text{ kHz}$ đệm <code>T3</code> không cần thiết vì $A_{\text{đo 1}}$ và $A_{\text{đo 2}}$ chênh nhau ít"</td>
+<td>Tại $1\text{ kHz}$, $C_{7}$ chưa nối tắt $R_{11} = 120\ \Omega$; từ trên $13{,}3\text{ kHz}$ mất mát <code>A–B</code> lên tới $60{,}4\%$ so với $9{,}73\%$</td>
+</tr>
+</tbody>
+</table></div></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

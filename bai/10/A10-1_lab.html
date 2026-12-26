@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A10-1 · Lab · Bộ điều biên AM dùng diode có mạch cộng hưởng lối ra</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="10/A10-1"><h1>A10-1 · Lab · Bộ điều biên AM dùng diode có mạch cộng hưởng lối ra</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#10/A10-1">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-110 · mảng <code>A10-1</code> · Câu đề cương: Câu 1-Bài 10 (phối hợp <a href="A10-3_lab.html" class="wiki" data-id="bai/10/A10-3_lab">A10-3</a>)</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A10-1_ly_thuyet.html" class="wiki" data-id="bai/10/A10-1_ly_thuyet">Lý thuyết A10-1</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A10-1_bo.png" target="_blank"><img src="hinh/A10-1_bo.png" alt="Mảng mạch A10-1 trên bo thực nghiệm"></a><figcaption>Mảng mạch A10-1 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> hai máy phát tín hiệu (cao tần HF và âm tần LF), dao động ký hai kênh (hai que đo <code>1:10</code>), dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Mảng <code>A10-1</code> hoạt động thụ động (không có chốt nguồn <code>+12V</code> hay <code>+5V</code>); ngắt ngõ ra máy phát và nguồn DC của mạch phối hợp (nếu có) trước khi cắm hoặc tháo dây. Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất của hai máy phát và dao động ký nối chung chốt <code>GND</code> của mảng <code>A10-1</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> đặt chế độ ghép <code>AC</code>; khi chưa có tín hiệu, đặt vệt hai kênh trùng vạch giữa màn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Gạt cả hai que đo sang nấc <code>1:10</code> và cài đúng hệ số <code>10X</code> trên dao động ký (tránh tụ cáp <code>1X</code> $\sim 100\text{ pF}$ kéo tụt tần số cộng hưởng $f_{0}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát cao tần (HF): sóng sin, biên độ ban đầu $1{,}00\text{ V}_{pp}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát âm tần (LF, tạm ngắt khỏi mạch): sóng sin, tần số $500\text{ Hz}\text{–}1{,}00\text{ kHz}$ (chọn $1{,}00\text{ kHz}$), biên độ $1{,}00\text{ V}_{pp}$.</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Khảo sát khung cộng hưởng và điều biên AM (mục 1 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Để hở <code>TONE SIGNAL</code>; nối máy phát HF ($1{,}00\text{ V}_{pp}$) vào <code>CARRIER FREQUENCY</code> – <code>GND</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối <code>CH2</code> (que <code>10X</code>, ghép <code>AC</code>) vào <code>AM OUT</code> – <code>GND</code>, đặt trigger theo <code>CH2</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Quét chậm tần số HF để tìm đỉnh biên độ lớn nhất trên <code>CH2</code> (tần số cộng hưởng $f_{0}$, ước lượng khoảng $1000{,}6\text{ kHz}$ khi chuẩn hóa hoặc $974{,}4\text{ kHz}$ có que <code>10X</code>), ghi $f_{0}$ và băng thông $-3\text{ dB}$ ($BW = f_{2} - f_{1}$) vào Bảng 1.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ tần số HF tại đúng đỉnh $f_{0}$; tăng dần biên độ vào HF tới mức lớn nhất mà sóng sin tại <code>AM OUT</code> còn tròn đều, chưa méo đỉnh.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt ngõ ra máy phát; nối máy phát LF ($1{,}00\text{ kHz}$, $1{,}00\text{ V}_{pp}$) vào <code>TONE SIGNAL</code> – <code>GND</code> và đồng thời vào <code>CH1</code>; chuyển <strong>trigger theo <code>CH1</code></strong>, bật hai máy phát.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Chỉnh biên độ hai máy phát để thu được sóng AM rõ nét không méo trên <code>CH2</code> (có thể đảo hai chốt vào sơ cấp <code>TF2</code> nếu cần); đọc $V_{\max}$ và $V_{\min}$ tại vài mức điều chế $m = (V_{\max} - V_{\min})/(V_{\max} + V_{\min})$, ghi vào Bảng 2.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Thay đổi biên độ hai máy phát để quan sát $m$ thay đổi, sau đó dịch tần số HF lệch khỏi $f_{0}$ để thấy biên độ sụt giảm theo đường cong cộng hưởng ở Bảng 1.</li>
+</ul>
+<h3>2.2 Phối hợp giải điều biên với A10-3 (Câu 1-Bài 10)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ sóng điều biên tại <code>AM OUT</code> ở mức $m &lt; 1$ và tăng biên độ HF đủ lớn sao cho đỉnh sóng vượt ngưỡng dẫn $\approx 0{,}6\text{–}0{,}7\text{ V}$ của diode <code>1N4148</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; nối <code>AM OUT</code> của <code>A10-1</code> sang <code>AM SIGNAL IN</code> của <a href="A10-3_lab.html" class="wiki" data-id="bai/10/A10-3_lab">A10-3</a> và nối chung <code>GND</code> hai mảng, rồi chuyển <code>CH2</code> sang <code>SIGNAL OUT</code> của <code>A10-3</code> để đối chiếu dạng sóng âm tần khôi phục với <code>CH1</code>.</li>
+</ul>
+<p><img alt="Đặc tuyến cộng hưởng, sóng AM và phổ ba vạch của A10-1" src="hinh/A10-1_dang_song.svg" /></p>
+<p><em>Đặc tuyến cộng hưởng khung <code>TF3</code>–$C_{1}$ (a), sóng điều biên chuẩn $m = 0{,}60$ (b), quá điều chế $m = 1{,}30$ (c) và phổ ba vạch (d) tính cho mảng <code>A10-1</code>.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 ($C_{1} = 220\text{ pF}$, giả thiết $L_{\text{TF3}} = 115\ \mu\text{H}$, tỷ số $1{:}1$, $Q = 15$; chuẩn hóa biên độ ra $V_{c,\text{out}} = 1{,}00\text{ V}$, $f_{m} = 1{,}00\text{ kHz}$).</p>
+<p><strong>Bảng 1 — Thông số khung cộng hưởng <code>TF3</code>–$C_{1}$ (bước quét HF)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Đại lượng</th>
+<th>Dự đoán (kHz)</th>
+<th>Số đo (kHz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tần số cộng hưởng không tải $f_{0}$</td>
+<td>1000,6</td>
+<td></td>
+</tr>
+<tr>
+<td>Tần số cộng hưởng có điện dung que <code>10X</code> ($+12\text{ pF}$)</td>
+<td>974,4</td>
+<td></td>
+</tr>
+<tr>
+<td>Tần số cộng hưởng nếu dùng nhầm que <code>1X</code> ($+100\text{ pF}$)</td>
+<td>829,7</td>
+<td></td>
+</tr>
+<tr>
+<td>Băng thông $-3\text{ dB}$ ($BW = f_{2} - f_{1}$)</td>
+<td>66,7</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2 — Biên độ đường bao và chỉ số điều chế $m$ ($V_{c,\text{out}} = 1{,}00\text{ V}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Mức thử</th>
+<th>$V_{\max}$ dự đoán (V)</th>
+<th>Số đo đỉnh (V)</th>
+<th>$V_{\min}$ dự đoán (V)</th>
+<th>Số đo đáy (V)</th>
+<th>$m$ dự đoán</th>
+<th>Số đo hệ số</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Điều chế nông ($30\%$)</td>
+<td>1,30</td>
+<td></td>
+<td>0,70</td>
+<td></td>
+<td>0,30</td>
+<td></td>
+</tr>
+<tr>
+<td>Điều chế chuẩn ($60\%$)</td>
+<td>1,60</td>
+<td></td>
+<td>0,40</td>
+<td></td>
+<td>0,60</td>
+<td></td>
+</tr>
+<tr>
+<td>Điều chế sâu ($80\%$)</td>
+<td>1,80</td>
+<td></td>
+<td>0,20</td>
+<td></td>
+<td>0,80</td>
+<td></td>
+</tr>
+<tr>
+<td>Giới hạn $100\%$</td>
+<td>2,00</td>
+<td></td>
+<td>0,00</td>
+<td></td>
+<td>1,00</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng LF <code>TONE SIGNAL</code></td>
+<td><code>CH1</code>, <code>AC</code></td>
+<td>$0{,}2\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>$1{,}00\text{ V}_{pp}$ chiếm $5{,}00$ ô dọc ($\pm 2{,}50$ ô); $1$ chu kỳ $1{,}00\text{ ms}$ chiếm $5{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Sóng HF tại <code>AM OUT</code> (dò $f_{0}$)</td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>$0{,}5\text{ V/div}$, $0{,}2\ \mu\text{s/div}$</td>
+<td>Tại $1000{,}6\text{ kHz}$, $1$ chu kỳ $1{,}00\ \mu\text{s}$ chiếm $5{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Sóng AM ($m = 0{,}60$)</td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>$0{,}5\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Đỉnh–đỉnh lớn $3{,}20\text{ V}_{pp}$ chiếm $6{,}40$ ô dọc ($\pm 3{,}20$ ô); nhỏ $0{,}80\text{ V}_{pp}$ chiếm $1{,}60$ ô; $2$ chu kỳ đường bao ($2{,}00\text{ ms}$) chiếm $10{,}0$ ô ngang</td>
+</tr>
+<tr>
+<td>Sóng AM ($m = 1{,}00$)</td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>$1\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>Đỉnh–đỉnh lớn $4{,}00\text{ V}_{pp}$ chiếm $4{,}00$ ô dọc ($\pm 2{,}00$ ô); điểm thắt eo chạm trục giữa</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AM OUT</code> bằng $0\text{ V}$ hoặc quá yếu</td>
+<td>Biên độ HF quá nhỏ ($&lt; 1\text{ V}_{pp}$) chưa thắng ngưỡng <code>D1</code> → tăng HF; kiểm tra tần số HF có gần $f_{0}$ chưa</td>
+</tr>
+<tr>
+<td>Đỉnh cộng hưởng tụt thấp bất thường ($\approx 830\text{ kHz}$)</td>
+<td>Que đo đang gạt nấc <code>1:1</code> → chuyển sang nấc <code>1:10</code> và cài <code>10X</code> trên dao động ký</td>
+</tr>
+<tr>
+<td>Đường bao AM chạy trôi, không đứng yên</td>
+<td>Trigger đang đặt theo <code>CH2</code> → chuyển sang trigger theo <code>CH1</code> (<code>TONE SIGNAL</code>)</td>
+</tr>
+<tr>
+<td>Sóng AM thắt eo cắt trục rồi phồng bướu ($m &gt; 1$)</td>
+<td>Biên độ LF quá lớn → giảm mức ra máy phát LF hoặc tăng biên độ HF</td>
+</tr>
+<tr>
+<td>Chỉ thấy sóng mang đều, không có đường bao</td>
+<td>Quên bật/nối LF vào <code>TONE SIGNAL</code> hoặc cắm lộn hai ngõ <code>CARRIER</code> và <code>TONE</code></td>
+</tr>
+<tr>
+<td>Biên độ trên màn sai gấp $10$ lần</td>
+<td>Hệ số que đo cài trên máy khác với nấc gạt trên que (<code>1:10</code> hay <code>1:1</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt <code>D1</code>, $R_{1}$, hở $C_{1}$): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 1-Bài 10 — điều biên diode trên <code>A10-1</code> và giải điều biên trên <code>A10-3</code>.</strong> Nối máy phát HF sin ($1{,}00\text{ V}_{pp}$) vào <code>CARRIER FREQUENCY</code> – <code>GND</code>, <code>CH2</code> (que <code>10X</code>, ghép <code>AC</code>) vào <code>AM OUT</code>; quét tần số HF tìm đỉnh cộng hưởng cực đại $f_{0}$ không méo. Giữ $f_{c} = f_{0}$, nối máy phát LF sin ($500\text{ Hz}\text{–}1\text{ kHz}$, $1{,}00\text{ V}_{pp}$) vào <code>TONE SIGNAL</code> và <code>CH1</code> (trigger <code>CH1</code>), chỉnh biên độ hai máy phát để chỉ cho cán bộ sóng AM chuẩn và đọc $A, B$ tính $m = (A - B)/(A + B)$. Tiếp theo tăng mức HF đủ lớn, nối <code>AM OUT</code> sang <code>AM SIGNAL IN</code> của <a href="A10-3_lab.html" class="wiki" data-id="bai/10/A10-3_lab">A10-3</a> (chung <code>GND</code>) và chuyển <code>CH2</code> sang <code>SIGNAL OUT</code> để chỉ sóng âm tần khôi phục có tần số bằng <code>CH1</code>.</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Điện cảm của <code>TF1</code>, <code>TF2</code>, <code>TF3</code> và hệ số phẩm chất $Q$ không in trên bo; bảng số liệu lấy giá trị ước lượng theo giả thiết $L_{\text{TF3}} = 115\ \mu\text{H}, Q = 15$, cần ghi đỉnh $f_{0}$ từ phép quét trên bàn đo.</li>
+<li>Khi ghép <code>A10-1</code> $\to$ <code>A10-3</code>, tăng biên độ HF đủ thắng sụt áp ngưỡng $\approx 0{,}6\text{–}0{,}7\text{ V}$ của cặp <code>1N4148</code> trên <code>A10-3</code>.</li>
+<li>Khi đảo hai chốt sơ cấp <code>TF2</code> (<code>CARRIER FREQUENCY</code> và <code>GND</code>) theo tài liệu, bảo đảm máy phát HF cách ly đất để tránh ngắn mạch qua đường <code>GND</code> chung.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A1-4 · Lab · Hạn chế biên độ và dịch mức dùng diode</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="1/A1-4"><h1>A1-4 · Lab · Hạn chế biên độ và dịch mức dùng diode</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#1/A1-4">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-101 · mảng <code>A1-4</code> · Câu đề cương: Câu 1-Bài 1, Câu 2-Bài 1</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A1-4_ly_thuyet.html" class="wiki" data-id="bai/1/A1-4_ly_thuyet">Lý thuyết A1-4</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A1-4_bo.png" target="_blank"><img src="hinh/A1-4_bo.png" alt="Mảng mạch A1-4 trên bo thực nghiệm"></a><figcaption>Mảng mạch A1-4 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> máy phát tín hiệu, dao động ký hai kênh, nguồn DC điều chỉnh $0 \dots \pm 15\text{ V}$, dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nguồn DC vặn về $0\text{ V}$ rồi mới nối vào chốt <code>Vc</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>J1</code> và <code>J2</code> đều mở.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất của dao động ký nối chốt <code>GND</code> của mảng <code>A1-4</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> ghép <code>DC</code>; khi chưa có tín hiệu, vệt hai kênh đặt trùng vạch giữa màn (vạch $0\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hệ số que đo cài trên máy khớp với que đang dùng ($1{:}1$ hoặc $1{:}10$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát: sóng sin, $f = 1\text{ kHz}$, $V_{pp} = 10{,}0\text{ V}$ đọc trên <code>CH1</code> (đỉnh $\pm 5{,}0\text{ V}$).</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Dịch mức (mục 4.1 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát vào chốt <code>B</code> và <code>CH1</code>; <code>OUT</code> vào <code>CH2</code>; chốt <code>A</code> để hở. <code>CH2</code> đặt $5\text{ V/div}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Dịch mức dương:</strong> đóng <code>J2</code>, mở <code>J1</code>, nguồn cực dương. Ở $V_{C} = 0$, phải thấy sóng ra giữ nguyên $V_{pp} = 10\text{ V}$, đáy ở $-0{,}70\text{ V}$, đỉnh ở $+9{,}30\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tăng $V_{C}$ lần lượt $+0{,}25$; $+1$; $+2$; $+4\text{ V}$; ghi đáy và đỉnh vào Bảng 1. Mỗi bước, cả sóng dời lên đúng bằng lượng tăng của $V_{C}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Vặn $V_{C}$ về $0$, mở <code>J2</code>, đóng <code>J1</code>, đổi nguồn sang cực âm. <strong>Dịch mức âm:</strong> phải thấy đỉnh ở $+0{,}70\text{ V}$, đáy ở $-9{,}30\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Chỉnh $V_{C}$ lần lượt $-0{,}25$; $-1$; $-2$; $-4\text{ V}$; ghi vào Bảng 2.</li>
+</ul>
+<h3>2.2 Hạn chế biên độ (mục 4.2 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Vặn $V_{C}$ về $0$, chuyển dây máy phát từ chốt <code>B</code> sang chốt <code>A</code>; chốt <code>B</code> để hở. <code>CH2</code> đặt $2\text{ V/div}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Hạn chế dương:</strong> đóng <code>J1</code>, mở <code>J2</code>, nguồn cực dương. Phải thấy chỏm trên bị xén phẳng (hơi vồng), đáy giữ ở $-4{,}95\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tăng $V_{C}$ lần lượt $+0{,}25$; $+1$; $+2$; $+4\text{ V}$; ghi đỉnh và đáy vào Bảng 3. Ngưỡng xén dời lên theo $V_{C}$, phần bị cắt hẹp dần.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Vặn $V_{C}$ về $0$, mở <code>J1</code>, đóng <code>J2</code>, đổi nguồn sang cực âm. <strong>Hạn chế âm:</strong> phải thấy đáy bị xén, đỉnh giữ ở $+4{,}95\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Chỉnh $V_{C}$ lần lượt $-0{,}25$; $-1$; $-2$; $-4\text{ V}$; ghi vào Bảng 4.</li>
+</ul>
+<p><img alt="Dạng sóng mong đợi trên CH2" src="hinh/A1-4_dang_song.svg" /></p>
+<p><em>Dạng sóng mong đợi trên <code>CH2</code> ở $V_{C} = \pm 2\text{ V}$: (a, b) hạn chế dương, âm; (c, d) dịch mức dương, âm.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị lý tưởng lấy từ Lý thuyết mục 4 ($V_{m} = 5{,}00\text{ V}$, $V_{D,\text{on}} = 0{,}70\text{ V}$). Cột hạn chế dùng giá trị dự đoán có tính $R_{3} = 220\ \Omega$.</p>
+<p><strong>Bảng 1 — Dịch mức dương (<code>J2</code>, vào <code>B</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{C}$ (V)</th>
+<th>Đáy lý tưởng (V)</th>
+<th>Số đo (V)</th>
+<th>Đỉnh lý tưởng (V)</th>
+<th>Số đo (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0$</td>
+<td>$-0{,}70$</td>
+<td></td>
+<td>$+9{,}30$</td>
+<td></td>
+</tr>
+<tr>
+<td>$+0{,}25$</td>
+<td>$-0{,}45$</td>
+<td></td>
+<td>$+9{,}55$</td>
+<td></td>
+</tr>
+<tr>
+<td>$+1$</td>
+<td>$+0{,}30$</td>
+<td></td>
+<td>$+10{,}30$</td>
+<td></td>
+</tr>
+<tr>
+<td>$+2$</td>
+<td>$+1{,}30$</td>
+<td></td>
+<td>$+11{,}30$</td>
+<td></td>
+</tr>
+<tr>
+<td>$+4$</td>
+<td>$+3{,}30$</td>
+<td></td>
+<td>$+13{,}30$</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2 — Dịch mức âm (<code>J1</code>, vào <code>B</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{C}$ (V)</th>
+<th>Đỉnh lý tưởng (V)</th>
+<th>Số đo (V)</th>
+<th>Đáy lý tưởng (V)</th>
+<th>Số đo (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0$</td>
+<td>$+0{,}70$</td>
+<td></td>
+<td>$-9{,}30$</td>
+<td></td>
+</tr>
+<tr>
+<td>$-0{,}25$</td>
+<td>$+0{,}45$</td>
+<td></td>
+<td>$-9{,}55$</td>
+<td></td>
+</tr>
+<tr>
+<td>$-1$</td>
+<td>$-0{,}30$</td>
+<td></td>
+<td>$-10{,}30$</td>
+<td></td>
+</tr>
+<tr>
+<td>$-2$</td>
+<td>$-1{,}30$</td>
+<td></td>
+<td>$-11{,}30$</td>
+<td></td>
+</tr>
+<tr>
+<td>$-4$</td>
+<td>$-3{,}30$</td>
+<td></td>
+<td>$-13{,}30$</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 3 — Hạn chế dương (<code>J1</code>, vào <code>A</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{C}$ (V)</th>
+<th>Đỉnh dự đoán (V)</th>
+<th>Số đo (V)</th>
+<th>Đáy dự đoán (V)</th>
+<th>Số đo (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$+0{,}25$</td>
+<td>$+1{,}68$</td>
+<td></td>
+<td>$-4{,}95$</td>
+<td></td>
+</tr>
+<tr>
+<td>$+1$</td>
+<td>$+2{,}30$</td>
+<td></td>
+<td>$-4{,}95$</td>
+<td></td>
+</tr>
+<tr>
+<td>$+2$</td>
+<td>$+3{,}12$</td>
+<td></td>
+<td>$-4{,}95$</td>
+<td></td>
+</tr>
+<tr>
+<td>$+4$</td>
+<td>$+4{,}75$</td>
+<td></td>
+<td>$-4{,}95$</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 4 — Hạn chế âm (<code>J2</code>, vào <code>A</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{C}$ (V)</th>
+<th>Đáy dự đoán (V)</th>
+<th>Số đo (V)</th>
+<th>Đỉnh dự đoán (V)</th>
+<th>Số đo (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$-0{,}25$</td>
+<td>$-1{,}68$</td>
+<td></td>
+<td>$+4{,}95$</td>
+<td></td>
+</tr>
+<tr>
+<td>$-1$</td>
+<td>$-2{,}30$</td>
+<td></td>
+<td>$+4{,}95$</td>
+<td></td>
+</tr>
+<tr>
+<td>$-2$</td>
+<td>$-3{,}12$</td>
+<td></td>
+<td>$+4{,}95$</td>
+<td></td>
+</tr>
+<tr>
+<td>$-4$</td>
+<td>$-4{,}75$</td>
+<td></td>
+<td>$+4{,}95$</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng vào</td>
+<td><code>CH1</code>, <code>DC</code></td>
+<td>$2\text{ V/div}$, $0{,}2\text{ ms/div}$</td>
+<td>$V_{pp} = 10\text{ V}$ chiếm $5$ ô dọc; một chu kỳ $1\text{ ms}$ chiếm $5$ ô ngang</td>
+</tr>
+<tr>
+<td>Dịch mức</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$</td>
+<td>Đỉnh lớn nhất $+13{,}30\text{ V}$ cao $2{,}66$ ô trên vạch giữa, vẫn nằm trong màn</td>
+</tr>
+<tr>
+<td>Hạn chế</td>
+<td><code>CH2</code>, <code>DC</code></td>
+<td>$2\text{ V/div}$</td>
+<td>Phía không xén $\pm 4{,}95\text{ V}$ cách vạch giữa $2{,}48$ ô; đỉnh xén $+3{,}12\text{ V}$ ($V_{C} = 2\text{ V}$) cao $1{,}56$ ô</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đọc mức đỉnh, đáy bằng con trỏ đo điện áp nếu máy có; không có thì đếm ô nhân với thang V/div.</p>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dịch mức: sóng ra luôn đối xứng quanh $0\text{ V}$ dù vặn $V_{C}$</td>
+<td><code>CH2</code> đang ghép <code>AC</code> → chuyển <code>DC</code>; jumper đã đóng chưa; nguồn đã nối chốt <code>Vc</code> chưa</td>
+</tr>
+<tr>
+<td>Hạn chế: không thấy xén</td>
+<td>Dây máy phát có đang ở chốt <code>B</code>; jumper đã đóng chưa; biên độ vào đã đủ $\pm 5\text{ V}$ chưa (ngưỡng $V_{C} + 0{,}7\text{ V}$ phải thấp hơn đỉnh vào)</td>
+</tr>
+<tr>
+<td>Sóng ra bị kẹp trong dải hẹp quanh $V_{C}$</td>
+<td>Đang đóng cả <code>J1</code> và <code>J2</code> → mở một jumper</td>
+</tr>
+<tr>
+<td>Biên độ trên màn lớn hoặc nhỏ gấp $10$ lần</td>
+<td>Hệ số que đo cài trên máy khác que đang dùng</td>
+</tr>
+<tr>
+<td>Đỉnh xén cao hơn $V_{C} + 0{,}7\text{ V}$ khoảng $0{,}4\text{ V}$</td>
+<td>Bình thường: sụt áp trên $R_{3}$; so với cột dự đoán của Bảng 3, 4</td>
+</tr>
+<tr>
+<td>Sóng vẫn đúng dạng nhưng các mức lệch đều một lượng</td>
+<td>Vệt <code>CH2</code> chưa đặt đúng vạch $0\text{ V}$ → ghép <code>GND</code>, chỉnh lại vị trí, trả về <code>DC</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (diode đứt, nối tắt, tần số quá thấp): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 1-Bài 1 — hạn chế biên độ.</strong> Nối máy phát vào <code>A</code> và <code>CH1</code>, <code>OUT</code> vào <code>CH2</code>, cả hai kênh <code>DC</code>. Đóng <code>J1</code>, đặt $V_{C} = +2\text{ V}$: chỉ cho cán bộ chỏm trên bị xén ở khoảng $+3{,}1\text{ V}$, đáy giữ $-4{,}95\text{ V}$. Đổi sang <code>J2</code>, $V_{C} = -2\text{ V}$: đáy bị xén ở khoảng $-3{,}1\text{ V}$. Vặn $V_{C}$ để cán bộ thấy ngưỡng xén dời theo $V_{C}$.</p>
+<p><strong>Câu 2-Bài 1 — dịch mức.</strong> Nối máy phát vào <code>B</code>, các dây còn lại như trên, <code>CH2</code> ghép <code>DC</code>. Đóng <code>J2</code>, $V_{C} = +2\text{ V}$: chỉ cho cán bộ sóng giữ $V_{pp} = 10\text{ V}$, đáy ở $+1{,}3\text{ V}$. Đổi sang <code>J1</code>, $V_{C} = -2\text{ V}$: đỉnh ở $-1{,}3\text{ V}$. Chuyển <code>CH2</code> sang <code>AC</code> để cho thấy dịch mức chỉ là thành phần một chiều.</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Tài liệu ghi "biên độ ra $\pm 5\text{ V}$ từ đỉnh tới đỉnh"; phiếu này đặt đỉnh $\pm 5\text{ V}$ ($V_{pp} = 10\text{ V}$) để cả bốn mức $V_{C}$ đều cho hiện tượng rõ (Lý thuyết mục 8).</li>
+<li>Ở dòng nhỏ, sụt áp thuận của <code>1N4007</code> khoảng $0{,}55\text{–}0{,}65\text{ V}$, nên các mức ghim có thể lệch vài chục milivôn so với bảng.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

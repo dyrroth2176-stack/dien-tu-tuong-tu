@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A6-2 · Lab · Mạch biến đổi lôgarit và hàm mũ dùng KĐTT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="6/A6-2"><h1>A6-2 · Lab · Mạch biến đổi lôgarit và hàm mũ dùng KĐTT</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#6/A6-2">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-106 · mảng <code>A6-2</code></p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A6-2_ly_thuyet.html" class="wiki" data-id="bai/6/A6-2_ly_thuyet">Lý thuyết A6-2</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A6-2_bo.png" target="_blank"><img src="hinh/A6-2_bo.png" alt="Mảng mạch A6-2 trên bo thực nghiệm"></a><figcaption>Mảng mạch A6-2 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC đối xứng $\pm 12\text{ V}$, nguồn DC điều chỉnh $0 \dots +15\text{ V}$, hai đồng hồ vạn năng hiện số (vôn kế DC), dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Kiểm tra đúng cực nguồn $+12\text{ V}$, $-12\text{ V}$, <code>GND</code> trước khi nối mảng <code>A6-2</code>. Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Vặn nguồn DC điều chỉnh về $0{,}00\text{ V}$ trước khi nối cực dương vào <code>IN A</code> và cực âm vào <code>GND</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tất cả sáu jumper trên bo <strong><code>E</code>, <code>J1</code>, <code>J2</code>, <code>L1</code>, <code>L2</code>, <code>L3</code></strong> đều mở <em>(mặt bo không có <code>J5</code>, <code>J6</code> như văn bản tài liệu: <code>J2</code> ứng với <code>J6</code> của lôgarit; <code>E</code> + <code>J1</code> ứng với <code>J5</code> của hàm mũ)</em>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hai vôn kế đặt thang <code>20 V DC</code> (chuyển sang <code>2 V</code> hoặc <code>200 mV</code> ở điểm $V_{\text{in}} = 0{,}1\text{ V}$ để đọc đủ chữ số).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Không chạm ngón tay vào thân thủy tinh của diode <code>D1</code>, <code>D2</code> (<code>1N4148</code>) trong khi đo để tránh nhiệt làm trôi điện áp ($\approx -2\text{ mV}/^{\circ}\text{C}$).</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Bộ biến đổi lôgarit (mục 3 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ <code>E</code> và <code>J1</code> mở; <strong>đóng <code>J2</code></strong> (tương ứng <code>J6</code> trong tài liệu) và <strong>đóng duy nhất <code>L1</code></strong> ($R_{3} = 1\text{ k}\Omega$), giữ <code>L2</code>, <code>L3</code> mở.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối vôn kế $1$ đọc $V_{\text{in}}$ trực tiếp tại <code>IN A</code>–<code>GND</code> và vôn kế $2$ đọc $V_{o}$ tại <code>OUT C</code>–<code>GND</code>; bật nguồn $\pm 12\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tăng nguồn điều chỉnh tại <code>IN A</code> lần lượt qua $0{,}10;\; 1{,}00;\; 2{,}00;\; 3{,}00;\; 4{,}00;\; 5{,}00;\; 6{,}00;\; 7{,}00;\; 8{,}00\text{ V}$, ghi $V_{o}$ vào Bảng 1: ở <code>L1</code>, phải thấy $V_{o}$ mang dấu âm và chạm bão hòa $-10{,}8\text{ V}$ ngay từ $V_{\text{in}} \approx 1{,}02\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Vặn nguồn điều chỉnh về $0\text{ V}$, tắt nguồn trước khi đổi dây; mở <code>L1</code>, <strong>đóng duy nhất <code>L2</code></strong> ($5{,}1\text{ k}\Omega$), bật nguồn và lặp lại 9 mức $V_{\text{in}}$ ghi Bảng 1: phải thấy chạm bão hòa $-10{,}8\text{ V}$ từ $V_{\text{in}} \approx 5{,}20\text{ V}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Vặn nguồn về $0\text{ V}$, tắt nguồn; mở <code>L2</code>, <strong>đóng duy nhất <code>L3</code></strong> ($10\text{ k}\Omega$), bật nguồn và lặp lại 9 mức $V_{\text{in}}$ ghi Bảng 1: phải thấy $V_{o}$ đi đều từ $-0{,}47\text{ V}$ tới $-8{,}59\text{ V}$ mà chưa bão hòa.</li>
+</ul>
+<h3>2.2 Bộ biến đổi hàm mũ (mục 4 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Vặn nguồn điều chỉnh về $0\text{ V}$, tắt nguồn trước khi đổi dây; <strong>mở toàn bộ <code>J2</code>, <code>L1</code>, <code>L2</code>, <code>L3</code></strong>, rồi <strong>đóng đồng thời <code>E</code> và <code>J1</code></strong> (<code>J1</code> tương ứng <code>J5</code> trong tài liệu).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Bật nguồn $\pm 12\text{ V}$; tăng $V_{\text{in}}$ qua 9 mức $0{,}10 \dots 8{,}00\text{ V}$ (có thể đọc dày thêm quanh $0{,}4\text{–}0{,}8\text{ V}$ để thấy rõ vùng gối), ghi $V_{o}$ vào Bảng 2.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Phải thấy $V_{o} \approx 0\text{ V}$ ở $0{,}10\text{ V}$, tăng nhanh qua vùng gối rồi dốc thẳng với hệ số $-2{,}20$ tới khi chạm bão hòa $-10{,}8\text{ V}$ từ $V_{\text{in}} \approx 5{,}59\text{ V}$.</li>
+</ul>
+<p><img alt="Đặc tuyến tính toán cho mảng A6-2" src="hinh/A6-2_dac_tuyen.svg" /></p>
+<p><em>Đặc tuyến tính toán trên mảng <code>A6-2</code>: (a, b) bộ lôgarit có $R_{6} = 10\text{ k}\Omega$ và thành phần thuần $-V_{D2}$; (c, d) bộ hàm mũ có $R_{1} = 1\text{ k}\Omega$ bảo vệ và vùng gối $0 \dots 0{,}80\text{ V}$.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 (<code>1N4148</code>: $n = 1{,}90$, $I_{S} = 5{,}0\text{ nA}$, $V_{T} = 25{,}85\text{ mV}$; <code>LM741</code> bão hòa âm $-V_{\text{sat}} = -10{,}8\text{ V}$).</p>
+<p><strong>Bảng 1 — Bộ biến đổi lôgarit (<code>Bảng A6-B3</code>, đóng <code>J2</code>, mở <code>E</code> và <code>J1</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{\text{in}}$ (V)</th>
+<th>$V_{o}$ <code>L1</code> dự đoán (V)</th>
+<th>Số đo <code>L1</code> (V)</th>
+<th>$V_{o}$ <code>L2</code> dự đoán (V)</th>
+<th>Số đo <code>L2</code> (V)</th>
+<th>$V_{o}$ <code>L3</code> dự đoán (V)</th>
+<th>Số đo <code>L3</code> (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0{,}1$</td>
+<td>-1,49</td>
+<td></td>
+<td>-0,60</td>
+<td></td>
+<td>-0,47</td>
+<td></td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>-10,60</td>
+<td></td>
+<td>-2,48</td>
+<td></td>
+<td>-1,49</td>
+<td></td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>-10,8</td>
+<td></td>
+<td>-4,48</td>
+<td></td>
+<td>-2,52</td>
+<td></td>
+</tr>
+<tr>
+<td>$3$</td>
+<td>-10,8</td>
+<td></td>
+<td>-6,46</td>
+<td></td>
+<td>-3,54</td>
+<td></td>
+</tr>
+<tr>
+<td>$4$</td>
+<td>-10,8</td>
+<td></td>
+<td>-8,43</td>
+<td></td>
+<td>-4,55</td>
+<td></td>
+</tr>
+<tr>
+<td>$5$</td>
+<td>-10,8</td>
+<td></td>
+<td>-10,40</td>
+<td></td>
+<td>-5,57</td>
+<td></td>
+</tr>
+<tr>
+<td>$6$</td>
+<td>-10,8</td>
+<td></td>
+<td>-10,8</td>
+<td></td>
+<td>-6,57</td>
+<td></td>
+</tr>
+<tr>
+<td>$7$</td>
+<td>-10,8</td>
+<td></td>
+<td>-10,8</td>
+<td></td>
+<td>-7,58</td>
+<td></td>
+</tr>
+<tr>
+<td>$8$</td>
+<td>-10,8</td>
+<td></td>
+<td>-10,8</td>
+<td></td>
+<td>-8,59</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Các mức $-10{,}8\text{ V}$ là vùng bão hòa âm của <code>LM741</code>. Để vẽ thành phần lôgarit thuần $-V_{D2}$ ở nhánh <code>L3</code>, cộng trả phần sụt áp tuyến tính: $-V_{D2} = V_{o} + I_{D}R_{6}$ (từ $-0{,}373\text{ V}$ tại $0{,}1\text{ V}$ tới $-0{,}588\text{ V}$ tại $8\text{ V}$).</em></p>
+<p><strong>Bảng 2 — Bộ biến đổi hàm mũ (<code>Bảng A6-B4</code>, đóng <code>E</code> + <code>J1</code>, mở <code>J2</code> và <code>L1</code>–<code>L3</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{\text{in}}$ (V)</th>
+<th>$V_{o}$ dự đoán (V)</th>
+<th>Số đo (V)</th>
+<th>Vùng đặc tuyến</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0{,}1$</td>
+<td>-0,0001</td>
+<td></td>
+<td>Dưới gối (gần $0\text{ V}$)</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>-0,97</td>
+<td></td>
+<td>Bắt đầu đoạn dốc thẳng</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>-3,04</td>
+<td></td>
+<td>Tuyến tính ($-R_{2}/R_{1} = -2{,}20$)</td>
+</tr>
+<tr>
+<td>$3$</td>
+<td>-5,16</td>
+<td></td>
+<td>Tuyến tính ($-2{,}20$)</td>
+</tr>
+<tr>
+<td>$4$</td>
+<td>-7,33</td>
+<td></td>
+<td>Tuyến tính ($-2{,}20$)</td>
+</tr>
+<tr>
+<td>$5$</td>
+<td>-9,50</td>
+<td></td>
+<td>Tuyến tính ($-2{,}20$)</td>
+</tr>
+<tr>
+<td>$6$</td>
+<td>-10,8</td>
+<td></td>
+<td>Bão hòa âm</td>
+</tr>
+<tr>
+<td>$7$</td>
+<td>-10,8</td>
+<td></td>
+<td>Bão hòa âm</td>
+</tr>
+<tr>
+<td>$8$</td>
+<td>-10,8</td>
+<td></td>
+<td>Bão hòa âm</td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc đồng hồ đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Cắm cực vôn kế</th>
+<th>Thang đề xuất</th>
+<th>Khoảng hiển thị dự kiến</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nguồn vào <code>IN A</code></td>
+<td><code>+</code> chốt <code>IN A</code>, <code>−</code> <code>GND</code></td>
+<td><code>20 V DC</code> (<code>200 mV</code> tại $0{,}1\text{ V}$)</td>
+<td>$+100\text{ mV}$ ($0{,}10\text{ V}$) đến $+8{,}00\text{ V}$</td>
+</tr>
+<tr>
+<td>Lôgarit <code>OUT C</code> (<code>L1</code>)</td>
+<td><code>+</code> chốt <code>OUT C</code>, <code>−</code> <code>GND</code></td>
+<td><code>20 V DC</code></td>
+<td>$-1{,}49\text{ V}$ đến $-10{,}8\text{ V}$ (bão hòa từ $1{,}02\text{ V}$)</td>
+</tr>
+<tr>
+<td>Lôgarit <code>OUT C</code> (<code>L2</code>, <code>L3</code>)</td>
+<td><code>+</code> chốt <code>OUT C</code>, <code>−</code> <code>GND</code></td>
+<td><code>20 V DC</code> (<code>2 V</code> tại $0{,}1\text{ V}$)</td>
+<td><code>L2</code>: $-602\text{ mV}$ đến $-10{,}8\text{ V}$; <code>L3</code>: $-473\text{ mV}$ đến $-8{,}59\text{ V}$</td>
+</tr>
+<tr>
+<td>Hàm mũ <code>OUT C</code> (<code>E</code> + <code>J1</code>)</td>
+<td><code>+</code> chốt <code>OUT C</code>, <code>−</code> <code>GND</code></td>
+<td><code>20 V DC</code> (<code>200 mV</code> tại $0{,}1\text{ V}$)</td>
+<td>Quanh $0\text{ V}$ (dự đoán $-0{,}073\text{ mV}$) đến $-10{,}8\text{ V}$ (bão hòa từ $5{,}59\text{ V}$)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chế độ hàm mũ: <code>OUT C</code> luôn quanh $0\text{ V}$ dù tăng $V_{\text{in}}$</td>
+<td>Chưa đóng jumper <strong><code>E</code></strong> cùng với <strong><code>J1</code></strong> → mở <code>J2</code>, <code>L1</code>–<code>L3</code>, đóng cả <code>E</code> và <code>J1</code></td>
+</tr>
+<tr>
+<td>Chế độ lôgarit: <code>OUT C</code> kẹt cứng ở $+10{,}8\text{ V}$</td>
+<td>Cắm ngược cực nguồn điều chỉnh thành âm vào <code>IN A</code>, hoặc hở <code>J2</code></td>
+</tr>
+<tr>
+<td><code>OUT C</code> bão hòa sớm hơn dự đoán hoặc sai hẳn bảng</td>
+<td>Đang đóng nhầm cả <code>J1</code> và <code>J2</code>, hoặc đóng nhiều hơn một jumper trong <code>L1</code>–<code>L3</code></td>
+</tr>
+<tr>
+<td>Tại $V_{\text{in}} = 0{,}1\text{ V}$ hàm mũ, đồng hồ lệch vài milivôn dương hoặc âm</td>
+<td>Bình thường: dòng qua <code>D1</code> mới $\approx 33\text{ nA}$, nhỏ hơn sai số offset $V_{OS}$ và dòng phân cực <code>LM741</code></td>
+</tr>
+<tr>
+<td>Số chỉ trôi vài chục milivôn khi đo</td>
+<td>Không chạm tay vào <code>D1</code>, <code>D2</code>; chờ ổn định nhiệt rồi đọc lại</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (lắp ngược chiều <code>D2</code>, nối tắt $R_{1}$ hoặc $R_{6}$): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p>Mạch không có câu đề cương riêng; minh họa ứng dụng nút đất ảo trong mạch phi tuyến cùng nhóm với <code>Câu 2-Bài 6</code> và <code>Câu 3-Bài 6</code>. Khi thao tác trên bo <code>A6-2</code>, nhớ đúng tên jumper trên mạch in: đóng <strong><code>J2</code></strong> + một trong <strong><code>L1</code>–<code>L3</code></strong> cho chế độ lôgarit, đóng <strong><code>E</code> + <code>J1</code></strong> cho chế độ hàm mũ (trình bày rõ hai trở bảo vệ $R_{6} = 10\text{ k}\Omega$ và $R_{1} = 1\text{ k}\Omega$ trên bo).</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li><strong>Khác biệt tên jumper giữa văn bản slide và mặt bo <code>A6-2</code>:</strong> Văn bản slide trang 7–8 gọi là <code>J6</code> (lôgarit) và <code>J5</code> (hàm mũ), nhưng trên bo thực tế chỉ có <strong><code>E, J1, J2, L1, L2, L3</code></strong> — cụ thể <strong><code>J2</code> thay cho <code>J6</code></strong>, còn <strong><code>E</code> + <code>J1</code> thay cho <code>J5</code></strong>.</li>
+<li>Mạch thực trên bo mắc nối tiếp $R_{6} = 10\text{ k}\Omega$ với <code>D2</code> và $R_{1} = 1\text{ k}\Omega$ với <code>D1</code> để bảo vệ linh kiện và giãn dải đo tới $8\text{ V}$ (khác sơ đồ lý tưởng Hình 6.4–6.5 không có các điện trở này).</li>
+<li>Đặc tuyến <code>1N4148</code> thực tế có thể lệch $V_{D}$ vài chục milivôn theo cá thể linh kiện và nhiệt độ phòng, nhưng ngưỡng bão hòa và độ dốc $-2{,}20$ giữ ổn định.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

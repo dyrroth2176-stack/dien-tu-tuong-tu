@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2-2 · Lab · Khuếch đại Emitter chung (CE) và hồi tiếp âm</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="2/A2-2"><h1>A2-2 · Lab · Khuếch đại Emitter chung (CE) và hồi tiếp âm</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#2/A2-2">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-102 · mảng <code>A2-2</code> · Câu đề cương: Câu 2-Bài 2, Câu 3-Bài 2</p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A2-2_ly_thuyet.html" class="wiki" data-id="bai/2/A2-2_ly_thuyet">Lý thuyết A2-2</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A2-2_bo.png" target="_blank"><img src="hinh/A2-2_bo.png" alt="Mảng mạch A2-2 trên bo thực nghiệm"></a><figcaption>Mảng mạch A2-2 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC $+12\text{ V}$, máy phát tín hiệu, dao động ký hai kênh (que đo <code>10X</code>), đồng hồ vạn năng số (DMM thang $\text{V}$ DC), dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tháo toàn bộ jumper (<code>J1, J2, J5, J7, J8, J9</code>) trước khi đấu mạch.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất của máy phát và dao động ký nối chốt <code>GND</code> của mảng <code>A2-2</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code> và <code>CH2</code> cùng đặt ghép <code>AC</code>; hệ số que đo cài trên máy khớp với que đang dùng (<code>10X</code> để tránh tải dung ở tần số cao).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hai biến trở $P_{1}$ ($100\text{ k}\Omega$) và $P_{2}$ ($10\text{ k}\Omega$) đặt về vị trí giữa trước khi bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Máy phát (ban đầu): sóng sin, $f = 1\text{ kHz}$, $V_{\text{in}} = 50{,}0\text{ mV}_{pp}$ kiểm trực tiếp trên <code>CH1</code> sau khi cắm vào <code>IN/A</code>.</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Đo hệ số khuếch đại và ảnh hưởng điểm Q (mục 2.1 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Cấp <code>+12V</code> và <code>GND</code> cho <code>A2-2</code>; nối máy phát vào <code>IN/A</code> và <code>CH1</code>, nối <code>OUT/C</code> vào <code>CH2</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Kiểu 1 (hồi tiếp qua $R_{4}$):</strong> đóng <code>J1</code> và <code>J5</code> (hở <code>J2, J7, J8, J9</code>). Bật nguồn; dùng DMM kẹp giữa chân <code>C</code> (chốt dưới <code>J5</code>) và chân <code>E</code> (chốt trên <code>J8</code>/<code>J7</code>) để đọc trực tiếp $V_{CE}$, chỉnh $P_{1}, P_{2}$ đưa $Q$ vào giữa ($V_{CE} \approx 6{,}0\text{ V}$). Phải thấy sóng ra tại <code>CH2</code> ngược pha $180^{\circ}$ với <code>CH1</code>, biên độ $146{,}5\text{ mV}_{pp}$ ($A = 2{,}93$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ nguyên $P_{1}$, vặn $P_{2}$ đưa $Q$ lệch trái ($V_{CE} \approx 2{,}2\text{ V}$) rồi lệch phải ($V_{CE} \approx 9{,}0\text{ V}$), ghi vào Bảng 1. Trả $P_{2}$ về $Q$ giữa, tăng dần $V_{\text{in}}$ để xác định ngưỡng chớm xén (dự đoán $V_{\text{in}} \approx 2{,}97\text{ V}_{pp}$, $V_{\text{out}} \approx 8{,}69\text{ V}_{pp}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hạ $V_{\text{in}}$ về $50{,}0\text{ mV}_{pp}$ tại $Q$ giữa. <strong>Kiểu 2:</strong> tắt nguồn, đóng thêm <code>J8</code> (nối tụ $C_{2}$, <strong>không</strong> đóng <code>J7</code>), bật nguồn và nới <code>CH2</code> lên $2\text{ V/div}$. Phải thấy sóng sin ra tăng vọt lên $8{,}02\text{ V}_{pp}$ ($A = 160{,}5$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Kiểu 3:</strong> giữ nguyên Kiểu 2, tắt nguồn và đóng thêm <code>J9</code> (nối tải $R_{7} = 10\text{ k}\Omega$), bật nguồn. Phải thấy biên độ sụt $23{,}1\%$ xuống $6{,}17\text{ V}_{pp}$ ($A = 123{,}5$); ghi vào Bảng 1.</li>
+</ul>
+<h3>2.2 Đo đáp ứng tần số (mục 2.2 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn, mở <code>J8, J9</code> trở về <strong>Kiểu 1</strong> (<code>J1, J5</code>) tại $Q$ giữa ($V_{CE} \approx 6{,}0\text{ V}$), bật nguồn, cấp sin $50{,}0\text{ mV}_{pp}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Quét $8$ tần số trong Bảng 2 từ $100\text{ Hz}$ tới $10\text{ MHz}$. Tại <strong>mỗi</strong> tần số, kiểm tra <code>CH1</code> và chỉnh lại máy phát giữ đúng $50{,}0\text{ mV}_{pp}$ rồi mới đọc <code>CH2</code>. Phải thấy độ lợi phẳng tới $100\text{ kHz}$ và giảm còn $A = 2{,}07$ ($103{,}6\text{ mV}_{pp}$) ở khoảng $3{,}42\text{ MHz}$.</li>
+</ul>
+<h3>2.3 Khảo sát phản hồi âm (mục 2.3 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Hệ số khuếch đại sóng vuông (mục 2.3.1):</strong> đặt máy phát <strong>sóng vuông</strong> $1\text{ kHz}, 50{,}0\text{ mV}_{pp}$. Lần lượt đo $4$ kiểu trong Bảng 3 (tắt nguồn khi chuyển jumper): <strong>Kiểu 4</strong> (<code>J1, J5</code> + <code>J8</code> để giữ nguyên $Q$, xem mục 7 về <code>J7</code>), <strong>Kiểu 5</strong> (<code>J1, J5</code>, hở <code>J8</code>), <strong>Kiểu 6</strong> (<code>J2, J5</code> + <code>J8</code>, hở <code>J1</code>), <strong>Kiểu 7</strong> (<code>J2, J5</code>, hở <code>J1, J8</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Đáp ứng tần số (mục 2.3.2):</strong> đặt lại sóng sin $50{,}0\text{ mV}_{pp}$, quét $8$ tần số từ $100\text{ Hz}$ tới $20\text{ MHz}$ cho Kiểu 4 và Kiểu 7 (Bảng 4). Phải thấy Kiểu 4 tụt mạnh ở $100\text{ Hz}$ ($1{,}98\text{ V}_{pp}$) và cắt ở $1{,}89\text{ MHz}$, còn Kiểu 7 phẳng từ $100\text{ Hz}$ và mở rộng tới $3{,}53\text{ MHz}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <strong>Tổng trở vào $R_{\text{in}}$ (mục 2.3.3):</strong> sóng sin $1\text{ kHz}$; rút dây máy phát khỏi <code>IN/A</code>, chỉnh trên <code>CH1</code> biên độ hở mạch $V_{m}(0) = 200\text{ mV}_{pp}$. Cắm lại vào <code>IN/A</code>, ghi $V_{m}(1)$ trên <code>CH1</code> cho Kiểu 4 và Kiểu 7 vào Bảng 5 rồi tính $R_{\text{in}} = \frac{V_{m}(1)\,R_{I}}{V_{m}(0) - V_{m}(1)}$ với $R_{I} = 500\ \Omega$.</li>
+</ul>
+<p><img alt="Dạng sóng theo điểm Q và đáp ứng tần số của mảng A2-2" src="hinh/A2-2_dac_tuyen.svg" /></p>
+<p><em>Dạng sóng ra theo điểm tĩnh $Q$ và đáp ứng tần số so sánh Kiểu 4 với Kiểu 7 trên mảng <code>A2-2</code>.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 ($\beta = 150$, $I_{CQ} = 1{,}50\text{ mA}$, $R_{C} = 3{,}00\text{ k}\Omega$, $V_{CEQ} = 6{,}0\text{ V}$).</p>
+<p><strong>Bảng 1 — Hệ số khuếch đại theo điểm $Q$ và jumper (<code>Bảng A2-B3</code>, sin $1\text{ kHz}, V_{\text{in}} = 50\text{ mV}_{pp}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Kiểu nối</th>
+<th>Điểm $Q$</th>
+<th style="text-align: right;">$V_{\text{out}}$ dự đoán ($\text{mV}_{pp}$)</th>
+<th>Số đo ($\text{mV}_{pp}$)</th>
+<th style="text-align: right;">$A$ dự đoán</th>
+<th>Số đo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code> (<code>J1, J5</code>)</td>
+<td>Giữa ($6{,}0\text{ V}$)</td>
+<td style="text-align: right;">146,5</td>
+<td></td>
+<td style="text-align: right;">2,93</td>
+<td></td>
+</tr>
+<tr>
+<td><code>1</code> (<code>J1, J5</code>)</td>
+<td>Trái ($2{,}23\text{ V}$)</td>
+<td style="text-align: right;">268,6</td>
+<td></td>
+<td style="text-align: right;">5,37</td>
+<td></td>
+</tr>
+<tr>
+<td><code>1</code> (<code>J1, J5</code>)</td>
+<td>Phải ($8{,}99\text{ V}$)</td>
+<td style="text-align: right;">48,8</td>
+<td></td>
+<td style="text-align: right;">$0{,}98$</td>
+<td></td>
+</tr>
+<tr>
+<td><code>2</code> (<code>+J8</code>)</td>
+<td>Giữa ($6{,}0\text{ V}$)</td>
+<td style="text-align: right;">8020</td>
+<td></td>
+<td style="text-align: right;">160,5</td>
+<td></td>
+</tr>
+<tr>
+<td><code>3</code> (<code>+J8, J9</code>)</td>
+<td>Giữa ($6{,}0\text{ V}$)</td>
+<td style="text-align: right;">6170</td>
+<td></td>
+<td style="text-align: right;">123,5</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Kiểu 2 và 3 tính tại $1\text{ kHz}$ có xét $X_{C2} = 7{,}23\ \Omega$ ($8020\text{ mV}_{pp} = 8{,}02\text{ V}_{pp}$; $6170\text{ mV}_{pp} = 6{,}17\text{ V}_{pp}$).</em></p>
+<p><strong>Bảng 2 — Đáp ứng tần số Kiểu 1 (<code>Bảng A2-B4</code>, sin $V_{\text{in}} = 50{,}0\text{ mV}_{pp}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$f$</th>
+<th style="text-align: right;">$V_{\text{out}}$ dự đoán ($\text{mV}_{pp}$)</th>
+<th>Số đo ($\text{mV}_{pp}$)</th>
+<th style="text-align: right;">$A$ dự đoán</th>
+<th>Số đo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$100\text{ Hz}$</td>
+<td style="text-align: right;">146,5</td>
+<td></td>
+<td style="text-align: right;">2,93</td>
+<td></td>
+</tr>
+<tr>
+<td>$1\text{ kHz}$</td>
+<td style="text-align: right;">146,5</td>
+<td></td>
+<td style="text-align: right;">2,93</td>
+<td></td>
+</tr>
+<tr>
+<td>$100\text{ kHz}$</td>
+<td style="text-align: right;">146,4</td>
+<td></td>
+<td style="text-align: right;">2,93</td>
+<td></td>
+</tr>
+<tr>
+<td>$1\text{ MHz}$</td>
+<td style="text-align: right;">140,6</td>
+<td></td>
+<td style="text-align: right;">2,81</td>
+<td></td>
+</tr>
+<tr>
+<td>$2\text{ MHz}$</td>
+<td style="text-align: right;">126,5</td>
+<td></td>
+<td style="text-align: right;">2,53</td>
+<td></td>
+</tr>
+<tr>
+<td>$5\text{ MHz}$</td>
+<td style="text-align: right;">82,8</td>
+<td></td>
+<td style="text-align: right;">1,66</td>
+<td></td>
+</tr>
+<tr>
+<td>$7\text{ MHz}$</td>
+<td style="text-align: right;">64,4</td>
+<td></td>
+<td style="text-align: right;">1,29</td>
+<td></td>
+</tr>
+<tr>
+<td>$10\text{ MHz}$</td>
+<td style="text-align: right;">47,4</td>
+<td></td>
+<td style="text-align: right;">$0{,}95$</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 3 — Độ lợi với $4$ kiểu hồi tiếp (<code>Bảng A2-B5</code>, sóng vuông $1\text{ kHz}, V_{\text{in}} = 50\text{ mV}_{pp}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Kiểu mạch</th>
+<th style="text-align: right;">$V_{\text{out}}$ dự đoán ($\text{mV}_{pp}$)</th>
+<th>Số đo ($\text{mV}_{pp}$)</th>
+<th style="text-align: right;">$A$ dự đoán</th>
+<th>Số đo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>4</code>: Không hồi tiếp (<code>J1, J5, J8</code>)</td>
+<td style="text-align: right;">8710</td>
+<td></td>
+<td style="text-align: right;">174,3</td>
+<td></td>
+</tr>
+<tr>
+<td><code>5</code>: Hồi tiếp 1 qua $R_{4}$ (<code>J1, J5</code>)</td>
+<td style="text-align: right;">146,5</td>
+<td></td>
+<td style="text-align: right;">2,93</td>
+<td></td>
+</tr>
+<tr>
+<td><code>6</code>: Hồi tiếp 2 qua $R_{2}$ (<code>J2, J5, J8</code>)</td>
+<td style="text-align: right;">8460</td>
+<td></td>
+<td style="text-align: right;">169,2</td>
+<td></td>
+</tr>
+<tr>
+<td><code>7</code>: Hồi tiếp 1 + 2 (<code>J2, J5</code>)</td>
+<td style="text-align: right;">142,2</td>
+<td></td>
+<td style="text-align: right;">2,84</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Kiểu 4 và 6 là biên độ dải giữa ($8{,}71\text{ V}_{pp}$ và $8{,}46\text{ V}_{pp}$); ở $1\text{ kHz}$ có $X_{C2}$ đạt khoảng $8{,}00\text{ V}_{pp}$ ($8000\text{ mV}_{pp}$).</em></p>
+<p><strong>Bảng 4 — So sánh đáp ứng tần số Kiểu 4 và Kiểu 7 (<code>Bảng A2-B6</code>, sin $V_{\text{in}} = 50\text{ mV}_{pp}$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$f$</th>
+<th style="text-align: right;">$V_{\text{out}}$ K4 ($\text{V}_{pp}$)</th>
+<th>Số đo ($\text{V}_{pp}$)</th>
+<th style="text-align: right;">$A$ K4</th>
+<th>Số đo</th>
+<th style="text-align: right;">$V_{\text{out}}$ K7 ($\text{mV}_{pp}$)</th>
+<th>Số đo ($\text{mV}_{pp}$)</th>
+<th style="text-align: right;">$A$ K7</th>
+<th>Số đo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$100\text{ Hz}$</td>
+<td style="text-align: right;">1,98</td>
+<td></td>
+<td style="text-align: right;">39,6</td>
+<td></td>
+<td style="text-align: right;">142,2</td>
+<td></td>
+<td style="text-align: right;">2,84</td>
+<td></td>
+</tr>
+<tr>
+<td>$1\text{ kHz}$</td>
+<td style="text-align: right;">8,00</td>
+<td></td>
+<td style="text-align: right;">160,1</td>
+<td></td>
+<td style="text-align: right;">142,2</td>
+<td></td>
+<td style="text-align: right;">2,84</td>
+<td></td>
+</tr>
+<tr>
+<td>$100\text{ kHz}$</td>
+<td style="text-align: right;">8,70</td>
+<td></td>
+<td style="text-align: right;">174,1</td>
+<td></td>
+<td style="text-align: right;">142,2</td>
+<td></td>
+<td style="text-align: right;">2,84</td>
+<td></td>
+</tr>
+<tr>
+<td>$1\text{ MHz}$</td>
+<td style="text-align: right;">7,80</td>
+<td></td>
+<td style="text-align: right;">156,0</td>
+<td></td>
+<td style="text-align: right;">136,8</td>
+<td></td>
+<td style="text-align: right;">2,74</td>
+<td></td>
+</tr>
+<tr>
+<td>$2\text{ MHz}$</td>
+<td style="text-align: right;">5,95</td>
+<td></td>
+<td style="text-align: right;">119,1</td>
+<td></td>
+<td style="text-align: right;">123,7</td>
+<td></td>
+<td style="text-align: right;">2,47</td>
+<td></td>
+</tr>
+<tr>
+<td>$7\text{ MHz}$</td>
+<td style="text-align: right;">1,33</td>
+<td></td>
+<td style="text-align: right;">26,6</td>
+<td></td>
+<td style="text-align: right;">64,0</td>
+<td></td>
+<td style="text-align: right;">1,28</td>
+<td></td>
+</tr>
+<tr>
+<td>$10\text{ MHz}$</td>
+<td style="text-align: right;">$0{,}71$</td>
+<td></td>
+<td style="text-align: right;">14,1</td>
+<td></td>
+<td style="text-align: right;">47,3</td>
+<td></td>
+<td style="text-align: right;">$0{,}95$</td>
+<td></td>
+</tr>
+<tr>
+<td>$20\text{ MHz}$</td>
+<td style="text-align: right;">$0{,}19$</td>
+<td></td>
+<td style="text-align: right;">3,8</td>
+<td></td>
+<td style="text-align: right;">24,7</td>
+<td></td>
+<td style="text-align: right;">$0{,}49$</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 5 — Tổng trở vào $R_{\text{in}}$ (<code>Bảng A2-B7</code>, $V_{m}(0) = 200\text{ mV}_{pp}$, $R_{I} = 500\ \Omega$)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Cấu hình</th>
+<th style="text-align: right;">$V_{m}(1)$ dự đoán ($\text{mV}_{pp}$)</th>
+<th>Số đo ($\text{mV}_{pp}$)</th>
+<th style="text-align: right;">$R_{\text{in}}$ dự đoán ($\text{k}\Omega$)</th>
+<th>Số đo ($\text{k}\Omega$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiểu 4 (không hồi tiếp)</td>
+<td style="text-align: right;">159,3</td>
+<td></td>
+<td style="text-align: right;">1,96</td>
+<td></td>
+</tr>
+<tr>
+<td>Kiểu 7 (hồi tiếp 1 + 2)</td>
+<td style="text-align: right;">186,5</td>
+<td></td>
+<td style="text-align: right;">6,90</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$ AC)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng vào ($50\text{ mV}_{pp}$)</td>
+<td><code>CH1</code>, <code>AC</code></td>
+<td>$20\text{ mV/div}$, $0{,}2\text{ ms/div}$</td>
+<td>$50\text{ mV}_{pp}$ chiếm $2{,}50$ ô dọc; chu kỳ $1\text{ ms}$ chiếm $5{,}00$ ô ngang</td>
+</tr>
+<tr>
+<td>Sóng vào đo $R_{\text{in}}$ ($200\text{ mV}_{pp}$)</td>
+<td><code>CH1</code>, <code>AC</code></td>
+<td>$50\text{ mV/div}$, $0{,}2\text{ ms/div}$</td>
+<td>$V_{m}(0) = 200\text{ mV}_{pp}$ chiếm $4{,}00$ ô dọc</td>
+</tr>
+<tr>
+<td>Sóng ra Kiểu 1, 5, 7</td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>$50\text{ mV/div}$</td>
+<td>Kiểu 1 giữa ($146{,}5\text{ mV}_{pp}$) cao $2{,}93$ ô; lệch trái ($268{,}6\text{ mV}_{pp}$) cao $5{,}37$ ô; Kiểu 7 cao $2{,}84$ ô</td>
+</tr>
+<tr>
+<td>Sóng ra Kiểu 2, 3, 4, 6</td>
+<td><code>CH2</code>, <code>AC</code></td>
+<td>$2\text{ V/div}$</td>
+<td>Kiểu 2 ($8{,}02\text{ V}_{pp}$) chiếm $4{,}01$ ô dọc; Kiểu 3 ($6{,}17\text{ V}_{pp}$) chiếm $3{,}09$ ô; Kiểu 4 ($8{,}71\text{ V}_{pp}$) chiếm $4{,}36$ ô</td>
+</tr>
+<tr>
+<td>Quét $100\text{ Hz}\dots 20\text{ MHz}$</td>
+<td><code>CH1, CH2</code></td>
+<td>$2\text{ ms}\to 0{,}2\text{ ms}\to 2\ \mu\text{s}\to 0{,}2\ \mu\text{s}\to 20\text{ ns/div}$</td>
+<td>Giữ $5{,}00$ ô ngang cho một chu kỳ tại $100\text{ Hz}, 1\text{ kHz}, 100\text{ kHz}, 1\text{ MHz}, 10\text{ MHz}$ ($2{,}50$ ô ở $20\text{ MHz}$)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OUT/C</code> phẳng $0\text{ V}$</td>
+<td>Đã đóng <code>J5</code> chưa; đã đóng <code>J1</code> hoặc <code>J2</code> chưa; nguồn <code>+12V</code> đã bật chưa</td>
+</tr>
+<tr>
+<td>Đóng <code>J8</code> (Kiểu 2) nhưng biên độ vẫn chỉ $\sim 147\text{ mV}_{pp}$</td>
+<td>Jumper có cắm nhầm sang hai chân <code>J7</code> không hay <code>J8</code> bị lỏng (cụm <code>J8</code>/<code>J7</code> dùng chung chốt trên)</td>
+</tr>
+<tr>
+<td>Chuyển từ Kiểu 1 sang Kiểu 2 hoặc Kiểu 4 làm sóng xén nặng hoặc mất sin</td>
+<td>Đã cắm nhầm sang <code>J7</code> (nối tắt $R_{4}$ xuống đất làm trôi điểm $Q$ vào bão hòa); quên tăng thang <code>CH2</code> từ $50\text{ mV/div}$ lên $2\text{ V/div}$</td>
+</tr>
+<tr>
+<td>Độ lợi Bảng 2 và 4 tụt sớm ngay từ $500\text{ kHz}$</td>
+<td>Que đo <code>CH2</code> đang để nấc <code>1X</code> → gạt sang <code>10X</code> và đặt khớp trên máy</td>
+</tr>
+<tr>
+<td>Đo $V_{CE}$ thấy gần $7{,}5\text{ V}$ thay vì $6{,}0\text{ V}$ dù chưa méo đối xứng</td>
+<td>Đang kẹp que đen vôn kế vào <code>GND</code> thay vì chân <code>E</code> (chân <code>E</code> có $V_{E} \approx 1{,}5\text{ V}$)</td>
+</tr>
+<tr>
+<td>Vặn $P_{2}$ mạnh làm $I_{B}$ hoặc nhánh phân áp dịch nhẹ</td>
+<td>Bình thường do $R_{8} = 100\ \Omega$ lọc nguồn chung cho cả $P_{1}$ và $P_{2}$ → kiểm lại $V_{CE}$ sau khi chỉnh $P_{1}, P_{2}$</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt $C_{2}$, đứt $R_{3}$, đóng đồng thời <code>J1, J2</code>): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p><strong>Câu 2-Bài 2 — khuếch đại CE có hồi tiếp âm qua $R_{4}$.</strong> Cấp <code>+12V</code>/<code>GND</code>, đóng <code>J1</code> và <code>J5</code> (hở <code>J2, J7, J8, J9</code>), cấp sin <code>1 kHz, 50 mVpp</code> vào <code>IN/A</code> (<code>CH1</code>), đọc <code>OUT/C</code> (<code>CH2</code>, ghép <code>AC</code>). Kẹp DMM giữa <code>C</code> và <code>E</code>, chỉnh $P_{1}, P_{2}$ đặt $V_{CE} \approx 6{,}0\text{ V}$: chỉ cho cán bộ sóng ra ngược pha $180^{\circ}$, $V_{\text{out}} \approx 146{,}5\text{ mV}_{pp}$ ($A \approx 2{,}93$). Vặn $P_{2}$ đưa $Q$ lệch trái ($\approx 2{,}2\text{ V}$) rồi lệch phải ($\approx 9{,}0\text{ V}$) và tăng $V_{\text{in}}$ để chỉ rõ méo xén đáy (bão hòa) và xén đỉnh (cắt).</p>
+<p><strong>Câu 3-Bài 2 — khuếch đại CE không có hồi tiếp âm.</strong> Từ điểm $Q$ giữa trên ($V_{CE} \approx 6{,}0\text{ V}$, sin <code>1 kHz, 50 mVpp</code>), tắt nguồn đóng thêm <code>J8</code> (nối tụ $C_{2}$ song song $R_{4}$, giữ nguyên $P_{1}, P_{2}$), bật nguồn và chuyển <code>CH2</code> lên <code>2 V/div</code>: chỉ cho cán bộ biên độ ra vọt lên khoảng $8{,}02\text{ V}_{pp}$ ($A \approx 160$) mà điểm tĩnh $Q$ không đổi. Tắt nguồn đóng thêm <code>J9</code> nối tải $R_{7} = 10\text{ k}\Omega$: chỉ rõ biên độ sụt $23{,}1\%$ còn $6{,}17\text{ V}_{pp}$ ($A \approx 123{,}5$).</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li><strong>Hai chốt <code>J8</code> và <code>J7</code> trên bo <code>A2-2</code>:</strong> cụm $3$ chân dùng chung chốt trên nối chân <code>E</code>; <strong><code>J8</code></strong> (trái) nối qua tụ $C_{2} = 22\ \mu\text{F}$ (chỉ nối tắt AC, giữ nguyên điểm $Q$), còn <strong><code>J7</code></strong> (phải) nối tắt thẳng <code>E</code> xuống <code>GND</code> (mất hồi tiếp cả DC lẫn AC). Tài liệu mục 2.3.1 ghi đóng <code>J7</code> cho Kiểu 4 và 6 nhưng lại yêu cầu giữ nguyên $P_{1}, P_{2}$ khi chuyển sang Kiểu 5 — nếu dùng <code>J7</code> mà không chỉnh lại $P_{1}, P_{2}$ thì $Q$ trôi mạnh giữa bão hòa và vùng cắt; dùng <code>J8</code> cho Kiểu 4 và 6 mới giữ đúng điểm tĩnh $Q$ như Bảng 3 và Bảng 4.</li>
+<li><strong>Mắt lọc nguồn chung $R_{8} = 100\ \Omega$ và $C_{4} = 100\ \mu\text{F}$:</strong> $R_{8}$ mắc nối tiếp từ <code>+12V</code> cấp chung cho cả nhánh thiên áp $P_{1}$ lẫn nhánh collector $P_{2}$, gây sụt áp DC nhẹ $\approx 0{,}17\text{ V}$ trên thanh nguồn nội ($11{,}83\text{ V}$).</li>
+<li><strong>Lỗi chế bản ở Bảng 5 (<code>Bảng A2-B7</code>) trong tài liệu:</strong> văn bản ghi tắt <code>bảng A2-7</code>, in nhầm <code>RI = 500W</code> (đúng là $500\ \Omega$) và in nhầm tử số $V_{m}(0)$ thay vì $V_{m}(1)$; phải tính bằng $R_{\text{in}} = \frac{V_{m}(1)\,R_{I}}{V_{m}(0) - V_{m}(1)}$.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

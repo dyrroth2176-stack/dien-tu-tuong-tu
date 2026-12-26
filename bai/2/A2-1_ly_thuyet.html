@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2-1 · Khảo sát đặc tuyến I–V của transistor BJT (NPN và PNP)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A2-1 · Khảo sát đặc tuyến I–V của transistor BJT (NPN và PNP)</h1>
+<blockquote>
+<p>Bo AE-102 · mảng <code>A2-1</code> · Câu đề cương: Câu 1-Bài 2</p>
+<p>Mảng mạch <code>A2-1</code> tích hợp hai bàn đo độc lập đối xứng cực tính để kiểm tra sơ bộ bằng đồng hồ vạn năng và đo họ đặc tuyến lối ra $I_{C} = f(V_{CE})$ theo từng bậc dòng $I_{B}$ không đổi cho cặp transistor bù NPN <a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a> (<code>C1815</code>, nhánh <code>A</code>) và PNP <a href="../../Linh%20kien/2SA1015.html" class="wiki" data-id="Linh kien/2SA1015">2SA1015</a> (<code>A1015</code>, nhánh <code>B</code>). Trong kỹ thuật điện tử, họ đặc tuyến lối ra là cơ sở để xác định hệ số khuếch đại dòng $\beta$, điện trở ra $r_{o}$, phân định ba vùng làm việc (cắt, tích cực, bão hòa) và thiết kế điểm làm việc tĩnh cho mọi tầng khuếch đại và khóa chuyển mạch dùng BJT.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A2-1_bo.png" target="_blank"><img src="hinh/A2-1_bo.png" alt="Mảng mạch A2-1 trên bo thực nghiệm"></a><figcaption>Mảng mạch A2-1 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 2).</figcaption></figure>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A2-1" src="hinh/A2-1_so_do.svg" /></p>
+<h3>1.2 Sơ đồ khối</h3>
+<p><img alt="Sơ đồ khối A2-1" src="hinh/A2-1_khoi.svg" /></p>
+<h3>1.3 Bảng nối đọc từ ảnh bo</h3>
+<p>Mảng <code>A2-1</code> gồm hai nửa đối xứng nhau là nhánh <code>(A)</code> (NPN <code>C1815</code>, nguồn <code>+12V</code>) và nhánh <code>(B)</code> (PNP <code>A1015</code>, nguồn <code>-12V</code>), không dùng jumper.</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chốt <code>+12V</code> (nhánh <code>A</code>)</td>
+<td>Thanh nguồn dương</td>
+<td>Đường nguồn chung cấp cho đầu trên $R_{1}$, đầu trái $P_{2}$</td>
+</tr>
+<tr>
+<td>Chốt <code>-12V</code> (nhánh <code>B</code>)</td>
+<td>Thanh nguồn âm</td>
+<td>Đường nguồn chung cấp cho đầu trên $R_{1}$, đầu trái $P_{2}$</td>
+</tr>
+<tr>
+<td>Thanh <code>GND</code> (cả hai nhánh)</td>
+<td>Đất chung (<code>0 V</code>)</td>
+<td>Đầu dưới $P_{1}$, cực âm (nhánh <code>A</code>) hoặc cực dương (nhánh <code>B</code>) của $C_{1}$, cực <code>E</code> của <code>T1</code>, cực <code>-</code> của <code>V</code> (nhánh <code>A</code>) hoặc cực <code>+</code> của <code>V</code> (nhánh <code>B</code>)</td>
+</tr>
+<tr>
+<td>$R_{1}$ (<code>10K</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trên nối <code>+12V</code> (nhánh <code>A</code>) / <code>-12V</code> (nhánh <code>B</code>); đầu dưới nối đầu trên chiết áp $P_{1}$</td>
+</tr>
+<tr>
+<td>$P_{1}$ (<code>1k</code> nhánh <code>A</code>; <code>1K</code> nhánh <code>B</code>)</td>
+<td>Trên / dưới / con chạy</td>
+<td>Đầu trên nối $R_{1}$; đầu dưới nối <code>GND</code>; con chạy nối nút chung giữa đầu dưới $R_{2}$ và một cực tụ $C_{1}$</td>
+</tr>
+<tr>
+<td>$C_{1}$ (<code>1uF</code>, tụ hóa)</td>
+<td>Cực <code>+</code> / <code>-</code></td>
+<td>Nhánh <code>A</code>: <code>+</code> nối con chạy $P_{1}$, <code>-</code> nối <code>GND</code>. Nhánh <code>B</code>: <code>-</code> nối con chạy $P_{1}$, <code>+</code> nối <code>GND</code></td>
+</tr>
+<tr>
+<td>$R_{2}$ (<code>4K7</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu dưới nối con chạy $P_{1}$ và tụ $C_{1}$; đầu trên nối chốt <code>+</code> của <code>uA</code> (nhánh <code>A</code>) hoặc chốt <code>-</code> của <code>uA</code> (nhánh <code>B</code>)</td>
+</tr>
+<tr>
+<td>Chốt đồng hồ <code>uA</code></td>
+<td>Hai chốt <code>+</code> / <code>-</code></td>
+<td>Nhánh <code>A</code>: <code>+</code> nối $R_{2}$, <code>-</code> nối cực <code>B</code> của <code>T1</code> (<code>C1815</code>). Nhánh <code>B</code>: <code>-</code> nối $R_{2}$, <code>+</code> nối cực <code>B</code> của <code>T1</code> (<code>A1015</code>)</td>
+</tr>
+<tr>
+<td>Chốt cắm phụ không nhãn (chỉ nhánh <code>B</code>)</td>
+<td>1 chốt đơn</td>
+<td>Nối trực tiếp với cực <code>B</code> của <code>T1</code> (<code>A1015</code>) để châm que đo kiểm tra; để hở khi không đo</td>
+</tr>
+<tr>
+<td>$P_{2}$ (<code>10k</code> nhánh <code>A</code>; <code>10K</code> nhánh <code>B</code>)</td>
+<td>Trái / phải / con chạy</td>
+<td>Đấu kiểu biến trở $2$ cực: đầu trái nối <code>+12V</code> (nhánh <code>A</code>) / <code>-12V</code> (nhánh <code>B</code>); con chạy nối tắt với đầu phải và dẫn tới đầu trái $R_{3}$</td>
+</tr>
+<tr>
+<td>$R_{3}$ (<code>680</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trái nối $P_{2}$; đầu phải nối chốt <code>+</code> của <code>mA</code> (nhánh <code>A</code>) hoặc chốt <code>-</code> của <code>mA</code> (nhánh <code>B</code>)</td>
+</tr>
+<tr>
+<td>Chốt đồng hồ <code>mA</code></td>
+<td>Hai chốt <code>+</code> / <code>-</code></td>
+<td>Nhánh <code>A</code>: <code>+</code> nối $R_{3}$, <code>-</code> nối nút Collector (<code>C</code> của <code>T1</code> và <code>+</code> của <code>V</code>). Nhánh <code>B</code>: <code>-</code> nối $R_{3}$, <code>+</code> nối nút Collector (<code>C</code> của <code>T1</code> và <code>-</code> của <code>V</code>)</td>
+</tr>
+<tr>
+<td>Chốt đồng hồ <code>V</code></td>
+<td>Hai chốt <code>+</code> / <code>-</code></td>
+<td>Nhánh <code>A</code>: <code>+</code> nối cực <code>C</code> của <code>T1</code>, <code>-</code> nối <code>GND</code>. Nhánh <code>B</code>: <code>-</code> nối cực <code>C</code> của <code>T1</code>, <code>+</code> nối <code>GND</code></td>
+</tr>
+<tr>
+<td><code>T1</code> (nhánh <code>A</code>: <code>C1815</code>; nhánh <code>B</code>: <code>A1015</code>)</td>
+<td><code>B</code> / <code>C</code> / <code>E</code></td>
+<td><code>B</code> nối đồng hồ <code>uA</code> (và chốt phụ ở nhánh <code>B</code>); <code>C</code> nối đồng hồ <code>mA</code> và <code>V</code>; <code>E</code> nối thẳng <code>GND</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Trên ảnh phóng to của nhánh <code>(B)</code>, chữ số <code>1</code> trong ký hiệu <code>10K</code> của $R_{1}$ bị vạch chia của núm xoay phía trên che mất phần lớn nên trông gần giống <code>0K</code>; đối chiếu với hình bo tổng thể <code>AE 102</code> và tính đối xứng với nhánh <code>(A)</code> thì giá trị đúng là <code>10K</code> ($10\text{ k}\Omega$). Ngoài ra, nhánh <code>(B)</code> có thêm một chốt cắm không in nhãn nối thẳng vào cực <code>B</code> của <code>A1015</code> (nhánh <code>(A)</code> không có).</p>
+</blockquote>
+<h3>1.4 Linh kiện</h3>
+<p>Mảng <code>A2-1</code> chia làm hai nửa giống hệt nhau về trị số điện trở – tụ điện nhưng đảo toàn bộ cực tính nguồn nuôi và chốt đo: nửa <code>(A)</code> cấp <code>+12V</code> cho NPN <code>C1815</code>, nửa <code>(B)</code> cấp <code>-12V</code> cho PNP <code>A1015</code>.</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T1</code> (nhánh <code>A</code>)</td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a> (<code>C1815</code>, NPN)</td>
+<td>Đối tượng khảo sát họ đặc tuyến ra NPN ($V_{CE} &gt; 0, I_{C} &gt; 0$)</td>
+<td>BJT tín hiệu nhỏ phổ thông ($V_{CEO} = 50\text{ V}$, $I_{C,\max} = 150\text{ mA}$, $P_{C,\max} = 400\text{ mW}$, $h_{FE} = 70\text{–}700$)</td>
+</tr>
+<tr>
+<td><code>T1</code> (nhánh <code>B</code>)</td>
+<td><a href="../../Linh%20kien/2SA1015.html" class="wiki" data-id="Linh kien/2SA1015">2SA1015</a> (<code>A1015</code>, PNP)</td>
+<td>Đối tượng khảo sát họ đặc tuyến ra PNP ($V_{CE} &lt; 0, I_{C} &lt; 0$)</td>
+<td>Cặp PNP bù đối xứng của <code>2SC1815</code> ($V_{CEO} = -50\text{ V}$, $I_{C,\max} = -150\text{ mA}$, $P_{C,\max} = 400\text{ mW}$)</td>
+</tr>
+<tr>
+<td>$R_{1}$, $P_{1}$</td>
+<td>$10\text{ k}\Omega$, chiết áp $1\text{ k}\Omega$</td>
+<td>Tạo <a href="../../Khai%20niem/Bo_chia_ap.html" class="wiki" data-id="Khai niem/Bo_chia_ap">bộ chia áp</a> giữa $\pm 12\text{ V}$ và <code>GND</code> để chỉnh mịn dòng base $I_{B}$</td>
+<td>Giới hạn điện thế con chạy cực đại ở $\pm \frac{12}{11} \approx \pm 1{,}091\text{ V}$ ($R_{\text{th,max}} \approx 909\text{ }\Omega$), giúp vặn mượt $I_{B}$ từ $0$ tới $78{,}6\text{ }\mu\text{A}$ (che phủ đẹp vùng $10\text{–}40\text{ }\mu\text{A}$)</td>
+</tr>
+<tr>
+<td>$R_{2}$</td>
+<td>$4{,}7\text{ k}\Omega$</td>
+<td>Điện trở hạn dòng nối tiếp giữa con chạy $P_{1}$ và đồng hồ $\mu\text{A}$ vào cực base</td>
+<td>Chặn dòng quá tải bảo vệ tiếp giáp <code>B–E</code> và đồng hồ $\mu\text{A}$ khi vặn $P_{1}$ tới <code>MAX</code>, đồng thời làm phẳng độ nhạy chỉnh $I_{B}$</td>
+</tr>
+<tr>
+<td>$C_{1}$</td>
+<td>$1\text{ }\mu\text{F}$ (tụ hóa)</td>
+<td>Lọc nhiễu xoay chiều tại con chạy $P_{1}$ xuống <code>GND</code> (nhánh <code>A</code>: <code>+</code> ở con chạy; nhánh <code>B</code>: <code>+</code> ở <code>GND</code>)</td>
+<td>Giữ điện áp thiên áp base phẳng ổn định; đảo cực tụ ở nhánh <code>B</code> vì con chạy có thế âm so với <code>GND</code></td>
+</tr>
+<tr>
+<td>$P_{2}$</td>
+<td>Biến trở $10\text{ k}\Omega$ (đấu nối tiếp kiểu rheostat)</td>
+<td>Thay đổi điện trở nhánh collector để quét điện áp $V_{CE}$ từ vùng bão hòa lên vùng tích cực</td>
+<td>Đủ lớn để tại $I_{B} = 10\text{–}40\text{ }\mu\text{A}$ có thể kéo sâu transistor vào vùng bão hòa ($I_{C,\text{sat,min}} = \frac{12 - 0{,}2}{10{,}68\text{ k}\Omega} \approx 1{,}10\text{ mA}$)</td>
+</tr>
+<tr>
+<td>$R_{3}$</td>
+<td>$680\text{ }\Omega$</td>
+<td>Điện trở hạn dòng bảo vệ nối tiếp giữa $P_{2}$ và đồng hồ $\text{mA}$ nhánh collector</td>
+<td>Chặn dòng ngắn mạch tối đa $\approx \frac{12}{0{,}68} \approx 17{,}6\text{ mA} \ll 150\text{ mA}$ khi vặn $P_{2} \to 0\text{ }\Omega$, bảo vệ đồng hồ $\text{mA}$ và <code>T1</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<h3>2.1 Kiểm tra sơ bộ BJT bằng đồng hồ vạn năng số (mục 1.1)</h3>
+<ol>
+<li><strong>Ngắt toàn bộ nguồn và tháo dây nối khỏi mảng <code>A2-1</code>:</strong> Không cấp $\pm 12\text{ V}$ trong bước kiểm tra tiếp giáp. <em>Lý do:</em> Điện áp ngoài làm sai lệch kết quả thang đo diode và có thể làm hỏng đồng hồ vạn năng.</li>
+<li><strong>Đặt đồng hồ vạn năng (DMM) ở chức năng kiểm tra diode ($\rightarrow\!|$):</strong> Quy ước que đỏ cắm lỗ <code>VΩ</code> mang thế dương (<code>+</code>) và que đen cắm lỗ <code>COM</code> mang thế âm (<code>-</code>). <em>Lý do:</em> Thang đo diode bơm dòng thử hằng cỡ $0{,}5\text{–}1\text{ mA}$ và hiển thị trực tiếp sụt áp thuận $V_{\text{on}}$ (mV hoặc V), báo <code>OL</code> khi khóa ngược.</li>
+<li><strong>Đo đủ $6$ phép cho hai tiếp giáp <code>B–E</code>, <code>B–C</code> và cặp <code>C–E</code> trên cả <code>C1815</code> và <code>A1015</code>:</strong> Ghi giá trị thuận và ngược cho từng cặp cực để kết luận trạng thái linh kiện.</li>
+</ol>
+<h3>2.2 Đo họ đặc tuyến ra NPN <code>C1815</code> (mục 1.2) và PNP <code>A1015</code> (mục 1.3)</h3>
+<ol>
+<li><strong>Cấp nguồn nuôi đúng cực tính:</strong><ul>
+<li><strong>Nhánh <code>(A)</code> NPN:</strong> Nối <code>+12V</code> và <code>GND</code> cho mảng <code>A2-1(A)</code>.</li>
+<li><strong>Nhánh <code>(B)</code> PNP:</strong> Tháo nhánh <code>(A)</code>, nối <code>-12V</code> và <code>GND</code> cho mảng <code>A2-1(B)</code>.
+   <em>Lý do:</em> Mọi tiếp giáp của PNP phân cực ngược dấu với NPN; cấp nhầm $+12\text{ V}$ sang nhánh <code>(B)</code> có thể đặt áp ngược vượt giới hạn $V_{EBO} = -5\text{ V}$.</li>
+</ul>
+</li>
+<li><strong>Mắc đúng ba đồng hồ hiện số theo ký hiệu <code>+</code>/<code>-</code> trên mặt bo:</strong><ul>
+<li><strong>Đo $I_{B}$ (thang $\mu\text{A}$):</strong> Nhánh <code>(A)</code> nối <code>+</code> phía $R_{2}$, <code>-</code> phía Base; nhánh <code>(B)</code> đảo ngược (<code>+</code> phía Base, <code>-</code> phía $R_{2}$). <em>Lý do:</em> Dòng base chỉ $10\text{–}40\text{ }\mu\text{A}$ nên phải dùng thang $\mu\text{A}$ để đủ độ phân giải; đấu đúng dấu trên bo giúp đồng hồ hiển thị giá trị dương cho cả PNP.</li>
+<li><strong>Đo $I_{C}$ (thang $\text{mA}$):</strong> Nhánh <code>(A)</code> nối <code>+</code> phía $R_{3}$, <code>-</code> phía Collector; nhánh <code>(B)</code> nối <code>+</code> phía Collector, <code>-</code> phía $R_{3}$. <em>Lý do:</em> Dòng collector cỡ $1\text{–}7\text{ mA}$; mắc đồng hồ $\text{mA}$ trước nút rẽ sang vôn kế <code>V</code> giúp vôn kế đo đúng $V_{CE}$ mà không dính sụt áp nội trở ampe kế.</li>
+<li><strong>Đo $V_{CE}$ (thang $\text{V}$ DC):</strong> Nhánh <code>(A)</code> nối <code>+</code> tại Collector, <code>-</code> tại <code>GND</code> (Emitter); nhánh <code>(B)</code> nối <code>+</code> tại <code>GND</code> (Emitter), <code>-</code> tại Collector để đọc trực tiếp $V_{EC} = |V_{CE}| &gt; 0$.</li>
+</ul>
+</li>
+<li><strong>Khởi động và quét điểm đo (<code>Bảng A2-B1</code>, <code>Bảng A2-B2</code>):</strong> Bật nguồn, vặn $P_{1}, P_{2}$ đưa về vùng an toàn ($I_{C} \approx 2\text{ mA}$, $|V_{CE}| \approx 4\text{–}6\text{ V}$), sau đó chốt tinh $P_{1}$ ở $I_{B} = 10\text{ }\mu\text{A}$. Thay đổi $P_{2}$ để quét $|V_{CE}|$ từ vùng bão hòa ($0{,}1\text{–}0{,}5\text{ V}$: lấy nhiều điểm gần nhau vì $I_{C}$ tăng dốc) lên vùng tích cực ($1\text{–}10\text{ V}$: lấy thưa hơn). Lặp lại với $I_{B} = 20;\; 30;\; 40\text{ }\mu\text{A}$. <em>Lý do:</em> Giữ nguyên $I_{B}$ (thỉnh thoảng liếc chỉnh lại $P_{1}$ khi $V_{CE}$ thay đổi nhỏ vì hiệu ứng Early và tự phát nóng) mới thu được đúng đường đẳng dòng $I_{B} = \text{const}$.</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Cơ chế khuếch đại dòng, ba vùng làm việc và hiệu ứng Early của BJT được trình bày chi tiết tại <a href="../../Khai%20niem/Nguyen_ly_BJT.html" class="wiki" data-id="Khai niem/Nguyen_ly_BJT">nguyên lý BJT</a> và <a href="../../Khai%20niem/Dac_tuyen_BJT.html" class="wiki" data-id="Khai niem/Dac_tuyen_BJT">đặc tuyến BJT</a>. Trên bàn đo <code>A2-1</code>, hai vòng dòng một chiều tách biệt hoạt động theo <a href="../../Khai%20niem/Dinh_luat_Kirchhoff.html" class="wiki" data-id="Khai niem/Dinh_luat_Kirchhoff">định luật Kirchhoff</a> như sau:</p>
+<ul>
+<li><strong>Nhánh <code>(A)</code> NPN <code>C1815</code>:</strong><ul>
+<li><em>Đường dòng điều khiển Base:</em> Từ <code>+12V</code> qua $R_{1} = 10\text{ k}\Omega$ và chiết áp $P_{1} = 1\text{ k}\Omega$ xuống <code>GND</code> tạo nguồn tương đương <a href="../../Khai%20niem/Mach_tuong_duong_Thevenin.html" class="wiki" data-id="Khai niem/Mach_tuong_duong_Thevenin">Thevenin</a> $V_{\text{th}} \in [0;\; 1{,}091\text{ V}]$ tại con chạy. Khi $V_{\text{th}} &gt; V_{BE} \approx 0{,}65\text{ V}$, dòng $I_{B}$ chảy từ con chạy $P_{1} \to R_{2} \to$ đồng hồ $\mu\text{A} \to$ cực Base <code>T1</code> $\to$ tiếp giáp <code>B–E</code> $\to$ cực Emitter xuống <code>GND</code>.</li>
+<li><em>Đường dòng công suất Collector:</em> Từ <code>+12V</code> $\to$ biến trở $P_{2} \to R_{3} = 680\text{ }\Omega \to$ đồng hồ $\text{mA} \to$ cực Collector <code>T1</code> $\to$ cực Emitter xuống <code>GND</code>. Điện áp giữa cực Collector và Emitter tuân theo phương trình đường tải $V_{CE} = 12 - I_{C}(R_{3} + P_{2})$: tăng $P_{2}$ làm $V_{CE}$ giảm dần từ vùng tích cực xuống vùng bão hòa ($V_{CE} &lt; 0{,}3\text{ V}$), nơi tiếp giáp <code>B–C</code> bắt đầu phân cực thuận và $I_{C}$ tụt nhanh về $0$.</li>
+</ul>
+</li>
+<li><strong>Nhánh <code>(B)</code> PNP <code>A1015</code>:</strong> Mọi chiều dòng quy ước ngược lại hoàn toàn: dòng $I_{E}$ đi từ <code>GND</code> vào cực Emitter của <code>A1015</code>, tách thành dòng $I_{B}$ thoát ra khỏi cực Base qua đồng hồ $\mu\text{A} \to R_{2} \to$ con chạy $P_{1}$ về <code>-12V</code>, và dòng $I_{C}$ thoát ra khỏi cực Collector qua đồng hồ $\text{mA} \to R_{3} \to P_{2}$ về <code>-12V</code>. Khi giữ $|I_{B}|$ cố định và quét $P_{2}$, ta thu được họ đặc tuyến góc phần tư III đối xứng gương với NPN.</li>
+</ul>
+<p><img alt="Họ đặc tuyến lối ra tính toán cho mảng A2-1" src="hinh/A2-1_dac_tuyen.svg" /></p>
+<p><em>Hình 1. Họ đặc tuyến lối ra tính toán trên mảng <code>A2-1</code> cho (a) NPN <code>2SC1815</code> ($\beta_{0} = 150, V_{A} = 100\text{ V}$, nguồn $+12\text{ V}$) kèm đường tải giới hạn tại $P_{2} = 0\text{ }\Omega$ ($R_{3} = 680\text{ }\Omega$, nét đứt đỏ) và đường tải minh họa $1{,}9\text{ k}\Omega$ đi qua điểm tĩnh $Q(6{,}0\text{ V};\; 3{,}2\text{ mA})$; (b) PNP <code>2SA1015</code> ($\beta_{0} = 120, V_{A} = 80\text{ V}$, nguồn $-12\text{ V}$) biểu diễn tại góc phần tư III.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> Nguồn nuôi đúng $\pm 12{,}0\text{ V}$; sụt áp thuận $|V_{BE}| = 0{,}65\text{ V}$, $|V_{CE,\text{sat}}| = 0{,}20\text{ V}$; bỏ qua nội trở nhỏ của ampe kế số và dòng rò vôn kế ($R_{V} \approx 10\text{ M}\Omega$). Họ đặc tuyến ra mô hình hóa liên tục qua vùng bão hòa và hiệu ứng Early bằng $I_{C}(I_{B}, V_{CE}) = \beta_{0} I_{B}\!\left(1 + \frac{|V_{CE}|}{V_{A}}\right)\tanh\!\left(\frac{|V_{CE}|}{0{,}10\text{ V}}\right)$, với mẫu NPN <code>C1815</code> hạng <code>Y</code> chọn $\beta_{0} = 150,\; V_{A} = 100\text{ V}$ và mẫu PNP <code>A1015</code> chọn $\beta_{0} = 120,\; V_{A} = 80\text{ V}$.</p>
+<h3>4.1 Kết quả dự đoán khi kiểm tra sơ bộ bằng DMM (mục 1.1)</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Cặp cực đo</th>
+<th>Chiều que đỏ (<code>VΩ</code>, <code>+</code>) $\to$ que đen (<code>COM</code>, <code>-</code>)</th>
+<th>NPN <code>C1815</code> (dự đoán)</th>
+<th>PNP <code>A1015</code> (dự đoán)</th>
+<th>Kết luận vật lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tiếp giáp <code>B–E</code></td>
+<td><code>B</code> $\to$ <code>E</code></td>
+<td>$0{,}65\text{–}0{,}70\text{ V}$</td>
+<td><code>OL</code></td>
+<td><code>B</code> là vùng <code>p</code> (NPN) hoặc vùng <code>n</code> (PNP)</td>
+</tr>
+<tr>
+<td>Tiếp giáp <code>B–E</code></td>
+<td><code>E</code> $\to$ <code>B</code></td>
+<td><code>OL</code></td>
+<td>$0{,}65\text{–}0{,}70\text{ V}$</td>
+<td>Tiếp giáp <code>B–E</code> còn tốt, chỉ dẫn một chiều</td>
+</tr>
+<tr>
+<td>Tiếp giáp <code>B–C</code></td>
+<td><code>B</code> $\to$ <code>C</code></td>
+<td>$0{,}63\text{–}0{,}68\text{ V}$</td>
+<td><code>OL</code></td>
+<td>Sụt áp <code>B–C</code> thường thấp hơn <code>B–E</code> khoảng $5\text{–}20\text{ mV}$</td>
+</tr>
+<tr>
+<td>Tiếp giáp <code>B–C</code></td>
+<td><code>C</code> $\to$ <code>B</code></td>
+<td><code>OL</code></td>
+<td>$0{,}63\text{–}0{,}68\text{ V}$</td>
+<td>Tiếp giáp <code>B–C</code> còn tốt, không rò ngược</td>
+</tr>
+<tr>
+<td>Hai cực <code>C–E</code></td>
+<td><code>C</code> $\to$ <code>E</code> và <code>E</code> $\to$ <code>C</code></td>
+<td><code>OL</code> cả hai chiều</td>
+<td><code>OL</code> cả hai chiều</td>
+<td>Hai tiếp giáp đấu lưng nhau luôn có một tiếp giáp khóa</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2 Bảng A2-B1 — Họ đặc tuyến lối ra NPN <code>C1815</code> (mục 1.2)</h3>
+<p>Giới hạn vật lý của bàn đo <code>A2-1</code>: dòng base cực đại tại $P_{1} = \text{MAX}$ là $I_{B,\max} = \frac{1{,}091 - 0{,}65}{909 + 4700} \approx 78{,}6\text{ }\mu\text{A}$; khi vặn $P_{2} = 0\text{ }\Omega$, sụt áp trên $R_{3} = 680\text{ }\Omega$ giới hạn $V_{CE,\max}$ xuống $10{,}87\text{ V}$ (ở $10\text{ }\mu\text{A}$), $9{,}76\text{ V}$ (ở $20\text{ }\mu\text{A}$), $8{,}67\text{ V}$ (ở $30\text{ }\mu\text{A}$) và $7{,}61\text{ V}$ (ở $40\text{ }\mu\text{A}$, công suất tiêu tán $P_{C} = 7{,}61 \times 6{,}46 \approx 49{,}1\text{ mW} \ll 400\text{ mW}$).</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Kiểu</th>
+<th style="text-align: right;">$I_{B}$ ($\mu\text{A}$)</th>
+<th>Đại lượng</th>
+<th style="text-align: right;">Điểm 1</th>
+<th style="text-align: right;">Điểm 2</th>
+<th style="text-align: right;">Điểm 3</th>
+<th style="text-align: right;">Điểm 4</th>
+<th style="text-align: right;">Điểm 5</th>
+<th style="text-align: right;">Điểm 6</th>
+<th style="text-align: right;">Điểm 7</th>
+<th style="text-align: right;">Điểm 8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NPN</td>
+<td style="text-align: right;">$10$</td>
+<td>$V_{CE}$ (V)</td>
+<td style="text-align: right;">$0{,}10$</td>
+<td style="text-align: right;">$0{,}20$</td>
+<td style="text-align: right;">$0{,}50$</td>
+<td style="text-align: right;">$1{,}00$</td>
+<td style="text-align: right;">$2{,}00$</td>
+<td style="text-align: right;">$4{,}00$</td>
+<td style="text-align: right;">$6{,}00$</td>
+<td style="text-align: right;">$8{,}00$</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;"></td>
+<td>$I_{C}$ (mA)</td>
+<td style="text-align: right;">$1{,}14$</td>
+<td style="text-align: right;">$1{,}45$</td>
+<td style="text-align: right;">$1{,}51$</td>
+<td style="text-align: right;">$1{,}51$</td>
+<td style="text-align: right;">$1{,}53$</td>
+<td style="text-align: right;">$1{,}56$</td>
+<td style="text-align: right;">$1{,}59$</td>
+<td style="text-align: right;">$1{,}62$</td>
+</tr>
+<tr>
+<td>NPN</td>
+<td style="text-align: right;">$20$</td>
+<td>$V_{CE}$ (V)</td>
+<td style="text-align: right;">$0{,}10$</td>
+<td style="text-align: right;">$0{,}20$</td>
+<td style="text-align: right;">$0{,}50$</td>
+<td style="text-align: right;">$1{,}00$</td>
+<td style="text-align: right;">$2{,}00$</td>
+<td style="text-align: right;">$4{,}00$</td>
+<td style="text-align: right;">$6{,}00$</td>
+<td style="text-align: right;">$8{,}00$</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;"></td>
+<td>$I_{C}$ (mA)</td>
+<td style="text-align: right;">$2{,}29$</td>
+<td style="text-align: right;">$2{,}90$</td>
+<td style="text-align: right;">$3{,}01$</td>
+<td style="text-align: right;">$3{,}03$</td>
+<td style="text-align: right;">$3{,}06$</td>
+<td style="text-align: right;">$3{,}12$</td>
+<td style="text-align: right;">$3{,}18$</td>
+<td style="text-align: right;">$3{,}24$</td>
+</tr>
+<tr>
+<td>NPN</td>
+<td style="text-align: right;">$30$</td>
+<td>$V_{CE}$ (V)</td>
+<td style="text-align: right;">$0{,}10$</td>
+<td style="text-align: right;">$0{,}20$</td>
+<td style="text-align: right;">$0{,}50$</td>
+<td style="text-align: right;">$1{,}00$</td>
+<td style="text-align: right;">$2{,}00$</td>
+<td style="text-align: right;">$4{,}00$</td>
+<td style="text-align: right;">$6{,}00$</td>
+<td style="text-align: right;">$8{,}00$</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;"></td>
+<td>$I_{C}$ (mA)</td>
+<td style="text-align: right;">$3{,}43$</td>
+<td style="text-align: right;">$4{,}35$</td>
+<td style="text-align: right;">$4{,}52$</td>
+<td style="text-align: right;">$4{,}54$</td>
+<td style="text-align: right;">$4{,}59$</td>
+<td style="text-align: right;">$4{,}68$</td>
+<td style="text-align: right;">$4{,}77$</td>
+<td style="text-align: right;">$4{,}86$</td>
+</tr>
+<tr>
+<td>NPN</td>
+<td style="text-align: right;">$40$</td>
+<td>$V_{CE}$ (V)</td>
+<td style="text-align: right;">$0{,}10$</td>
+<td style="text-align: right;">$0{,}20$</td>
+<td style="text-align: right;">$0{,}50$</td>
+<td style="text-align: right;">$1{,}00$</td>
+<td style="text-align: right;">$2{,}00$</td>
+<td style="text-align: right;">$4{,}00$</td>
+<td style="text-align: right;">$6{,}00$</td>
+<td style="text-align: right;">$7{,}61^{*}$</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;"></td>
+<td>$I_{C}$ (mA)</td>
+<td style="text-align: right;">$4{,}57$</td>
+<td style="text-align: right;">$5{,}80$</td>
+<td style="text-align: right;">$6{,}03$</td>
+<td style="text-align: right;">$6{,}06$</td>
+<td style="text-align: right;">$6{,}12$</td>
+<td style="text-align: right;">$6{,}24$</td>
+<td style="text-align: right;">$6{,}36$</td>
+<td style="text-align: right;">$6{,}46^{*}$</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>*Tại $I_{B} = 40\text{ }\mu\text{A}$ và $P_{2} = 0\text{ }\Omega$, sụt áp $I_{C}R_{3} = 4{,}39\text{ V}$ chặn $V_{CE}$ cực đại ở $7{,}61\text{ V}$.</em></p>
+<ul>
+<li><strong>Hệ số khuếch đại dòng $\beta$ tại $V_{CE} = 6{,}00\text{ V}$:</strong> $\beta = \frac{I_{C}(30\text{ }\mu\text{A}) - I_{C}(10\text{ }\mu\text{A})}{30\text{ }\mu\text{A} - 10\text{ }\mu\text{A}} = \frac{4{,}77 - 1{,}59}{0{,}020} = 159{,}0$ (lớn hơn $\beta_{0} = 150$ đúng $6\%$ do thừa số Early $1 + 6/100$).</li>
+<li><strong>Điện trở ra $r_{o}$ trên đường $I_{B} = 20\text{ }\mu\text{A}$ (từ $2\text{ V}$ đến $6\text{ V}$):</strong> $r_{o} = \frac{6{,}00 - 2{,}00}{(3{,}18 - 3{,}06)\times 10^{-3}} = 33{,}3\text{ k}\Omega$.</li>
+</ul>
+<h3>4.3 Bảng A2-B2 — Họ đặc tuyến lối ra PNP <code>A1015</code> (mục 1.3)</h3>
+<p>Với cực tính đồng hồ cắm đúng dấu trên nhánh <code>(B)</code>, bảng ghi trị độ lớn $V_{EC} = |V_{CE}|$ và $|I_{C}|$ (giá trị đại số tương ứng mang dấu âm):</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Kiểu</th>
+<th style="text-align: right;">$|I_{B}|$ ($\mu\text{A}$)</th>
+<th>Đại lượng</th>
+<th style="text-align: right;">Điểm 1</th>
+<th style="text-align: right;">Điểm 2</th>
+<th style="text-align: right;">Điểm 3</th>
+<th style="text-align: right;">Điểm 4</th>
+<th style="text-align: right;">Điểm 5</th>
+<th style="text-align: right;">Điểm 6</th>
+<th style="text-align: right;">Điểm 7</th>
+<th style="text-align: right;">Điểm 8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PNP</td>
+<td style="text-align: right;">$10$</td>
+<td>$V_{EC}$ (V)</td>
+<td style="text-align: right;">$0{,}10$</td>
+<td style="text-align: right;">$0{,}20$</td>
+<td style="text-align: right;">$0{,}50$</td>
+<td style="text-align: right;">$1{,}00$</td>
+<td style="text-align: right;">$2{,}00$</td>
+<td style="text-align: right;">$4{,}00$</td>
+<td style="text-align: right;">$6{,}00$</td>
+<td style="text-align: right;">$8{,}00$</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;"></td>
+<td>$|I_{C}|$ (mA)</td>
+<td style="text-align: right;">$0{,}92$</td>
+<td style="text-align: right;">$1{,}16$</td>
+<td style="text-align: right;">$1{,}21$</td>
+<td style="text-align: right;">$1{,}21$</td>
+<td style="text-align: right;">$1{,}23$</td>
+<td style="text-align: right;">$1{,}26$</td>
+<td style="text-align: right;">$1{,}29$</td>
+<td style="text-align: right;">$1{,}32$</td>
+</tr>
+<tr>
+<td>PNP</td>
+<td style="text-align: right;">$20$</td>
+<td>$V_{EC}$ (V)</td>
+<td style="text-align: right;">$0{,}10$</td>
+<td style="text-align: right;">$0{,}20$</td>
+<td style="text-align: right;">$0{,}50$</td>
+<td style="text-align: right;">$1{,}00$</td>
+<td style="text-align: right;">$2{,}00$</td>
+<td style="text-align: right;">$4{,}00$</td>
+<td style="text-align: right;">$6{,}00$</td>
+<td style="text-align: right;">$8{,}00$</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;"></td>
+<td>$|I_{C}|$ (mA)</td>
+<td style="text-align: right;">$1{,}83$</td>
+<td style="text-align: right;">$2{,}32$</td>
+<td style="text-align: right;">$2{,}41$</td>
+<td style="text-align: right;">$2{,}43$</td>
+<td style="text-align: right;">$2{,}46$</td>
+<td style="text-align: right;">$2{,}52$</td>
+<td style="text-align: right;">$2{,}58$</td>
+<td style="text-align: right;">$2{,}64$</td>
+</tr>
+<tr>
+<td>PNP</td>
+<td style="text-align: right;">$30$</td>
+<td>$V_{EC}$ (V)</td>
+<td style="text-align: right;">$0{,}10$</td>
+<td style="text-align: right;">$0{,}20$</td>
+<td style="text-align: right;">$0{,}50$</td>
+<td style="text-align: right;">$1{,}00$</td>
+<td style="text-align: right;">$2{,}00$</td>
+<td style="text-align: right;">$4{,}00$</td>
+<td style="text-align: right;">$6{,}00$</td>
+<td style="text-align: right;">$8{,}00$</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;"></td>
+<td>$|I_{C}|$ (mA)</td>
+<td style="text-align: right;">$2{,}75$</td>
+<td style="text-align: right;">$3{,}48$</td>
+<td style="text-align: right;">$3{,}62$</td>
+<td style="text-align: right;">$3{,}64$</td>
+<td style="text-align: right;">$3{,}69$</td>
+<td style="text-align: right;">$3{,}78$</td>
+<td style="text-align: right;">$3{,}87$</td>
+<td style="text-align: right;">$3{,}96$</td>
+</tr>
+<tr>
+<td>PNP</td>
+<td style="text-align: right;">$40$</td>
+<td>$V_{EC}$ (V)</td>
+<td style="text-align: right;">$0{,}10$</td>
+<td style="text-align: right;">$0{,}20$</td>
+<td style="text-align: right;">$0{,}50$</td>
+<td style="text-align: right;">$1{,}00$</td>
+<td style="text-align: right;">$2{,}00$</td>
+<td style="text-align: right;">$4{,}00$</td>
+<td style="text-align: right;">$6{,}00$</td>
+<td style="text-align: right;">$8{,}00$</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;"></td>
+<td>$|I_{C}|$ (mA)</td>
+<td style="text-align: right;">$3{,}66$</td>
+<td style="text-align: right;">$4{,}64$</td>
+<td style="text-align: right;">$4{,}83$</td>
+<td style="text-align: right;">$4{,}86$</td>
+<td style="text-align: right;">$4{,}92$</td>
+<td style="text-align: right;">$5{,}04$</td>
+<td style="text-align: right;">$5{,}16$</td>
+<td style="text-align: right;">$5{,}28$</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Hệ số khuếch đại dòng $\beta$ của PNP tại $V_{EC} = 6{,}00\text{ V}$:</strong> $\beta = \frac{3{,}87 - 1{,}29}{0{,}020} = 129{,}0$.</li>
+</ul>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên thiết bị đo</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Để hở chốt ampe kế $\mu\text{A}$ (không cắm đồng hồ hoặc cầu nối)</td>
+<td>$I_{B} = 0$, $I_{C} \approx 0\text{ mA}$, $V_{CE}$ luôn ghim bằng $+12\text{ V}$ dù vặn $P_{1}, P_{2}$</td>
+<td>Nhánh base bị hở mạch hoàn toàn nên transistor khóa chặt trong vùng cắt</td>
+</tr>
+<tr>
+<td>Để hở chốt ampe kế $\text{mA}$ (hoặc đứt cầu chì thang $\text{mA}$ trong DMM)</td>
+<td>$I_{C} = 0$, vôn kế <code>V</code> chỉ gần $0\text{ V}$ (hoặc áp nhỏ $\sim 0{,}1\text{ V}$), trong khi $I_{B}$ vẫn chỉnh bình thường</td>
+<td>Mạch collector bị ngắt khỏi nguồn $+12\text{ V}$; dòng $I_{B}$ đổ hết qua tiếp giáp <code>B–E</code> xuống đất mà không có dòng collector</td>
+</tr>
+<tr>
+<td>Cắm nhầm đồng hồ đo $I_{B}$ ở thang $\text{mA}$ (độ phân giải $0{,}01\text{ mA}$)</td>
+<td>Đồng hồ chỉ nhảy từng nấc thô $0{,}01;\; 0{,}02;\; 0{,}03\text{ mA}$, khó chỉnh đúng $10\text{–}40\text{ }\mu\text{A}$</td>
+<td>Sai số làm tròn lượng tử $\pm 5\text{ }\mu\text{A}$ bằng tới $50\%$ giá trị $10\text{ }\mu\text{A}$, làm các đường đặc tuyến cách nhau không đều</td>
+</tr>
+<tr>
+<td>Cấp nhầm <code>+12V</code> vào nhánh <code>(B)</code> PNP <code>A1015</code> (hoặc ngược lại)</td>
+<td>$I_{B} = 0$, $I_{C} = 0$, không thể mở dẫn transistor; nếu áp ngược <code>B–E</code> vượt $5\text{ V}$ có nguy cơ đánh thủng</td>
+<td>Cả tiếp giáp <code>B–E</code> lẫn <code>B–C</code> đều phân cực ngược (tụ hóa $C_{1}$ cũng chịu điện áp ngược cực)</td>
+</tr>
+<tr>
+<td>Đứt điện trở $R_{1} = 10\text{ k}\Omega$</td>
+<td>$I_{B} = 0\text{ }\mu\text{A}$, $I_{C} = 0\text{ mA}$, $V_{CE} = 12\text{ V}$ bất kể vị trí $P_{1}$</td>
+<td>Chiết áp $P_{1}$ mất nguồn cấp từ $+12\text{ V}$ nên thế con chạy luôn bằng $0\text{ V}$</td>
+</tr>
+<tr>
+<td>Đứt phần nối đất của chiết áp $P_{1}$ (chỉ còn $R_{1} + P_{1}$ nối tiếp $R_{2}$)</td>
+<td>Vặn $P_{1}$ hầu như không đổi được $I_{B}$, dòng base tăng vọt lên tới $\frac{12 - 0{,}65}{14{,}7\text{ k}\Omega} \approx 772\text{ }\mu\text{A}$ và có thể vượt quá thang $\mu\text{A}$</td>
+<td>Mất nhánh chia áp xuống đất khiến toàn bộ $+12\text{ V}$ đặt thẳng qua $R_{1} + R_{2} = 14{,}7\text{ k}\Omega$ vào tiếp giáp <code>B–E</code></td>
+</tr>
+<tr>
+<td>Transistor <code>T1</code> bị chập <code>C–E</code> (hỏng do quá nhiệt)</td>
+<td>$V_{CE} \approx 0\text{ V}$ dù vặn $P_{1}$ về $0$; dòng $I_{C}$ biến thiên tuyến tính theo $P_{2}$ tới $\frac{12}{680} \approx 17{,}6\text{ mA}$</td>
+<td>Đường <code>C–E</code> mất khả năng điều khiển bằng $I_{B}$, trở thành dây dẫn nối thẳng nhánh $P_{2} + R_{3}$ xuống đất</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 1.1:</strong> <em>"Nhận xét và kết luận sơ bộ xem tình trạng của transistor? Khi chưa biết cực nào là base B, làm sao xác định được? Có thể phân biệt 2 cực C và E không?"</em><ul>
+<li><strong>Trả lời:</strong> Transistor tốt khi cả hai tiếp giáp <code>B–E</code> và <code>B–C</code> đều chỉ dẫn một chiều ($V_{\text{on}} \approx 0{,}6\text{–}0{,}7\text{ V}$ thuận, <code>OL</code> ngược) và cặp <code>C–E</code> báo <code>OL</code> cả hai chiều. Để tìm chân Base <code>B</code>, cố định lần lượt từng chân với một que đo và chạm que còn lại vào hai chân kia: chân duy nhất tạo ra <strong>hai lần dẫn thuận</strong> là <code>B</code> (que đỏ cố định ở <code>B</code> là <strong>NPN</strong>, que đen cố định ở <code>B</code> là <strong>PNP</strong>). Có thể phân biệt <code>C</code> và <code>E</code> bằng hai dấu hiệu cấu tạo: vùng Emitter pha tạp đậm đặc hơn và diện tích tiếp giáp nhỏ hơn Collector nên (i) ở thang đo diode, sụt áp thuận $V_{BE}$ thường <strong>lớn hơn</strong> $V_{BC}$ khoảng $5\text{–}20\text{ mV}$; và (ii) nếu đo bằng ổ cắm $h_{FE}$ trên DMM, cắm đúng thứ tự <code>E–C</code> cho hệ số khuếch đại thuận $\beta_{F} \sim 100\text{–}300$, còn đảo ngược <code>E</code> với <code>C</code> chỉ cho $\beta_{R} \sim 1\text{–}10$.</li>
+</ul>
+</li>
+<li><strong>Mục 1.2 &amp; 1.3:</strong> <em>"Vẽ họ đặc tuyến ra $i_{C} = f(v_{CE})$ với các $i_{B} = \text{const}$ của transistor NPN / PNP. Xác định hệ số khuếch đại dòng $\beta = \frac{i_{C1} - i_{C2}}{i_{B1} - i_{B2}}$."</em><ul>
+<li><strong>Trả lời:</strong> Họ đặc tuyến thể hiện trên Hình 1 gồm vùng bão hòa dốc đứng ($|V_{CE}| &lt; 0{,}3\text{ V}$) và vùng tích cực gần phẳng, hơi nghiêng lên theo hiệu ứng Early. Chọn một giá trị $|V_{CE}|$ cố định trong vùng tích cực (ví dụ $6\text{ V}$), đọc cặp dòng $(I_{C1}, I_{C2})$ tại hai mức $I_{B1}, I_{B2}$ (chẳng hạn $10\text{ }\mu\text{A}$ và $30\text{ }\mu\text{A}$) rồi chia hiệu số cho nhau: với bảng dự đoán mục 4, $\beta_{\text{NPN}} = 159{,}0$ và $\beta_{\text{PNP}} = 129{,}0$.</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3><p class="sang-van-dap">Mạch này dùng cho <a target="_top" href="../../index.html#b2/c1/van_dap">Câu 1-Bài 2</a>. Đề và phần trả lời xem ở chế độ Vấn đáp.</p><h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Vì sao trong vùng bão hòa ($V_{CE} &lt; 0{,}3\text{ V}$), dù vẫn giữ nguyên $I_{B} = 40\text{ }\mu\text{A}$ mà dòng $I_{C}$ lại giảm mạnh thay vì bằng $\beta I_{B}$?</strong><ul>
+<li>Khi $V_{CE}$ giảm xuống dưới $V_{BE} \approx 0{,}65\text{ V}$, điện thế cực Collector thấp hơn cực Base ($V_{BC} = V_{BE} - V_{CE} &gt; 0$) khiến tiếp giáp <code>B–C</code> chuyển sang <strong>phân cực thuận</strong>. Miền Collector phun ngược hạt dẫn về Base triệt tiêu một phần dòng hạt phun từ Emitter, phá vỡ tỉ lệ $I_{C} = \beta I_{B}$ và kéo $I_{C}$ giảm nhanh về $0$ khi $V_{CE} \to 0$.</li>
+<li><em>Từ khóa cần nói:</em> tiếp giáp <code>B–C</code> phân cực thuận, phun ngược hạt dẫn, $I_{C} &lt; \beta I_{B}$.</li>
+</ul>
+</li>
+<li><strong>Vì sao trên bàn đo <code>A2-1</code>, ở mức $I_{B} = 40\text{ }\mu\text{A}$ dù đã vặn $P_{2}$ về $0\text{ }\Omega$ nhưng $V_{CE}$ vẫn không lên tới được $10\text{ V}$?</strong><ul>
+<li>Ngay cả khi $P_{2} = 0\text{ }\Omega$, trong nhánh collector vẫn còn điện trở bảo vệ cố định $R_{3} = 680\text{ }\Omega$. Với $\beta \approx 150$, dòng $I_{C} \approx 6{,}5\text{ mA}$ gây sụt áp $I_{C}R_{3} \approx 4{,}4\text{ V}$ trên $R_{3}$, nên điện áp còn lại đặt lên <code>C–E</code> tối đa chỉ đạt $12 - 4{,}4 = 7{,}6\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> điện trở bảo vệ $R_{3} = 680\text{ }\Omega$, đường tải giới hạn $V_{CE} = 12 - I_{C}R_{3}$.</li>
+</ul>
+</li>
+<li><strong>Tại sao các đường đặc tuyến trong vùng tích cực không nằm ngang tuyệt đối mà hơi nghiêng lên khi $V_{CE}$ tăng?</strong><ul>
+<li>Do <strong>hiệu ứng Early</strong> (điều biến bề rộng miền Base): khi $V_{CE}$ tăng, áp ngược trên tiếp giáp <code>B–C</code> lớn hơn làm vùng nghèo phình rộng, thu hẹp bề rộng hiệu dụng của miền Base. Hạt dẫn vượt qua Base nhanh hơn, ít tái hợp hơn nên $I_{C}$ tăng nhẹ tỉ lệ $(1 + V_{CE}/V_{A})$, tương ứng với điện trở ra hữu hạn $r_{o} \approx V_{A}/I_{C}$.</li>
+<li><em>Từ khóa cần nói:</em> hiệu ứng Early, điều biến bề rộng miền Base, điện áp Early $V_{A}$, điện trở ra $r_{o}$.</li>
+</ul>
+</li>
+<li><strong>Dùng công thức $\beta = \frac{I_{C1} - I_{C2}}{I_{B1} - I_{B2}}$ khác gì với $\beta_{DC} = \frac{I_{C}}{I_{B}}$? Khi nào hai giá trị gần bằng nhau?</strong><ul>
+<li>Công thức $\frac{\Delta I_{C}}{\Delta I_{B}}$ là <strong>hệ số khuếch đại dòng xoay chiều / vi phân ($\beta_{ac}$ hay $h_{fe}$)</strong> đo độ giãn giữa hai đường đặc tuyến, loại bỏ được thành phần dòng rò tối $I_{CE0}$. Trong vùng tích cực ở dải dòng trung bình ($1\text{–}10\text{ mA}$) nơi $I_{CE0} \ll I_{C}$ và $\beta$ biến thiên ít theo dòng, $\beta_{ac} \approx \beta_{DC}$ ($h_{fe} \approx h_{FE}$).</li>
+<li><em>Từ khóa cần nói:</em> $\beta_{ac}$ ($h_{fe}$) và $\beta_{DC}$ ($h_{FE}$), triệt dòng rò $I_{CE0}$.</li>
+</ul>
+</li>
+<li><strong>Nếu tăng $I_{B}$ lên mức cao và vặn $P_{2}$ về nhỏ, tại sao chỉ số $I_{C}$ trên đồng hồ lại nhích tăng chậm dù không đụng vào $P_{1}, P_{2}$?</strong><ul>
+<li>Do công suất tiêu tán $P_{C} = V_{CE}I_{C}$ làm nóng tinh thể bán dẫn BJT. Khi nhiệt độ tiếp giáp tăng, hệ số $\beta$ tăng và điện áp mở $V_{BE}$ giảm khoảng $-2\text{ mV}/^{\circ}\text{C}$ (xem <a href="../../Khai%20niem/Anh_huong_nhiet_do_diode.html" class="wiki" data-id="Khai niem/Anh_huong_nhiet_do_diode">ảnh hưởng nhiệt độ diode</a>), khiến cả $I_{B}$ lẫn $I_{C}$ trôi tăng dần theo thời gian.</li>
+<li><em>Từ khóa cần nói:</em> tự phát nóng $P_{C} = V_{CE}I_{C}$, hệ số nhiệt âm của $V_{BE}$, tăng $\beta$ theo nhiệt độ.</li>
+</ul>
+</li>
+<li><strong>Vì sao đồng hồ vôn kế <code>V</code> trên <code>A2-1</code> được mắc sau ampe kế <code>mA</code> (trực tiếp giữa Collector và <code>GND</code>) thay vì mắc trước ampe kế?</strong><ul>
+<li>Ampe kế số ở thang $\text{mA}$ có điện trở shunt nội cỡ vài $\Omega$ đến chục $\Omega$, gây sụt áp rơi trên ampe kế. Mắc vôn kế sau ampe kế cho phép đo đúng $V_{CE}$ thực tế (đặc biệt quan trọng trong vùng bão hòa $0{,}1\text{–}0{,}3\text{ V}$), trong khi dòng rẽ qua vôn kế $I_{V} = V_{CE}/10\text{ M}\Omega \le 1\text{ }\mu\text{A}$ hoàn toàn không đáng kể so với $I_{C}$ hàng $\text{mA}$.</li>
+<li><em>Từ khóa cần nói:</em> điện trở shunt của ampe kế, sai số vùng bão hòa, nội trở vôn kế $10\text{ M}\Omega$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Chốt đo phụ ở nhánh <code>(B)</code> PNP:</strong> Trên sơ đồ mặt bo <code>A2-1</code>, nhánh <code>(B)</code> có thêm một chốt cắm nối thẳng vào cực Base ngay bên dưới transistor <code>A1015</code> (nhánh <code>(A)</code> không có chốt này); có thể dùng chốt này để châm que vôn kế đo kiểm tra $V_{BE}$ của <code>A1015</code>, không được cắm nhầm vào dây nguồn hay <code>GND</code>.</li>
+<li><strong>Tránh nhầm sơ đồ chân khi đo ngoài bo:</strong> Họ BJT Nhật Bản <code>2SC1815</code> / <code>2SA1015</code> (vỏ <code>TO-92</code>, nhìn mặt phẳng có chữ, chân hướng xuống dưới, trái $\to$ phải) có thứ tự chân <strong><code>E – C – B</code></strong> (Collector ở giữa), khác hẳn chuẩn Mỹ (<code>2N3904</code>: <code>E–B–C</code>) và châu Âu (<code>BC547</code>: <code>C–B–E</code>).</li>
+<li><strong>Độ tản mạn của $\beta$ trong phòng thí nghiệm:</strong> Bảng mục 4 dùng $\beta_{0} = 150$ cho <code>C1815</code> và $\beta_{0} = 120$ cho <code>A1015</code> làm mốc tính trước; trên bo thực tế, $h_{FE}$ có thể nằm bất kỳ đâu trong khoảng $70\text{–}400$ tùy phân hạng <code>O</code>, <code>Y</code> hay <code>GR</code> của linh kiện hàn trên bo.</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 2</h2><ul><li><strong class="hien-mach">A2-1 · Khảo sát đặc tuyến I–V của transistor BJT (NPN và PNP)</strong></li><li><a href="A2-2.html" class="wiki" data-id="bai/2/A2-2_ly_thuyet">A2-2 · Khuếch đại Emitter chung (CE) và hồi tiếp âm</a></li><li><a href="A2-3.html" class="wiki" data-id="bai/2/A2-3_ly_thuyet">A2-3 · Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</a></li><li><a href="A2-4.html" class="wiki" data-id="bai/2/A2-4_ly_thuyet">A2-4 · Khuếch đại Base chung (CB)</a></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

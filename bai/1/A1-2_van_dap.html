@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A1-2 · Mạch chỉnh lưu và lọc gợn sóng</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A1-2</div><h1>A1-2 · Mạch chỉnh lưu và lọc gợn sóng</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b1/A1-2/ly_thuyet">A1-2 · Mạch chỉnh lưu và lọc gợn sóng</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<h4 id="cau-1-3">Câu 3-Bài 1</h4>
+<blockquote>
+<p><strong>Câu 3- Bài 1</strong><br>
+a) Phần thực hành: Khảo mạch chỉnh lưu toàn sóng dùng 2 diode trong sơ đồ A1-2.<br>
+b) Giải thích nguyên lý hoạt động của mạch, vai trò các linh kiện trong mạch và các tín hiệu thu được với các tải điện trở; điện dung; điện trở và điện dung.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Nối nguồn <code>~9V, ~0V, ~9V</code> ($50\text{ Hz}$) vào <code>A, C, B</code> của khối trên mảng <code>A1-2</code>; nối <code>CH1</code> vào <code>A</code>, <code>CH2</code> vào <code>OUT</code>, đặt cả hai kênh chế độ <code>DC</code>.</li>
+<li>Lần lượt đóng các jumper để đo và vẽ dạng sóng cho $3$ trường hợp tải: thuần trở (chỉ <code>J1</code>), thuần dung (chỉ <code>J3</code>), và hỗn hợp $R \parallel C$ (<code>J1 + J3</code>). Ghi đỉnh sóng, chu kỳ gợn ($10\text{ ms}$), $V_{r,pp}$ và tính tỷ lệ gợn $\gamma\%$.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý:</em> Hai đầu <code>A</code> và <code>B</code> ngược pha nhau $180^{\circ}$ quanh điểm giữa <code>C = GND</code>; <code>D1</code> dẫn ở nửa chu kỳ <code>A</code> dương, <code>D2</code> dẫn ở nửa chu kỳ <code>B</code> dương, đưa dòng chảy cùng chiều từ <code>OUT</code> xuống <code>GND</code> (mục 3).</li>
+<li><em>Vai trò linh kiện:</em> Biến áp điểm giữa tạo hai nguồn ngược pha; <code>D1, D2</code> chỉnh lưu từng nửa chu kỳ; $R_{1} = 3{,}3\text{ k}\Omega$ là điện trở tải tiêu thụ dòng; $C_{1} = 22\text{ }\mu\text{F}$ tích trữ năng lượng lọc phẳng gợn sóng.</li>
+<li><em>Tín hiệu với $3$ loại tải:</em> (1) <strong>Tải điện trở (<code>J1</code>):</strong> chuỗi vòm dương liên tiếp, $V_{\text{đỉnh}} \approx 12{,}03\text{ V}$, $f_{\text{gợn}} = 100\text{ Hz}$, $V_{\text{DC}} \approx 7{,}41\text{ V}$; (2) <strong>Tải điện dung (<code>J3</code>):</strong> tụ nạp lên đỉnh rồi không có đường xả, sóng ra là đường thẳng DC phẳng lì tại $\approx 12{,}03\text{ V}$; (3) <strong>Tải điện trở và điện dung (<code>J1 + J3</code>):</strong> sóng răng cưa ở mức cao $V_{\text{DC}} \approx 11{,}20\text{ V}$ với độ gợn $V_{r,pp} \approx 1{,}66\text{ V}$ ($\gamma \approx 14{,}8\%$).</li>
+</ul>
+</li>
+</ul>
+<h4 id="cau-1-4">Câu 4-Bài 1</h4>
+<blockquote>
+<p><strong>Câu 4-Bài 1</strong><br>
+a) Phần thực hành: Khảo sát mạch chỉnh lưu toàn sóng bằng cầu diode trong sơ đồ A1-2.<br>
+b) Giải thích nguyên lý hoạt động của mạch, vai trò các linh kiện trong mạch và các tín hiệu thu được với các tải điện trở; điện dung; điện trở và điện dung.<br>
+c) Câu hỏi tùy chọn của cán bộ hỏi thi.</p>
+</blockquote>
+<ul>
+<li><strong>a) Phần thực hành cần làm:</strong><ol>
+<li>Nối nguồn <code>~9V</code> ($50\text{ Hz}$) vào <code>D</code> và <code>E</code> của khối dưới mảng <code>A1-2</code>.</li>
+<li>Chỉ dùng <code>CH1</code> (chế độ <code>DC</code>) nối vào <code>OUT</code> và <code>GND</code> của khối dưới (không kẹp <code>CH2</code> vào nguồn AC để tránh đoản mạch qua dây đất chung).</li>
+<li>Lần lượt đo và vẽ dạng sóng với $3$ loại tải: thuần trở (chỉ <code>K1</code>), thuần dung (chỉ <code>K2</code>), và hỗn hợp $R \parallel C$ (<code>K1 + K2</code>). Ghi đỉnh sóng, chu kỳ gợn ($10\text{ ms}$), $V_{r,pp}$ và tỷ lệ gợn $\gamma\%$.</li>
+</ol>
+</li>
+<li><strong>b) Giải thích:</strong><ul>
+<li><em>Nguyên lý:</em> Cặp diode đối diện (<code>D5</code>–<code>D4</code> khi <code>D</code> dương hơn <code>E</code>, và <code>D6</code>–<code>D3</code> khi <code>E</code> dương hơn <code>D</code>) luân phiên dẫn dòng qua tải theo cùng một chiều từ <code>OUT</code> xuống <code>GND</code> (mục 3).</li>
+<li><em>Vai trò linh kiện:</em> Cầu 4 diode <code>D3</code>–<code>D6</code> chỉnh lưu toàn sóng trực tiếp từ cuộn thứ cấp đơn; $R_{3} = 3{,}3\text{ k}\Omega$ là điện trở tải; $C_{3} = 22\text{ }\mu\text{F}$ là tụ lọc gợn sóng.</li>
+<li><em>Tín hiệu với $3$ loại tải:</em> Giống dạng sóng của sơ đồ 2 diode ở tần số gợn $100\text{ Hz}$, nhưng mọi mức đỉnh đều thấp hơn thêm $0{,}70\text{ V}$ do sụt trên $2$ diode nối tiếp: (1) <strong>Tải điện trở (<code>K1</code>):</strong> chuỗi vòm dương $V_{\text{đỉnh}} \approx 11{,}33\text{ V}$, $V_{\text{DC}} \approx 6{,}74\text{ V}$; (2) <strong>Tải điện dung (<code>K2</code>):</strong> đường thẳng DC phẳng tại $\approx 11{,}33\text{ V}$; (3) <strong>Tải điện trở và điện dung (<code>K1 + K2</code>):</strong> sóng răng cưa $V_{\text{DC}} \approx 10{,}55\text{ V}$, $V_{r,pp} \approx 1{,}56\text{ V}$ ($\gamma \approx 14{,}8\%$).</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Nếu bắt buộc muốn xem đồng thời cả điện áp nguồn <code>D–E</code> và điện áp tải <code>OUT–GND</code> trên mạch cầu <code>A1-2</code> bằng dao động ký 2 kênh thì làm thế nào mà không gây đoản mạch?</strong><ul>
+<li>Kẹp cả hai đầu cá sấu đất của <code>CH1</code> và <code>CH2</code> vào chung một điểm <code>GND</code> của mạch cầu (không kẹp vào <code>D</code> hay <code>E</code>). Sau đó đặt đầu dò <code>CH1</code> vào <code>D</code>, <code>CH2</code> vào <code>E</code> rồi bật hàm toán học <code>MATH = CH1 - CH2</code> để đo vi sai điện áp nguồn $v_{DE}$ một cách an toàn (hoặc dùng đầu dò vi sai chủ động chuyên dụng).</li>
+<li><em>Từ khóa cần nói:</em> nối đất chung ở <code>GND</code>, đo vi sai <code>CH1 - CH2</code>, tránh nối tắt <code>D3</code>/<code>D4</code>.</li>
+</ul>
+</li>
+<li><strong>Tại sao có tụ lọc $C$ lớn thì độ gợn $V_{r,pp}$ càng nhỏ, nhưng không thể tăng $C$ lớn tùy ý?</strong><ul>
+<li>Khi tăng $C$, góc dẫn $\Delta\theta = 90^{\circ} - \theta$ của diode càng co hẹp sát đỉnh sóng. Toàn bộ điện tích tải tiêu thụ trong cả chu kỳ phải được bơm bù trong khoảng thời gian cực ngắn đó, khiến xung dòng nạp đỉnh $i_{D,\text{peak}}$ tăng vọt gấp hàng chục lần dòng tải (ví dụ với <code>J1 + J3</code> ở $1\text{ kHz}$, dòng tải chỉ $1{,}0\text{ mA}$ nhưng $i_{D,\text{peak}} \approx 76\text{ mA}$), dễ vượt giới hạn xung dòng $I_{FSM}$ làm hỏng diode và làm bẹp đỉnh điện áp biến áp.</li>
+<li><em>Từ khóa cần nói:</em> góc dẫn $\Delta\theta$ co hẹp, xung dòng nạp đỉnh $i_{D,\text{peak}}$, giới hạn $I_{FSM}$ của diode.</li>
+</ul>
+</li>
+<li><strong>So sánh hai mạch chỉnh lưu toàn sóng 2 diode và cầu 4 diode: khi nào nên chọn mạch 2 diode, khi nào nên chọn mạch cầu?</strong><ul>
+<li>Ở điện áp thấp (ví dụ nguồn $3{,}3\text{ V}$–$5\text{ V}$), mạch 2 diode lợi thế hơn vì chỉ tổn hao $1\,V_{D,\text{on}} \approx 0{,}7\text{ V}$ thay vì $1{,}4\text{ V}$, giúp hiệu suất cao hơn. Ngược lại, ở điện áp trung bình và cao (từ $12\text{ V}$ đến chỉnh lưu lưới $220\text{ V}$), mạch cầu áp đảo nhờ không cần quấn biến áp có điểm giữa (tiết kiệm đồng và kích thước) và mỗi diode chỉ chịu $\text{PIV} \approx V_{m}$ bằng một nửa sơ đồ 2 diode.</li>
+<li><em>Từ khóa cần nói:</em> sụt áp $1\,V_{D}$ so với $2\,V_{D}$, biến áp điểm giữa, điện áp ngược cực đại $\text{PIV}$.</li>
+</ul>
+</li>
+<li><strong>Ở mục 2.1 với tải thuần dung hoặc <code>J1 + J3</code> ($V_{r,pp} \approx 45{,}5\text{ mV}$ trên nền $3{,}28\text{ V}$), làm sao đo chính xác biên độ gợn sóng nhỏ như vậy trên dao động ký?</strong><ul>
+<li>Nếu để chế độ <code>DC</code> ở thang $1\text{ V/div}$, gợn sóng $45{,}5\text{ mV}$ chỉ dày bằng một nét vẽ rất khó đọc chính xác. Sau khi đã đo mức $V_{\text{DC}} \approx 3{,}28\text{ V}$ ở chế độ <code>DC</code>, ta chuyển <code>CH2</code> sang chế độ ghép <code>AC</code> để triệt thành phần DC, rồi vặn độ nhạy xuống $20\text{ mV/div}$ nhằm phóng to toàn màn hình riêng phần gợn sóng răng cưa để đọc chính xác $V_{r,pp}$.</li>
+<li><em>Từ khóa cần nói:</em> đo $V_{\text{DC}}$ ở chế độ <code>DC</code>, chuyển <code>AC</code> để phóng đại mV/div, tách riêng $V_{r,pp}$.</li>
+</ul>
+</li>
+<li><strong>Tại sao điện áp ngược cực đại $\text{PIV}$ trên diode của mạch 2 diode điểm giữa lại bằng $2V_{m} - V_{D,\text{on}}$ (gấp đôi mạch cầu)?</strong><ul>
+<li>Tại đỉnh dương của nửa cuộn trên ($v_{A} = +V_{m}$), <code>D1</code> dẫn nên giữ nút cathode chung <code>OUT</code> ở điện thế $+V_{m} - V_{D,\text{on}}$. Cùng lúc đó, đầu dưới <code>B</code> đang ở cực âm sâu nhất $-V_{m}$ so với <code>C = GND</code>. Do đó hiệu điện thế ngược đặt hai đầu <code>D2</code> (đang khóa) bằng $(V_{m} - V_{D,\text{on}}) - (-V_{m}) = 2V_{m} - V_{D,\text{on}} \approx 24{,}8\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> ngược pha $180^{\circ}$, $V_{K2} = +V_{m} - V_{D,\text{on}}$, $V_{A2} = -V_{m}$, hiệu thế $2V_{m} - V_{D,\text{on}}$.</li>
+</ul>
+</li>
+<li><strong>Nếu lắp ngược cực tụ hóa $C_{1}$ hoặc $C_{3}$ trong một mạch chỉnh lưu tự chế thì hậu quả gì xảy ra?</strong><ul>
+<li>Tụ hóa dùng lớp màng oxit mỏng tạo bởi điện phân phân cực một chiều làm điện môi. Khi đặt điện áp DC ngược cực lên tụ, lớp oxit bị phá hủy làm dòng rò tăng vọt, sinh nhiệt và khí bên trong vỏ nhôm dẫn đến phồng, rò dung dịch điện phân hoặc nổ tụ. Trên bo <code>A1-2</code>, cực <code>+</code> của <code>C1, C2, C3</code> đều hàn về phía thanh dương <code>OUT</code>.</li>
+<li><em>Từ khóa cần nói:</em> tụ hóa phân cực, phá hủy lớp oxit, dòng rò tăng mạnh, phồng/nổ tụ.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

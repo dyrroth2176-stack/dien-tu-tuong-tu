@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datasheet linh kiện — Bài 1: Các loại diode và mạch ứng dụng</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>Datasheet linh kiện — Bài 1: Các loại diode và mạch ứng dụng</h1>
+<blockquote>
+<p>Tổng hợp linh kiện bán dẫn và vi mạch trên bo thực hành <code>AE-101</code>.</p>
+</blockquote>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu trên bo</th>
+<th>Mảng mạch</th>
+<th>Mã linh kiện</th>
+<th>Loại &amp; vai trò</th>
+<th>Thẻ thông số</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>D1</code></td>
+<td><code>A1-1</code></td>
+<td><code>Si</code> <em>(không ghi mã hãng trên bo)</em></td>
+<td>Diode chỉnh lưu Silic — khảo sát đặc tuyến $I\text{–}V$ thuận ($V_{\text{ON}} \approx 0{,}7\text{ V}$) và ngược</td>
+<td>— <em>(không ghi mã hãng trên bo)</em></td>
+</tr>
+<tr>
+<td><code>D2</code></td>
+<td><code>A1-1</code></td>
+<td><code>Ge</code> <em>(không ghi mã hãng trên bo)</em></td>
+<td>Diode tiếp điểm Germani — khảo sát đặc tuyến $I\text{–}V$ thuận ($V_{\text{ON}} \approx 0{,}3\text{ V}$) và dòng rò ngược ($\mu\text{A}$)</td>
+<td>— <em>(không ghi mã hãng trên bo)</em></td>
+</tr>
+<tr>
+<td><code>D11</code> <em>(tài liệu gọi <code>D3</code>)</em></td>
+<td><code>A1-1</code></td>
+<td><code>Z8V2</code> <em>(tham chiếu <code>BZX55C8V2</code>, không ghi hãng trên bo)</em></td>
+<td>Diode Zener $8{,}2\text{ V}$ — khảo sát vùng đánh thủng ổn áp và hệ số ổn áp $\beta(\%)$</td>
+<td><a href="../../Linh%20kien/BZX55C8V2.html" class="wiki" data-id="Linh kien/BZX55C8V2">BZX55C8V2</a></td>
+</tr>
+<tr>
+<td><code>D4</code>, <code>D5</code>, <code>D6</code>, <code>D7</code></td>
+<td><code>A1-1</code></td>
+<td>LED <code>RED</code>, <code>GRN</code>, <code>YEL</code>, <code>ORG</code> <em>(không ghi mã hãng trên bo)</em></td>
+<td>Bốn diode phát quang (đỏ, lục, vàng, cam) — khảo sát ngưỡng mở thuận $1{,}8\text{–}2{,}2\text{ V}$ và ngưỡng phát sáng</td>
+<td>— <em>(xem <a href="../../Khai%20niem/LED.html" class="wiki" data-id="Khai niem/LED">LED</a>)</em></td>
+</tr>
+<tr>
+<td><code>D1</code>–<code>D6</code></td>
+<td><code>A1-2</code></td>
+<td>Không in mã trên bo <em>(tham chiếu họ <code>1N4001</code> / <code>1N4007</code>)</em></td>
+<td>Diode chỉnh lưu tiếp mặt Silic — chỉnh lưu toàn sóng biến áp điểm giữa (<code>D1, D2</code>) và cầu diode (<code>D3–D6</code>)</td>
+<td>Tham chiếu <a href="../../Linh%20kien/1N4001.html" class="wiki" data-id="Linh kien/1N4001">1N4001</a> / <a href="../../Linh%20kien/1N4007.html" class="wiki" data-id="Linh kien/1N4007">1N4007</a></td>
+</tr>
+<tr>
+<td><code>D1</code></td>
+<td><code>A1-3</code></td>
+<td><code>1N4001</code></td>
+<td>Diode chỉnh lưu tiếp mặt Silic ($V_{RRM} = 50\text{ V}$, $1\text{ A}$) — đối chứng quá trình phục hồi ngược chậm ở tần số cao</td>
+<td><a href="../../Linh%20kien/1N4001.html" class="wiki" data-id="Linh kien/1N4001">1N4001</a></td>
+</tr>
+<tr>
+<td><code>D2</code></td>
+<td><code>A1-3</code></td>
+<td><code>1N4148</code></td>
+<td>Diode chuyển mạch nhanh Silic ($t_{rr} \le 4\text{ ns}$) — chỉnh lưu xung vuông dải $50\text{ Hz}\text{–}500\text{ kHz}$</td>
+<td><a href="../../Linh%20kien/1N4148.html" class="wiki" data-id="Linh kien/1N4148">1N4148</a></td>
+</tr>
+<tr>
+<td><code>D1</code>, <code>D2</code></td>
+<td><code>A1-4</code></td>
+<td><code>1N4007</code></td>
+<td>Diode chỉnh lưu Silic điện áp cao ($V_{RRM} = 1000\text{ V}$, $1\text{ A}$) — van một chiều trong mạch hạn biên và dịch mức</td>
+<td><a href="../../Linh%20kien/1N4007.html" class="wiki" data-id="Linh kien/1N4007">1N4007</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Lưu ý nhận diện chân và giới hạn an toàn</h2>
+<ul>
+<li><strong>Nhận diện cực Cathode (<code>K</code>) và Anode (<code>A</code>):</strong> Diode vỏ nhựa đen DO-41 (<code>1N4001</code>, <code>1N4007</code> và diode trên <code>A1-2</code>) có vòng sơn màu bạc ở đầu Cathode; diode vỏ thủy tinh DO-35 (<code>1N4148</code>, <code>D11 Z8V2</code>) có vòng sơn màu đen ở đầu Cathode. Trên bo <code>A1-4</code>, <code>D1</code> lắp hướng Cathode lên trên (<code>J1</code>), còn <code>D2</code> lắp hướng Cathode xuống dưới (<code>OUT</code>).</li>
+<li><strong>Chiều phân cực của <code>A1-1</code>:</strong> Cả $7$ diode trên <code>A1-1</code> đều hàn cố định cực Cathode xuống <code>GND</code>. Bốn LED <code>D4</code>–<code>D7</code> chỉ chịu được điện áp ngược khoảng $\sim 5\text{ V}$, tuyệt đối không cấp nguồn âm $-12\text{ V}$ khi đang đóng các jumper <code>J4</code>–<code>J7</code>.</li>
+<li><strong>An toàn dòng và nguồn trên <code>A1-1</code>, <code>A1-2</code>:</strong> Khi đo thuận <code>A1-1</code>, luôn vặn biến trở <code>P1 = 100 kΩ</code> về giá trị lớn trước khi bật nguồn; điện trở cố định $R_{1} = 680\ \Omega$ giữ dòng cực đại quanh $15\text{–}17\text{ mA}$ ở $+12\text{ V}$, nhưng với Zener <code>Z8V2</code> cần chỉnh đúng $5\text{ mA}$ tại $-12\text{ V}$ để điểm đo nằm giữa vùng đánh thủng ($P_{\text{tot}} \le 500\text{ mW}$). Trên cầu diode <code>A1-2</code> (<code>D, E</code>), không kẹp chung dây mát của hai kênh dao động ký ở cả hai đầu AC (<code>D, E</code>) và đầu ra DC (<code>GND</code>), tránh làm ngắn mạch nửa cầu diode.</li>
+</ul></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

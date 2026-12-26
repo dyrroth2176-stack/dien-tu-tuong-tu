@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<script>if (window.top !== window) document.documentElement.className = "nhung";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Điện trở động của diode — Thư viện Điện tử tương tự</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<header><button id="nut-ben" aria-label="Mở danh mục">☰</button><a class="logo" href="../thu_vien.html">Điện tử tương tự</a>
+<input id="tim" type="search" placeholder="Tìm khái niệm…" autocomplete="off"><div id="ket-qua"></div></header>
+<div class="khung"><aside id="ben"><nav><a class="muc-lon" href="../thu_vien.html">Thư viện</a><details open><summary>Khái niệm <span class='dem'>75</span></summary><ul><li><a href="../Khai%20niem/Anh_huong_nhiet_do_diode.html">Ảnh hưởng của nhiệt độ lên diode</a></li><li><a href="../Khai%20niem/BJT_lam_khoa.html">BJT làm khóa chuyển mạch điện tử</a></li><li><a href="../Khai%20niem/Bo_chia_ap.html">Bộ chia áp</a></li><li><a href="../Khai%20niem/Bo_cong.html">Bộ cộng điện áp (Mạch lấy tổng đại số)</a></li><li><a href="../Khai%20niem/Ghep_quang.html">Bộ ghép quang</a></li><li><a href="../Khai%20niem/Bo_logarit_ham_mu.html">Bộ lôgarit và hàm mũ</a></li><li><a href="../Khai%20niem/Bo_so_sanh.html">Bộ so sánh</a></li><li><a href="../Khai%20niem/Bo_tich_phan.html">Bộ tích phân</a></li><li><a href="../Khai%20niem/Bo_tru.html">Bộ trừ điện áp (Mạch khuếch đại hiệu)</a></li><li><a href="../Khai%20niem/Bo_vi_phan.html">Bộ vi phân</a></li><li><a href="../Khai%20niem/Chinh_luu.html">Chỉnh lưu</a></li><li><a href="../Khai%20niem/Cong_huong_LC.html">Cộng hưởng LC</a></li><li><a href="../Khai%20niem/Dac_tuyen_BJT.html">Đặc tuyến BJT</a></li><li><a href="../Khai%20niem/Dap_ung_tan_so.html">Đáp ứng tần số của bộ khuếch đại</a></li><li><a href="../Khai%20niem/Dat_ao.html">Đất ảo</a></li><li><a href="../Khai%20niem/Decibel.html">Decibel</a></li><li><a href="../Khai%20niem/Diem_lam_viec_duong_tai.html">Điểm làm việc và đường tải</a></li><li><a href="../Khai%20niem/Dien_tro_dong.html" class=hien>Điện trở động của diode</a></li><li><a href="../Khai%20niem/Dieu_bien_AM.html">Điều biên AM</a></li><li><a href="../Khai%20niem/Dieu_khien_pha.html">Điều khiển pha</a></li><li><a href="../Khai%20niem/Dieu_kien_dao_dong.html">Điều kiện dao động</a></li><li><a href="../Khai%20niem/Dieu_tan_FM.html">Điều tần FM</a></li><li><a href="../Khai%20niem/Dinh_luat_Kirchhoff.html">Định luật Kirchhoff</a></li><li><a href="../Khai%20niem/Dinh_luat_Ohm.html">Định luật Ohm</a></li><li><a href="../Khai%20niem/LED.html">Diode phát quang (LED)</a></li><li><a href="../Khai%20niem/FET_lam_khoa.html">FET làm khóa tương tự</a></li><li><a href="../Khai%20niem/Ghep_tang.html">Ghép tầng trong bộ khuếch đại nhiều tầng</a></li><li><a href="../Khai%20niem/CMRR.html">Hệ số nén tín hiệu đồng pha (CMRR)</a></li><li><a href="../Khai%20niem/Hoi_tiep_am.html">Hồi tiếp âm trong mạch khuếch đại</a></li><li><a href="../Khai%20niem/Khuech_dai_CB.html">Khuếch đại Base chung (CB)</a></li><li><a href="../Khai%20niem/Khuech_dai_CC.html">Khuếch đại Collector chung (CC — Bộ lặp lại Emitter)</a></li><li><a href="../Khai%20niem/Khuech_dai_dao.html">Khuếch đại đảo dùng KĐTT</a></li><li><a href="../Khai%20niem/Khuech_dai_FET.html">Khuếch đại dùng FET (CS, CD, CG)</a></li><li><a href="../Khai%20niem/Khuech_dai_CE.html">Khuếch đại Emitter chung (CE)</a></li><li><a href="../Khai%20niem/KD_khong_dao_va_lap_lai.html">Khuếch đại không đảo và bộ lặp lại điện thế</a></li><li><a href="../Khai%20niem/KDTT_ly_tuong.html">Khuếch đại thuật toán lý tưởng</a></li><li><a href="../Khai%20niem/Khuech_dai_vi_sai.html">Khuếch đại vi sai dùng BJT</a></li><li><a href="../Khai%20niem/Loc_RC_bac_mot.html">Lọc RC bậc một</a></li><li><a href="../Khai%20niem/Loc_tu_gon_song.html">Lọc tụ gợn sóng</a></li><li><a href="../Khai%20niem/Da_hai_doi.html">Mạch đa hài đợi</a></li><li><a href="../Khai%20niem/Da_hai_BJT.html">Mạch đa hài tự dao động dùng BJT</a></li><li><a href="../Khai%20niem/Da_hai_KDTT.html">Mạch đa hài tự dao động dùng KĐTT</a></li><li><a href="../Khai%20niem/Dao_dong_LC.html">Mạch dao động LC</a></li><li><a href="../Khai%20niem/Dao_dong_RC.html">Mạch dao động RC</a></li><li><a href="../Khai%20niem/Mach_dich_muc.html">Mạch dịch mức</a></li><li><a href="../Khai%20niem/Mach_dieu_bien.html">Mạch điều biên</a></li><li><a href="../Khai%20niem/Mach_han_che_bien_do.html">Mạch hạn chế biên độ</a></li><li><a href="../Khai%20niem/Xung_rang_cua.html">Mạch tạo xung răng cưa</a></li><li><a href="../Khai%20niem/Mach_tuong_duong_Thevenin.html">Mạch tương đương Thevenin</a></li><li><a href="../Khai%20niem/May_phat_ham.html">Máy phát hàm dùng KĐTT</a></li><li><a href="../Khai%20niem/Mo_hinh_gan_dung_diode.html">Mô hình gần đúng diode</a></li><li><a href="../Khai%20niem/Mo_hinh_tin_hieu_nho_BJT.html">Mô hình tín hiệu nhỏ BJT</a></li><li><a href="../Khai%20niem/Nguon_dong_guong_dong.html">Nguồn dòng và gương dòng BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_BJT.html">Nguyên lý BJT</a></li><li><a href="../Khai%20niem/Nguyen_ly_xep_chong.html">Nguyên lý xếp chồng</a></li><li><a href="../Khai%20niem/On_ap_Zener.html">Ổn áp dùng diode Zener</a></li><li><a href="../Khai%20niem/Phan_cuc_BJT.html">Phân cực BJT</a></li><li><a href="../Khai%20niem/Phuong_trinh_Shockley.html">Phương trình Shockley</a></li><li><a href="../Khai%20niem/Qua_do_RC.html">Quá độ RC</a></li><li><a href="../Khai%20niem/Sai_so_DC_KDTT.html">Sai số một chiều (DC) của KĐTT: Điện áp lệch và dòng phân cực</a></li><li><a href="../Khai%20niem/Tach_song_duong_bao.html">Tách sóng đường bao</a></li><li><a href="../Khai%20niem/Thach_anh.html">Thạch anh và mạch dao động thạch anh</a></li><li><a href="../Khai%20niem/Thoi_gian_phuc_hoi_nguoc.html">Thời gian phục hồi ngược</a></li><li><a href="../Khai%20niem/Thyristor.html">Thyristor (SCR)</a></li><li><a href="../Khai%20niem/Tich_he_so_dai_thong.html">Tích hệ số khuếch đại – dải thông (GBW)</a></li><li><a href="../Khai%20niem/Tiep_giap_pn.html">Tiếp giáp p-n</a></li><li><a href="../Khai%20niem/Toc_do_bien_thien.html">Tốc độ biến thiên cực đại (Slew Rate)</a></li><li><a href="../Khai%20niem/MOSFET.html">Transistor trường cực cổng cách ly (MOSFET)</a></li><li><a href="../Khai%20niem/JFET.html">Transistor trường tiếp giáp (JFET)</a></li><li><a href="../Khai%20niem/Tri_hieu_dung_va_trung_binh.html">Trị hiệu dụng và giá trị trung bình</a></li><li><a href="../Khai%20niem/Triac.html">Triac</a></li><li><a href="../Khai%20niem/Trigger_Schmitt.html">Trigger Schmitt</a></li><li><a href="../Khai%20niem/Tro_khang_xoay_chieu.html">Trở kháng xoay chiều</a></li><li><a href="../Khai%20niem/Tu_dien_va_cuon_cam.html">Tụ điện và cuộn cảm</a></li><li><a href="../Khai%20niem/IC_555.html">Vi mạch định thời IC 555</a></li></ul></details><details><summary>Linh kiện <span class='dem'>17</span></summary><ul><li><a href="../Linh%20kien/1N4001.html">1N4001 — Diode chỉnh lưu tiếp mặt Silic công dụng chung</a></li><li><a href="../Linh%20kien/1N4007.html">1N4007 — Diode chỉnh lưu tiếp mặt Silic điện áp ngược cao</a></li><li><a href="../Linh%20kien/1N4148.html">1N4148 — Diode chuyển mạch nhanh tín hiệu nhỏ Silic</a></li><li><a href="../Linh%20kien/2SA1015.html">2SA1015 — Transistor lưỡng cực BJT loại PNP tần số âm tần</a></li><li><a href="../Linh%20kien/2SC1815.html">2SC1815 — Transistor lưỡng cực BJT loại NPN tần số âm tần</a></li><li><a href="../Linh%20kien/2SC535.html">2SC535 — Transistor lưỡng cực BJT loại NPN cao tần VHF</a></li><li><a href="../Linh%20kien/2SC828.html">2SC828 — Transistor lưỡng cực BJT loại NPN tín hiệu nhỏ và chuyển mạch</a></li><li><a href="../Linh%20kien/2SD468.html">2SD468 — Transistor lưỡng cực BJT loại NPN khuếch đại công suất tần số thấp</a></li><li><a href="../Linh%20kien/2SK30A.html">2SK30A — Transistor trường tiếp giáp N-JFET tín hiệu nhỏ tạp âm thấp</a></li><li><a href="../Linh%20kien/4N35.html">4N35 — Vi mạch ghép quang LED hồng ngoại – Phototransistor NPN</a></li><li><a href="../Linh%20kien/BS170.html">BS170 — Transistor trường N-MOSFET kênh cảm ứng tín hiệu nhỏ</a></li><li><a href="../Linh%20kien/BT136.html">BT136 — Triac cổng nhạy 4 góc phần tư 4 A</a></li><li><a href="../Linh%20kien/BT151.html">BT151 — Thyristor (SCR) công suất trung bình 12 A</a></li><li><a href="../Linh%20kien/BZX55C8V2.html">BZX55C8V2 — Diode Zener ổn áp 8,2 V – 500 mW</a></li><li><a href="../Linh%20kien/LM311.html">LM311 — Vi mạch so sánh điện áp vi sai chuyên dụng</a></li><li><a href="../Linh%20kien/LM555.html">LM555 — Vi mạch định thời đa năng (Timer 555)</a></li><li><a href="../Linh%20kien/LM741.html">LM741 — Bộ khuếch đại thuật toán đa dụng</a></li></ul></details><a class="muc-lon" href="../index.html#/bai">Bài học</a><ul class="bai"><li><a href="../index.html#/bai/1">Bài 1</a></li><li><a href="../index.html#/bai/2">Bài 2</a></li><li><a href="../index.html#/bai/3">Bài 3</a></li><li><a href="../index.html#/bai/4">Bài 4</a></li><li><a href="../index.html#/bai/5">Bài 5</a></li><li><a href="../index.html#/bai/6">Bài 6</a></li><li><a href="../index.html#/bai/7">Bài 7</a></li><li><a href="../index.html#/bai/8">Bài 8</a></li><li><a href="../index.html#/bai/9">Bài 9</a></li><li><a href="../index.html#/bai/10">Bài 10</a></li></ul></nav></aside><main><article><h1>Điện trở động của diode</h1>
+<blockquote>
+<p><strong>Điện trở động</strong> (còn gọi là điện trở vi phân hay điện trở xoay chiều tín hiệu nhỏ, ký hiệu $r_{d}$) là đại lượng đo sức cản của diode đối với các biến thiên điện áp và dòng điện biên độ rất nhỏ chồng quanh một <a href="Diem_lam_viec_duong_tai.html" class="wiki" data-id="Khai niem/Diem_lam_viec_duong_tai">điểm làm việc tĩnh</a> $Q(V_{DQ}, I_{DQ})$. Khác hoàn toàn với điện trở tĩnh một chiều $R_{\text{DC}} = V_{DQ}/I_{DQ}$, điện trở động $r_{d} = n\,V_{T}/I_{DQ}$ tỉ lệ nghịch với dòng phân cực một chiều, vừa cho phép dùng diode làm phần tử điều khiển biên độ tín hiệu bằng dòng điện, vừa là gốc vật lý trực tiếp sinh ra hỗ dẫn $g_{m}$ và điện trở vào $r_{\pi}, r_{e}$ trong <a href="Mo_hinh_tin_hieu_nho_BJT.html" class="wiki" data-id="Khai niem/Mo_hinh_tin_hieu_nho_BJT">mô hình tín hiệu nhỏ BJT</a> ở Bài 2–3.</p>
+</blockquote>
+<div class="math-khoi">$$
+\boxed{\;r_{d} = \left.\frac{dV_{D}}{dI_{D}}\right|_{Q} = \frac{n\,V_{T}}{I_{DQ} + I_{S}} \approx \frac{n\,V_{T}}{I_{DQ}} \qquad \left(\text{với } n = 1 \text{ ở } 300\text{ K: } r_{d} \approx \frac{25{,}85\text{ mV}}{I_{DQ}}\right)\;}
+$$</div>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Ký hiệu</th>
+<th>Ý nghĩa</th>
+<th>Đơn vị</th>
+<th>Giá trị gặp trong bài</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$R_{\text{DC}} = V_{DQ}/I_{DQ}$</td>
+<td>Điện trở tĩnh một chiều tại điểm làm việc tĩnh $Q$</td>
+<td>$\Omega, \text{k}\Omega$</td>
+<td>$70\text{ }\Omega$ – $6\text{ k}\Omega$ (ở $0{,}1\text{–}10\text{ mA}$)</td>
+</tr>
+<tr>
+<td>$r_{d}$</td>
+<td>Điện trở động tín hiệu nhỏ quanh điểm làm việc $Q$</td>
+<td>$\Omega$</td>
+<td>$\approx 26\text{ }\Omega$ tại $I_{DQ} = 1\text{ mA}$ ($n = 1$)</td>
+</tr>
+<tr>
+<td>$g_{d} = 1/r_{d}$</td>
+<td>Độ dẫn động (độ dốc tiếp tuyến đặc tuyến $I\text{–}V$ tại $Q$)</td>
+<td>$\text{S}, \text{mA/V}$</td>
+<td>$\approx 38{,}7\text{ mA/V}$ tại $I_{DQ} = 1\text{ mA}$</td>
+</tr>
+<tr>
+<td>$v_{d}(t), i_{d}(t)$</td>
+<td>Thành phần biến thiên nhỏ xoay chiều chồng quanh $V_{DQ}, I_{DQ}$</td>
+<td>$\text{mV}, \mu\text{A}$</td>
+<td>Điều kiện tuyến tính: $|v_{d}| \ll n\,V_{T}$ ($\lesssim 5\text{ mV}$)</td>
+</tr>
+<tr>
+<td>$n, V_{T}$</td>
+<td>Hệ số lý tưởng và điện áp nhiệt $kT/q$</td>
+<td>—, $\text{mV}$</td>
+<td>$n = 1\text{–}2$; $V_{T} \approx 25{,}85\text{ mV}$ ở $300\text{ K}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>1. Hình dung vật lý</h2>
+<p>Vì sao cùng một con diode đang dẫn dòng tĩnh $1\text{ mA}$ ở điện áp $0{,}655\text{ V}$, nguồn một chiều nhìn thấy nó có điện trở $655\text{ }\Omega$, nhưng một sóng âm tần nhỏ xíu đi qua lại chỉ thấy một điện trở vẻn vẹn $\sim 26\text{ }\Omega$ (nhỏ hơn gấp <strong>25 lần</strong>)?</p>
+<p>Hãy hình dung đường đặc tuyến $I_{D}(V_{D})$ giống như sườn một ngọn núi có bãi đất bằng kéo dài từ $0\text{ V}$ đến $0{,}6\text{ V}$ rồi đột ngột dựng ngược thành vách đá thẳng đứng từ $0{,}65\text{ V}$ trở lên, và bạn đang đứng ở lưng chừng vách đá tại điểm $Q$:</p>
+<ul>
+<li><strong>Điện trở tĩnh $R_{\text{DC}} = V_{DQ}/I_{DQ}$</strong> tương ứng với góc nghiêng trung bình của sợi dây căng thẳng từ gốc chân núi $(0, 0)$ tới điểm $Q$ (đường <strong>cát tuyến</strong> qua gốc tọa độ). Vì sợi dây này phải gánh cả bãi đất bằng dài $0{,}6\text{ V}$ nơi chưa hề có dòng chảy, độ dốc trung bình của nó khá thoai thoải $\implies$ nghịch đảo độ dốc $R_{\text{DC}}$ lớn hàng trăm ôm.</li>
+<li><strong>Điện trở động $r_{d} = dV_{D}/dI_{D}\big|_{Q}$</strong> chỉ xét những bước chân nhích nhẹ lên xuống vài milimét ngay quanh chỗ bạn đang đứng trên vách đá (đường <strong>tiếp tuyến</strong> tại $Q$). Tại lưng chừng vách đá hàm mũ dựng đứng ấy, chỉ cần nhích ngang điện áp thêm $1\text{ mV}$ là độ cao dòng điện đã vọt lên gần $40\text{ }\mu\text{A}$! Đối với dao động nhỏ quanh $Q$, bãi đất bằng $0{,}6\text{ V}$ phía sau đã được nguồn phân cực một chiều "gánh trọn" rồi — tín hiệu nhỏ chỉ nhìn thấy độ dốc dựng đứng tại chỗ, tức một sức cản điện trở $r_{d}$ cực kỳ nhỏ!</li>
+</ul>
+<h2>2. Thiết lập</h2>
+<p><strong>Bước 1 — Tách thành phần tĩnh DC và thành phần biến thiên nhỏ AC quanh điểm $Q$.</strong>
+Theo đúng ký hiệu tại mục 3 lý thuyết Bài 1 (trang 8), khi đặt lên diode một điện áp tổng cộng gồm thiên áp một chiều $V_{DQ}$ cộng với biến thiên nhỏ $v_{d}(t)$, dòng điện qua diode tách tương ứng thành dòng tĩnh $I_{DQ}$ cộng với biến thiên $i_{d}(t)$:</p>
+<div class="math-khoi">$$
+v_{D}(t) = V_{DQ} + v_{d}(t), \qquad i_{D}(t) = I_{DQ} + i_{d}(t) \tag{1}
+$$</div>
+<p>Tại trạng thái tĩnh một chiều ($v_{d} = 0$), tỉ số toàn phần định nghĩa <strong>điện trở tĩnh</strong>:</p>
+<div class="math-khoi">$$
+R_{\text{DC}} = \frac{V_{DQ}}{I_{DQ}} \tag{2}
+$$</div>
+<p>Khi có biến thiên nhỏ $v_{d}(t)$, khai triển chuỗi Taylor hàm đặc tuyến $i_{D} = f(v_{D})$ quanh điểm làm việc $V_{DQ}$ và giữ lại số hạng bậc nhất:</p>
+<div class="math-khoi">$$
+i_{D}(t) = f\bigl(V_{DQ} + v_{d}(t)\bigr) \approx \underbrace{f(V_{DQ})}_{I_{DQ}} + \underbrace{\left.\frac{di_{D}}{dv_{D}}\right|_{Q}}_{g_{d}}\,v_{d}(t) \implies i_{d}(t) \approx g_{d}\,v_{d}(t) = \frac{v_{d}(t)}{r_{d}} \tag{3}
+$$</div>
+<p>Phương trình (3) chứng tỏ đối với riêng thành phần tín hiệu nhỏ $(v_{d}, i_{d})$, con diode phi tuyến đã biến thành một điện trở thuần tuân theo <a href="Dinh_luat_Ohm.html" class="wiki" data-id="Khai niem/Dinh_luat_Ohm">định luật Ohm</a> với trị số $r_{d} = \frac{1}{g_{d}} = \left.\frac{dv_{D}}{di_{D}}\right|_{Q}$.</p>
+<p><strong>Bước 2 — Đạo hàm trực tiếp <a href="Phuong_trinh_Shockley.html" class="wiki" data-id="Khai niem/Phuong_trinh_Shockley">phương trình Shockley</a> tại điểm $Q$.</strong>
+Từ phương trình Shockley $I_{D} = I_{S}\!\left(e^{\frac{V_{D}}{n V_{T}}} - 1\right)$, chuyển vế số hạng $-I_{S}$ sang trái ta có hệ thức rất gọn: $I_{S}\,e^{\frac{V_{DQ}}{n V_{T}}} = I_{DQ} + I_{S}$. Lấy đạo hàm của $I_{D}$ theo $V_{D}$ tại điểm $Q$:</p>
+<div class="math-khoi">$$
+g_{d} = \left.\frac{dI_{D}}{dV_{D}}\right|_{Q} = \frac{I_{S}}{n\,V_{T}}\,e^{\frac{V_{DQ}}{n\,V_{T}}} = \frac{I_{DQ} + I_{S}}{n\,V_{T}} \tag{4}
+$$</div>
+<p>Nghịch đảo (4) cho biểu thức chính xác của điện trở động trên toàn miền phân cực thuận lẫn ngược (trước đánh thủng):</p>
+<div class="math-khoi">$$
+r_{d} = \frac{1}{g_{d}} = \frac{n\,V_{T}}{I_{DQ} + I_{S}} \tag{5}
+$$</div>
+<p>Trong miền phân cực thuận thông dụng ($I_{DQ}$ cỡ $\mu\text{A}\text{–}\text{mA}$, lớn hơn $I_{S} \sim 10^{-14}\text{ A}$ hàng chục bậc độ lớn), bỏ qua $I_{S}$ ở mẫu số ta thu được công thức trung tâm:</p>
+<div class="math-khoi">$$
+r_{d} \approx \frac{n\,V_{T}}{I_{DQ}} \tag{6}
+$$</div>
+<p><em>(Kiểm thứ nguyên và mẹo tính nhẩm phòng lab: $\frac{\text{V}}{\text{A}} = \frac{\text{mV}}{\text{mA}} = \Omega$. Với $n = 1$ tại $300\text{ K}$ có $V_{T} = 25{,}85\text{ mV}$, chỉ cần lấy </em><em>$25{,}85$ chia cho dòng tĩnh tính bằng $\text{mA}$</em><em> là ra ngay $r_{d}$ tính bằng $\Omega$!).</em></p>
+<p><strong>Bước 3 — Điều kiện biên độ "tín hiệu nhỏ" ($|v_{d}| \ll n\,V_{T}$) để không bị méo phi tuyến.</strong>
+Khi nào mới được phép bỏ các số hạng bậc cao trong khai triển Taylor (3)? Viết chính xác hàm mũ $i_{D} = I_{DQ}\,e^{v_{d}/(n V_{T})} = I_{DQ}\!\left[1 + \frac{v_{d}}{n V_{T}} + \frac{1}{2}\!\left(\frac{v_{d}}{n V_{T}}\right)^{2} + \dots\right]$, phần biến thiên là:</p>
+<div class="math-khoi">$$
+i_{d} = \frac{I_{DQ}}{n\,V_{T}}\,v_{d}\left(1 + \frac{1}{2}\,\frac{v_{d}}{n\,V_{T}} + \dots\right) \tag{7}
+$$</div>
+<p>Để sai lệch phi tuyến bậc hai (sinh ra hài bậc hai làm méo dạng sóng sin) nhỏ hơn $10\%$ thành phần tuyến tính, ta cần $\frac{1}{2}\frac{|v_{d}|}{n V_{T}} &lt; 0{,}1 \implies |v_{d}| &lt; 0{,}2\,n\,V_{T} \approx 5\text{ mV}$ (với $n = 1$; hoặc tới $\sim 10\text{ mV}$ với diode rời có $n \approx 1{,}8\text{–}2{,}0$).</p>
+<h2>3. Đọc hiểu</h2>
+<ul>
+<li><strong>Ý nghĩa hình học trực quan trên đồ thị đặc tuyến:</strong> Trên hệ trục hoành $V_{D}$ – tung $I_{D}$, độ dốc tiếp tuyến tại $Q$ bằng độ dẫn động $\tan\alpha = g_{d} = 1/r_{d}$. Điểm làm việc $Q$ càng dịch lên vùng dòng $I_{DQ}$ cao, đường cong hàm mũ càng dựng đứng ($\tan\alpha \to \infty$) nên $r_{d} \to 0$. Ngược lại, khi lùi về vùng phân cực ngược sâu ($I_{DQ} \to -I_{S}$), từ công thức tổng quát (5) ta thấy mẫu số $I_{DQ} + I_{S} \to 0 \implies r_{d} \to \infty$ — khớp hoàn toàn với nhánh ngược nằm ngang gần như hở mạch đối với tín hiệu xoay chiều!</li>
+<li><strong>Độc lập đáng kinh ngạc với diện tích mặt ghép và dòng bão hòa $I_{S}$:</strong> Nhìn công thức (6) $r_{d} \approx n V_{T}/I_{DQ}$, thông số $I_{S}$ đã <strong>biến mất hoàn toàn</strong>! Nghĩa là dù bạn lấy một con diode Si hay một con diode Ge (có $I_{S}$ chênh nhau $10^{7}$ lần, $V_{DQ}$ chênh nhau $0{,}4\text{ V}$), miễn là cả hai cùng có $n = 1$ và cùng được nuôi bằng dòng tĩnh $I_{DQ} = 1\text{ mA}$ ở $300\text{ K}$, thì độ dốc tiếp tuyến và điện trở động tín hiệu nhỏ của chúng <strong>bằng hệt nhau</strong> ($\approx 25{,}85\text{ }\Omega$)!</li>
+<li><strong>Ứng dụng 1 — Phần tử điều khiển biên độ tín hiệu theo dòng phân cực một chiều (bộ suy giảm điều khiển bằng điện):</strong>
+  Mắc một điện trở cố định $R$ nối từ nguồn sóng xoay chiều biên độ nhỏ $v_{\text{in}}(t)$ (qua tụ ghép chặn DC) tới Anode của diode (Cathode nối đất). Đồng thời bơm một dòng phân cực một chiều $I_{\text{DC}}$ điều chỉnh được vào Anode qua một điện trở phân cực rất lớn $R_{B} \gg R$ (hoặc cuộn chặn cao tần). Theo <a href="Nguyen_ly_xep_chong.html" class="wiki" data-id="Khai niem/Nguyen_ly_xep_chong">nguyên lý xếp chồng</a>, về mặt xoay chiều diode tương đương một biến trở $r_{d}(I_{\text{DC}})$ nối xuống đất, tạo cùng $R$ thành một <a href="Bo_chia_ap.html" class="wiki" data-id="Khai niem/Bo_chia_ap">bộ chia áp</a> có hệ số truyền biên độ:
+  <div class="math-khoi">$$\frac{v_{\text{out}}}{v_{\text{in}}} = \frac{r_{d}}{R + r_{d}} = \frac{1}{1 + \dfrac{R\,I_{\text{DC}}}{n\,V_{T}}} \tag{8}$$</div>
+  Chỉ bằng cách xoay biến trở nguồn DC từ xa để đổi dòng $I_{\text{DC}}$, ta điều khiển êm ái độ lớn tín hiệu xoay chiều mà không gây tiếng sột soạt tiếp điểm cơ khí!</li>
+<li><strong>Ứng dụng 2 — Dịch mức áp một chiều không suy hao xoay chiều và nối sang Bài 2, Bài 3:</strong><ul>
+<li>Trong kỹ thuật <a href="Ghep_tang.html" class="wiki" data-id="Khai niem/Ghep_tang">ghép tầng</a> trực tiếp một chiều (slide Bài 3 trang 45 mục 1.3), một chuỗi diode phân cực thuận (hoặc diode <a href="On_ap_Zener.html" class="wiki" data-id="Khai niem/On_ap_Zener">ổn áp Zener</a> có $r_{z}$ nhỏ) đóng vai trò cục chêm dịch mức áp DC đi $0{,}7\text{ V}$ mỗi con ($R_{\text{DC}}$ lớn), nhưng với tín hiệu xoay chiều đi xuyên qua thì nó gần như một dây nối tắt vì $r_{d}$ chỉ vài chục ôm!</li>
+<li>Sang Bài 2 (<code>A2-2</code>, <code>A2-3</code>, <code>A2-4</code>), tiếp giáp Base–Emitter của BJT chính là một tiếp giáp p-n dẫn dòng $I_{E}$ với $n \approx 1$: điện trở nhìn vào cực phát $r_{e} = \frac{V_{T}}{I_{E}} \approx \frac{25{,}85\text{ mV}}{I_{E}}$ (quy định trực tiếp trở vào cực thấp $\sim 20\text{–}30\text{ }\Omega$ của tầng <a href="Khuech_dai_CB.html" class="wiki" data-id="Khai niem/Khuech_dai_CB">khuếch đại CB</a> và trở ra nhỏ của tầng <a href="Khuech_dai_CC.html" class="wiki" data-id="Khai niem/Khuech_dai_CC">khuếch đại CC</a>!) chẳng qua chính là điện trở động $r_{d}$ của diode B–E!</li>
+</ul>
+</li>
+</ul>
+<h2>4. Phạm vi / giới hạn</h2>
+<ol>
+<li><strong>Giới hạn dòng lớn do điện trở khối ohmic $R_{\text{bulk}}$:</strong> Công thức $r_{d} = n V_{T}/I_{DQ}$ dự đoán khi $I_{DQ} = 1\text{ A}$ thì $r_{d}$ chỉ còn $0{,}026\text{ }\Omega$. Thực tế như hình 1.3 trang 6 slide Bài 1, dòng điện luôn phải đi qua phần thân bán dẫn trung hòa và dây hàn chân có điện trở tiếp xúc ohmic $R_{\text{bulk}}$ (cỡ $0{,}5\text{–}2\text{ }\Omega$), nên điện trở động đo được ở dòng lớn bị chặn dưới bởi $r_{d,\text{thực}} = R_{\text{bulk}} + \frac{n V_{T}}{I_{DQ}}$.</li>
+<li><strong>Tín hiệu lớn làm diode đóng/cắt:</strong> Tuyệt đối không dùng $r_{d}$ cho các mạch chỉnh lưu <code>A1-2</code>, hạn biên hay dịch mức <code>A1-4</code> (nơi sóng vào có biên độ hàng vôn quét diode đi xuyên qua cả vùng khóa lẫn vùng dẫn — khi đó phải dùng <a href="Mo_hinh_gan_dung_diode.html" class="wiki" data-id="Khai niem/Mo_hinh_gan_dung_diode">mô hình gần đúng diode</a>).</li>
+<li><strong>Phụ thuộc nhiệt độ và tần số:</strong> Vì tử số chứa $V_{T} = kT/q$, khi nhiệt độ tuyệt đối $T$ tăng thì ở cùng dòng cố định $r_{d}$ tăng tỉ lệ thuận với $T$ (xem thêm <a href="Anh_huong_nhiet_do_diode.html" class="wiki" data-id="Khai niem/Anh_huong_nhiet_do_diode">ảnh hưởng nhiệt độ diode</a>); còn ở tần số cao, song song với $r_{d}$ luôn có tổng điện dung $C = C_{j} + C_{D}$ làm giảm tổng trở phức của diode.</li>
+</ol>
+<h2>5. Ví dụ số</h2>
+<p><strong>Ví dụ 1 — Đối chiếu trực diện điện trở tĩnh $R_{\text{DC}}$ và điện trở động $r_{d}$ trên ba mức dòng.</strong>
+Xét diode Si có $I_{S} = 1{,}0 \times 10^{-14}\text{ A}, n = 1$ ở $T = 300\text{ K}$ ($V_{T} = 25{,}85\text{ mV}$). Lấy các giá trị sụt áp thuận $V_{DQ}$ tại ba mức dòng đã tính từ phương trình Shockley:</p>
+<ul>
+<li>Tại $I_{DQ1} = 0{,}10\text{ mA}$ ($V_{DQ1} \approx 0{,}595\text{ V}$):
+  <div class="math-khoi">$$R_{\text{DC},1} = \frac{0{,}595\text{ V}}{0{,}10\text{ mA}} = 5{,}95\text{ k}\Omega, \qquad r_{d1} = \frac{25{,}85\text{ mV}}{0{,}10\text{ mA}} = 258{,}5\text{ }\Omega \quad (R_{\text{DC}} \text{ lớn gấp } 23{,}0\text{ lần } r_{d}).$$</div></li>
+<li>Tại $I_{DQ2} = 1{,}0\text{ mA}$ ($V_{DQ2} \approx 0{,}655\text{ V}$):
+  <div class="math-khoi">$$R_{\text{DC},2} = \frac{0{,}655\text{ V}}{1{,}0\text{ mA}} = 655\text{ }\Omega, \qquad r_{d2} = \frac{25{,}85\text{ mV}}{1{,}0\text{ mA}} = 25{,}85\text{ }\Omega \quad (R_{\text{DC}} \text{ lớn gấp } 25{,}3\text{ lần } r_{d}).$$</div></li>
+<li>Tại $I_{DQ3} = 10\text{ mA}$ ($V_{DQ3} \approx 0{,}714\text{ V}$):
+  <div class="math-khoi">$$R_{\text{DC},3} = \frac{0{,}714\text{ V}}{10\text{ mA}} = 71{,}4\text{ }\Omega, \qquad r_{d3} = \frac{25{,}85\text{ mV}}{10\text{ mA}} = 2{,}585\text{ }\Omega \quad (R_{\text{DC}} \text{ lớn gấp } 27{,}6\text{ lần } r_{d}).$$</div></li>
+</ul>
+<p><strong>Ví dụ 2 — Mạch điều khiển biên độ tín hiệu nhỏ bằng dòng phân cực trên diode <code>1N4148</code>.</strong>
+Xét bộ suy giảm tín hiệu nhỏ theo công thức (8) dùng điện trở nối tiếp $R = 1{,}0\text{ k}\Omega$ và một diode chuyển mạch rời <code>1N4148</code> có hệ số lý tưởng thực tế $n = 1{,}8$ ở $300\text{ K}$ (tích $n\,V_{T} = 1{,}8 \times 25{,}85 = 46{,}53\text{ mV}$). Đưa vào sóng sin biên độ đỉnh–đỉnh nhỏ $V_{\text{in,pp}} = 8{,}0\text{ mV}$ (đảm bảo biên độ đỉnh trên diode $&lt; 4\text{ mV} \ll n\,V_{T}$):</p>
+<ul>
+<li>Khi đặt dòng phân cực nhỏ $I_{\text{DC},1} = 0{,}050\text{ mA}$ ($50\text{ }\mu\text{A}$):
+  <div class="math-khoi">$$r_{d1} = \frac{46{,}53\text{ mV}}{0{,}050\text{ mA}} = 930{,}6\text{ }\Omega \implies V_{\text{out,pp},1} = 8{,}0 \times \frac{930{,}6}{1000 + 930{,}6} \approx 3{,}86\text{ mV} \quad (\text{giữ lại } 48{,}2\%).$$</div></li>
+<li>Khi tăng dòng phân cực lên $I_{\text{DC},2} = 2{,}0\text{ mA}$:
+  <div class="math-khoi">$$r_{d2} = \frac{46{,}53\text{ mV}}{2{,}0\text{ mA}} \approx 23{,}27\text{ }\Omega \implies V_{\text{out,pp},2} = 8{,}0 \times \frac{23{,}27}{1000 + 23{,}27} \approx 0{,}182\text{ mV} \quad (\text{chỉ còn } 2{,}27\%!).$$</div>
+Chỉ bằng cách nâng dòng một chiều từ $50\text{ }\mu\text{A}$ lên $2\text{ mA}$, biên độ sóng xoay chiều lối ra đã được nén nhỏ đi $3{,}86 / 0{,}182 \approx 21{,}2$ lần!</li>
+</ul>
+<h2>6. Sai lầm thường gặp</h2>
+<ul>
+<li><strong>Nhân dòng một chiều với điện trở động tưởng ra điện áp một chiều ($I_{DQ}\cdot r_{d} \neq V_{DQ}$):</strong> Thử nhân $I_{DQ}\cdot r_{d} = I_{DQ}\cdot \frac{n V_{T}}{I_{DQ}} = n\,V_{T} \approx 26\text{ mV}$, hoàn toàn <strong>không phải</strong> $0{,}7\text{ V}$! Lý do là tiếp tuyến tại $Q$ không đi qua gốc tọa độ $(0, 0)$ mà cắt trục hoành gần $\approx 0{,}63\text{ V}$; phải nhớ quy tắc sắt đá: <strong>$R_{\text{DC}}$ chỉ dùng với $I_{\text{DC}}$, còn $r_{d}$ chỉ dùng với biến thiên nhỏ $i_{d}$ ($v_{d} = i_{d}\,r_{d}$)</strong>.</li>
+<li><strong>Quên hệ số lý tưởng $n \approx 1{,}7\text{–}2{,}0$ của diode Si rời khi đo thực nghiệm:</strong> Trong tiếp giáp B–E của transistor BJT (Bài 2), dòng collector không bị nhiễu bởi dòng tái hợp vùng nghèo nên $n \approx 1{,}00$ cực chuẩn ($25{,}85\text{ mV}/I_{E}$); nhưng với diode hai cực rời như <code>1N4148</code> hay <code>1N4007</code>, sự tái hợp ngay trong lớp nghèo ở dòng vài $\text{mA}$ làm $n \approx 1{,}7\text{–}2{,}0$, khiến $r_{d}$ đo thực tế lớn gần gấp đôi con số $25{,}85/I_{D}$.</li>
+<li><strong>Bơm sóng xoay chiều hàng trăm $\text{mV}$ vào mạch thử $r_{d}$:</strong> Khi $|v_{d}|$ vượt quá $15\text{–}20\text{ mV}$, nửa chu kỳ dương làm $r_{d}$ co nhỏ lại còn nửa chu kỳ âm làm $r_{d}$ phình to ra, khiến đỉnh dương và đỉnh âm trên dao động ký bị méo bất đối xứng rõ rệt.</li>
+</ul><section class="nguoc"><h2>Liên quan (10)</h2><ul><li><a href="../bai/3/A3-1_ly_thuyet.html" class="wiki" data-id="bai/3/A3-1_ly_thuyet">A3-1 · Khuếch đại nhiều tầng ghép RC</a></li><li><a href="Anh_huong_nhiet_do_diode.html" class="wiki" data-id="Khai niem/Anh_huong_nhiet_do_diode">Ảnh hưởng của nhiệt độ lên diode</a></li><li><a href="Diem_lam_viec_duong_tai.html" class="wiki" data-id="Khai niem/Diem_lam_viec_duong_tai">Điểm làm việc và đường tải</a></li><li><a href="Dinh_luat_Ohm.html" class="wiki" data-id="Khai niem/Dinh_luat_Ohm">Định luật Ohm</a></li><li><a href="Ghep_tang.html" class="wiki" data-id="Khai niem/Ghep_tang">Ghép tầng trong bộ khuếch đại nhiều tầng</a></li><li><a href="Loc_tu_gon_song.html" class="wiki" data-id="Khai niem/Loc_tu_gon_song">Lọc tụ gợn sóng</a></li><li><a href="Mo_hinh_gan_dung_diode.html" class="wiki" data-id="Khai niem/Mo_hinh_gan_dung_diode">Mô hình gần đúng diode</a></li><li><a href="Mo_hinh_tin_hieu_nho_BJT.html" class="wiki" data-id="Khai niem/Mo_hinh_tin_hieu_nho_BJT">Mô hình tín hiệu nhỏ BJT</a></li><li><a href="Nguon_dong_guong_dong.html" class="wiki" data-id="Khai niem/Nguon_dong_guong_dong">Nguồn dòng và gương dòng BJT</a></li><li><a href="Phuong_trinh_Shockley.html" class="wiki" data-id="Khai niem/Phuong_trinh_Shockley">Phương trình Shockley</a></li></ul></section></article></main></div>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../";</script>
+<script src="../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

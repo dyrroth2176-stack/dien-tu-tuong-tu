@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A8-2 · Lab · Mạch đa hài tự dao động dùng KĐTT (nguồn đơn)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article class="lab" data-lab="8/A8-2"><h1>A8-2 · Lab · Mạch đa hài tự dao động dùng KĐTT (nguồn đơn)</h1><p class="mo-ban-do"><a target="_blank" href="../../ban_do.html#8/A8-2">Mở bàn đo ảo: cắm dây, đo bằng đồng hồ và dao động ký</a></p>
+<blockquote>
+<p>Bo AE-108 · mảng <code>A8-2</code></p>
+<p>Phiếu thao tác tại bàn đo. Nguyên lý và cách tính các giá trị dưới đây: <a href="A8-2_ly_thuyet.html" class="wiki" data-id="bai/8/A8-2_ly_thuyet">Lý thuyết A8-2</a>.</p>
+</blockquote>
+<h2>1. Chuẩn bị</h2><figure class="anh-bo"><a href="hinh/A8-2_bo.png" target="_blank"><img src="hinh/A8-2_bo.png" alt="Mảng mạch A8-2 trên bo thực nghiệm"></a><figcaption>Mảng mạch A8-2 trên bo thực nghiệm.</figcaption></figure>
+<p><strong>Thiết bị:</strong> nguồn DC đơn $+12\text{ V}$, dao động ký hai kênh, đồng hồ vạn năng số, dây đo.</p>
+<p><strong>Kiểm tra trước khi đo:</strong></p>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Kiểm tra cấp <strong>nguồn đơn $+12\text{ V}$ và <code>GND</code></strong> đúng chốt cho <code>A8-2</code> (không dùng nguồn $-12\text{ V}$). Tắt nguồn trước khi đổi dây.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Jumper <code>J1</code> mở; vặn biến trở <code>P1</code> về cực tiểu (<code>MIN</code>, nối tắt <code>P1</code>).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đất nguồn và mass hai que đo dao động ký nối chung chốt <code>GND</code> của mảng <code>A8-2</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> <code>CH1</code>, <code>CH2</code> đặt chế độ ghép <code>DC</code>; khi chưa nối tín hiệu, đặt vệt hai kênh trùng vạch giữa màn ($0\text{ V}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Hệ số que đo cài trên máy khớp với que đang dùng ($1{:}1$ hoặc $1{:}10$).</li>
+</ul>
+<h2>2. Quy trình đo</h2>
+<h3>2.1 Khảo sát tại <code>P1 min</code> và <code>P1 max</code> khi mở <code>J1</code> (mục 2 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ <code>J1</code> mở ($C = C_{2} = 10\text{ nF}$), <code>P1</code> ở <code>MIN</code> ($R = R_{4} = 1{,}0\text{ k}\Omega$), cấp nguồn $+12\text{ V}$ và <code>GND</code> cho mảng <code>A8-2</code>.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối <code>CH1</code> vào <code>OUT</code>, nối <code>CH2</code> vào <strong>chân 2</strong> (<code>−</code>) của <code>IC1</code> (<code>LM741</code>), cả hai kênh ghép <code>DC</code> ($5\text{ V/div}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Đo chu kỳ $T$, tần số $f$ và biên độ đỉnh–đỉnh $V_{pp}$ tại <code>OUT</code> và chân <code>2</code>, ghi vào Bảng 1. Phải thấy sóng ra <code>OUT</code> bị vát cạnh thành hình thang (thời gian đảo cạnh $\approx 18\ \mu\text{s}$) và chu kỳ lớn hơn mức lý tưởng $62{,}1\ \mu\text{s}$.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Vặn <code>P1</code> lên cực đại (<code>MAX</code>, $R = 11{,}0\text{ k}\Omega$); đo lại $T$, $f$, $V_{pp}$ tại <code>OUT</code> và chân <code>2</code> ghi vào Bảng 1. Phải thấy <code>OUT</code> là xung vuông đối xứng $1{,}50\text{–}10{,}5\text{ V}$ ($T \approx 0{,}683\text{ ms}$, $f \approx 1{,}46\text{ kHz}$).</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Giữ <code>P1</code> ở <code>MAX</code>, chuyển que <code>CH2</code> sang <strong>chân 3</strong> (<code>+</code>) của <code>IC1</code> để đo hai ngưỡng $V_{+H}$, $V_{+L}$ và mức $V_{OH}$, $V_{OL}$ trên <code>OUT</code>, ghi vào Bảng 2. Phải thấy ngưỡng chân <code>3</code> lật giữa $+1{,}89\text{ V}$ và $+10{,}11\text{ V}$ quanh điểm giữa ảo $+6{,}00\text{ V}$, trùng hai đỉnh sóng tam giác–mũ tại chân <code>2</code>.</li>
+</ul>
+<h3>2.2 Khảo sát khi đóng jumper <code>J1</code> (mục 2 tài liệu)</h3>
+<ul>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Tắt nguồn trước khi đổi dây; giữ nguyên <code>P1</code> ở <code>MAX</code>, đóng <code>J1</code> để mắc $C = C_{1} \parallel C_{2} = 110\text{ nF}$, rồi bật nguồn.</li>
+<li class="buoc"><input type="checkbox" class="o-buoc"> Nối <code>CH1</code> vào <code>OUT</code>, <code>CH2</code> vào chân <code>2</code>, đo chu kỳ $T$, tần số $f$ và biên độ $V_{pp}$ ghi vào Bảng 1. Phải thấy chu kỳ tăng đúng $11$ lần lên khoảng $7{,}51\text{ ms}$ ($f \approx 133\text{ Hz}$), trong khi biên độ $V_{pp}$ và các ngưỡng tại chân <code>3</code> không đổi.</li>
+</ul>
+<p><img alt="Dạng sóng tính toán cho mạch A8-2" src="hinh/A8-2_dang_song.svg" /></p>
+<p><em>Dạng sóng tính toán cho mảng <code>A8-2</code> (nguồn đơn $+12\text{ V}$): (a) <code>P1 max</code>, mở <code>J1</code> ($1{,}46\text{ kHz}$); (b) <code>P1 min</code>, mở <code>J1</code> với sườn vát <code>SR</code>; (c) <code>P1 max</code>, đóng <code>J1</code> ($133\text{ Hz}$); (d) tần số theo <code>P1</code> và <code>J1</code>.</em></p>
+<h2>3. Bảng số liệu</h2>
+<p>Giá trị dự đoán lấy từ Lý thuyết mục 4 ($V_{CC} = 12{,}0\text{ V}$, điểm giữa ảo $V_{m} = 6{,}00\text{ V}$, $\beta = 0{,}9141$, giả thiết mức bão hòa <code>LM741</code> $V_{OH} = 10{,}5\text{ V}$, $V_{OL} = 1{,}50\text{ V}$). Hàng <code>P1 min</code> thực tế có $T$ lớn hơn $0{,}0621\text{ ms}$ và $f$ nhỏ hơn $16110\text{ Hz}$ do tốc độ biến thiên $\text{SR} = 0{,}5\text{ V}/\mu\text{s}$.</p>
+<p><strong>Bảng 1 — Chu kỳ, tần số và biên độ đỉnh–đỉnh theo <code>P1</code> và <code>J1</code></strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Cấu hình</th>
+<th>$T$ dự đoán (ms)</th>
+<th>Số đo $T$ (ms)</th>
+<th>$f$ dự đoán (Hz)</th>
+<th>Số đo $f$ (Hz)</th>
+<th>$V_{pp}(\text{OUT})$ (V)</th>
+<th>Số đo $V_{pp}$ <code>OUT</code> (V)</th>
+<th>$V_{pp}$ chân <code>2</code> (V)</th>
+<th>Số đo chân <code>2</code> (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P1 min</code>, mở <code>J1</code></td>
+<td>0,0621</td>
+<td></td>
+<td>16110</td>
+<td></td>
+<td>9,00</td>
+<td></td>
+<td>8,23</td>
+<td></td>
+</tr>
+<tr>
+<td><code>P1 max</code>, mở <code>J1</code></td>
+<td>0,683</td>
+<td></td>
+<td>1465</td>
+<td></td>
+<td>9,00</td>
+<td></td>
+<td>8,23</td>
+<td></td>
+</tr>
+<tr>
+<td><code>P1 max</code>, đóng <code>J1</code></td>
+<td>7,51</td>
+<td></td>
+<td>133</td>
+<td></td>
+<td>9,00</td>
+<td></td>
+<td>8,23</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng 2 — Mức ngưỡng tại chân 3 (<code>+</code>) và mức ra <code>OUT</code> (<code>P1 max</code>)</strong></p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Trạng thái <code>OUT</code></th>
+<th>Điện áp <code>OUT</code> dự đoán (V)</th>
+<th>Số đo <code>OUT</code> (V)</th>
+<th>Ngưỡng chân <code>3</code> dự đoán (V)</th>
+<th>Số đo chân <code>3</code> (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mức cao ($V_{OH}$ / $V_{+H}$)</td>
+<td>10,5</td>
+<td></td>
+<td>10,11</td>
+<td></td>
+</tr>
+<tr>
+<td>Mức thấp ($V_{OL}$ / $V_{+L}$)</td>
+<td>1,50</td>
+<td></td>
+<td>1,89</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Đọc dao động ký</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Kênh, ghép</th>
+<th>Thang đề xuất</th>
+<th>Trên màn (vạch giữa là $0\text{ V}$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Điện áp dọc <code>OUT</code>, chân <code>2</code>, <code>3</code></td>
+<td><code>CH1</code>, <code>CH2</code>, <code>DC</code></td>
+<td>$5\text{ V/div}$</td>
+<td><code>OUT</code>: $V_{OL} = 1{,}50\text{ V}$ ở $+0{,}30$ ô, $V_{OH} = 10{,}5\text{ V}$ ở $+2{,}10$ ô ($V_{pp} = 1{,}80$ ô); chân <code>3</code>: $+0{,}38$ ô và $+2{,}02$ ô quanh $V_{m} = +1{,}20$ ô</td>
+</tr>
+<tr>
+<td>Quét ngang <code>P1 min</code>, mở <code>J1</code></td>
+<td><code>CH1</code>, <code>CH2</code></td>
+<td>$20\ \mu\text{s/div}$</td>
+<td>Chu kỳ lý tưởng $62{,}1\ \mu\text{s}$ ứng $3{,}11$ ô; cạnh đảo $\text{SR} = 18{,}0\ \mu\text{s}$ chiếm $0{,}90$ ô</td>
+</tr>
+<tr>
+<td>Quét ngang <code>P1 max</code>, mở <code>J1</code></td>
+<td><code>CH1</code>, <code>CH2</code></td>
+<td>$0{,}2\text{ ms/div}$</td>
+<td>Chu kỳ $0{,}683\text{ ms}$ chiếm $3{,}42$ ô ngang</td>
+</tr>
+<tr>
+<td>Quét ngang <code>P1 max</code>, đóng <code>J1</code></td>
+<td><code>CH1</code>, <code>CH2</code></td>
+<td>$2\text{ ms/div}$</td>
+<td>Chu kỳ $7{,}51\text{ ms}$ chiếm $3{,}76$ ô ngang</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. Xử lý sự cố khi đo</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra theo thứ tự</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sóng dao động đối xứng quanh $0\text{ V}$ ($\pm 4{,}5\text{ V}$)</td>
+<td>Kênh đo đang ghép <code>AC</code> → chuyển cả <code>CH1</code>, <code>CH2</code> về <code>DC</code></td>
+</tr>
+<tr>
+<td>Ngõ ra kẹt một mức gần $1{,}5\text{ V}$ hoặc $10{,}5\text{ V}$</td>
+<td>Kiểm tra cấp đúng $+12\text{ V}$ và <code>GND</code> chưa; có cắm ngược cực nguồn không</td>
+</tr>
+<tr>
+<td>Đóng <code>J1</code> nhưng tần số vẫn quanh $1{,}46\text{ kHz}$</td>
+<td>Jumper <code>J1</code> tiếp xúc lỏng → kiểm tra lại nắp jumper trên chân <code>J1</code></td>
+</tr>
+<tr>
+<td>Tại <code>P1 min</code>, sóng không vuông mà thành hình thang</td>
+<td>Bình thường do giới hạn $\text{SR} = 0{,}5\text{ V}/\mu\text{s}$ của <code>LM741</code>; vặn tăng <code>P1</code> để quan sát xung vuông chuẩn</td>
+</tr>
+<tr>
+<td>Chu kỳ nửa cao và nửa thấp hơi lệch nhau</td>
+<td>Bình thường ở nguồn đơn do $V_{OL}$ thực tế ($1{,}3\text{–}2{,}2\text{ V}$) không đối xứng tuyệt đối với $V_{OH}$ quanh $+6{,}0\text{ V}$</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hỏng hoặc sai linh kiện (đứt $R_{1}, R_{2}, R_{3}$, nối tắt $R_{4}$): xem Lý thuyết mục 5.</p>
+<h2>6. Thao tác khi thi</h2>
+<p>Mạch không có câu đề cương riêng; thường được hỏi kèm khi so sánh đa hài KĐTT với đa hài BJT (<code>Câu 1-Bài 8</code> trên <code>A8-1</code>) hoặc với Trigger Schmitt (<code>Câu 1-Bài 6</code> trên <code>A6-4</code>). Khi được yêu cầu chạy thử: cấp nguồn đơn <code>+12V</code> và <code>GND</code>, mở <code>J1</code>, vặn <code>P1</code> ở <code>MAX</code>, nối <code>CH1</code> vào <code>OUT</code> và <code>CH2</code> vào chân <code>2</code> (ghép <code>DC</code>, $5\text{ V/div}$) để chỉ hai ngưỡng $+1{,}89\text{ V}$ và $+10{,}11\text{ V}$ quanh $+6{,}0\text{ V}$, rồi đóng <code>J1</code> để chỉ chu kỳ tăng $11$ lần lên $7{,}51\text{ ms}$.</p>
+<h2>7. Lưu ý</h2>
+<ul>
+<li>Bước đầu mục 2 trong tài liệu in nhầm mã mảng thành <code>A9-2</code>; thực hiện trên mảng <strong><code>A8-2</code></strong> của bo <code>AE-108</code>.</li>
+<li>Bo <code>A8-2</code> không có chốt cắm riêng cho chân <code>2</code> và chân <code>3</code>, cần kẹp que đo trực tiếp vào chân vi mạch <code>IC1</code> hoặc đầu linh kiện nối tới chân đó (<code>R4</code> cho chân <code>2</code>, đầu phải <code>R2</code> cho chân <code>3</code>).</li>
+<li><code>LM741</code> không phải linh kiện rail-to-rail nên <code>V_OL</code> và <code>V_OH</code> không chạm $0\text{ V}$ và $+12\text{ V}$; mức thấp thực tế dao động khoảng $1{,}3\text{–}2{,}2\text{ V}$ tùy tải.</li>
+</ul><p class="lab-xoa"><button type="button" id="xoa-lab">Xóa số liệu và dấu đã đánh</button></p></article><script defer src="../../tai_nguyen/lab.js?v=20261226154617"></script></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

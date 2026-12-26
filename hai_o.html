@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thực tập Điện tử tương tự</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="tai_nguyen/app.css?v=20261226154617">
+</head><body>
+<header class="tren">
+  <a class="o-vuong" href="index.html" title="Về góc học" aria-label="Về góc học"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></a>
+  <button id="nut-ben" class="o-vuong" aria-label="Ẩn/hiện danh mục"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
+  <div class="dau-trang">
+    <span class="mon">ELT3102 · Thực tập Điện tử tương tự</span>
+    <h1 id="tieu-de">Thư viện</h1>
+  </div>
+  <nav id="o-cau" aria-label="Câu hỏi"></nav>
+  <div class="phai">
+    <button id="nut-ds" class="nut-phu" title="Datasheet linh kiện của bài">Datasheet</button>
+    <div id="che-do" class="phan-doan">
+      <button data-v="hai">Hai ô</button><button data-v="ly_thuyet">Lý thuyết</button><button data-v="lab">Lab</button><button data-v="van_dap">Vấn đáp</button>
+    </div>
+  </div>
+</header>
+<div class="than">
+  <aside id="ben">
+    <a class="muc" id="muc-tv" href="#tv"><span class="so"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12v12H4zM8 4v12"/></svg></span><span class="ten">Thư viện</span></a>
+    <div class="nhom">Bài thực hành</div>
+    <div id="ds-bai"></div>
+    <div class="goi-y"><kbd>←</kbd> <kbd>→</kbd> mạch / câu kế<br><kbd>G</kbd> bấm giờ</div>
+  </aside>
+  <div id="man"></div>
+  <main id="chinh">
+    <div id="vung"></div>
+    <footer class="duoi">
+      <button id="truoc"><span class="mui">‹</span><span class="chu"><small>Câu trước</small><span id="ten-truoc"></span></span></button>
+      <button id="bam-gio" class="dong-ho"><span class="cham"></span><span id="so-gio">Bấm giờ</span></button>
+      <button id="sau"><span class="chu"><small>Câu sau</small><span id="ten-sau"></span></span><span class="mui">›</span></button>
+    </footer>
+  </main>
+</div>
+<script src="tai_nguyen/bai.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="tai_nguyen/app.js?v=20261226154617"></script>
+</body></html>

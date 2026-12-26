@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A7-3 · Mạch dao động thạch anh 4 MHz</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A7-3 · Mạch dao động thạch anh 4 MHz</h1>
+<blockquote>
+<p>Bo AE-107 · mảng <code>A7-3</code> · Câu đề cương: Không có câu đề cương riêng (đối chiếu độ ổn định tần số với <code>A7-1</code>, <code>A7-2</code> và <code>A7-5</code>)</p>
+<p>Mảng mạch <code>A7-3</code> là bộ tạo dao động cao tần sử dụng <a href="../../Khai%20niem/Thach_anh.html" class="wiki" data-id="Khai niem/Thach_anh">tinh thể thạch anh</a> <code>XT = 4 MHz</code> làm phần tử chọn lọc tần số có hệ số phẩm chất cực cao ($Q \sim 10^{4}\text{–}10^{5}$) thay cho khung cuộn dây LC thông thường. Mạch dao động thạch anh là nguồn xung nhịp chuẩn xác trong hầu hết các hệ thống vi điều khiển, đồng hồ số, bộ đếm tần số và thiết bị truyền thông vô tuyến đòi hỏi độ trôi tần số cỡ phần triệu ($\text{ppm}$).</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A7-3_bo.png" target="_blank"><img src="hinh/A7-3_bo.png" alt="Mảng mạch A7-3 trên bo thực nghiệm"></a><figcaption>Mảng mạch A7-3 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 7).</figcaption></figure>
+<p>Mảng <code>A7-3</code> (<code>QUARTZ GENERATOR</code>) cấp nguồn $+12\text{ V}$, gồm một tầng khuếch đại dùng transistor <code>T1</code> (<code>C1815</code>) phân cực bằng cầu chia áp và biến trở emitter $P_{1}$, kết hợp thạch anh <code>XT</code> ($4\text{ MHz}$) mắc nối tiếp jumper <code>J1</code> trên nhánh hồi tiếp từ collector về base.</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A7-3" src="hinh/A7-3_so_do.svg" /></p>
+<h3>1.2 Sơ đồ khối</h3>
+<p><img alt="Sơ đồ khối A7-3" src="hinh/A7-3_khoi.svg" /></p>
+<h3>1.3 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt / jumper</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chốt <code>+12V</code></td>
+<td>Nguồn dương</td>
+<td>Thanh nguồn trên nối đầu trên $R_{1}$ và đầu trên $R_{3}$</td>
+</tr>
+<tr>
+<td>Chốt <code>GND</code> (trái, phải)</td>
+<td>Đất chung (<code>0 V</code>)</td>
+<td>Thanh đất đáy mạch nối đầu dưới $R_{2}$, đầu dưới và con chạy $P_{1}$, cực dưới $C_{1}$</td>
+</tr>
+<tr>
+<td>$R_{1}$ (<code>100K</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trên nối <code>+12V</code>; đầu dưới nối nút base <code>T1</code> (đầu trên $R_{2}$, cực trái <code>XT</code>)</td>
+</tr>
+<tr>
+<td>$R_{2}$ (<code>27K</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trên nối nút base <code>T1</code>; đầu dưới nối thanh <code>GND</code></td>
+</tr>
+<tr>
+<td><code>XT</code> (<code>4MHz</code>)</td>
+<td>Hai chân tinh thể</td>
+<td>Chân trái nối nút base <code>T1</code>; chân phải nối chốt trái <code>J1</code></td>
+</tr>
+<tr>
+<td><code>J1</code></td>
+<td>Jumper $2$ chân</td>
+<td>Chốt trái nối chân phải <code>XT</code>; chốt phải nối nút collector <code>T1</code> (đầu dưới $R_{3}$ và chốt <code>OUT C</code>). Đóng <code>J1</code>: nối thạch anh vào đường hồi tiếp collector–base</td>
+</tr>
+<tr>
+<td>$R_{3}$ (<code>1K</code>)</td>
+<td>Hai đầu</td>
+<td>Đầu trên nối <code>+12V</code>; đầu dưới nối nút collector <code>T1</code> (chốt phải <code>J1</code> và <code>OUT C</code>)</td>
+</tr>
+<tr>
+<td><code>T1</code> (<code>C1815</code>, NPN)</td>
+<td><code>B</code> / <code>C</code> / <code>E</code></td>
+<td><code>B</code> nối ($R_{1}, R_{2}$, <code>XT</code>); <code>C</code> nối ($R_{3}$, <code>J1</code>, <code>OUT C</code>); <code>E</code> nối đầu trên $P_{1}$ và cực trên $C_{1}$</td>
+</tr>
+<tr>
+<td>$P_{1}$ (<code>10K</code>)</td>
+<td>Trên / dưới / con chạy</td>
+<td>Đầu trên nối cực <code>E</code> của <code>T1</code>; con chạy nối tắt với đầu dưới xuống <code>GND</code> (đấu biến trở hai cực)</td>
+</tr>
+<tr>
+<td>$C_{1}$ (<code>0.1</code> = $0{,}1\ \mu\text{F}$)</td>
+<td>Hai cực (không phân cực)</td>
+<td>Cực trên nối cực <code>E</code> của <code>T1</code> (song song $P_{1}$); cực dưới nối thanh <code>GND</code></td>
+</tr>
+<tr>
+<td>Chốt <code>OUT C</code></td>
+<td>Ngõ ra tín hiệu</td>
+<td>Nối trực tiếp với nút collector <code>T1</code> (không qua tụ chặn DC)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Chốt <code>OUT C</code> lấy tín hiệu trực tiếp từ cực collector của <code>T1</code> mà không qua tụ nối tiếp chặn một chiều; do đó tại <code>OUT C</code> luôn tồn tại điện áp tĩnh DC khoảng $+8{,}5\text{ V}$ (khi $I_{C} \approx 3{,}5\text{ mA}$), bắt buộc đặt dao động ký ở chế độ ghép <code>AC</code> khi quan sát sóng $4\text{ MHz}$.</p>
+</blockquote>
+<h3>1.4 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>XT</code></td>
+<td>Thạch anh $4\text{ MHz}$</td>
+<td>Bộ cộng hưởng áp điện chọn lọc tần số trên đường hồi tiếp</td>
+<td>Độ phẩm chất $Q \sim 10^{4}\text{–}10^{5}$, khóa tần số phát sát mốc danh định $4{,}000\text{ MHz}$, ổn định hơn khung LC tới hàng nghìn lần</td>
+</tr>
+<tr>
+<td><code>T1</code></td>
+<td><a href="../../Linh%20kien/2SC1815.html" class="wiki" data-id="Linh kien/2SC1815">2SC1815</a> (<code>C1815</code>, NPN)</td>
+<td>Phần tử khuếch đại bù tổn hao cho tinh thể và duy trì dao động</td>
+<td>Có $f_{T} \ge 80\text{ MHz} \gg 4\text{ MHz}$ nên vẫn dư độ lợi vòng ở tần số $4\text{ MHz}$, tạo đủ công suất kích thạch anh</td>
+</tr>
+<tr>
+<td>$R_{1}$, $R_{2}$</td>
+<td>$100\text{ k}\Omega$, $27\text{ k}\Omega$</td>
+<td>Cầu <a href="../../Khai%20niem/Phan_cuc_BJT.html" class="wiki" data-id="Khai niem/Phan_cuc_BJT">phân cực BJT</a> đặt điện thế mở ổn định cho base</td>
+<td>Đặt $V_{TH} \approx 2{,}55\text{ V}$ với $R_{TH} \approx 21{,}3\text{ k}\Omega$ lớn, tránh chất tải nặng lên thạch anh</td>
+</tr>
+<tr>
+<td>$R_{3}$</td>
+<td>$1\text{ k}\Omega$</td>
+<td>Điện trở tải collector và là điểm đo dòng tĩnh $I_{C} = V_{R3}/R_{3}$</td>
+<td>Mỗi $1\text{ V}$ sụt áp tương ứng đúng $1\text{ mA}$ dòng collector, giúp chỉnh $3\text{–}4\text{ mA}$ trực tiếp bằng vôn kế; ở $4\text{ MHz}$ vẫn cho độ lợi áp lớn</td>
+</tr>
+<tr>
+<td>$P_{1}$</td>
+<td>Biến trở $10\text{ k}\Omega$</td>
+<td>Điện trở emitter điều chỉnh dòng tĩnh $I_{C}$ và kiểm soát mức kích thạch anh</td>
+<td>Cho phép đặt $I_{C} \approx 3\text{–}4\text{ mA}$ quanh giá trị $P_{1} \approx 330\text{–}490\ \Omega$</td>
+</tr>
+<tr>
+<td>$C_{1}$</td>
+<td>$0{,}1\ \mu\text{F}$</td>
+<td>Tụ thoát xoay chiều cực emitter xuống đất</td>
+<td>Dung kháng ở $4\text{ MHz}$ chỉ $0{,}398\ \Omega \ll r_{e} \approx 7{,}4\ \Omega$, nối tắt hoàn toàn $P_{1}$ về AC để giữ nguyên độ lợi cao tần của tầng CE</td>
+</tr>
+<tr>
+<td><code>J1</code></td>
+<td>Jumper $2$ chân</td>
+<td>Đóng hoặc ngắt vòng hồi tiếp chứa tinh thể <code>XT</code></td>
+<td>Mở <code>J1</code> để đo kiểm chế độ DC tĩnh an toàn; đóng <code>J1</code> để khởi động dao động $4\text{ MHz}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<ol>
+<li><strong>Cấp nguồn và ngắt jumper <code>J1</code>:</strong> Cấp $+12\text{ V}$ vào chốt <code>+12V</code> và nối chung <code>GND</code> với mảng <code>A7-3</code>; <strong>đảm bảo <code>J1</code> đang hở</strong>. <em>Lý do:</em> Cắt hoàn toàn vòng hồi tiếp cao tần để đo chính xác điểm làm việc tĩnh của <code>T1</code>.</li>
+<li><strong>Kiểm tra và chỉnh điểm tĩnh DC cho <code>T1</code>:</strong> Dùng đồng hồ vạn năng thang DC đo sụt áp trực tiếp hai đầu điện trở $R_{3} = 1\text{ k}\Omega$ (giữa <code>+12V</code> và <code>OUT C</code>), suy ra $I_{C} = V_{R3}/1\text{ k}\Omega$. Xoay <code>P1</code> sao cho dòng tĩnh qua <code>T1</code> nằm trong khoảng <strong>$3\text{–}4\text{ mA}$</strong> (tức $V_{R3} \approx 3{,}0\text{–}4{,}0\text{ V}$). <em>Lý do:</em> Đặt <code>T1</code> ở chế độ khuếch đại tuyến tính với hỗ dẫn $g_{m}$ cao ($116\text{–}155\text{ mS}$) để mạch dễ tự khởi động mà không bão hòa.</li>
+<li><strong>Đấu nối dao động ký ở thang cao tần:</strong> Đặt kênh <code>CH1</code> ở <strong>chế độ ghép <code>AC</code></strong>, <strong>gạt que đo sang nấc <code>1:10</code></strong>, chỉnh thang thời gian quét về cỡ $0{,}1\text{–}0{,}2\ \mu\text{s/div}$ (vì $T = 0{,}25\ \mu\text{s}$), nối đầu que vào <code>OUT C</code> và kẹp đất vào <code>GND</code>. <em>Lý do:</em> <code>OUT C</code> nối thẳng collector nên có áp DC $\approx +8{,}5\text{ V}$; que <code>1:10</code> giảm điện dung tải ký sinh xuống $\approx 12\text{ pF}$ để tránh làm lệch pha hoặc tắt dao động.</li>
+<li><strong>Đóng <code>J1</code> và chỉnh sóng sin:</strong> Cắm jumper <code>J1</code> để khép vòng hồi tiếp qua thạch anh <code>XT</code>. Xoay nhẹ <code>P1</code> để sóng $4\text{ MHz}$ hiển thị rõ nét và không bị cắt xén đỉnh; đo chu kỳ $T$ và tính tần số $f = 1/T$. <em>Lý do:</em> Điều chỉnh độ lợi vòng vừa đủ lớn hơn $1$ giúp tinh thể dao động ổn định ở tần số cơ bản mà không méo dạng.</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Cơ sở lý thuyết về sơ đồ tương đương tinh thể áp điện ($L_{q}, C_{q}, r_{q}, C_{p}$), hai tần số cộng hưởng ($f_{q}$ và $f_{p}$) và độ ổn định pha được trình bày chi tiết trong ghi chú <a href="../../Khai%20niem/Thach_anh.html" class="wiki" data-id="Khai niem/Thach_anh">Thạch anh và mạch dao động thạch anh</a> và <a href="../../Khai%20niem/Dieu_kien_dao_dong.html" class="wiki" data-id="Khai niem/Dieu_kien_dao_dong">Điều kiện dao động</a>. Áp dụng trực tiếp trên bo <code>A7-3</code>:</p>
+<ul>
+<li><strong>Đường đi dòng điện một chiều (DC):</strong> Dòng phân cực từ <code>+12V</code> qua $R_{1} = 100\text{ k}\Omega$ chia nhánh vào cực base <code>T1</code> và qua $R_{2} = 27\text{ k}\Omega$ xuống <code>GND</code> (thạch anh <code>XT</code> hở mạch tuyệt đối về DC nên dòng base không rò qua <code>J1</code>). Dòng chính $I_{C} \approx 3\text{–}4\text{ mA}$ đi từ <code>+12V</code> $\to R_{3} = 1\text{ k}\Omega \to$ collector <code>T1</code> $\to$ emitter <code>T1</code> $\to P_{1} \to$ <code>GND</code>.</li>
+<li><strong>Đường đi dòng điện xoay chiều (AC) và cơ chế chọn tần $4\text{ MHz}$:</strong> Khi đóng <code>J1</code>, thạch anh <code>XT</code> nối trực tiếp giữa collector và base của <code>T1</code>. Tài liệu thực hành giải thích mạch theo mô hình cộng hưởng nối tiếp (nhánh lọc chọn tần): quanh tần số $f_{q} \approx 4{,}000\text{ MHz}$, trở kháng nhánh động của thạch anh giảm về cực tiểu ($|Z_{q}| \approx r_{q}$), cho dòng tín hiệu hồi tiếp đi qua dễ dàng nhất trong khi chặn các tần số khác. Về mặt pha cao tần ở $4\text{ MHz}$, bản thân sơ đồ trên bo <code>A7-3</code> không dùng biến áp đảo pha như hình lý thuyết 7.8; thay vào đó, trong khe hẹp $[f_{q}, f_{p}]$, thạch anh mang <strong>tính cảm kháng</strong> kết hợp với các điện dung tiếp giáp nội của <code>C1815</code> ($C_{\pi}$ giữa base–emitter đã nối đất AC qua $C_{1}$, $C_{ob}$ và điện dung ký sinh lối ra tại <code>OUT C</code>) tạo thành mạng dịch pha $180^{\circ}$ kiểu Pierce, bù đúng góc đảo pha $180^{\circ}$ của tầng CE để khép vòng hồi tiếp dương.</li>
+</ul>
+<p><img alt="Đặc tuyến điện kháng thạch anh và dạng sóng A7-3" src="hinh/A7-3_dac_tuyen.svg" /></p>
+<p><em>Hình 1. (a) Đặc tuyến điện kháng $X_{q}(f)$ minh họa quanh $f_{q} = 4{,}000\text{ MHz}$ (với tham số điển hình $C_{q} = 15\text{ fF}, C_{p} = 5\text{ pF}$): vùng nền cam $[4{,}000;\; 4{,}006]\text{ MHz}$ có $X_{q} &gt; 0$ giúp thạch anh đóng vai trò điện cảm khóa chặt tần số dao động. (b) Dạng sóng sin $4{,}00\text{ MHz}$ ($T = 0{,}250\ \mu\text{s}$) dự đoán tại <code>OUT C</code> khi chỉnh <code>P1</code> đúng chế độ tuyến tính so với trường hợp giảm <code>P1</code> quá nhỏ gây méo xén đỉnh.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> Nguồn $V_{CC} = 12{,}0\text{ V}$; <code>T1 = 2SC1815</code> ($V_{BE} = 0{,}65\text{ V}$, $\beta = 150$, $f_{T} \ge 80\text{ MHz}$); thạch anh danh định $f_{q} = 4{,}000\text{ MHz}$; tham số minh họa tinh thể $C_{q} = 15\text{ fF}$, $C_{p} = 5\text{ pF}$, $r_{q} = 50\ \Omega$, $Q = 5{,}3 \times 10^{4}$.</p>
+<h3>4.1 Chế độ một chiều khi ngắt <code>J1</code></h3>
+<p>$V_{TH} = 12{,}0 \times \frac{27}{100+27} = 2{,}55\text{ V}$, $R_{TH} = 100\text{ k}\Omega \parallel 27\text{ k}\Omega = 21{,}3\text{ k}\Omega$:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Mốc dòng $I_{C}$</th>
+<th style="text-align: right;">Sụt áp $V_{R3}$ (V)</th>
+<th style="text-align: right;">Điện thế $V_{B}$ (V)</th>
+<th style="text-align: right;">Điện thế $V_{E}$ (V)</th>
+<th style="text-align: right;">Giá trị $P_{1}$ ($\Omega$)</th>
+<th style="text-align: right;">Điện thế $V_{CE}$ (V)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$3{,}00\text{ mA}$</td>
+<td style="text-align: right;">$3{,}00$</td>
+<td style="text-align: right;">$2{,}13$</td>
+<td style="text-align: right;">$1{,}48$</td>
+<td style="text-align: right;">$489$</td>
+<td style="text-align: right;">$7{,}52$</td>
+</tr>
+<tr>
+<td>$3{,}50\text{ mA}$ (giữa)</td>
+<td style="text-align: right;">$3{,}50$</td>
+<td style="text-align: right;">$2{,}06$</td>
+<td style="text-align: right;">$1{,}41$</td>
+<td style="text-align: right;">$399$</td>
+<td style="text-align: right;">$7{,}09$</td>
+</tr>
+<tr>
+<td>$4{,}00\text{ mA}$</td>
+<td style="text-align: right;">$4{,}00$</td>
+<td style="text-align: right;">$1{,}98$</td>
+<td style="text-align: right;">$1{,}33$</td>
+<td style="text-align: right;">$331$</td>
+<td style="text-align: right;">$6{,}67$</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2 Thông số dao động cao tần khi đóng <code>J1</code></h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Thông số</th>
+<th>Giá trị lý tưởng / minh họa</th>
+<th>Công thức và ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tần số dao động $f_{0}$</td>
+<td>$\approx 4{,}000\text{ MHz}$</td>
+<td>Nằm trong khe hẹp $[f_{q}, f_{p}]$, sát $4{,}000\text{ MHz}$</td>
+</tr>
+<tr>
+<td>Chu kỳ sóng ra $T_{0}$</td>
+<td>$0{,}250\ \mu\text{s}$ ($250\text{ ns}$)</td>
+<td>$T_{0} = 1/f_{0}$</td>
+</tr>
+<tr>
+<td>Dung kháng tụ thoát $C_{1}$ ($0{,}1\ \mu\text{F}$)</td>
+<td>$0{,}398\ \Omega$</td>
+<td>$X_{C1} = \frac{1}{2\pi f_{0} C_{1}} \ll r_{e} \approx 7{,}4\ \Omega$</td>
+</tr>
+<tr>
+<td>Độ tự cảm động $L_{q}$ (minh họa)</td>
+<td>$0{,}106\text{ H}$</td>
+<td>$L_{q} = \frac{1}{(2\pi f_{q})^{2}C_{q}}$ với $C_{q} = 15\text{ fF}$</td>
+</tr>
+<tr>
+<td>Hệ số phẩm chất $Q$ (minh họa)</td>
+<td>$5{,}3 \times 10^{4}$</td>
+<td>$Q = \frac{2\pi f_{q} L_{q}}{r_{q}}$ (nằm trong khoảng $10^{4}\text{–}10^{5}$)</td>
+</tr>
+<tr>
+<td>Khoảng cách $f_{p} - f_{q}$ (minh họa)</td>
+<td>$6{,}0\text{ kHz}$ ($0{,}15\%$)</td>
+<td>$f_{p} = f_{q}\sqrt{1 + C_{q}/C_{p}} \approx 4{,}006\text{ MHz}$</td>
+</tr>
+<tr>
+<td>Độ trôi tần số khi pha mạch lệch $1^{\circ}$</td>
+<td>$0{,}175\text{ ppm}$ ($\approx 0{,}70\text{ Hz}$)</td>
+<td>$\left\|\frac{\Delta f}{f_{0}}\right\| \approx \frac{\|\Delta\varphi_{A}\|}{2Q}$</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên dao động ký / đồng hồ</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quên đóng jumper <code>J1</code> sau khi chỉnh DC</td>
+<td>Chỉ thấy điện áp DC $+8{,}5\text{ V}$ tại <code>OUT C</code> (trên thang AC là vạch $0\text{ V}$ phẳng)</td>
+<td>Nhánh hồi tiếp qua thạch anh bị hở mạch hoàn toàn, không có vòng khép kín</td>
+</tr>
+<tr>
+<td>Dùng que đo <code>1:1</code> ($C_{\text{que}} \approx 100\text{ pF}$) kẹp trực tiếp vào <code>OUT C</code></td>
+<td>Biên độ sóng $4\text{ MHz}$ sụt mạnh hoặc mạch tắt hẳn dao động</td>
+<td>Ở $4\text{ MHz}$, $100\text{ pF}$ có dung kháng chỉ $398\ \Omega$ (làm ngắn mạch tải collector $R_{3} = 1\text{ k}\Omega$ và phá vỡ điều kiện pha tại collector)</td>
+</tr>
+<tr>
+<td>Đứt tụ thoát $C_{1} = 0{,}1\ \mu\text{F}$</td>
+<td>Mạch ngừng dao động</td>
+<td>Biến trở emitter $P_{1} \approx 400\ \Omega$ không còn được nối tắt về AC, kéo độ lợi tầng <code>T1</code> xuống dưới $R_{3}/P_{1} \approx 2{,}5$, không đủ điều kiện biên độ ở $4\text{ MHz}$</td>
+</tr>
+<tr>
+<td>Vặn <code>P1</code> gần <code>MAX</code> ($10\text{ k}\Omega$)</td>
+<td>$V_{R3}$ tụt xuống cỡ $0{,}1\text{–}0{,}2\text{ V}$ ($I_{C} \approx 0{,}1\text{–}0{,}2\text{ mA}$) và mạch tắt dao động</td>
+<td>Dòng tĩnh quá nhỏ làm độ hỗ dẫn $g_{m}$ giảm mạnh và độ lợi cao tần của <code>C1815</code> tại $4\text{ MHz}$ không đủ bù suy hao</td>
+</tr>
+<tr>
+<td>Vặn <code>P1</code> sát <code>MIN</code> ($0\ \Omega$)</td>
+<td>$V_{R3}$ tăng vọt lên trên $11\text{ V}$, $V_{CE}$ sập xuống $\approx 0{,}2\text{ V}$, mất sóng hoặc méo nặng</td>
+<td><code>T1</code> bị đẩy vào bão hòa cứng DC nên mất khả năng khuếch đại tín hiệu nhỏ</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 3:</strong> <em>"Vẽ lại dạng tín hiệu ra. Đo chu kỳ tín hiệu, tính tần số phát."</em><ul>
+<li><strong>Trả lời:</strong> Khi chỉnh <code>P1</code> hợp lý với que đo <code>1:10</code>, tín hiệu tại <code>OUT C</code> là sóng sin tuần hoàn có chu kỳ $T \approx 0{,}250\ \mu\text{s}$, tương ứng tần số $f = 1/T \approx 4{,}00\text{ MHz}$, khớp với giá trị ghi trên vỏ thạch anh <code>XT = 4MHz</code> với sai lệch nhỏ (cỡ vài chục phần triệu đến dưới $0{,}1\%$).</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<blockquote>
+<p><strong>Không có câu đề cương riêng:</strong> Tài liệu ôn tập không bố trí một câu thi tách biệt cho sơ đồ <code>A7-3</code>, tuy nhiên nội dung về độ ổn định tần số của thạch anh liên hệ trực tiếp với các câu hỏi dao động LC (<code>A7-1</code>, <code>A7-2</code> ở Câu 1, Câu 3-Bài 7) và mạch dao động dịch pha (<code>A7-5</code> ở <a href="A7-5_ly_thuyet.html" class="wiki" data-id="bai/7/A7-5_ly_thuyet">Câu 4-Bài 7</a>), đồng thời thường được cán bộ hỏi thêm khi so sánh ba họ dao động RC – LC – thạch anh.</p>
+</blockquote>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao mạch dao động thạch anh <code>A7-3</code> có độ ổn định tần số cao hơn hẳn mạch LC (<code>A7-1</code>, <code>A7-2</code>) và mạch RC (<code>A7-4</code>, <code>A7-5</code>)?</strong><ul>
+<li>Hệ số phẩm chất của tinh thể thạch anh đạt $Q = 10^{4}\text{–}10^{5}$, cao hơn khung LC khoảng $1000$ lần và hơn mạch RC hơn $10^{5}$ lần. Độ dốc đường pha $\frac{d\varphi}{d\omega}$ quanh tần số cộng hưởng tỉ lệ thuận với $Q$, nên khi transistor hoặc nguồn làm lệch pha $\Delta\varphi_{A}$, tần số chỉ cần dịch đi một phần cực nhỏ ($\frac{\Delta f}{f_{0}} \approx \frac{\Delta\varphi_{A}}{2Q} \sim 10^{-7}$) là bù lại đủ góc pha $2k\pi$.</li>
+<li><em>Từ khóa cần nói:</em> hệ số phẩm chất $Q = 10^{4}\text{–}10^{5}$, độ dốc pha dựng đứng, công thức $\Delta f / f_{0} \approx \Delta\varphi / (2Q)$.</li>
+</ul>
+</li>
+<li><strong>Thạch anh có mấy tần số cộng hưởng? Khe tần số nằm giữa hai tần số đó có tính chất điện kháng gì?</strong><ul>
+<li>Thạch anh có hai tần số cộng hưởng sát nhau: cộng hưởng nối tiếp $f_{q} = \frac{1}{2\pi\sqrt{L_{q}C_{q}}}$ (khi $Z_{q}$ nhỏ nhất gần $r_{q}$) và cộng hưởng song song $f_{p} \approx f_{q}(1 + \frac{C_{q}}{2C_{p}})$ (khi $Z_{q} \to \infty$). Trong khe hẹp $f_{q} &lt; f &lt; f_{p}$, điện kháng tương đương mang tính cảm kháng dương ($X_{q} &gt; 0$), còn ngoài khoảng này mang tính dung kháng.</li>
+<li><em>Từ khóa cần nói:</em> cộng hưởng nối tiếp $f_{q}$, cộng hưởng song song $f_{p}$, vùng cảm kháng giữa $[f_{q}, f_{p}]$.</li>
+</ul>
+</li>
+<li><strong>Trong sơ đồ bo <code>A7-3</code>, tinh thể <code>XT</code> nối thẳng từ collector về base mà không có biến áp đảo pha như hình lý thuyết 7.8; vậy điều kiện pha $360^{\circ}$ được thỏa mãn bằng cách nào?</strong><ul>
+<li>Tầng CE <code>T1</code> đóng góp $180^{\circ}$ đảo pha. Khi làm việc trong khe cảm kháng $[f_{q}, f_{p}]$, thạch anh đóng vai trò một phần tử cảm kháng kết hợp với điện dung vào $C_{\pi}$ tại base, điện dung ký sinh cực collector và dây đo tạo thành mạng dịch pha $\pi$ (cấu trúc Pierce) bổ sung góc dịch pha dương $180^{\circ}$ còn lại ở lân cận $4\text{ MHz}$.</li>
+<li><em>Từ khóa cần nói:</em> vùng cảm kháng $[f_{q}, f_{p}]$, điện dung ký sinh $C_{\pi}$ và $C_{\text{ra}}$, cơ chế dịch pha kiểu Pierce.</li>
+</ul>
+</li>
+<li><strong>Vì sao khi lấy tín hiệu ở chốt <code>OUT C</code> trên <code>A7-3</code> phải gạt dao động ký sang ghép <code>AC</code> và que <code>1:10</code>?</strong><ul>
+<li>Thứ nhất, <code>OUT C</code> nối thẳng vào collector của <code>T1</code> không qua tụ ghép nên có áp tĩnh DC $\approx +8{,}5\text{ V}$; ghép <code>AC</code> giữ sóng xoay chiều $4\text{ MHz}$ nằm giữa màn hình. Thứ hai, que <code>1:10</code> giảm điện dung đầu que xuống $\approx 12\text{ pF}$ thay vì $\approx 100\text{ pF}$ ở nấc <code>1:1</code>, tránh làm ngắn mạch cao tần tại collector.</li>
+<li><em>Từ khóa cần nói:</em> không có tụ chặn DC ở <code>OUT C</code>, áp tĩnh $+8{,}5\text{ V}$, dung kháng que đo ở $4\text{ MHz}$.</li>
+</ul>
+</li>
+<li><strong>Nếu tháo thạch anh <code>4 MHz</code> trên <code>A7-3</code> và thay bằng một điện trở $50\ \Omega$ (đúng bằng $r_{q}$), mạch có dao động ở $4\text{ MHz}$ nữa không?</strong><ul>
+<li>Không. Thay bằng điện trở thuần $50\ \Omega$ thì hồi tiếp từ collector về base ở mọi tần số đều thuần thực không đảo pha, cộng với phép đảo $180^{\circ}$ của tầng CE biến thành <strong>hồi tiếp âm</strong> toàn dải tần (tương tự điện trở hồi tiếp $R_{2}$ trên <a href="A7-5_ly_thuyet.html" class="wiki" data-id="bai/7/A7-5_ly_thuyet">mạch <code>A7-5</code></a>), không thể tự phát dao động sin.</li>
+<li><em>Từ khóa cần nói:</em> mất phần tử cảm kháng chọn tần, hồi tiếp âm thuần trở, tổng pha $180^{\circ}$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>So sánh sơ đồ bo <code>A7-3</code> với Hình 7.8 trong tài liệu lý thuyết:</strong> Hình 7.8 trong tài liệu minh họa chế độ cộng hưởng nối tiếp có thêm biến áp ở collector để đảo pha $180^{\circ}$, còn bo thực tế <code>A7-3</code> nối <code>XT</code> trực tiếp từ collector về base và dựa vào đặc tính cảm kháng trong $[f_{q}, f_{p}]$ kết hợp điện dung ký sinh của mạch để hoàn thành vòng pha dương (sát tần số danh định $4\text{ MHz}$).</li>
+<li><strong>Liên hệ so sánh với các mạch cùng Bài 7:</strong> Trong bộ năm sơ đồ trên bo <code>AE-107</code>, độ ổn định tần số tăng dần từ nhóm <a href="A7-5_ly_thuyet.html" class="wiki" data-id="bai/7/A7-5_ly_thuyet">dao động RC (<code>A7-4</code>, <code>A7-5</code>)</a> ($Q \sim 0{,}3\text{–}1$) $\to$ <a href="A7-2_ly_thuyet.html" class="wiki" data-id="bai/7/A7-2_ly_thuyet">dao động LC (<code>A7-1</code>, <code>A7-2</code>)</a> ($Q \sim 30\text{–}100$) $\to$ dao động thạch anh <code>A7-3</code> ($Q \sim 10^{4}\text{–}10^{5}$).</li>
+<li><strong>Thao tác an toàn tần số cao:</strong> Kiểm tra tĩnh DC tại <code>R3</code> luôn thực hiện khi <strong>ngắt <code>J1</code></strong>, và quan sát dạng sóng luôn đặt que đo ở nấc <strong><code>1:10</code></strong>.</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 7</h2><ul><li><a href="A7-1.html" class="wiki" data-id="bai/7/A7-1_ly_thuyet">A7-1 · Mạch dao động LC ghép biến áp (Armstrong)</a></li><li><a href="A7-2.html" class="wiki" data-id="bai/7/A7-2_ly_thuyet">A7-2 · Mạch dao động LC ba điểm điện dung (Colpitts)</a></li><li><strong class="hien-mach">A7-3 · Mạch dao động thạch anh 4 MHz</strong></li><li><a href="A7-4.html" class="wiki" data-id="bai/7/A7-4_ly_thuyet">A7-4 · Mạch dao động RC dịch pha zero (Cầu Wien)</a></li><li><a href="A7-5.html" class="wiki" data-id="bai/7/A7-5_ly_thuyet">A7-5 · Mạch dao động RC dịch pha ba mắt C–R</a></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

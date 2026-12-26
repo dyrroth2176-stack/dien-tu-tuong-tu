@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vấn đáp · A1-3 · Quá trình chuyển trạng thái của diode</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Vấn đáp · mạch A1-3</div><h1>A1-3 · Quá trình chuyển trạng thái của diode</h1><p class="mach-cau">Câu đề cương dùng mạch này và câu hỏi thêm của cán bộ. Lý thuyết của mạch: <a target="_top" href="../../index.html#b1/A1-3/ly_thuyet">A1-3 · Quá trình chuyển trạng thái của diode</a>.</p></section><article><h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<p>Không có câu đề cương riêng cho mảng <code>A1-3</code>; kiến thức này thường được cán bộ hỏi trong phần (c) của Bài 1 (so sánh chọn diode <code>1N4007</code> với <code>1N4148</code>) và Bài 10 (vì sao mạch tách sóng AM <code>A10-3</code> bắt buộc dùng <code>1N4148</code> thay vì <code>1N4007</code>).</p>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao trong mạch tách sóng AM <code>A10-3</code> ở Bài 10 lại dùng <code>1N4148</code> chứ không dùng <code>1N4007</code> dù <code>1N4007</code> chịu áp và dòng lớn hơn nhiều?</strong><ul>
+<li>Sóng mang AM ở Bài 10 có tần số vài trăm kilohertz ($T/2 \approx 1\ \mu\text{s}$). Ở tần số này, <code>1N4007</code> có $t_{rr}$ cỡ vài micro giây sẽ dẫn ngược suốt nửa chu kỳ âm và không chỉnh lưu được đường bao, trong khi <code>1N4148</code> có $t_{rr} \le 4\text{ ns}$ và $C_{J} &lt; 4\text{ pF}$ tách sóng sạch mà không gây suy hao cao tần.</li>
+<li><em>Từ khóa cần nói:</em> $t_{rr} \le 4\text{ ns}$ so với vài $\mu\text{s}$, $C_{J}$ nhỏ, sóng mang hàng trăm $\text{kHz}$.</li>
+</ul>
+</li>
+<li><strong>Nếu giữ nguyên <code>1N4001</code> nhưng tăng biên độ xung vuông dương lớn hơn (tăng $I_{F}$) trong khi giữ nguyên mức âm (giữ nguyên $I_{R}$), thời gian lưu trữ $t_{s}$ tăng hay giảm?</strong><ul>
+<li>Theo $t_{s} = \tau_{p}\ln(1 + I_{F}/I_{R})$, tăng dòng thuận $I_{F}$ làm tích trữ nhiều hạt dẫn thiểu số $Q_{s} = \tau_{p}I_{F}$ hơn trong tiếp giáp; nếu dòng hút ngược $I_{R}$ không đổi thì cần thời gian lâu hơn để quét sạch đám hạt dư này, nên <strong>$t_{s}$ tăng lên</strong>.</li>
+<li><em>Từ khóa cần nói:</em> $Q_{s} = \tau_{p}I_{F}$, công thức $t_{s} = \tau_{p}\ln(1 + I_{F}/I_{R})$, tăng $I_{F}/I_{R}$.</li>
+</ul>
+</li>
+<li><strong>Ở mạch <code>A1-3</code>, vì sao thềm xung âm lúc đầu ($0 &lt; t &lt; t_{s}$) có biên độ $-5{,}7\text{ V}$, lớn hơn cả biên độ nguồn $-5{,}0\text{ V}$?</strong><ul>
+<li>Trong thời gian lưu trữ $t_{s}$, lớp tiếp giáp vẫn đầy hạt thiểu số nên duy trì điện áp nội tại $v_{D} \approx +0{,}7\text{ V}$ (anode dương hơn cathode). Theo <a href="../../Khai%20niem/Dinh_luat_Kirchhoff.html" class="wiki" data-id="Khai niem/Dinh_luat_Kirchhoff">định luật Kirchhoff</a>, điện áp trên tải $R_{1}$ tại <code>OUT</code> là $v_{\text{out}} = v_{\text{in}} - v_{D} = -5{,}0 - 0{,}7 = -5{,}7\text{ V}$.</li>
+<li><em>Từ khóa cần nói:</em> điện áp tiếp giáp neo ở $+0{,}7\text{ V}$, KVL $v_{\text{out}} = -V_{R} - V_{D,\text{on}}$.</li>
+</ul>
+</li>
+<li><strong>Diode nào khắc phục triệt để thời gian lưu trữ $t_{s}$ ngay cả ở dòng lớn như nguồn xung SMPS?</strong><ul>
+<li><strong>Diode Schottky</strong> (tiếp giáp kim loại – bán dẫn loại $n$). Do dẫn điện hoàn toàn bằng hạt dẫn đa số (điện tử), không có hiện tượng phun và tích trữ hạt thiểu số nên $Q_{s} = 0 \implies t_{s} = 0$, chuyển mạch nhanh cỡ sub-nanosecond kèm sụt áp thuận thấp ($0{,}25\text{–}0{,}4\text{ V}$).</li>
+<li><em>Từ khóa cần nói:</em> diode Schottky, hạt dẫn đa số, không tích trữ hạt thiểu số, $t_{s} = 0$.</li>
+</ul>
+</li>
+<li><strong>Điện dung khuếch tán $C_{D}$ và điện dung lớp nghèo $C_{J}$ khác nhau thế nào về trạng thái phân cực?</strong><ul>
+<li>Điện dung lớp nghèo $C_{J}$ xuất hiện do bề rộng vùng nghèo thay đổi theo điện áp, chi phối khi diode <strong>phân cực ngược</strong> (giảm dần khi áp ngược tăng). Điện dung khuếch tán $C_{D}$ xuất hiện do sự tích trữ hạt dẫn thiểu số $Q_{s} = \tau_{p}I_{F}$, chỉ lớn khi diode <strong>phân cực thuận</strong> và tỉ lệ thuận trực tiếp với dòng $I_{F}$.</li>
+<li><em>Từ khóa cần nói:</em> $C_{J}$ chi phối khi ngược, $C_{D}$ chi phối khi thuận và tỉ lệ với $I_{F}$.</li>
+</ul>
+</li>
+</ol>
+<hr />
+</article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

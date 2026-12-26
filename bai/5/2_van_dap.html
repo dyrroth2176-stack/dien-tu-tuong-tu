@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câu 2-Bài 5 · Khảo sát đo đáp ứng tần số, trở vào, trở ra của mạch khuếch đại thuật toán</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><section class="dau-cau"><div class="nhan-cau">Câu 2-Bài 5 · Vấn đáp</div><h1>Khảo sát đo đáp ứng tần số, trở vào, trở ra của mạch khuếch đại thuật toán</h1><ul class="de-cau"><li><b>a)</b> Phần thực hành: Khảo sát đo đáp ứng tần số, trở vào, trở ra của mạch khuếch đại thuật toán.</li><li><b>b)</b> Giải thích nguyên lý hoạt động của các mạch đo và đưa ra nhận xét về các kết quả.</li><li><b>c)</b> Câu hỏi tùy chọn của cán bộ hỏi thi.</li></ul><p class="mach-cau">Mạch trên bo: <a target="_top" href="../../index.html#b5/A5-1/ly_thuyet">A5-1 · Đặc trưng cơ bản và bộ lặp lại điện thế dùng KĐTT</a>. Lý thuyết của mạch xem ở chế độ Lý thuyết.</p></section><article>
+<blockquote>
+<p>Mạch <code>A5-1</code> · <a href="A5-1_ly_thuyet.html" class="wiki" data-id="bai/5/A5-1_ly_thuyet">Lý thuyết A5-1</a> · <a href="A5-1_lab.html" class="wiki" data-id="bai/5/A5-1_lab">Lab A5-1</a></p>
+</blockquote>
+<h2>1. Ý chính</h2>
+<ul>
+<li>Nối <code>I-</code>–<code>O</code> đưa <a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a> về cấu hình <strong>bộ lặp lại điện thế</strong> (<a href="../../Khai%20niem/Hoi_tiep_am.html" class="wiki" data-id="Khai niem/Hoi_tiep_am">hồi tiếp âm</a> $100\%$, $\beta = 1$, độ lợi điện áp $A_{v} = 1{,}00$).</li>
+<li>Băng thông tín hiệu nhỏ đạt cực đại bằng <a href="../../Khai%20niem/Tich_he_so_dai_thong.html" class="wiki" data-id="Khai niem/Tich_he_so_dai_thong">tích hệ số khuếch đại – dải thông</a> $BW_{f} = GBW = 1{,}00\text{ MHz}$: giữ phẳng tới $100\text{ kHz}$ ($K = 0{,}995$) và cắt $-3\text{ dB}$ còn $70{,}7\text{ mV}_{pp}$ ($K = 0{,}707$) tại $1\text{ MHz}$ với sóng sin $100\text{ mV}_{pp}$.</li>
+<li>Hồi tiếp $\beta = 1$ nâng trở vào lý thuyết lên $4{,}0 \times 10^{11}\ \Omega$; khi nối <code>F</code>–<code>G</code> chèn $R_{3} = 100\text{ k}\Omega$ với que đo <code>1:10</code> ($10{,}0\text{ M}\Omega$), $V_{i}/V_{iF} \approx 0{,}990$ nên phép đo bị giới hạn bởi trở que đo và chỉ kết luận $R_{\text{in}} \gg 100\text{ k}\Omega$.</li>
+<li>Hồi tiếp $\beta = 1$ kéo trở ra xuống $R_{o,\text{kín}} \approx 0{,}375\text{ m}\Omega \ll 560\ \Omega$, nên khi đóng <code>J1</code> mắc tải $R_{4} = 560\ \Omega$, biên độ ra $V_{0f} \approx V_{0}$ hầu như không sụt.</li>
+<li>Giữ biên độ sin nhỏ ($100\text{ mV}_{pp}$) khi quét lên MHz để không vướng giới hạn phi tuyến của <a href="../../Khai%20niem/Toc_do_bien_thien.html" class="wiki" data-id="Khai niem/Toc_do_bien_thien">tốc độ biến thiên</a> $SR = 0{,}50\text{ V}/\mu\text{s}$.</li>
+</ul>
+<h2>2. a) Phần thực hành</h2>
+<p>Làm và nói theo thứ tự:</p>
+<ol>
+<li>Cấp nguồn $\pm 12\text{ V}$, nối chung <code>GND</code> (<code>K</code>/<code>L</code>); nối dây <code>I-</code>–<code>O</code> tạo bộ lặp lại thế.</li>
+<li><strong>Đo đáp ứng tần số (1.3):</strong> Nối <code>I+</code>–<code>F</code>, <code>G</code>–<code>L</code>, mở <code>J1</code>. Cấp sóng sin $U_{\text{vào}} = 100\text{ mV}_{pp}$ vào <code>IN A</code> và <code>CH1</code>, <code>OUT/C</code> vào <code>CH2</code> (que <code>1:10</code>); quét từ $100\text{ Hz}$ tới $2\text{ MHz}$, chỉ cho cán bộ sóng ra giữ phẳng tới $100\text{ kHz}$ và giảm còn $70{,}7\text{ mV}_{pp}$ ($K = 0{,}707$) tại $1\text{ MHz}$.</li>
+<li><strong>Đo trở vào $R_{\text{in}}$ (1.4):</strong> Tắt nguồn, tháo <code>I+</code>–<code>F</code> và <code>G</code>–<code>L</code>, nối <code>F</code>–<code>G</code> (chèn $R_{3} = 100\text{ k}\Omega$), giữ <code>I-</code>–<code>O</code>; đặt sóng vuông $1\text{ kHz}$ ($V_{iF} = 0{,}400\text{ V}_{pp}$), bật <strong>que đo <code>1:10</code></strong>; đọc <code>CH1</code> tại <code>IN A</code> và <code>CH2</code> tại <code>I+</code>, chỉ rõ $V_{i} \approx 0{,}990\,V_{iF}$ ($0{,}396\text{ V}_{pp}$).</li>
+<li><strong>Đo trở ra $R_{o}$ (1.5):</strong> Tắt nguồn, tháo <code>F</code>–<code>G</code>, nối lại <code>I+</code>–<code>F</code> và <code>G</code>–<code>L</code>, bật nguồn; đặt sóng vuông $1\text{ kHz}$ biên độ $\pm 5{,}00\text{ V}$ (<code>CH1</code> tại <code>IN A</code>, <code>CH2</code> tại <code>OUT/C</code>); đo $V_{0}$ khi mở <code>J1</code> và $V_{0f}$ khi đóng <code>J1</code> ($R_{4} = 560\ \Omega$), chỉ rõ $V_{0f} \approx V_{0}$.</li>
+</ol>
+<p>Thao tác chi tiết: <a href="A5-1_lab.html" class="wiki" data-id="bai/5/A5-1_lab">Lab A5-1</a> mục 6.</p>
+<h2>3. b) Trả lời mẫu</h2>
+<h3>3.1 Nguyên lý</h3>
+<p>Nối <code>I-</code>–<code>O</code> lập <a href="../../Khai%20niem/KD_khong_dao_va_lap_lai.html" class="wiki" data-id="Khai niem/KD_khong_dao_va_lap_lai">bộ lặp lại điện thế</a> ($\beta = 1$). Khi đo tần số (1.3), cực trội nội làm độ lợi hở giảm theo $f$, cho dải thông đạt $BW_{f} = GBW = 1{,}00\text{ MHz}$; giữ $100\text{ mV}_{pp}$ để tránh méo $SR = 0{,}50\text{ V}/\mu\text{s}$. Ở mục 1.4, $R_{3} = 100\text{ k}\Omega$ chia áp với <a href="../../Khai%20niem/KDTT_ly_tuong.html" class="wiki" data-id="Khai niem/KDTT_ly_tuong">KĐTT lý tưởng</a>; vì $R_{\text{in,lặp}} \approx 4{,}0 \times 10^{11}\ \Omega$, tải tại <code>I+</code> chính là que <code>1:10</code> ($10{,}0\text{ M}\Omega$) nên $V_{i}/V_{iF} \approx 0{,}990$ ($R_{\text{in}} \gg 100\text{ k}\Omega$). Ở mục 1.5, đóng <code>J1</code> nối $R_{4} = 560\ \Omega$ theo <a href="../../Khai%20niem/Mach_tuong_duong_Thevenin.html" class="wiki" data-id="Khai niem/Mach_tuong_duong_Thevenin">mạch Thevenin</a>; do $R_{o,\text{kín}} \approx 0{,}375\text{ m}\Omega \ll 560\ \Omega$, $V_{0f} \approx V_{0}$.</p>
+<h3>3.2 Vai trò linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Vai trò</th>
+<th>Bỏ đi hoặc thay đổi thì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dây <code>I-</code>–<code>O</code></td>
+<td>Khép vòng hồi tiếp âm $100\%$ ($\beta = 1$) cho bộ lặp lại thế</td>
+<td>Tháo <code>I-</code>–<code>O</code>: IC hở mạch, đầu ra nhảy bão hòa $\pm 10{,}8\text{ V}$</td>
+</tr>
+<tr>
+<td>$R_{3}$ ($100\text{ k}\Omega$, <code>G</code>–<code>I+</code>)</td>
+<td>Tạo cầu chia với $R_{\text{in}}$ (1.4); thoát dòng $I_{B+}$ xuống đất khi nối <code>G</code>–<code>L</code></td>
+<td>Quên nối <code>G</code>–<code>L</code> khi ghép tụ AC: $I_{B+}$ đẩy áp trôi tới bão hòa; giữ <code>I+</code>–<code>F</code> ở 1.4: nối tắt $R_{3}$</td>
+</tr>
+<tr>
+<td><code>J1</code>, $R_{4}$ ($560\ \Omega$)</td>
+<td>Đóng tải xuống <code>GND</code> để kiểm tra sụt áp và tính $R_{o}$ (1.5)</td>
+<td>Chập tắt <code>OUT/C</code> xuống đất: IC vào ngưỡng hạn dòng $\approx 25\text{ mA}$, méo sóng ra</td>
+</tr>
+<tr>
+<td>Que đo <code>1:10</code> ($10{,}0\text{ M}\Omega$)</td>
+<td>Giảm tải của dao động ký lên nút <code>I+</code> khi đo $R_{\text{in}}$</td>
+<td>Để nấc <code>1:1</code> ($1{,}0\text{ M}\Omega$): $V_{i}$ tụt mất $9{,}1\%$ ($0{,}909\,V_{iF}$) chỉ do trở que đo</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Tín hiệu thu được</h3>
+<p>Mạch phẳng tới $100\text{ kHz}$, cắt $-3\text{ dB}$ tại $1{,}00\text{ MHz}$; $R_{\text{in}}$ sụt $1{,}0\%$, $R_{o}$ gần như không sụt ($U_{\text{vào}} = 100\text{ mV}_{pp}$):</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Phép đo / Mốc</th>
+<th>Dự đoán</th>
+<th>Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$100\text{ Hz}$ – $100\text{ kHz}$</td>
+<td>$100\text{–}99{,}5\text{ mV}_{pp}$</td>
+<td>$K = 1{,}000\text{–}0{,}995$</td>
+</tr>
+<tr>
+<td>$500\text{ kHz}$ / $1{,}00$ / $2{,}00\text{ MHz}$</td>
+<td>$89{,}4$ / $70{,}7$ / $44{,}7\text{ mV}_{pp}$</td>
+<td>$K = 0{,}894$ / $0{,}707$ / $0{,}447$</td>
+</tr>
+<tr>
+<td>$R_{\text{in}}$ ($V_{iF} = 0{,}400\text{ V}_{pp}$)</td>
+<td>$V_{i} = 0{,}396\text{ V}_{pp}$</td>
+<td>$V_{i}/V_{iF} \approx 0{,}990$ ($R_{\text{in}} \gg 100\text{ k}\Omega$)</td>
+</tr>
+<tr>
+<td>$R_{o}$ ($V_{0} = 5{,}00\text{ V}$)</td>
+<td>$V_{0f} = 5{,}00\text{ V}$</td>
+<td>$R_{o,\text{kín}} \approx 0{,}375\text{ m}\Omega \ll 560\ \Omega$</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Đáp ứng tần số và Slew Rate A5-1" src="hinh/A5-1_dac_tuyen.svg" /></p>
+<h3>3.4 Công thức viết lên giấy</h3>
+<ul>
+<li>$K(f) = \dfrac{1}{\sqrt{1 + (f/BW_{f})^{2}}}$ với $BW_{f} = GBW = 1{,}00\text{ MHz}$ ($\beta = 1$) — đáp ứng tần số bộ lặp lại thế.</li>
+<li>$R_{\text{in}} = \dfrac{R_{3}\,V_{i}}{V_{iF} - V_{i}}$ ($R_{3} = 100\text{ k}\Omega$, lý thuyết $R_{\text{in,lặp}} = R_{D}(1 + A_{0})$) — công thức đo điện trở vào.</li>
+<li>$R_{o} = R_{4}\left(\dfrac{V_{0}}{V_{0f}} - 1\right)$ ($R_{4} = 560\ \Omega$, lý thuyết $R_{o,\text{kín}} = \dfrac{R_{o,\text{hở}}}{1 + A_{0}}$) — công thức đo điện trở ra.</li>
+</ul>
+<h2>4. c) Câu hỏi thêm của cán bộ</h2><p class="goi-y">Tự trả lời trước, rồi bấm vào câu hỏi để xem đáp án.</p>
+<details class="hoi"><summary>Vì sao phép đo $R_{\text{in}}$ ở mục 1.4 chỉ cho $V_{i}/V_{iF} \approx 0{,}990$ mà không tính thẳng ra giá trị $4{,}0 \times 10^{11}\ \Omega$ của bộ lặp lại thế?</summary><div class="dap">
+<p>Tại nút <code>I+</code>, que đo <code>1:10</code> có tổng trở $10{,}0\text{ M}\Omega$ mắc song song trực tiếp với trở vào $4{,}0 \times 10^{11}\ \Omega$ của mạch, kéo trở kháng tương đương tại <code>I+</code> xuống chỉ còn $10{,}0\text{ M}\Omega$. Cầu chia với $R_{3} = 100\text{ k}\Omega$ cho $V_{i}/V_{iF} = 10{,}0 / (10{,}0 + 0{,}1) \approx 0{,}990$, nên phép đo bị chặn bởi trở que đo và chỉ khẳng định $R_{\text{in}} \gg 100\text{ k}\Omega$.</p>
+<p><strong>Từ khóa:</strong> tải song song của que đo $10{,}0\text{ M}\Omega$, $R_{\text{in}} \gg 100\text{ k}\Omega$.</p>
+</div></details><details class="hoi"><summary>Tại sao ở mục 1.3 và 1.5 phải nối thêm <code>G</code>–<code>L</code> khi tín hiệu đã nối thẳng <code>I+</code>–<code>F</code>?</summary><div class="dap">
+<p>Trên bo <code>A5-1</code>, $R_{3} = 100\text{ k}\Omega$ hàn cố định giữa <code>G</code> và <code>I+</code>. Nối <code>G</code>–<code>L</code> đưa $R_{3}$ từ chân 3 xuống <code>GND</code>, tạo đường thoát dòng phân cực $I_{B+} \approx 80\text{ nA}$ (tránh trôi DC nếu máy phát ghép tụ) và không để chốt <code>G</code> lơ lửng thu nhiễu, trong khi $100\text{ k}\Omega \gg 50\ \Omega$ không gây sụt tín hiệu.</p>
+<p><strong>Từ khóa:</strong> thoát dòng phân cực $I_{B+}$, tránh hở chốt <code>G</code>.</p>
+</div></details><details class="hoi"><summary>Bộ lặp lại thế có $A_{v} = 1$ không khuếch đại điện áp thì dùng để làm gì, ưu thế so với cầu chia áp biến trở là gì?</summary><div class="dap">
+<p>Nó không khuếch đại áp nhưng khuếch đại dòng và công suất nhờ $R_{\text{in,lặp}} \approx 4{,}0 \times 10^{11}\ \Omega$ và $R_{o,\text{kín}} \approx 0{,}375\text{ m}\Omega$, đóng vai trò tầng đệm cách ly tải. Chẳng hạn khi lấy mức $6{,}00\text{ V}$ ở điểm giữa biến trở <code>P2</code> ($R_{Th} = 2{,}50\text{ k}\Omega$) cấp cho tải $R_{4} = 560\ \Omega$, nối trực tiếp sụt còn $1{,}10\text{ V}$ (mất $81{,}7\%$), còn qua bộ lặp lại thế áp tải giữ nguyên $6{,}00\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> cách ly trở kháng, khuếch đại dòng, giữ áp khi mang tải.</p>
+</div></details><details class="hoi"><summary>Phân biệt nguyên nhân suy giảm biên độ ở tần số cao do $GBW$ và do $SR$ trong mục 1.3?</summary><div class="dap">
+<p>$GBW = 1{,}00\text{ MHz}$ là hiệu ứng tuyến tính của tụ bù nội $30\text{ pF}$: biên độ giảm dần không phụ thuộc mức tín hiệu vào (tại $1\text{ MHz}$ còn $0{,}707$) và sóng sin vẫn giữ nguyên dạng sin. Ngược lại, $SR = 0{,}50\text{ V}/\mu\text{s}$ là hiệu ứng phi tuyến do bão hòa dòng tầng đầu: tần số ngưỡng $f_{\max} = SR/(2\pi V_{m})$ tỉ lệ nghịch biên độ đỉnh và biến sóng sin thành tam giác.</p>
+<p><strong>Từ khóa:</strong> tuyến tính vs phi tuyến, phụ thuộc $V_{m}$, sin trơn vs tam giác.</p>
+</div></details><details class="hoi"><summary>Nếu tăng biên độ sóng sin lên $4{,}0\text{ V}_{pp}$ ($V_{m} = 2{,}0\text{ V}$) ở mục 1.3 thì từ tần số nào mạch bị méo do $SR$?</summary><div class="dap">
+<p>Theo công thức băng thông công suất lớn, $f_{\max} = \frac{0{,}50 \times 10^{6}}{2\pi \times 2{,}0} \approx 39{,}8\text{ kHz}$. Vượt quá mốc này, sóng ra bị biến dạng thành tam giác và sụt biên độ sớm hàng chục lần so với $1{,}00\text{ MHz}$, làm hỏng kết quả đo $GBW$.</p>
+<p><strong>Từ khóa:</strong> $f_{\max} = SR/(2\pi V_{m})$, $39{,}8\text{ kHz}$, méo tam giác.</p>
+</div></details><details class="hoi"><summary>Tính nhẩm $U_{\text{ra}}$ tại $1\text{ MHz}$ với sóng sin $100\text{ mV}_{pp}$ và thời gian leo sườn xung vuông bước nhảy $4{,}0\text{ V}$ trên <code>A5-1</code>?</summary><div class="dap">
+<p>Tại $f = 1{,}00\text{ MHz} = BW_{f}$, hệ số truyền đạt bằng $1/\sqrt{2} \approx 0{,}707$ ($-3{,}01\text{ dB}$), nên $100\text{ mV}_{pp}$ còn $70{,}7\text{ mV}_{pp}$. Với xung vuông bước nhảy $\Delta V = 4{,}0\text{ V}$, thời gian leo sườn bị chặn bởi $SR$ là $\Delta t_{\text{sườn}} = 4{,}0 / 0{,}50 = 8{,}0\ \mu\text{s}$.</p>
+<p><strong>Từ khóa:</strong> $K = 0{,}707$ tại $-3\text{ dB}$, $\Delta t_{\text{sườn}} = \Delta V / SR = 8{,}0\ \mu\text{s}$.</p>
+</div></details><details class="hoi"><summary>Trong mục 1.4, nếu thay $R_{3} = 100\text{ k}\Omega$ lên $10\text{ M}\Omega$ thì có xác định chính xác được $4{,}0 \times 10^{11}\ \Omega$ không?</summary><div class="dap">
+<p>Không. Khi tăng $R_{3}$ lên $10\text{ M}\Omega$, que đo <code>1:10</code> ($10{,}0\text{ M}\Omega$) tại <code>I+</code> vẫn chia đôi điện áp thành $0{,}5\,V_{iF}$ hoàn toàn do trở kháng que đo, đồng thời điện dung ký sinh của que ($10\text{–}15\text{ pF}$) ghép với $10\text{ M}\Omega$ tạo mạch lọc cắt ngay quanh $1\text{ kHz}$. Muốn đo $R_{\text{in}}$ thực phải chuyển que đo sang <code>OUT/C</code> (vì $v_{\text{out}} \approx v_{i}$) thay vì chạm vào <code>I+</code>.</p>
+<p><strong>Từ khóa:</strong> tải $10{,}0\text{ M}\Omega$ và điện dung que đo, đo gián tiếp tại <code>OUT/C</code>.</p>
+</div></details><details class="hoi"><summary>Ở mục 1.5, tại sao với $R_{4} = 560\ \Omega$ ở biên độ $5{,}00\text{ V}$ mạch không sụt áp, nhưng nếu giảm tải xuống $50\ \Omega$ thì có giữ được $V_{0f} \approx V_{0}$ không?</summary><div class="dap">
+<p>Với $R_{4} = 560\ \Omega$ tại $5{,}00\text{ V}$, dòng tải chỉ bằng $5{,}00 / 560 \approx 8{,}9\text{ mA}$, còn dưới ngưỡng hạn dòng $\approx 25\text{ mA}$ của <code>LM741</code> nên $V_{0f} \approx V_{0}$. Nếu tải chỉ còn $50\ \Omega$, dòng yêu cầu vọt lên $100\text{ mA} &gt; 25\text{ mA}$, mạch bảo vệ ngắn mạch nội bộ lập tức ghim dòng làm đỉnh sóng ra bị cắt sụt mạnh.</p>
+<p><strong>Từ khóa:</strong> dòng tải $8{,}9\text{ mA} &lt; 25\text{ mA}$, kích hoạt hạn dòng nội.</p>
+</div></details><details class="hoi"><summary>Khi chuyển từ mục 1.3 sang mục 1.4, nếu nối <code>F</code>–<code>G</code> nhưng quên tháo dây <code>I+</code>–<code>F</code> thì thấy gì?</summary><div class="dap">
+<p>Dây <code>I+</code>–<code>F</code> nối tắt trực tiếp hai đầu điện trở mẫu $R_{3} = 100\text{ k}\Omega$. Khi đó nút <code>I+</code> nối thẳng về <code>IN A</code> nên $V_{i} = V_{iF}$ ($V_{iF} - V_{i} = 0$), không tính được $R_{\text{in}}$.</p>
+<p><strong>Từ khóa:</strong> nối tắt $R_{3}$, $V_{i} = V_{iF}$.</p>
+</div></details><details class="hoi"><summary>Tại sao mục 1.4 yêu cầu bật que đo <code>1:10</code> và cài đặt hệ số tương ứng trên dao động ký?</summary><div class="dap">
+<p>Nếu để que ở nấc <code>1:1</code> ($1{,}0\text{ M}\Omega$), điện trở que đo làm $V_{i}$ sụt ngay $9{,}1\%$ xuống $0{,}909\,V_{iF}$ và tính ra sai $R_{\text{in}} \approx 1{,}00\text{ M}\Omega$. Chuyển sang <code>1:10</code> nâng trở vào que lên $10{,}0\text{ M}\Omega$, và phải đặt hệ số <code>1:10</code> trong menu kênh để không bị đọc sai biên độ gấp $10$ lần.</p>
+<p><strong>Từ khóa:</strong> que <code>1:1</code> ($1{,}0\text{ M}\Omega$) sụt $9{,}1\%$, khớp hệ số que trên máy.</p>
+</div></details><details class="hoi"><summary>Thiết lập dao động ký cho mục 1.3 (quét tới $2\text{ MHz}$) như thế nào để đọc chính xác biên độ?</summary><div class="dap">
+<p>Đặt <code>CH1</code> và <code>CH2</code> cùng ghép <code>AC</code> (hoặc <code>DC</code> tại vạch $0\text{ V}$) ở thang <code>20 mV/div</code> để $100\text{ mV}_{pp}$ chiếm $5{,}00$ ô dọc, và giảm dần thang thời gian tới <code>0,2 µs/div</code> ở $1\text{–}2\text{ MHz}$. Ở mỗi mốc tần số cao cần nhìn lại <code>CH1</code> để chỉnh giữ $U_{\text{vào}}$ đúng $100\text{ mV}_{pp}$ trước khi đọc <code>CH2</code>.</p>
+<p><strong>Từ khóa:</strong> giữ $U_{\text{vào}} = 100\text{ mV}_{pp}$ trên <code>CH1</code>, thang <code>20 mV/div</code>, <code>0,2 µs/div</code>.</p>
+</div></details><details class="hoi"><summary>Trong mục 1.3, nếu thấy sóng ra bị trôi lệch DC rồi kẹt vào $\pm 10{,}8\text{ V}$ hoặc kẹt ngay từ đầu thì kiểm tra theo thứ tự nào?</summary><div class="dap">
+<p>Kiểm tra ngay dây <code>I-</code>–<code>O</code> và dây <code>G</code>–<code>L</code>. Nếu thiếu <code>I-</code>–<code>O</code>, KĐTT hở mạch chạy ở độ lợi $2 \times 10^{5}$ nên kẹt bão hòa ngay; nếu thiếu <code>G</code>–<code>L</code> khi máy phát ghép tụ AC, dòng $I_{B+} \approx 80\text{ nA}$ nạp dần tụ ghép kéo thế chân 3 trôi khỏi dải đồng pha tới bão hòa.</p>
+<p><strong>Từ khóa:</strong> kiểm tra <code>I-</code>–<code>O</code>, kiểm tra <code>G</code>–<code>L</code> thoát dòng $I_{B+}$.</p>
+</div></details><details class="hoi"><summary>So sánh băng thông $-3\text{ dB}$ của bộ lặp lại thế trên <code>A5-1</code> ($A_{v} = +1$) với mạch khuếch đại đảo nấc <code>K1</code> ($A_{v} = -1$) trên <code>A5-2</code>?</summary><div class="dap">
+<p>Dù cùng độ lớn $|A_{v}| = 1$, bộ lặp lại thế trên <code>A5-1</code> có hệ số hồi tiếp $\beta = 1$ (độ lợi nhiễu $G_{n} = 1$) nên băng thông đạt $1{,}00\text{ MHz}$. Trong khi đó, mạch đảo <code>K1</code> trên <code>A5-2</code> có $\beta = 1/2$ ($G_{n} = 1 + 1 = 2$), nên băng thông chỉ còn $500\text{ kHz}$ (một nửa).</p>
+<p><strong>Từ khóa:</strong> độ lợi nhiễu $G_{n} = 1/\beta$, $1{,}00\text{ MHz}$ vs $500\text{ kHz}$.</p>
+</div></details><details class="hoi"><summary>Trên <code>LM741</code> (PDIP-8), bộ lặp lại thế nối những chân nào với nhau, và khi đo $R_{o}$ có sợ ngắn mạch làm hỏng IC không?</summary><div class="dap">
+<p>Chân 2 (<code>IN−</code>, chốt <code>I-</code>) nối thẳng sang chân 6 (<code>OUT</code>, chốt <code>O</code>), tín hiệu vào chân 3 (<code>IN+</code>, chốt <code>I+</code>), nguồn $\pm 12\text{ V}$ cấp vào chân 7 và chân 4. Theo datasheet <code>LM741</code>, ngõ ra chân 6 có mạch hạn dòng bảo vệ ngắn mạch liên tục ($\approx 25\text{ mA}$), tuy nhiên không được nối tắt trực tiếp chân 6 vào thanh nguồn $\pm 12\text{ V}$.</p>
+<p><strong>Từ khóa:</strong> chân 2 nối chân 6, tín hiệu chân 3, bảo vệ ngắn mạch liên tục.</p>
+</div></details><details class="hoi"><summary>Ở mục 1.3 (lên tới $2\text{ MHz}$), ngoài việc tăng $R_{\text{in}}$ cho mục 1.4 thì que đo <code>1:10</code> còn có lợi gì cho ổn định của <code>LM741</code> so với que <code>1:1</code>?</summary><div class="dap">
+<p>Que đo <code>1:1</code> có điện dung dây cáp cỡ $100\text{ pF}$ nối trực tiếp vào chân ra <code>OUT/C</code>, làm giảm dự trữ pha của bộ lặp lại thế ($\beta = 1$, cấu hình kém ổn định nhất) và dễ gây vọt lố cộng hưởng quanh $1\text{–}2\text{ MHz}$. Que <code>1:10</code> giảm tải điện dung xuống cỡ $10\text{–}15\text{ pF}$ giúp giữ đáp ứng phẳng trung thực tới $2\text{ MHz}$.</p>
+<p><strong>Từ khóa:</strong> điện dung tải $100\text{ pF}$ vs $10\text{–}15\text{ pF}$, giảm dự trữ pha, tránh vọt lố.</p>
+</div></details><details class="hoi"><summary>Ở mục 1.4 (đo $R_{\text{in}}$ bằng sóng vuông $1\text{ kHz}$), điện dung que đo <code>1:10</code> ghép với $R_{3} = 100\text{ k}\Omega$ có làm sai số đo biên độ $V_{i}$ ở phần đỉnh phẳng không?</summary><div class="dap">
+<p>Với $R_{3} = 100\text{ k}\Omega$ và điện dung que <code>1:10</code> cỡ $15\text{ pF}$, hằng số thời gian RC chỉ khoảng $1\text{–}2\ \mu\text{s}$ ($f_{c}$ khoảng $100\text{ kHz}$), chỉ làm tròn nhẹ phần đầu sườn lên của xung vuông. Trong suốt phần lớn nửa chu kỳ $500\ \mu\text{s}$ ở $1\text{ kHz}$, tụ đã nạp đầy nên đỉnh phẳng giữ nguyên tỉ số chia thuần trở $V_{i}/V_{iF} \approx 0{,}990$.</p>
+<p><strong>Từ khóa:</strong> lọc RC $1\text{–}2\ \mu\text{s}$ ở sườn xung, đỉnh phẳng ổn định tại $1\text{ kHz}$.</p>
+</div></details><details class="hoi"><summary>Nếu ở mục 1.4 đọc được $V_{i} \ge V_{iF}$ khiến công thức $R_{\text{in}} = \frac{R_{3}V_{i}}{V_{iF} - V_{i}}$ ra âm hoặc vô cùng, nguyên nhân là gì?</summary><div class="dap">
+<p>Trước hết phải kiểm tra xem đã rút dây <code>I+</code>–<code>F</code> chưa (quên tháo sẽ nối tắt $R_{3}$ làm $V_{i} = V_{iF}$). Nếu dây đã đúng mà vẫn lệch như vậy, nguyên nhân là sai số khuếch đại giữa hai kênh <code>CH1</code> và <code>CH2</code> của dao động ký (chỉ cần lệch $1\text{–}2\%$) đã che lấp mất độ sụt $1{,}0\%$ rất nhỏ của que đo <code>1:10</code>.</p>
+<p><strong>Từ khóa:</strong> quên tháo <code>I+</code>–<code>F</code>, sai lệch độ lợi giữa <code>CH1</code> và <code>CH2</code> che lấp $1{,}0\%$.</p>
+</div></details><details class="hoi"><summary>Ở mục 1.5 (đo $R_{o}$), vì sao dùng biên độ lớn $5{,}00\text{ V}$ thay vì $100\text{ mV}$, và nếu nâng tần số lên $100\text{ kHz}$ thì trở ra vòng kín $R_{o,\text{kín}}$ tăng hay giảm?</summary><div class="dap">
+<p>Dùng biên độ $5{,}00\text{ V}$ đẩy dòng tải lên $8{,}9\text{ mA}$ (vẫn dưới ngưỡng $25\text{ mA}$) để dễ quan sát sụt áp nếu có, thay vì dòng quá nhỏ ở $100\text{ mV}$. Khi tăng tần số lên $100\text{ kHz}$, độ lợi vòng hở giảm xuống còn khoảng $10$ (vì $GBW = 1{,}00\text{ MHz}$), nên $R_{o,\text{kín}} = \frac{75\ \Omega}{1 + |A(f)|}$ tăng lên cỡ vài ôm (mang tính cảm kháng).</p>
+<p><strong>Từ khóa:</strong> dòng tải $8{,}9\text{ mA}$, $|A(f)|$ giảm làm $R_{o,\text{kín}}$ tăng theo tần số.</p>
+</div></details><h2>5. Lỗi hay gặp khi trả lời</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Nói sai</th>
+<th>Nói đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Từ $V_{i}/V_{iF} = 0{,}990$ tính được chính xác $R_{\text{in}}$ của <code>LM741</code>"</td>
+<td>Phép đo bị chặn bởi que <code>1:10</code> ($10{,}0\text{ M}\Omega$); chỉ kết luận được $R_{\text{in}} \gg 100\text{ k}\Omega$</td>
+</tr>
+<tr>
+<td>"Đóng tải $560\ \Omega$ thấy $V_{0f} = V_{0}$ nên $R_{o} = 0\ \Omega$ tuyệt đối"</td>
+<td>$R_{o,\text{kín}} \approx 0{,}375\text{ m}\Omega \ll 560\ \Omega$ nên độ sụt áp không đọc nổi trên dao động ký</td>
+</tr>
+<tr>
+<td>"Đo đáp ứng tần số đặt sóng vào vài vôn cho dễ nhìn"</td>
+<td>Biên độ lớn vướng $SR = 0{,}50\text{ V}/\mu\text{s}$ làm méo tam giác sớm từ vài chục kHz; phải đặt $100\text{ mV}_{pp}$</td>
+</tr>
+<tr>
+<td>"Mắc lặp lại thế $A_{v} = 1$ nên đo tần số chỉ lấy làm mẫu không có ích"</td>
+<td>Chính nhờ $\beta = 1$ nên dải thông $-3\text{ dB}$ bằng đúng $GBW = 1{,}00\text{ MHz}$ của IC và mạch làm tầng đệm cách ly tải</td>
+</tr>
+</tbody>
+</table></div></article></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>

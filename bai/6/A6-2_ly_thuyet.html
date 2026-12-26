@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="vi" class="nhung trang-bai"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A6-2 · Mạch biến đổi lôgarit và hàm mũ dùng KĐTT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../tai_nguyen/wiki.css?v=20261226154617">
+</head><body>
+<main class="bai-noi"><article><h1>A6-2 · Mạch biến đổi lôgarit và hàm mũ dùng KĐTT</h1>
+<blockquote>
+<p>Bo AE-106 · mảng <code>A6-2</code> · Không có câu đề cương riêng (bài thực hành nền tảng về mạch phi tuyến KĐTT)</p>
+<p>Mảng mạch <code>A6-2</code> sử dụng đặc tuyến dòng–áp hàm mũ của <a href="../../Khai%20niem/Tiep_giap_pn.html" class="wiki" data-id="Khai niem/Tiep_giap_pn">tiếp giáp p-n</a> trên diode chuyển mạch nhanh <code>1N4148</code> kết hợp cùng KĐTT <code>LM741</code> để thực hiện hai phép toán phi tuyến ngược nhau: <strong>biến đổi lôgarit</strong> (<code>D2</code> ở nhánh hồi tiếp âm) và <strong>biến đổi hàm mũ</strong> (<code>D1</code> ở nhánh đầu vào). Trong kỹ thuật tương tự, cặp mạch này dùng để nén dải động tín hiệu cảm biến quang học, tính tỷ số tín hiệu hay nhân–chia tương tự và tổng hợp thang đo <a href="../../Khai%20niem/Decibel.html" class="wiki" data-id="Khai niem/Decibel">decibel</a>.</p>
+</blockquote>
+<hr />
+<h2>1. Sơ đồ và linh kiện</h2><figure class="anh-bo"><a href="hinh/A6-2_bo.png" target="_blank"><img src="hinh/A6-2_bo.png" alt="Mảng mạch A6-2 trên bo thực nghiệm"></a><figcaption>Mảng mạch A6-2 trên bo thực nghiệm (theo tài liệu thực nghiệm Bài 6).</figcaption></figure>
+<p>Mảng <code>A6-2</code> (<code>LOGARITHM &amp; EXPONENTIAL AMP</code>) dùng chung một <code>IC1 = LM741</code> (nguồn $\pm 12\text{ V}$, chân $3$ nối đất), ngõ vào DC <code>IN A</code> và ngõ ra <code>OUT C</code>; hai cấu hình được chọn bằng hệ jumper <strong><code>E, J1, J2, L1, L2, L3</code></strong> in trên mặt bo.</p>
+<h3>1.1 Sơ đồ nguyên lý</h3>
+<p><img alt="Sơ đồ nguyên lý A6-2" src="hinh/A6-2_so_do.svg" /></p>
+<p><em>Sơ đồ nguyên lý mảng <code>A6-2</code> dựng lại theo đúng các nút nối và chiều diode đọc từ ảnh bo thực nghiệm.</em></p>
+<h3>1.2 Sơ đồ khối</h3>
+<p><img alt="Sơ đồ khối A6-2" src="hinh/A6-2_khoi.svg" /></p>
+<p><em>Sơ đồ khối chức năng mảng <code>A6-2</code> thể hiện rõ hai đường tín hiệu hoán đổi vị trí phần tử tuyến tính và phi tuyến quanh nút đất ảo của <code>LM741</code>.</em></p>
+<h3>1.3 Bảng nối đọc từ ảnh bo</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện / chốt / jumper</th>
+<th>Chân, cực</th>
+<th>Nối tới</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+12V</code>, <code>-12V</code></td>
+<td>Hai chốt nguồn bên phải</td>
+<td>Thanh <code>+12V</code> nối tới chân $7$ của <code>IC1</code> (nhảy qua đường <code>R1</code>–<code>R2</code>, không nối nhau); thanh <code>-12V</code> nối tới chân $4$ của <code>IC1</code> (nhảy qua thanh dọc ngõ ra)</td>
+</tr>
+<tr>
+<td><code>GND</code> (trái, phải)</td>
+<td>Hai chốt đất góc dưới</td>
+<td>Nối thanh đất chung của mảng <code>A6-2</code> (chung mức đất $0\text{ V}$ với chân $3$ của <code>IC1</code>)</td>
+</tr>
+<tr>
+<td><code>IN A</code></td>
+<td>Chốt vào tín hiệu DC ($0 \dots +15\text{ V}$)</td>
+<td>Chia thẳng lên thanh dọc bên trái cấp tới đầu trái của $4$ jumper: <code>E</code> (trên cùng), <code>L1</code>, <code>L2</code>, <code>L3</code> (bên dưới)</td>
+</tr>
+<tr>
+<td><code>E</code></td>
+<td>Jumper $2$ chân (cửa nhánh hàm mũ)</td>
+<td>Đầu trái nối thanh <code>IN A</code>; đầu phải nối anode (đầu tròn) của diode <code>D1</code>. Đóng <code>E</code> cùng <code>J1</code> để chạy mạch hàm mũ</td>
+</tr>
+<tr>
+<td><code>D1</code> (<code>1N4148</code>)</td>
+<td>Anode (trái) / Cathode (phải)</td>
+<td>Anode (đầu chấm tròn) nối đầu phải jumper <code>E</code>; cathode (đầu vuông có vạch đen) nối đầu trái $R_{1}$</td>
+</tr>
+<tr>
+<td>$R_{1}$</td>
+<td>$1\text{ k}\Omega$ (<code>1K</code>)</td>
+<td>Đầu trái nối cathode <code>D1</code>; đầu phải nối nút chung giữa đầu trên <code>J1</code> và đầu trái $R_{2}$</td>
+</tr>
+<tr>
+<td><code>J1</code></td>
+<td>Jumper $2$ chân (chọn hàm mũ)</td>
+<td>Đầu trên nối nút $R_{1}$–$R_{2}$; đầu dưới nối thẳng vào chân $2$ (<code>-</code>) của <code>IC1</code>. Đóng <code>J1</code> + <code>E</code> (mở <code>J2</code>, <code>L1</code>–<code>L3</code>) chọn chế độ hàm mũ <em>(văn bản slide gọi là <code>J5</code>)</em></td>
+</tr>
+<tr>
+<td>$R_{2}$</td>
+<td>$2{,}2\text{ k}\Omega$ (<code>2K2</code>)</td>
+<td>Đầu trái nối nút $R_{1}$–<code>J1</code>; đầu phải nối vào thanh dọc ngõ ra (<code>OUT C</code>, chân $6$)</td>
+</tr>
+<tr>
+<td><code>L1</code>–$R_{3}$</td>
+<td>Jumper <code>L1</code>, $R_{3} = 1\text{ k}\Omega$ (<code>1K</code>)</td>
+<td>Mắc nối tiếp từ thanh <code>IN A</code> tới thanh đứng bên trái <code>J2</code>; đóng <code>L1</code> (cùng <code>J2</code>) chọn trở vào $1\text{ k}\Omega$ cho chế độ lôgarit</td>
+</tr>
+<tr>
+<td><code>L2</code>–$R_{4}$</td>
+<td>Jumper <code>L2</code>, $R_{4} = 5{,}1\text{ k}\Omega$ (<code>5K1</code>)</td>
+<td>Mắc nối tiếp từ thanh <code>IN A</code> tới thanh đứng bên trái <code>J2</code>; đóng <code>L2</code> (cùng <code>J2</code>) chọn trở vào $5{,}1\text{ k}\Omega$</td>
+</tr>
+<tr>
+<td><code>L3</code>–$R_{5}$</td>
+<td>Jumper <code>L3</code>, $R_{5} = 10\text{ k}\Omega$ (<code>10K</code>)</td>
+<td>Mắc nối tiếp từ thanh <code>IN A</code> tới thanh đứng bên trái <code>J2</code>; đóng <code>L3</code> (cùng <code>J2</code>) chọn trở vào $10\text{ k}\Omega$</td>
+</tr>
+<tr>
+<td><code>J2</code></td>
+<td>Jumper $2$ chân (chọn lôgarit)</td>
+<td>Đầu trái nối thanh chung sau $R_{3}, R_{4}, R_{5}$ (và anode <code>D2</code>); đầu phải nối thẳng vào chân $2$ (<code>-</code>) của <code>IC1</code>. Đóng <code>J2</code> + một trong <code>L1</code>–<code>L3</code> (mở <code>E</code>, <code>J1</code>) chọn chế độ lôgarit <em>(văn bản slide gọi là <code>J6</code>)</em></td>
+</tr>
+<tr>
+<td><code>D2</code> (<code>1N4148</code>)</td>
+<td>Anode (trái) / Cathode (phải)</td>
+<td>Anode (đầu chấm tròn) nối thanh chung sau $R_{3}$–$R_{5}$ (đầu trái <code>J2</code>); cathode (đầu vuông có vạch đen) nối đầu trái $R_{6}$</td>
+</tr>
+<tr>
+<td>$R_{6}$</td>
+<td>$10\text{ k}\Omega$ (<code>10K</code>)</td>
+<td>Đầu trái nối cathode <code>D2</code>; đầu phải nối thanh dọc ngõ ra (<code>OUT C</code>, chân $6$)</td>
+</tr>
+<tr>
+<td><code>IC1</code></td>
+<td><code>LM741</code> (DIP-8)</td>
+<td>Chân $2$ (<code>-</code>) $\to$ nút chung <code>J1</code> &amp; <code>J2</code>; chân $3$ (<code>+</code>) $\to$ <code>GND</code>; chân $7 \to$ <code>+12V</code>; chân $4 \to$ <code>-12V</code>; chân $6 \to$ thanh ngõ ra (<code>R2</code>, <code>R6</code>, <code>OUT C</code>)</td>
+</tr>
+<tr>
+<td><code>OUT C</code></td>
+<td>Chốt ngõ ra</td>
+<td>Nối trực tiếp tới chân $6$ của <code>IC1</code> và thanh dọc nối đầu phải <code>R2</code>, <code>R6</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Lưu ý:</strong> Có <strong>sai khác quan trọng giữa văn bản slide và mặt bo <code>A6-2</code></strong>: hướng dẫn thực hành trang 7–8 ghi <em>"Nối J6"</em> (lôgarit) và <em>"Nối J5"</em> (hàm mũ), nhưng trên mạch in bo <code>A6-2</code> chỉ có $6$ jumper tên <strong><code>E, J1, J2, L1, L2, L3</code></strong> (không tồn tại <code>J5</code>, <code>J6</code>). Đối chiếu đường mạch in xác nhận: <strong><code>J2</code> là jumper chọn chế độ lôgarit</strong> (thay cho <code>J6</code>), còn <strong><code>J1</code> (kèm jumper <code>E</code> ở cửa vào) là jumper chọn chế độ hàm mũ</strong> (thay cho <code>J5</code>). Cả hai diode <code>D1</code> và <code>D2</code> trên bo đều lắp cùng chiều: anode ở bên trái, cathode ở bên phải.</p>
+</blockquote>
+<h3>1.4 Linh kiện</h3>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Linh kiện</th>
+<th>Giá trị</th>
+<th>Vai trò</th>
+<th>Vì sao chọn giá trị này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IC1</code></td>
+<td><a href="../../Linh%20kien/LM741.html" class="wiki" data-id="Linh kien/LM741">LM741</a> (DIP-8)</td>
+<td>Lõi KĐTT duy trì nút đất ảo tại chân $2$ để ép dòng qua <code>D2</code> hoặc thu dòng từ <code>D1</code></td>
+<td>Độ lợi tĩnh lớn $A_{0} = 2 \times 10^{5}$, nguồn $\pm 12\text{ V}$ cho dải tuyến tính ngõ ra tới $-10{,}8\text{ V}$</td>
+</tr>
+<tr>
+<td><code>D1</code>, <code>D2</code></td>
+<td><a href="../../Linh%20kien/1N4148.html" class="wiki" data-id="Linh kien/1N4148">1N4148</a> (Si)</td>
+<td>Phần tử phi tuyến tuân theo phương trình Shockley tạo hàm $\exp$ (<code>D1</code>) và $\ln$ (<code>D2</code>)</td>
+<td>Diode tín hiệu nhỏ phổ thông, dòng chịu đựng tới $150\text{ mA}$, cho đường bán-lôgarit đều đặn trong dải $10\text{ }\mu\text{A}$ đến $10\text{ mA}$ với hệ số lý tưởng $n \approx 1{,}9$</td>
+</tr>
+<tr>
+<td>$R_{3}, R_{4}, R_{5}$</td>
+<td>$1{,}0;\; 5{,}1;\; 10\text{ k}\Omega$</td>
+<td>Điện trở đầu vào chọn bằng <code>L1</code>, <code>L2</code>, <code>L3</code> ở chế độ lôgarit (<code>J2</code>)</td>
+<td>Tạo $3$ thang tỉ lệ dòng $i_{D} = v_{\text{in}}/R_{\text{in}}$ khác nhau gấp $10$ lần giữa <code>L1</code> ($0{,}1\text{–}8\text{ mA}$) và <code>L3</code> ($10\text{–}800\text{ }\mu\text{A}$)</td>
+</tr>
+<tr>
+<td>$R_{6}$</td>
+<td>$10\text{ k}\Omega$</td>
+<td>Điện trở mắc nối tiếp với diode <code>D2</code> trên nhánh hồi tiếp lôgarit</td>
+<td>Bảo vệ quá dòng cho <code>D2</code> và đầu ra <code>LM741</code> nếu ngõ vào cấp tới $+15\text{ V}$; tạo thành phần sụt áp tuyến tính $-I_{D}R_{6}$ nối tiếp với $-V_{D2}$ khiến <code>L3</code> ($10\text{ k}\Omega$) quét hết $8\text{ V}$ không bão hòa</td>
+</tr>
+<tr>
+<td>$R_{1}$</td>
+<td>$1{,}0\text{ k}\Omega$</td>
+<td>Điện trở hạn dòng mắc nối tiếp với diode <code>D1</code> ở nhánh đầu vào hàm mũ (<code>E</code>, <code>J1</code>)</td>
+<td>Bảo vệ <code>D1</code> khỏi cháy đứt khi nguồn <code>IN A</code> tăng lên $2\text{–}8\text{ V}$ (nếu không có $R_{1}$, mạch hàm mũ bão hòa ngay ở $V_{\text{in}} \approx 0{,}68\text{ V}$)</td>
+</tr>
+<tr>
+<td>$R_{2}$</td>
+<td>$2{,}2\text{ k}\Omega$</td>
+<td>Điện trở hồi tiếp âm của chế độ hàm mũ (<code>J1</code>)</td>
+<td>Chuyển dòng $I_{D1}$ thành áp âm $v_{\text{out}} = -I_{D1}R_{2}$ với hệ số khuếch đại dốc thẳng $-R_{2}/R_{1} = -2{,}20$, giúp quét rõ tới $V_{\text{in}} \approx 5{,}59\text{ V}$ mới chạm $-10{,}8\text{ V}$</td>
+</tr>
+<tr>
+<td><code>E</code>, <code>J1</code>, <code>J2</code>, <code>L1</code>–<code>L3</code></td>
+<td>Jumper $2$ chân</td>
+<td>Chọn chế độ hàm mũ (<code>E + J1</code>) hoặc lôgarit (<code>J2</code> + một trong <code>L1</code>–<code>L3</code>)</td>
+<td>Tách biệt hoàn toàn hai cấu hình sử dụng chung một KĐTT trên bo</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Nối dây và chuẩn bị đo</h2>
+<p>Cấp nguồn $\pm 12\text{ V}$ đúng cực tính và nối chung <code>GND</code> cho mảng <code>A6-2</code>. Không chạm ngón tay lên thân thủy tinh của <code>D1</code>, <code>D2</code> trong khi đọc số vì <a href="../../Khai%20niem/Anh_huong_nhiet_do_diode.html" class="wiki" data-id="Khai niem/Anh_huong_nhiet_do_diode">ảnh hưởng nhiệt độ diode</a> làm trôi điện áp khoảng $2\text{ mV}/^{\circ}\text{C}$.</p>
+<h3>2.1 Mục 3 — Bộ biến đổi lôgarit (<code>Bảng A6-B3</code>)</h3>
+<ol>
+<li><strong>Đặt jumper đúng mặt bo:</strong> <strong>Mở <code>E</code> và <code>J1</code></strong>, <strong>đóng <code>J2</code></strong> (tương ứng chữ <code>J6</code> trong tài liệu) và lần lượt đóng riêng <strong>từng một</strong> jumper <code>L1</code> ($1\text{ k}\Omega$), <code>L2</code> ($5{,}1\text{ k}\Omega$), <code>L3</code> ($10\text{ k}\Omega$). <em>Lý do:</em> Giữ nguyên nhánh <code>R2</code> hở mạch và chỉ đưa dòng vào qua một điện trở $R_{\text{in}}$ duy nhất tới nút đất ảo chân $2$.</li>
+<li><strong>Nối nguồn DC và đồng hồ đo:</strong> Vặn nguồn DC điều chỉnh $0 \dots +15\text{ V}$ về $0\text{ V}$ rồi nối cực dương vào <code>IN A</code>, cực âm vào <code>GND</code>. Dùng hai vôn kế số chế độ <code>DC</code>: đo chính xác $V_{\text{in}}$ ngay tại <code>IN A</code> và đo $V_{o}$ tại <code>OUT C</code>. <em>Lý do:</em> Phép đo chỉ dùng điện áp một chiều dương; tại điểm $0{,}1\text{ V}$ cần đọc vôn kế ở thang mV để đạt độ phân giải chính xác.</li>
+<li><strong>Quét điện áp <code>Bảng A6-B3</code>:</strong> Tăng lần lượt $V_{\text{in}}$ qua $0{,}1;\; 1;\; 2;\; 3;\; 4;\; 5;\; 6;\; 7;\; 8\text{ V}$ cho cả ba trường hợp <code>L1</code>, <code>L2</code>, <code>L3</code> và ghi $V_{o}$. <em>Lý do:</em> So sánh tốc độ tiến tới bão hòa âm giữa $3$ giá trị trở vào khi nối tiếp qua <code>D2 + R6</code>.</li>
+</ol>
+<h3>2.2 Mục 4 — Bộ biến đổi hàm mũ (<code>Bảng A6-B4</code>)</h3>
+<ol>
+<li><strong>Chuyển jumper sang chế độ hàm mũ:</strong> <strong>Mở toàn bộ <code>J2</code>, <code>L1</code>, <code>L2</code>, <code>L3</code></strong>, sau đó <strong>đóng đồng thời <code>E</code> và <code>J1</code></strong> (<code>J1</code> tương ứng chữ <code>J5</code> trong tài liệu). <em>Lý do:</em> Phải đóng cả <code>E</code> (cửa diode <code>D1</code>) và <code>J1</code> (nối nhánh <code>D1</code>–<code>R1</code> vào chân $2$ và khép hồi tiếp <code>R2</code>) thì mạch hàm mũ mới khép vòng kín.</li>
+<li><strong>Quét điện áp <code>Bảng A6-B4</code>:</strong> Giữ nguồn DC dương $0 \dots +15\text{ V}$ ở <code>IN A</code>, tăng $V_{\text{in}}$ qua $0{,}1;\; 1;\; 2;\; 3;\; 4;\; 5;\; 6;\; 7;\; 8\text{ V}$ và đo $V_{o}$ tại <code>OUT C</code> bằng vôn kế DC. Nếu muốn quan sát rõ vùng gối hàm mũ, có thể lấy thêm các điểm dày hơn trong khoảng $0{,}3 \dots 0{,}8\text{ V}$. <em>Lý do:</em> Khoảng $0{,}4\text{–}0{,}8\text{ V}$ là vùng dòng diode tăng theo hàm mũ rõ nhất trước khi bị $R_{1} = 1\text{ k}\Omega$ nắn sang tuyến tính.</li>
+</ol>
+<hr />
+<h2>3. Nguyên lý hoạt động</h2>
+<p>Lý thuyết tổng quát dựa trên <a href="../../Khai%20niem/Phuong_trinh_Shockley.html" class="wiki" data-id="Khai niem/Phuong_trinh_Shockley">phương trình Shockley</a> và nút <a href="../../Khai%20niem/Dat_ao.html" class="wiki" data-id="Khai niem/Dat_ao">đất ảo</a> đã được chứng minh trong ghi chú <a href="../../Khai%20niem/Bo_logarit_ham_mu.html" class="wiki" data-id="Khai niem/Bo_logarit_ham_mu">bộ lôgarit và hàm mũ</a>. Trên mặt bo thực tế <code>A6-2</code>, hai điện trở bảo vệ $R_{6} = 10\text{ k}\Omega$ (ở nhánh lôgarit) và $R_{1} = 1\text{ k}\Omega$ (ở nhánh hàm mũ) đóng vai trò quyết định đối với dạng đường cong thu được:</p>
+<ul>
+<li><strong>Chế độ lôgarit (<code>J2</code> + <code>L1</code>/<code>L2</code>/<code>L3</code> đóng, $v_{\text{in}} &gt; 0$):</strong><ul>
+<li>Dòng điện từ nguồn dương đi từ <code>IN A</code> qua jumper <code>L</code> và trở vào $R_{\text{in}} \in \{1;\; 5{,}1;\; 10\text{ k}\Omega\}$ tới nút đất ảo chân $2$ ($v_{-} \approx 0\text{ V}$), độ lớn $I_{D} = \frac{v_{\text{in}}}{R_{\text{in}}}$.</li>
+<li>Vì $i_{-} \approx 0$, toàn bộ dòng $I_{D}$ rẽ xuống đi thuận chiều từ anode sang cathode qua <code>D2</code> (<code>1N4148</code>), đi tiếp qua $R_{6} = 10\text{ k}\Omega$ rồi vào chân $6$ (<code>OUT C</code>) thoát về thanh nguồn <code>-12V</code>. Do đó, điện áp đo tại <code>OUT C</code> bằng tổng hai sụt áp:</li>
+</ul>
+</li>
+</ul>
+<div class="math-khoi">$$
+v_{\text{out,log}} = -\Bigl(V_{D2} + I_{D}R_{6}\Bigr) = -\left[n\,V_{T}\,\ln\!\left(\frac{v_{\text{in}}}{R_{\text{in}}\,I_{S}} + 1\right) + \frac{R_{6}}{R_{\text{in}}}\,v_{\text{in}}\right]
+$$</div>
+<p>chừng nào chưa chạm giới hạn bão hòa $-V_{\text{sat}} \approx -10{,}8\text{ V}$. Vì vậy trên <code>A6-2</code>, muốn tách riêng thành phần lôgarit thuần $-V_{D2}$, phải trừ bớt phần tuyến tính $-\frac{R_{6}}{R_{\text{in}}}v_{\text{in}}$ (hoặc khảo sát trên nhánh <code>L3</code> ở vùng dòng nhỏ).</p>
+<ul>
+<li>
+<p><strong>Chế độ hàm mũ (<code>E</code> + <code>J1</code> đóng, $v_{\text{in}} &gt; 0$):</strong></p>
+<ul>
+<li>Dòng từ <code>IN A</code> đi qua jumper <code>E</code>, thuận chiều qua <code>D1</code> (<code>1N4148</code>) và điện trở nối tiếp $R_{1} = 1\text{ k}\Omega$, qua <code>J1</code> tới nút đất ảo chân $2$ ($v_{-} \approx 0\text{ V}$), rồi chảy qua điện trở hồi tiếp $R_{2} = 2{,}2\text{ k}\Omega$ vào chân $6$ thoát về <code>-12V</code>.</li>
+<li>Điện áp vào phải chia cho cả diode lẫn $R_{1}$ theo phương trình:</li>
+</ul>
+<div class="math-khoi">$$
+v_{\text{in}} = n\,V_{T}\,\ln\!\left(\frac{I_{D}}{I_{S}} + 1\right) + I_{D}\,R_{1}, \qquad v_{\text{out,exp}} = \max\!\bigl(-I_{D}\,R_{2},\; -V_{\text{sat}}\bigr)
+$$</div>
+<ul>
+<li>Khi $v_{\text{in}}$ nhỏ ($&lt; 0{,}6\text{ V}$), sụt áp $I_{D}R_{1}$ không đáng kể nên $I_{D} \approx I_{S}(e^{v_{\text{in}}/(n V_{T})} - 1)$ tăng đúng theo hàm mũ; khi $v_{\text{in}} &gt; 1\text{ V}$, sụt áp $V_{D1}$ chỉ nhích chậm quanh $0{,}6\text{–}0{,}7\text{ V}$ nên dòng gần như tuyến tính $I_{D} \approx \frac{v_{\text{in}} - V_{D1}}{R_{1}}$ với độ dốc $-R_{2}/R_{1} = -2{,}20$ cho tới khi chạm bão hòa tại $-10{,}8\text{ V}$.</li>
+</ul>
+</li>
+</ul>
+<p><img alt="Đặc tuyến tính toán cho mảng A6-2" src="hinh/A6-2_dac_tuyen.svg" /></p>
+<p><em>Hình 1. Đặc tuyến tính toán cho mảng <code>A6-2</code> (<code>1N4148</code> với $n = 1{,}90$, $I_{S} = 5{,}0\text{ nA}$, $V_{T} = 25{,}85\text{ mV}$, $V_{\text{sat}} = -10{,}8\text{ V}$): (a) Đặc tuyến ngõ ra $V_{o}(V_{\text{in}})$ ở chế độ lôgarit gồm sụt áp trên $R_{6} = 10\text{ k}\Omega$; (b) Tách riêng thành phần lôgarit thuần $-V_{D2}$ cho ba đường thẳng song song độ dốc $-113{,}1\text{ mV/decade}$; (c) Đặc tuyến ngõ ra chế độ hàm mũ trên bo có $R_{1} = 1\text{ k}\Omega$; (d) Đối chiếu vùng $0 \dots 0{,}80\text{ V}$ giữa mạch lý tưởng ($R_{1} = 0$) và mạch bảo vệ trên bo.</em></p>
+<hr />
+<h2>4. Giá trị đo lý tưởng</h2>
+<p><strong>Giả thiết tính toán:</strong> <code>IC1 = LM741</code> ($\pm 12{,}0\text{ V}$, bão hòa âm $-V_{\text{sat}} = -10{,}8\text{ V}$); diode <code>D1, D2 = 1N4148</code> lấy thông số điển hình phù hợp <a href="../../Linh%20kien/1N4148.html" class="wiki" data-id="Linh kien/1N4148">thẻ linh kiện 1N4148</a> ($V_{F} \approx 0{,}60\text{–}0{,}72\text{ V}$ ở $1\text{–}10\text{ mA}$, $V_{T} = 25{,}85\text{ mV}$ tại $300\text{ K}$) với $n = 1{,}90$ và $I_{S} = 5{,}0\text{ nA}$ (độ dốc bán-lôgarit $n V_{T}\ln 10 = 113{,}1\text{ mV/decade}$). Trong thực tế, $n$ và $I_{S}$ thay đổi theo từng cá thể diode và nhiệt độ nên giá trị $V_{D}$ có thể chênh vài chục milivôn, song điểm bão hòa và độ dốc tuyến tính do $R_{1}, R_{2}, R_{6}$ quyết định vẫn giữ nguyên.</p>
+<h3>4.1 Bảng <code>A6-B3</code> — Bộ biến đổi lôgarit (<code>J2</code> đóng, <code>E</code> &amp; <code>J1</code> mở)</h3>
+<p>Công thức: $I_{D} = V_{\text{in}}/R_{\text{in}}$, $V_{D2} = n V_{T}\ln(I_{D}/I_{S} + 1)$, $V_{o} = \max\!\bigl(-(V_{D2} + I_{D}R_{6}),\; -10{,}8\text{ V}\bigr)$:</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{\text{in}}$</th>
+<th style="text-align: right;">$0{,}1\text{ V}$</th>
+<th style="text-align: right;">$1\text{ V}$</th>
+<th style="text-align: right;">$2\text{ V}$</th>
+<th style="text-align: right;">$3\text{ V}$</th>
+<th style="text-align: right;">$4\text{ V}$</th>
+<th style="text-align: right;">$5\text{ V}$</th>
+<th style="text-align: right;">$6\text{ V}$</th>
+<th style="text-align: right;">$7\text{ V}$</th>
+<th style="text-align: right;">$8\text{ V}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$V_{o}$ nối <code>L1</code> ($R_{3}=1\text{ k}\Omega$) (V)</td>
+<td style="text-align: right;">$-1{,}49$</td>
+<td style="text-align: right;">$-10{,}60$</td>
+<td style="text-align: right;">$-10{,}8$ <em>(BH)</em></td>
+<td style="text-align: right;">$-10{,}8$ <em>(BH)</em></td>
+<td style="text-align: right;">$-10{,}8$ <em>(BH)</em></td>
+<td style="text-align: right;">$-10{,}8$ <em>(BH)</em></td>
+<td style="text-align: right;">$-10{,}8$ <em>(BH)</em></td>
+<td style="text-align: right;">$-10{,}8$ <em>(BH)</em></td>
+<td style="text-align: right;">$-10{,}8$ <em>(BH)</em></td>
+</tr>
+<tr>
+<td>$V_{o}$ nối <code>L2</code> ($R_{4}=5{,}1\text{ k}\Omega$) (V)</td>
+<td style="text-align: right;">$-0{,}60$</td>
+<td style="text-align: right;">$-2{,}48$</td>
+<td style="text-align: right;">$-4{,}48$</td>
+<td style="text-align: right;">$-6{,}46$</td>
+<td style="text-align: right;">$-8{,}43$</td>
+<td style="text-align: right;">$-10{,}40$</td>
+<td style="text-align: right;">$-10{,}8$ <em>(BH)</em></td>
+<td style="text-align: right;">$-10{,}8$ <em>(BH)</em></td>
+<td style="text-align: right;">$-10{,}8$ <em>(BH)</em></td>
+</tr>
+<tr>
+<td>$V_{o}$ nối <code>L3</code> ($R_{5}=10\text{ k}\Omega$) (V)</td>
+<td style="text-align: right;">$-0{,}47$</td>
+<td style="text-align: right;">$-1{,}49$</td>
+<td style="text-align: right;">$-2{,}52$</td>
+<td style="text-align: right;">$-3{,}54$</td>
+<td style="text-align: right;">$-4{,}55$</td>
+<td style="text-align: right;">$-5{,}57$</td>
+<td style="text-align: right;">$-6{,}57$</td>
+<td style="text-align: right;">$-7{,}58$</td>
+<td style="text-align: right;">$-8{,}59$</td>
+</tr>
+<tr>
+<td><em>Thành phần thuần $-V_{D2}$ ở <code>L3</code></em> (V)</td>
+<td style="text-align: right;">$-0{,}373$</td>
+<td style="text-align: right;">$-0{,}486$</td>
+<td style="text-align: right;">$-0{,}520$</td>
+<td style="text-align: right;">$-0{,}540$</td>
+<td style="text-align: right;">$-0{,}554$</td>
+<td style="text-align: right;">$-0{,}565$</td>
+<td style="text-align: right;">$-0{,}574$</td>
+<td style="text-align: right;">$-0{,}581$</td>
+<td style="text-align: right;">$-0{,}588$</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Ngưỡng chạm bão hòa âm $-10{,}8\text{ V}$ (<code>BH</code>) tại nhánh <code>L1</code> là $V_{\text{in}} \approx 1{,}02\text{ V}$; tại nhánh <code>L2</code> là $V_{\text{in}} \approx 5{,}20\text{ V}$; riêng nhánh <code>L3</code> còn dưới ngưỡng bão hòa tới hết $8{,}0\text{ V}$.</li>
+</ul>
+<h3>4.2 Bảng <code>A6-B4</code> — Bộ biến đổi hàm mũ (<code>E</code> + <code>J1</code> đóng, <code>J2</code> &amp; <code>L1</code>–<code>L3</code> mở)</h3>
+<p>Giải $V_{\text{in}} = n V_{T}\ln(I_{D}/I_{S} + 1) + I_{D}R_{1}$ ($R_{1} = 1\text{ k}\Omega$) và $V_{o} = \max(-I_{D}R_{2},\; -10{,}8\text{ V})$ ($R_{2} = 2{,}2\text{ k}\Omega$):</p>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>$V_{\text{in}}$</th>
+<th style="text-align: right;">$0{,}1\text{ V}$</th>
+<th style="text-align: right;">$1\text{ V}$</th>
+<th style="text-align: right;">$2\text{ V}$</th>
+<th style="text-align: right;">$3\text{ V}$</th>
+<th style="text-align: right;">$4\text{ V}$</th>
+<th style="text-align: right;">$5\text{ V}$</th>
+<th style="text-align: right;">$6\text{ V}$</th>
+<th style="text-align: right;">$7\text{ V}$</th>
+<th style="text-align: right;">$8\text{ V}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$V_{o}$ bo <code>A6-2</code> ($R_{1}=1\text{ k}\Omega$) (V)</td>
+<td style="text-align: right;">$-0{,}0001$ <em>(xấp xỉ $0$)</em></td>
+<td style="text-align: right;">$-0{,}97$</td>
+<td style="text-align: right;">$-3{,}04$</td>
+<td style="text-align: right;">$-5{,}16$</td>
+<td style="text-align: right;">$-7{,}33$</td>
+<td style="text-align: right;">$-9{,}50$</td>
+<td style="text-align: right;">$-10{,}8$ <em>(BH)</em></td>
+<td style="text-align: right;">$-10{,}8$ <em>(BH)</em></td>
+<td style="text-align: right;">$-10{,}8$ <em>(BH)</em></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Tại $V_{\text{in}} = 0{,}1\text{ V}$, dòng qua <code>D1</code> mới đạt $\approx 33\text{ nA}$ (cùng bậc dòng phân cực $I_{IB} \approx 80\text{ nA}$ của <code>LM741</code>), nên $V_{o}$ chỉ cỡ vài phần mười milivôn (thực tế do sai số offset $V_{OS}$ có thể lệch $\pm 2\text{–}5\text{ mV}$). Điểm chạm bão hòa ứng với $I_{D,\text{sat}} = \frac{10{,}8}{2200} = 4{,}91\text{ mA}$ xảy ra tại $V_{\text{in,sat}} \approx 5{,}59\text{ V}$ (trong khi nếu không có $R_{1}$ như sơ đồ lý tưởng Hình 6.5, mạch đã bão hòa từ $V_{\text{in}} \approx 0{,}678\text{ V}$).</li>
+</ul>
+<hr />
+<h2>5. Nếu thiếu, sai hoặc hỏng linh kiện</h2>
+<div class="bang-cuon"><table>
+<thead>
+<tr>
+<th>Tình huống</th>
+<th>Hiện tượng trên đồng hồ / dao động ký (<code>OUT C</code>)</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cắm nhầm nguồn âm ($-8\text{ V} \dots 0\text{ V}$) vào <code>IN A</code> ở chế độ lôgarit (<code>J2</code>)</td>
+<td>Đầu ra vọt thẳng lên và giữ cố định ở bão hòa dương $+10{,}8\text{ V}$</td>
+<td>Điện áp âm phân cực ngược khóa cứng diode <code>D2</code>, làm đứt vòng hồi tiếp âm; chân $2$ kéo âm hơn chân $3$ đẩy <code>IC1</code> bão hòa dương</td>
+</tr>
+<tr>
+<td>Cắm nhầm nguồn âm vào <code>IN A</code> ở chế độ hàm mũ (<code>E + J1</code>)</td>
+<td>Đầu ra nằm gần $0\text{ V}$ (lệch vài milivôn bởi $V_{OS}$ và dòng rò $I_{R}R_{2}$) ở mọi giá trị $V_{\text{in}} &lt; 0$</td>
+<td>Diode <code>D1</code> bị phân cực ngược nên dòng qua $R_{2}$ chỉ còn dòng rò nano-ampe, không có tín hiệu hàm mũ</td>
+</tr>
+<tr>
+<td>Quên đóng <code>E</code> khi đo hàm mũ (chỉ đóng <code>J1</code>)</td>
+<td>Đầu ra luôn quanh $0\text{ V}$ dù tăng $V_{\text{in}}$ lên $+8\text{ V}$</td>
+<td>Nhánh <code>D1</code>–<code>R1</code> bị ngắt khỏi <code>IN A</code> tại jumper <code>E</code>, mạch chỉ còn hồi tiếp $R_{2}$ giữ chân $2$ ở $0\text{ V}$</td>
+</tr>
+<tr>
+<td>Đóng đồng thời cả <code>J1</code> và <code>J2</code> (kèm <code>E</code> và <code>L3</code>)</td>
+<td>Điện áp ra âm sâu hơn nhiều hoặc bão hòa sớm, không còn dạng log hay exp thuần</td>
+<td>Hai nhánh đầu vào cùng bơm dòng vào chân $2$ trong khi hai nhánh hồi tiếp $R_{2} = 2{,}2\text{ k}\Omega$ và <code>D2 + R6</code> mắc song song nhau</td>
+</tr>
+<tr>
+<td>Lắp ngược chiều diode <code>D2</code> ở chế độ lôgarit (<code>v_in &gt; 0</code>)</td>
+<td>Đầu ra kẹt cứng ở bão hòa âm $-10{,}8\text{ V}$ ngay cả khi $V_{\text{in}}$ rất nhỏ</td>
+<td>Khi $v_{\text{in}} &gt; 0$, <code>OUT C</code> phải âm hơn chân $2$, nên nếu đảo cathode sang chân $2$ thì <code>D2</code> khóa cứng làm hở hồi tiếp âm</td>
+</tr>
+<tr>
+<td>Nối tắt (short) điện trở $R_{1} = 1\text{ k}\Omega$ ở chế độ hàm mũ (<code>v_in &gt; 0</code>)</td>
+<td>Ở $V_{\text{in}} &lt; 0{,}7\text{ V}$ đầu ra tăng cực gắt chạm $-10{,}8\text{ V}$; nếu tăng tiếp $V_{\text{in}} &gt; 1\text{ V}$ dễ quá dòng phá hỏng <code>D1</code></td>
+<td>Mất trở hạn dòng $R_{1}$, toàn bộ điện áp nguồn đặt thẳng lên tiếp giáp p-n của <code>D1</code> làm dòng vọt theo hàm mũ</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>6. Trả lời câu hỏi</h2>
+<h3>6.1 Câu hỏi trong bài thực hành</h3>
+<ul>
+<li><strong>Mục 3 (<code>Bảng A6-B3</code>):</strong> <em>"Biểu diễn đồ thị sự phụ thuộc thế lối ra $V_{0}$ (trục y) theo thế vào $V_{\text{in}}$. Kết luận về sự phụ thuộc thế ra đối với thế vào."</em><ul>
+<li><strong>Trả lời:</strong> Với nguồn vào dương, $V_{o}$ luôn mang dấu âm (do cấu hình đảo) và độ lớn $|V_{o}|$ tăng đơn điệu theo $V_{\text{in}}$ cho tới khi chạm mức bão hòa $-10{,}8\text{ V}$. Trên thang $0{,}1\text{–}8\text{ V}$ của bo <code>A6-2</code>, vì có điện trở $R_{6} = 10\text{ k}\Omega$ mắc nối tiếp với <code>D2</code>, đồ thị $V_{o}(V_{\text{in}})$ chỉ uốn cong lôgarit nhẹ ở đoạn dòng nhỏ gần $0{,}1\text{ V}$ rồi dốc tuyến tính theo hệ số $-R_{6}/R_{\text{in}}$ (nhánh <code>L1</code> dốc nhất nên bão hòa từ $\approx 1{,}0\text{ V}$, nhánh <code>L2</code> bão hòa sau $5{,}2\text{ V}$, còn nhánh <code>L3</code> có độ dốc $-1$ giữ không bão hòa tới $8\text{ V}$). Khi tách riêng phần điện áp trên diode $-V_{D2} = V_{o} + I_{D}R_{6}$, độ lớn $|V_{D2}|$ tỉ lệ tuyến tính với $\ln V_{\text{in}}$ (tăng khoảng $113\text{ mV}$ mỗi khi $V_{\text{in}}$ tăng gấp $10$ lần), thể hiện đặc tính nén dải động của bộ lôgarit.</li>
+</ul>
+</li>
+<li><strong>Mục 4 (<code>Bảng A6-B4</code>):</strong> <em>"Biểu diễn đồ thị sự phụ thuộc thế lối ra $V_{0}$ (trục y) theo thế vào $V_{\text{in}}$ (trục x). Kết luận về sự phụ thuộc thế ra đối với thế vào."</em><ul>
+<li><strong>Trả lời:</strong> Với $V_{\text{in}}$ nhỏ dưới ngưỡng mở thuận của <code>D1</code> ($&lt; 0{,}5\text{ V}$), $V_{o}$ gần như bằng $0\text{ V}$. Qua vùng gối $0{,}5\text{–}0{,}8\text{ V}$, dòng qua <code>D1</code> tăng vọt theo hàm mũ làm $|V_{o}|$ bật tăng nhanh; từ $1\text{ V}$ đến $5\text{ V}$, điện trở hạn dòng $R_{1} = 1\text{ k}\Omega$ gánh phần lớn điện áp vào tăng thêm nên đồ thị có đoạn dốc gần thẳng với hệ số góc $-R_{2}/R_{1} = -2{,}20$, rồi bị chặn phẳng ở mức bão hòa $-10{,}8\text{ V}$ khi $V_{\text{in}} \ge 5{,}6\text{ V}$.</li>
+</ul>
+</li>
+</ul>
+<h3>6.2 Câu hỏi đề cương vấn đáp</h3>
+<p>Không có câu đề cương riêng; nội dung thực nghiệm của mảng <code>A6-2</code> minh họa trực tiếp cách dùng nút <a href="../../Khai%20niem/Dat_ao.html" class="wiki" data-id="Khai niem/Dat_ao">đất ảo</a> trong các mạch phi tuyến (cùng nhóm mạch ứng dụng KĐTT với <code>Câu 2-Bài 6</code> và <code>Câu 3-Bài 6</code> trên <a href="A6-1_ly_thuyet.html" class="wiki" data-id="bai/6/A6-1_ly_thuyet">A6-1</a>), dựa trên lý thuyết tổng hợp tại <a href="../../Khai%20niem/Bo_logarit_ham_mu.html" class="wiki" data-id="Khai niem/Bo_logarit_ham_mu">bộ lôgarit và hàm mũ</a> và <a href="../../Khai%20niem/Phuong_trinh_Shockley.html" class="wiki" data-id="Khai niem/Phuong_trinh_Shockley">phương trình Shockley</a>.</p>
+<hr />
+<h2>7. Cán bộ hỏi thêm</h2>
+<ol>
+<li><strong>Tại sao trong sơ đồ <code>A6-2</code> thực tế lại mắc thêm $R_{1} = 1\text{ k}\Omega$ nối tiếp <code>D1</code> và $R_{6} = 10\text{ k}\Omega$ nối tiếp <code>D2</code>, khác với hai sơ đồ lý thuyết Hình 6.4 và 6.5?</strong><ul>
+<li>Trong bài thực tập, sinh viên vặn nguồn <code>IN A</code> từ $0{,}1\text{ V}$ lên tận $8\text{ V}$. Ở mạch hàm mũ lý tưởng không có $R_{1}$, đặt thẳng $2\text{ V}$ lên diode <code>1N4148</code> sẽ tạo dòng hàng trăm ampe làm cháy hỏng diode ngay lập tức; còn ở mạch lôgarit, $R_{6} = 10\text{ k}\Omega$ hạn dòng qua nhánh hồi tiếp đồng thời giúp dễ quan sát sự khác nhau rõ rệt giữa ba nấc <code>L1</code>, <code>L2</code>, <code>L3</code> trên thang vôn kế thông thường.</li>
+<li><em>Từ khóa cần nói:</em> bảo vệ quá dòng <code>1N4148</code>, mở rộng dải quét $0\text{–}8\text{ V}$, chuyển từ hàm mũ thuần sang dốc $-R_{2}/R_{1}$.</li>
+</ul>
+</li>
+<li><strong>Tại sao muốn thu được hàm lôgarit chính xác trên nhiều thập phân, người ta lại dùng BJT mắc kiểu transdiode (collector nối chân $2$, base nối đất, emitter nối ngõ ra) thay vì diode rời <code>1N4148</code>?</strong><ul>
+<li>Diode rời <code>1N4148</code> có hệ số lý tưởng $n \approx 1{,}7\text{–}2{,}0$ biến thiên theo dòng và bị dòng rò cùng điện trở khối làm méo đường bán-lôgarit ở dòng quá nhỏ hoặc quá lớn. Trái lại, một BJT mắc transdiode có $V_{CB} = 0\text{ V}$ nên quan hệ $I_{C}(V_{BE})$ tuân thủ hệ số $n = 1{,}00$ cực chuẩn qua $6\text{–}8$ bậc thập phân dòng điện từ $\text{nA}$ đến $\text{mA}$.</li>
+<li><em>Từ khóa cần nói:</em> cấu hình transdiode, $n = 1{,}00$, $V_{CB} = 0\text{ V}$, dải động $6\text{–}8$ thập phân.</li>
+</ul>
+</li>
+<li><strong>Ở chế độ lôgarit, nếu đặt ngõ vào $V_{\text{in}} = +0{,}1\text{ V}$ mà có điện áp lệch tĩnh đầu vào $V_{OS} = +3\text{ mV}$, sai số gây ra là bao nhiêu?</strong><ul>
+<li>Dòng thực qua điện trở vào sẽ là $\frac{V_{\text{in}} - V_{OS}}{R_{\text{in}}}$ (sai khác $3\%$ ở $V_{\text{in}} = 0{,}1\text{ V}$, và lên tới $30\%$ nếu giảm $V_{\text{in}}$ xuống $10\text{ mV}$!), cộng thêm $V_{OS}$ trực tiếp vào điện áp ra. Khi đo ở dải milivôn hoặc micro-ampe, cần bù offset hoặc chọn KĐTT có <a href="../../Khai%20niem/Sai_so_DC_KDTT.html" class="wiki" data-id="Khai niem/Sai_so_DC_KDTT">sai số DC</a> thấp.</li>
+<li><em>Từ khóa cần nói:</em> sai số tỷ lệ ở $V_{\text{in}}$ nhỏ, cộng trực tiếp $V_{OS}$ vào $V_{D2}$, ảnh hưởng $I_{IB}$.</li>
+</ul>
+</li>
+<li><strong>Vì sao trong bài thí nghiệm cấm chạm tay vào thân <code>D1</code> hoặc <code>D2</code> lúc ghi số liệu, và nhiệt độ ảnh hưởng tới hàm lôgarit mạnh như thế nào?</strong><ul>
+<li>Trong công thức $v_{\text{out}} = -n V_{T}\ln\frac{v_{\text{in}}}{R} + n V_{T}\ln I_{S}(T)$, nhiệt độ làm $V_{T} = kT/q$ tăng tuyến tính ($+0{,}33\%/^{\circ}\text{C}$) và làm dòng bão hòa $I_{S}(T)$ tăng gấp đôi sau mỗi $\Delta T \approx 10^{\circ}\text{C}$, kéo $|V_{D}|$ tụt khoảng $2\text{ mV}/^{\circ}\text{C}$ ở dòng không đổi. Ở mạch hàm mũ không có $R_{1}$, ấm lên $10^{\circ}\text{C}$ làm dòng đầu ra tăng hơn gấp đôi!</li>
+<li><em>Từ khóa cần nói:</em> trôi $V_{T}$ tuyến tính, $I_{S}(T)$ tăng gấp đôi mỗi $10^{\circ}\text{C}$, hệ số $-2\text{ mV}/^{\circ}\text{C}$.</li>
+</ul>
+</li>
+<li><strong>Từ hai mạch <code>A6-2</code>, làm thế nào ghép nối tiếp để thực hiện phép tính tương tự $v_{\text{out}} = k\,(v_{1}\cdot v_{2})$ (bộ nhân tương tự)?</strong><ul>
+<li>Đưa từng tín hiệu $v_{1}$ và $v_{2}$ qua hai bộ biến đổi lôgarit giống nhau để lấy $-\ln v_{1}$ và $-\ln v_{2}$, đưa hai điện áp này vào một <a href="../../Khai%20niem/Bo_cong.html" class="wiki" data-id="Khai niem/Bo_cong">bộ cộng</a> để được $-(\ln v_{1} + \ln v_{2}) = -\ln(v_{1}v_{2})$, rồi đưa qua một bộ biến đổi hàm mũ (đối lôgarit) để khôi phục tích $v_{1}v_{2}$.</li>
+<li><em>Từ khóa cần nói:</em> đồng nhất thức $\exp(\ln v_{1} + \ln v_{2}) = v_{1}v_{2}$, ghép log $\to$ cộng $\to$ đối log.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2>8. Lưu ý</h2>
+<ul>
+<li><strong>Sai khác tên jumper giữa văn bản slide và mặt bo <code>A6-2</code>:</strong> Văn bản slide trang 7–8 gọi hai chốt chuyển chế độ là <strong><code>J6</code></strong> (lôgarit) và <strong><code>J5</code></strong> (hàm mũ), nhưng trên ảnh bo thực tế <code>A6-2</code> các jumper được in là <strong><code>E, J1, J2, L1, L2, L3</code></strong>: đóng <code>J2</code> (kèm <code>L1</code>/<code>L2</code>/<code>L3</code>) cho chế độ lôgarit, đóng <code>E</code> và <code>J1</code> cho chế độ hàm mũ.</li>
+<li><strong>Khác biệt giữa sơ đồ bo và sơ đồ lý thuyết:</strong> Trên bo <code>A6-2</code>, diode <code>D2</code> ở nhánh lôgarit mắc nối tiếp với $R_{6} = 10\text{ k}\Omega$ (khác Hình 6.4 chỉ có <code>D</code> đơn độc), và diode <code>D1</code> ở nhánh hàm mũ mắc nối tiếp với $R_{1} = 1\text{ k}\Omega$ (khác Hình 6.5 chỉ có <code>D</code> đơn độc). Vì vậy bảng giá trị mục 4 tính đúng theo cấu hình thực của bo để phản ánh đúng đường cong thu được khi thí nghiệm.</li>
+<li><strong>Phạm vi mô hình diode <code>1N4148</code>:</strong> Bảng mục 4 chọn $n = 1{,}90$, $I_{S} = 5{,}0\text{ nA}$ ở $300\text{ K}$ sao cho khớp vùng $V_{F} \approx 0{,}60\text{–}0{,}72\text{ V}$ trong datasheet <code>1N4148</code>. Cá thể linh kiện thực tế có thể lệch nhẹ giá trị $V_{D2}$, làm dịch song song bảng đo cỡ vài chục milivôn nhưng không đổi quy luật bão hòa ở <code>L1</code>, <code>L2</code> và độ dốc $-2{,}20$ ở hàm mũ.</li>
+</ul></article><section class="nguoc mach-khac"><h2>Các mạch khác của Bài 6</h2><ul><li><a href="A6-1.html" class="wiki" data-id="bai/6/A6-1_ly_thuyet">A6-1 · Mạch tích phân và vi phân dùng KĐTT</a></li><li><strong class="hien-mach">A6-2 · Mạch biến đổi lôgarit và hàm mũ dùng KĐTT</strong></li><li><a href="A6-3.html" class="wiki" data-id="bai/6/A6-3_ly_thuyet">A6-3 · Bộ so sánh điện áp dùng KĐTT và vi mạch LM311</a></li><li><a href="A6-4.html" class="wiki" data-id="bai/6/A6-4_ly_thuyet">A6-4 · Mạch Trigger Schmitt dùng KĐTT</a></li></ul></section></main>
+<div id="popup" hidden></div>
+<script>window.TIEN_TO = "../../";</script>
+<script src="../../tai_nguyen/xem_truoc.js?v=20261226154617"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../tai_nguyen/wiki.js?v=20261226154617"></script>
+</body></html>
